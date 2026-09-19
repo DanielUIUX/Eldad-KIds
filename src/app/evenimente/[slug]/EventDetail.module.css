@@ -1,0 +1,491 @@
+.page {
+  --ink: #17171d;
+  --body: #5f5d66;
+  --border: rgba(23, 23, 29, 0.08);
+  --pink: #f70a63;
+  color: var(--ink);
+  background: #fffdf8;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 54px 0 76px;
+  background:
+    radial-gradient(circle at 4% 10%, rgba(247, 10, 99, 0.07), transparent 25rem),
+    linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(390px, 0.97fr);
+  align-items: center;
+  gap: 58px;
+  margin-top: 28px;
+}
+
+.media {
+  position: relative;
+  min-height: 580px;
+  overflow: hidden;
+  border: 10px solid #fff;
+  border-radius: 34px;
+  background: #f3eee5;
+  box-shadow: 0 26px 66px rgba(23, 23, 29, 0.1);
+  isolation: isolate;
+}
+
+.media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaShade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 22, 0.01) 55%,
+    rgba(17, 17, 22, 0.22) 100%
+  );
+}
+
+.typeBadge {
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #17171d;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  font-weight: 900;
+  backdrop-filter: blur(12px);
+}
+
+.status,
+.kicker,
+.registrationKicker,
+.demoBadge {
+  display: inline-flex;
+  align-items: center;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.065em;
+}
+
+.heroCopy h1 {
+  margin: 13px 0 18px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(54px, 6vw, 78px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.heroCopy > p {
+  max-width: 590px;
+  margin: 0;
+  color: var(--body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 27px;
+}
+
+.infoGrid > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 86px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.infoGrid svg {
+  flex: 0 0 auto;
+  color: var(--pink);
+}
+
+.infoGrid span,
+.infoGrid small,
+.infoGrid strong {
+  display: block;
+}
+
+.infoGrid small {
+  color: #827f87;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.infoGrid strong {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: 24px;
+  padding: 0 19px;
+  border-radius: 15px;
+  color: #fff;
+  background: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.contentSection {
+  padding: 92px 0 112px;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  align-items: start;
+  gap: 64px;
+}
+
+.article {
+  max-width: 760px;
+}
+
+.article h2 {
+  margin: 9px 0 17px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(42px, 4.6vw, 62px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.article > p {
+  margin: 0;
+  color: var(--body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.highlights {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.highlights > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #fff;
+  background: #527044;
+}
+
+.highlights strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.parentNote {
+  display: flex;
+  gap: 15px;
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 22px;
+  color: #fff;
+  background: #17171d;
+}
+
+.parentNote > svg {
+  flex: 0 0 auto;
+  color: #ff9cc1;
+}
+
+.parentNote span {
+  display: block;
+  color: #ff9cc1;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.parentNote p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.registration {
+  position: sticky;
+  top: 104px;
+}
+
+.registrationCard {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 27px;
+  background: #fff;
+  box-shadow: 0 20px 52px rgba(23, 23, 29, 0.07);
+}
+
+.registrationCard h2 {
+  margin: 8px 0 10px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 37px;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.registrationCard > p {
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.62;
+}
+
+.demoBadge {
+  color: #684ed7;
+}
+
+.form {
+  display: grid;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.form label {
+  display: grid;
+  gap: 7px;
+}
+
+.form label > span {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.form input[type="text"],
+.form input[type="tel"],
+.form input[type="email"],
+.form input[type="number"] {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 13px;
+  border: 1px solid rgba(23, 23, 29, 0.11);
+  border-radius: 13px;
+  outline: 0;
+  color: var(--ink);
+  background: #fbfaf7;
+  font: inherit;
+  font-size: 16px;
+}
+
+.form input:focus {
+  border-color: rgba(247, 10, 99, 0.5);
+  box-shadow: 0 0 0 3px rgba(247, 10, 99, 0.08);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.consent {
+  grid-template-columns: 20px 1fr !important;
+  align-items: flex-start;
+  gap: 9px !important;
+  margin-top: 3px;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--pink);
+}
+
+.consent span {
+  color: var(--body) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.45;
+}
+
+.submitButton,
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.registrationInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 15px;
+  color: #54525b;
+  background: #f7f5f1;
+}
+
+.registrationInfo svg {
+  flex: 0 0 auto;
+}
+
+.registrationInfo span {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.successIcon {
+  margin: 20px 0 4px;
+  color: #527044;
+}
+
+.resetButton {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page input:focus-visible {
+  outline: 3px solid rgba(247, 10, 99, 0.28);
+  outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+  .heroGrid,
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .media {
+    min-height: 520px;
+  }
+
+  .registration {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .hero {
+    padding: 34px 0 58px;
+  }
+
+  .heroGrid {
+    gap: 30px;
+    margin-top: 22px;
+  }
+
+  .media {
+    min-height: 390px;
+    border-width: 8px;
+    border-radius: 27px;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(48px, 14.7vw, 61px);
+  }
+
+  .heroCopy > p {
+    font-size: 16px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .primaryAction {
+    width: 100%;
+  }
+
+  .contentSection {
+    padding: 78px 0 86px;
+  }
+
+  .contentGrid {
+    gap: 34px;
+  }
+
+  .article h2 {
+    font-size: 44px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .registrationCard {
+    padding: 24px 20px;
+  }
+}

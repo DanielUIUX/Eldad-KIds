@@ -1,0 +1,203 @@
+export type EventType =
+  | "copii"
+  | "tabere"
+  | "muzica"
+  | "evanghelizare";
+
+export type EventStatus = "open" | "soon" | "full";
+
+export type EventItem = {
+  slug: string;
+  title: string;
+  type: EventType;
+  typeLabel: string;
+  summary: string;
+  description: string;
+  dateLabel: string;
+  dateLong: string;
+  time: string;
+  location: string;
+  city: string;
+  age: string;
+  status: EventStatus;
+  statusLabel: string;
+  image: string;
+  featured?: boolean;
+  highlights: string[];
+  parentNote: string;
+};
+
+export const eventFilters: Array<{
+  id: "toate" | EventType;
+  label: string;
+}> = [
+  { id: "toate", label: "Toate" },
+  { id: "copii", label: "Evenimente copii" },
+  { id: "tabere", label: "Tabere" },
+  { id: "muzica", label: "Muzică & concerte" },
+  { id: "evanghelizare", label: "Evanghelizări" },
+];
+
+export const events: EventItem[] = [
+  {
+    slug: "zi-de-bucurie-eldad-kids",
+    title: "Zi de bucurie Eldad Kids",
+    type: "copii",
+    typeLabel: "Eveniment copii",
+    summary:
+      "O zi cu jocuri, muzică, povești și activități prin care cei mici descoperă credința într-un mod cald și memorabil.",
+    description:
+      "Zi de bucurie Eldad Kids este gândită ca o experiență completă pentru copii: timp petrecut împreună, activități creative, muzică, povești biblice și momente potrivite vârstei lor.",
+    dateLabel: "24 OCT",
+    dateLong: "24 octombrie 2026",
+    time: "11:00",
+    location: "Centrul Eldad",
+    city: "Câmpulung Moldovenesc",
+    age: "4–12 ani",
+    status: "open",
+    statusLabel: "Înscrieri deschise",
+    image: "/eldad-kids/events/v1/zi-de-bucurie.svg",
+    featured: true,
+    highlights: [
+      "Jocuri și activități de grup",
+      "Povești biblice explicate pe înțelesul copiilor",
+      "Muzică și momente interactive",
+    ],
+    parentNote:
+      "Participarea copilului se face prin părinte sau tutore. Detaliile finale despre program și preluare vor fi comunicate înainte de eveniment.",
+  },
+  {
+    slug: "cantam-impreuna-live",
+    title: "Cântăm împreună LIVE",
+    type: "muzica",
+    typeLabel: "Muzică & concert",
+    summary:
+      "Un eveniment Eldad Kids construit în jurul cântecelor cunoscute, energiei de scenă și bucuriei de a cânta împreună.",
+    description:
+      "Cântăm împreună LIVE aduce muzica Eldad Kids într-un format de eveniment pentru copii și familii, cu momente live, interacțiune și un program ușor de urmărit.",
+    dateLabel: "14 NOV",
+    dateLong: "14 noiembrie 2026",
+    time: "18:00",
+    location: "Sala Bucovina",
+    city: "Suceava",
+    age: "5+ ani",
+    status: "open",
+    statusLabel: "Locuri disponibile",
+    image: "/eldad-kids/events/v1/cantam-impreuna.svg",
+    highlights: [
+      "Cântece Eldad Kids live",
+      "Momente interactive cu cei mici",
+      "Experiență potrivită pentru familie",
+    ],
+    parentNote:
+      "Copiii participă însoțiți conform regulilor comunicate pentru locație. Informațiile despre acces vor fi afișate în pagina finală a evenimentului.",
+  },
+  {
+    slug: "o-zi-cu-sens",
+    title: "O zi cu sens",
+    type: "evanghelizare",
+    typeLabel: "Evanghelizare",
+    summary:
+      "O întâlnire pentru copii construită în jurul unei idei simple: fiecare copil este prețios și poate descoperi speranța într-un limbaj potrivit lui.",
+    description:
+      "O zi cu sens combină jocul, povestea, muzica și mesajul biblic într-o experiență accesibilă copiilor, fără să aglomereze programul cu elemente inutile.",
+    dateLabel: "28 NOV",
+    dateLong: "28 noiembrie 2026",
+    time: "10:30",
+    location: "Casa de Cultură",
+    city: "Vatra Dornei",
+    age: "6–13 ani",
+    status: "open",
+    statusLabel: "Înscrieri deschise",
+    image: "/eldad-kids/events/v1/o-zi-cu-sens.svg",
+    highlights: [
+      "Activități pe grupe de vârstă",
+      "Mesaj biblic explicat simplu",
+      "Timp pentru joc și socializare",
+    ],
+    parentNote:
+      "Înainte de participare, părintele va avea acces la toate informațiile despre program, locație și persoanele de contact.",
+  },
+  {
+    slug: "tabara-curaj",
+    title: "Tabăra Curaj",
+    type: "tabere",
+    typeLabel: "Tabără",
+    summary:
+      "Patru zile de aventură, prietenie și activități construite în jurul curajului, caracterului și credinței.",
+    description:
+      "Tabăra Curaj este tratată în Eldad Kids ca un tip de eveniment, cu informații suplimentare despre cazare, masă, perioadă și capacitate.",
+    dateLabel: "27–30 DEC",
+    dateLong: "27–30 decembrie 2026",
+    time: "4 zile",
+    location: "Centrul de tabără",
+    city: "Poiana Stampei",
+    age: "8–14 ani",
+    status: "soon",
+    statusLabel: "Înscrieri în curând",
+    image: "/eldad-kids/events/v1/tabara-curaj.svg",
+    highlights: [
+      "Cazare și program organizat",
+      "Activități outdoor și jocuri de echipă",
+      "Momente biblice și seri tematice",
+    ],
+    parentNote:
+      "Pentru tabere vom afișa separat perioada, nopțile, masa, cazarea, lista necesară și toate condițiile de participare.",
+  },
+  {
+    slug: "atelierul-micilor-creatori",
+    title: "Atelierul Micilor Creatori",
+    type: "copii",
+    typeLabel: "Atelier",
+    summary:
+      "Un atelier practic în care copiii creează, colorează, construiesc și descoperă o idee biblică prin activitate.",
+    description:
+      "Atelierul Micilor Creatori este un format mai restrâns, potrivit pentru activități ghidate și interacțiune atentă cu fiecare grup de copii.",
+    dateLabel: "17 IAN",
+    dateLong: "17 ianuarie 2027",
+    time: "12:00",
+    location: "Centrul Eldad",
+    city: "Câmpulung Moldovenesc",
+    age: "6–12 ani",
+    status: "soon",
+    statusLabel: "Detalii în curând",
+    image: "/eldad-kids/events/v1/atelier-creativ.svg",
+    highlights: [
+      "Activități creative ghidate",
+      "Materiale pregătite pentru fiecare copil",
+      "Grupe mici și ritm potrivit vârstei",
+    ],
+    parentNote:
+      "Numărul de locuri va fi limitat pentru ca atelierul să rămână ușor de urmărit și bine organizat.",
+  },
+  {
+    slug: "weekend-eldad-kids",
+    title: "Weekend Eldad Kids",
+    type: "tabere",
+    typeLabel: "Tabără de weekend",
+    summary:
+      "Un format scurt de tabără pentru copii, cu activități de echipă, timp în natură și seri Eldad Kids.",
+    description:
+      "Weekend Eldad Kids păstrează experiența unei tabere într-un format mai scurt, potrivit pentru familiile care vor un prim contact cu acest tip de activitate.",
+    dateLabel: "20–22 FEB",
+    dateLong: "20–22 februarie 2027",
+    time: "3 zile",
+    location: "Zona Gura Humorului",
+    city: "Suceava",
+    age: "7–14 ani",
+    status: "soon",
+    statusLabel: "Calendar în pregătire",
+    image: "/eldad-kids/events/v1/weekend-eldad-kids.svg",
+    highlights: [
+      "Program de weekend",
+      "Jocuri de echipă și activități în natură",
+      "Seri tematice Eldad Kids",
+    ],
+    parentNote:
+      "Detaliile despre transport, cazare și program vor fi publicate înainte de deschiderea înscrierilor.",
+  },
+];
+
+export function getEventBySlug(slug: string) {
+  return events.find((event) => event.slug === slug);
+}

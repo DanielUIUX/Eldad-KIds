@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#EAF3E6"/>
+    <stop offset="100%" stop-color="#F3E7CF"/>
+  </linearGradient>
+  <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#17171D" flood-opacity=".12"/>
+  </filter>
+</defs>
+<rect width="1200" height="800" rx="42" fill="url(#bg)"/>
+<circle cx="1030" cy="130" r="180" fill="#527044" opacity=".12"/>
+<circle cx="120" cy="690" r="230" fill="#FFC720" opacity=".12"/>
+
+<path d="M0 610L220 310L430 610H0Z" fill="#6F8E56"/><path d="M270 610L560 235L850 610H270Z" fill="#527044"/><path d="M710 610L930 340L1140 610H710Z" fill="#799B60"/>
+<path d="M0 610H1200V800H0Z" fill="#D3C69A"/>
+<g filter="url(#s)">
+<path d="M390 650L600 400L810 650H390Z" fill="#E6A84B"/>
+<path d="M600 400V650H810L600 400Z" fill="#C98632"/>
+<path d="M570 650L600 544L630 650H570Z" fill="#5A3926"/>
+</g>
+<circle cx="948" cy="160" r="66" fill="#FFC720" opacity=".95"/>
+
+</svg>
