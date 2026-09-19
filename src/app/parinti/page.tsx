@@ -1,18 +1,20 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ParentsPageClient } from "@/components/ParentsPageClient";
 
-export default function PlaceholderPage() {
+export const metadata: Metadata = {
+  title: "Pentru părinți | Eldad Kids",
+  description:
+    "Informații pentru părinți despre conținutul Eldad Kids, siguranță, evenimente, Shop Kids și experiența copiilor pe platformă.",
+};
+
+export default function ParentsPage() {
   return (
-    <main className="placeholder-page">
-      <div className="placeholder-card">
-        <span className="placeholder-emoji">👨‍👩‍👧</span>
-        <span className="section-kicker">ELDAD KIDS</span>
-        <h1>Pentru părinți</h1>
-        <p>Siguranță, informații, evenimente și resurse pentru familie.</p>
-        <Link href="/" className="button-dark">
-          <ArrowLeft size={18} /> Înapoi la homepage
-        </Link>
-      </div>
-    </main>
+    <>
+      <Header />
+      <ParentsPageClient />
+      <Footer />
+    </>
   );
 }

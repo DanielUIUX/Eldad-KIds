@@ -288,10 +288,10 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 12px;
   color: var(--body);
   background: #f5f3ef;
   cursor: pointer;

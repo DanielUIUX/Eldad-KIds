@@ -1,18 +1,20 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ContactPageClient } from "@/components/ContactPageClient";
 
-export default function PlaceholderPage() {
+export const metadata: Metadata = {
+  title: "Contact | Eldad Kids",
+  description:
+    "Contactează echipa Eldad Kids pentru întrebări despre conținut, evenimente, Shop Kids sau colaborări.",
+};
+
+export default function ContactPage() {
   return (
-    <main className="placeholder-page">
-      <div className="placeholder-card">
-        <span className="placeholder-emoji">✉️</span>
-        <span className="section-kicker">ELDAD KIDS</span>
-        <h1>Contact</h1>
-        <p>Hai să păstrăm legătura.</p>
-        <Link href="/" className="button-dark">
-          <ArrowLeft size={18} /> Înapoi la homepage
-        </Link>
-      </div>
-    </main>
+    <>
+      <Header />
+      <ContactPageClient />
+      <Footer />
+    </>
   );
 }

@@ -787,7 +787,7 @@
   position: fixed;
   z-index: 72;
   left: 50%;
-  bottom: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
   display: grid;
   grid-template-columns: 48px minmax(180px, 1fr) auto;
   align-items: center;
@@ -841,8 +841,8 @@
 .playerDockControls button {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 13px;
   color: #707079;
@@ -1031,7 +1031,7 @@
   .playerDock {
     grid-template-columns: 46px minmax(0, 1fr) auto;
     min-height: 66px;
-    bottom: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
     border-radius: 20px;
   }
 
@@ -1088,10 +1088,10 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 12px;
   color: var(--muted);
   background: #f5f3ef;
   cursor: pointer;

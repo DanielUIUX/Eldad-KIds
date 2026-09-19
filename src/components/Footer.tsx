@@ -1,10 +1,7 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Facebook,
-  Instagram,
   Mail,
-  Youtube,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 
@@ -87,17 +84,6 @@ export function Footer() {
             <span>Toate drepturile rezervate.</span>
           </div>
 
-          <div className="footer-v13-socials">
-            <a href="#" aria-label="Instagram">
-              <Instagram size={18} />
-            </a>
-            <a href="#" aria-label="YouTube">
-              <Youtube size={18} />
-            </a>
-            <a href="#" aria-label="Facebook">
-              <Facebook size={18} />
-            </a>
-          </div>
         </div>
       </div>
     </footer>

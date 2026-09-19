@@ -8,7 +8,7 @@ export function FloatingPlayer() {
         <small>ACUM LA ELDAD KIDS</small>
         <strong>Cântăm împreună</strong>
       </div>
-      <button aria-label="Redă">
+      <button type="button" aria-label="Redă">
         <Play size={17} fill="currentColor" />
       </button>
     </div>

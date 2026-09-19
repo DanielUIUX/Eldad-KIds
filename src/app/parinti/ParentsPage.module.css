@@ -1,0 +1,819 @@
+.page {
+  --ink: #17171d;
+  --body: #5f5d66;
+  --border: rgba(23, 23, 29, 0.085);
+  --pink: #f70a63;
+  --cream: #fffdf8;
+  color: var(--ink);
+  background: var(--cream);
+  overflow: clip;
+}
+
+.shell {
+  width: min(1220px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.shellNarrow {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 90px 0 74px;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(31, 198, 221, 0.075), transparent 25rem),
+    radial-gradient(circle at 92% 22%, rgba(247, 10, 99, 0.065), transparent 26rem),
+    linear-gradient(180deg, #fffaf6 0%, #fffdf8 100%);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(430px, 0.84fr);
+  align-items: center;
+  gap: 74px;
+}
+
+.kicker,
+.sectionHeading > div > span,
+.faqHeading > span,
+.contactCard > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+}
+
+.heroCopy h1 {
+  max-width: 790px;
+  margin: 17px 0 20px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(58px, 6.5vw, 88px);
+  font-weight: 800;
+  line-height: 0.89;
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+}
+
+.heroCopy h1 span {
+  display: block;
+  color: var(--pink);
+}
+
+.heroCopy > p {
+  max-width: 690px;
+  margin: 0;
+  color: var(--body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.72;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 27px;
+}
+
+.primaryAction,
+.secondaryAction,
+.contentCard,
+.flowCard > a,
+.parentsCard > a,
+.familyCard > a,
+.contactCard > a {
+  text-decoration: none;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.primaryAction {
+  color: #fff;
+  background: var(--ink);
+}
+
+.secondaryAction {
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: #fff;
+}
+
+.heroPanel {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 28px 70px rgba(23, 23, 29, 0.08);
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  color: #fff;
+  background: var(--ink);
+}
+
+.panelKicker {
+  display: block;
+  margin-top: 21px;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+}
+
+.heroPanel h2 {
+  margin: 7px 0 19px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(35px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.panelChecks {
+  display: grid;
+  gap: 9px;
+}
+
+.panelChecks > div {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 15px;
+  background: #f7f5f1;
+}
+
+.panelChecks > div > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #fff;
+  background: #527044;
+}
+
+.panelChecks p {
+  margin: 3px 0 0;
+  color: #444249;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.heroStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 54px;
+}
+
+.heroStrip > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-height: 96px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.heroStrip > div > svg {
+  flex: 0 0 auto;
+  color: var(--pink);
+}
+
+.heroStrip span,
+.heroStrip strong,
+.heroStrip small {
+  display: block;
+}
+
+.heroStrip strong {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.heroStrip small {
+  margin-top: 4px;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+.contentSection,
+.safetySection,
+.parentFlows,
+.familySection,
+.faqSection,
+.contactSection {
+  padding: 104px 0;
+}
+
+.contentSection {
+  background: #fff;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 42px;
+  margin-bottom: 30px;
+}
+
+.sectionHeading h2,
+.faqHeading h2,
+.contactCard h2 {
+  margin: 8px 0 0;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(42px, 4.8vw, 64px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.046em;
+  text-wrap: balance;
+}
+
+.sectionHeading > p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.contentCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  min-height: 170px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  color: var(--ink);
+  background: #fffdf9;
+  box-shadow: 0 10px 28px rgba(23, 23, 29, 0.03);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.contentCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 23, 29, 0.14);
+  box-shadow: 0 18px 38px rgba(23, 23, 29, 0.06);
+}
+
+.contentIcon,
+.safetyIcon,
+.flowIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: #fff;
+  background: var(--ink);
+}
+
+.contentCard strong {
+  display: block;
+  margin-top: 2px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.contentCard p {
+  margin: 7px 0 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.contentCard > svg {
+  color: #77747c;
+}
+
+.safetySection {
+  background: #f7f5f1;
+}
+
+.safetyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.safetyCard {
+  min-height: 290px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: #fff;
+}
+
+.safetyIcon {
+  color: #fff;
+  background: #527044;
+}
+
+.safetyCard h3 {
+  margin: 20px 0 9px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.safetyCard p {
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.safetyNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgba(82, 112, 68, 0.14);
+  border-radius: 17px;
+  color: #42523e;
+  background: #edf3e9;
+}
+
+.safetyNote svg {
+  flex: 0 0 auto;
+}
+
+.safetyNote p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.parentFlows {
+  background: #fff;
+}
+
+.flowGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.flowCard {
+  min-height: 390px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 29px;
+  background: #fff9f4;
+}
+
+.flowCardDark {
+  color: #fff;
+  border-color: transparent;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(247, 10, 99, 0.24), transparent 20rem),
+    #17171d;
+}
+
+.flowCardDark .flowIcon {
+  color: #17171d;
+  background: #fff;
+}
+
+.flowKicker {
+  display: block;
+  margin-top: 24px;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+}
+
+.flowCardDark .flowKicker {
+  color: #ff9cc1;
+}
+
+.flowCard h2 {
+  max-width: 560px;
+  margin: 7px 0 12px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(36px, 4.1vw, 51px);
+  font-weight: 800;
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+}
+
+.flowCardDark h2 {
+  color: #fff;
+}
+
+.flowCard p {
+  max-width: 610px;
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.62;
+}
+
+.flowCardDark p {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.flowCard > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  margin-top: 24px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.flowCardDark > a {
+  color: #fff;
+}
+
+.familySection {
+  padding-top: 0;
+  background: #fff;
+}
+
+.familyCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 44px;
+  padding: 40px;
+  border-radius: 29px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(31, 198, 221, 0.22), transparent 22rem),
+    #17171d;
+}
+
+.familyCard > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #aeeaf1;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.065em;
+}
+
+.familyCard h2 {
+  max-width: 800px;
+  margin: 8px 0 11px;
+  color: #fff;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(38px, 4.2vw, 54px);
+  font-weight: 800;
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+}
+
+.familyCard p {
+  max-width: 760px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.62;
+}
+
+.familyCard > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 52px;
+  padding: 0 17px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.faqSection {
+  background: #f7f5f1;
+}
+
+.faqHeading {
+  max-width: 760px;
+  margin-bottom: 27px;
+}
+
+.faqList {
+  display: grid;
+  gap: 9px;
+}
+
+.faqItem {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.faqButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 72px;
+  padding: 15px 18px;
+  border: 0;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faqButton > span {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.faqButton svg {
+  flex: 0 0 auto;
+  color: #77747c;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.faqAnswer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s ease;
+}
+
+.faqAnswer > p {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 18px;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  transition: padding 0.22s ease;
+}
+
+.faqAnswerOpen {
+  grid-template-rows: 1fr;
+}
+
+.faqAnswerOpen > p {
+  padding-bottom: 18px;
+}
+
+.contactSection {
+  background: #fff;
+}
+
+.contactCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 42px;
+  padding: 42px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: #fff9f4;
+}
+
+.contactCard h2 {
+  max-width: 780px;
+}
+
+.contactCard p {
+  max-width: 700px;
+  margin: 10px 0 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.contactCard > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: 15px;
+  color: #fff;
+  background: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid rgba(247, 10, 99, 0.3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1080px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .heroPanel {
+    max-width: 760px;
+  }
+
+  .contentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .shell,
+  .shellNarrow {
+    width: min(100% - 24px, 1220px);
+  }
+
+  .hero {
+    padding: 62px 0 62px;
+  }
+
+  .heroGrid {
+    gap: 31px;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(49px, 15vw, 62px);
+  }
+
+  .heroCopy > p {
+    font-size: 16px;
+  }
+
+  .heroActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+
+  .heroPanel {
+    padding: 24px 20px;
+    border-radius: 25px;
+  }
+
+  .heroStrip {
+    display: flex;
+    gap: 10px;
+    margin-top: 36px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    touch-action: auto;
+  }
+
+  .heroStrip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .heroStrip > div {
+    flex: 0 0 82%;
+  }
+
+  .contentSection,
+  .safetySection,
+  .parentFlows,
+  .familySection,
+  .faqSection,
+  .contactSection {
+    padding: 80px 0;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sectionHeading h2,
+  .faqHeading h2,
+  .contactCard h2 {
+    font-size: 45px;
+  }
+
+  .contentGrid,
+  .safetyGrid,
+  .flowGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contentCard {
+    min-height: 0;
+  }
+
+  .safetyCard {
+    min-height: 0;
+  }
+
+  .familySection {
+    padding-top: 0;
+  }
+
+  .familyCard,
+  .contactCard {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 22px;
+  }
+
+  .familyCard > a,
+  .contactCard > a {
+    width: 100%;
+  }
+
+  .flowCard {
+    min-height: 0;
+    padding: 26px 22px;
+  }
+
+  .faqButton {
+    min-height: 68px;
+    padding: 14px 15px;
+  }
+
+  .faqAnswer > p {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contentCard,
+  .faqButton svg,
+  .faqAnswer,
+  .faqAnswer > p {
+    transition: none !important;
+  }
+
+  .contentCard:hover {
+    transform: none !important;
+  }
+}

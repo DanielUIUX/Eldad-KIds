@@ -1,0 +1,195 @@
+/* =========================================================
+   ELDAD KIDS — GLOBAL UI/UX QA V2
+   Final guard layer loaded after globals.css.
+   Goals:
+   - consistent readability
+   - keyboard/focus accessibility
+   - reduced-motion support
+   - mobile safe areas
+   - minimum touch target cleanup
+   - contrast cleanup on dark surfaces
+   ========================================================= */
+
+:root {
+  --ek-focus-ring: rgba(247, 10, 99, 0.34);
+  --ek-focus-ring-strong: #f70a63;
+  --ek-header-offset: 112px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--ek-header-offset);
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+main,
+section[id] {
+  scroll-margin-top: var(--ek-header-offset);
+}
+
+/* ---------- Skip to content ---------- */
+.ek-skip-link {
+  position: fixed;
+  z-index: 9999;
+  left: 16px;
+  top: 12px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  background: #17171d;
+  box-shadow: 0 16px 36px rgba(23, 23, 29, 0.22);
+  font-size: 18px !important;
+  font-weight: 900;
+  transform: translateY(-150%);
+  transition: transform 0.16s ease;
+  cursor: pointer;
+}
+
+.ek-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---------- One focus language across the product ---------- */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--ek-focus-ring-strong) !important;
+  outline-offset: 3px !important;
+}
+
+:where(button, [role="button"]):disabled,
+:where(input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+::selection {
+  color: #17171d;
+  background: rgba(247, 10, 99, 0.18);
+}
+
+/* ---------- Typography guard: legacy homepage leftovers ---------- */
+.events-v13-mini-photo > span,
+.episode-number,
+.story-v125-card-number,
+.shop-v13-demo,
+.hero-trust-row-restore span {
+  font-size: 16px !important;
+}
+
+/* ---------- Readability / contrast cleanup on dark surfaces ---------- */
+.video-feature-meta {
+  color: rgba(255, 255, 255, 0.74) !important;
+}
+
+.story-v125-demo,
+.story-v125-meta span,
+.story-v125-shelf-head p,
+.story-v125-card-copy span,
+.story-v125-card-copy > svg {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.parents-v129-info p {
+  color: rgba(255, 255, 255, 0.74) !important;
+}
+
+.footer-v13-brand p,
+.footer-v13-mission,
+.footer-v13-links a,
+.footer-v13-family > span,
+.footer-v13-family a,
+.footer-v13-family div > span,
+.footer-v13-bottom > div:first-child {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.footer-v13-links strong {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.footer-v13-bottom {
+  justify-content: flex-start;
+}
+
+/* ---------- Persistent controls / mobile safe areas ---------- */
+.floating-player {
+  bottom: max(10px, env(safe-area-inset-bottom)) !important;
+}
+
+.floating-player button,
+.floating-player.is-compact button,
+.music-v124-now > button,
+.album-now button,
+.product-copy button {
+  width: 44px !important;
+  height: 44px !important;
+}
+
+.scroll-top-v132 {
+  min-width: 46px;
+  min-height: 46px;
+}
+
+/* Keep fixed UI clear of the iPhone / Android gesture area. */
+@supports (padding: max(0px)) {
+  .mobile-menu {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 1040px) {
+  :root {
+    --ek-header-offset: 98px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --ek-header-offset: 86px;
+  }
+
+  html {
+    scrollbar-gutter: auto;
+  }
+
+  .ek-skip-link {
+    left: 12px;
+    top: max(10px, env(safe-area-inset-top));
+  }
+}
+
+/* ---------- Respect OS motion preference globally ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -42,7 +42,11 @@ export function EventRegistrationForm({
 
   if (submitted) {
     return (
-      <div className={styles.registrationCard}>
+      <div
+        className={styles.registrationCard}
+        role="status"
+        aria-live="polite"
+      >
         <span className={styles.demoBadge}>DEMO UI</span>
         <CheckCircle2 className={styles.successIcon} size={38} />
         <h2>Fluxul de înscriere este pregătit vizual.</h2>

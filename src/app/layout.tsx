@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./qa-v2.css";
 import { SiteNavigationUX } from "@/components/SiteNavigationUX";
+import { SkipToContent } from "@/components/SkipToContent";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { CartProvider } from "@/context/CartContext";
 
@@ -18,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="ro">
       <body>
+        <SkipToContent />
         <CartProvider>
           {children}
           <CartDrawer />

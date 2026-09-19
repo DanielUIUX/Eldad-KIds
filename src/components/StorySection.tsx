@@ -113,7 +113,7 @@ export function StorySection() {
               </div>
             </div>
 
-            <button className="story-v125-listen-fab" aria-label="Ascultă povestea">
+            <button type="button" className="story-v125-listen-fab" aria-label="Ascultă povestea">
               <Play size={18} fill="currentColor" />
             </button>
           </div>

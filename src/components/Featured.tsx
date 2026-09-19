@@ -71,7 +71,7 @@ export function Featured() {
                 <strong>Episod nou Eldad Kids</strong>
               </div>
 
-              <button className="video-main-play" aria-label="Redă episodul">
+              <button type="button" className="video-main-play" aria-label="Redă episodul">
                 <Play size={25} fill="currentColor" />
               </button>
             </div>
