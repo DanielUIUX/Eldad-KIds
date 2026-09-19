@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#EAF5E8"/>
+    <stop offset="100%" stop-color="#CFE0C8"/>
+  </linearGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#17171D" flood-opacity=".14"/>
+  </filter>
+</defs>
+<rect width="1200" height="900" rx="44" fill="url(#bg)"/>
+<circle cx="1010" cy="130" r="190" fill="#FFFFFF" opacity=".20"/>
+<circle cx="115" cy="790" r="240" fill="#FFFFFF" opacity=".18"/>
+
+<g filter="url(#shadow)" transform="translate(235 155)">
+  <rect x="90" y="110" width="360" height="500" rx="44" fill="#FFFFFF" transform="rotate(-11 90 110)"/>
+  <rect x="250" y="80" width="360" height="500" rx="44" fill="#FFFDF8" transform="rotate(8 250 80)"/>
+  <rect x="282" y="118" width="295" height="420" rx="34" fill="#527044"/>
+  <circle cx="430" cy="285" r="72" fill="#F3F7EE"/>
+  <path d="M430 230L447 268L488 272L457 299L466 340L430 318L394 340L403 299L372 272L413 268L430 230Z" fill="#FFC720"/>
+  <rect x="355" y="405" width="150" height="20" rx="10" fill="#FFFFFF" opacity=".92"/>
+  <rect x="380" y="443" width="100" height="16" rx="8" fill="#FFFFFF" opacity=".65"/>
+</g>
+
+</svg>

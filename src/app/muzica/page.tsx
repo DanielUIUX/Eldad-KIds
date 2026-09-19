@@ -6,7 +6,7 @@ import { MusicLibraryClient } from "@/components/MusicLibraryClient";
 export const metadata: Metadata = {
   title: "Muzică | Eldad Kids",
   description:
-    "Cântece, albume și playlisturi Eldad Kids într-o experiență creată pentru copii și familii.",
+    "Cântece, albume și playlisturi Eldad Kids pentru copii și familie.",
 };
 
 export default function MusicPage() {

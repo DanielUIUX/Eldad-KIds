@@ -17,6 +17,7 @@ import {
   SkipForward,
   Sparkles,
   Volume2,
+  X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import styles from "@/app/muzica/MusicPage.module.css";
@@ -323,6 +324,13 @@ export function MusicLibraryClient() {
               <h2>Toate cântecele, într-un singur loc.</h2>
             </div>
 
+            <p className={styles.libraryIntro}>
+              Caută rapid, filtrează după tip și pornește orice piesă direct din
+              bibliotecă.
+            </p>
+          </div>
+
+          <div className={styles.libraryToolbar}>
             <div className={styles.search}>
               <Search size={20} />
               <input
@@ -332,22 +340,41 @@ export function MusicLibraryClient() {
                 placeholder="Caută un cântec..."
                 aria-label="Caută un cântec"
               />
+              {query && (
+                <button
+                  type="button"
+                  className={styles.searchClear}
+                  onClick={() => setQuery("")}
+                  aria-label="Șterge căutarea"
+                >
+                  <X size={18} />
+                </button>
+              )}
             </div>
-          </div>
 
-          <div className={styles.filters}>
-            {filters.map((filter) => (
-              <button
-                type="button"
-                key={filter}
-                className={
-                  activeFilter === filter ? styles.filterActive : undefined
-                }
-                onClick={() => setActiveFilter(filter)}
-              >
-                {filter}
-              </button>
-            ))}
+            <div className={styles.libraryToolbarLower}>
+              <div className={styles.filters}>
+                {filters.map((filter) => (
+                  <button
+                    type="button"
+                    key={filter}
+                    className={
+                      activeFilter === filter ? styles.filterActive : undefined
+                    }
+                    aria-pressed={activeFilter === filter}
+                    onClick={() => setActiveFilter(filter)}
+                  >
+                    {filter}
+                  </button>
+                ))}
+              </div>
+
+              <div className={styles.resultCount} aria-live="polite">
+                <strong>{visibleTracks.length}</strong>{" "}
+                {visibleTracks.length === 1 ? "cântec" : "cântece"} ·{" "}
+                {activeFilter}
+              </div>
+            </div>
           </div>
 
           <div className={styles.trackPanel}>
@@ -420,7 +447,17 @@ export function MusicLibraryClient() {
 
             {visibleTracks.length === 0 && (
               <div className={styles.empty}>
-                Nu am găsit niciun cântec pentru această căutare.
+                <strong>Nu am găsit niciun cântec.</strong>
+                <span>Încearcă alt termen sau revino la toate categoriile.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setActiveFilter("Toate");
+                  }}
+                >
+                  Resetează filtrarea
+                </button>
               </div>
             )}
           </div>

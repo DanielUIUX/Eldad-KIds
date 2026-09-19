@@ -1052,3 +1052,145 @@
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   MEDIA POLISH V1.0 — MUSIC
+   ========================================================= */
+
+#biblioteca {
+  scroll-margin-top: 96px;
+}
+
+.libraryIntro {
+  max-width: 410px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.libraryToolbar {
+  margin-bottom: 22px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(255,255,255,.78);
+}
+
+.libraryToolbar .search {
+  width: 100%;
+  max-width: none;
+}
+
+.searchClear {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 11px;
+  color: var(--muted);
+  background: #f5f3ef;
+  cursor: pointer;
+}
+
+.libraryToolbarLower {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 11px;
+}
+
+.libraryToolbarLower .filters {
+  margin-bottom: 0;
+}
+
+.resultCount {
+  flex: 0 0 auto;
+  margin: 0 3px 8px 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resultCount strong {
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.trackCurrent {
+  box-shadow: inset 3px 0 0 var(--pink);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 38px 20px !important;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.empty span {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.empty button {
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--ink);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .libraryHeading {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 12px !important;
+  }
+
+  .libraryToolbar {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .libraryToolbarLower {
+    display: block;
+  }
+
+  .libraryToolbarLower .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 7px;
+    scrollbar-width: none;
+    touch-action: auto;
+  }
+
+  .libraryToolbarLower .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .libraryToolbarLower .filters button {
+    flex: 0 0 auto;
+  }
+
+  .resultCount {
+    margin: 3px 3px 0;
+  }
+}

@@ -1,0 +1,698 @@
+.page {
+  --ink: #17171d;
+  --body: #5f5d66;
+  --border: rgba(23, 23, 29, 0.085);
+  --pink: #f70a63;
+  color: var(--ink);
+  background: #fffdf8;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 48px 0 90px;
+  background:
+    radial-gradient(circle at 6% 9%, rgba(247, 10, 99, 0.07), transparent 25rem),
+    radial-gradient(circle at 95% 72%, rgba(126, 97, 242, 0.075), transparent 25rem),
+    linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
+  align-items: center;
+  gap: 58px;
+  margin-top: 28px;
+}
+
+.media {
+  position: relative;
+  min-height: 570px;
+  overflow: hidden;
+  border: 10px solid #fff;
+  border-radius: 34px;
+  background: #f2ece5;
+  box-shadow: 0 26px 66px rgba(23, 23, 29, 0.1);
+  isolation: isolate;
+}
+
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaShade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 16, 20, 0.02) 50%,
+    rgba(16, 16, 20, 0.25) 100%
+  );
+}
+
+.play {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 999px;
+  color: #17171d;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 40px rgba(23, 23, 29, 0.18);
+  transform: translate(-50%, -50%);
+}
+
+.badge {
+  position: absolute;
+  z-index: 4;
+  left: 18px;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #17171d;
+  background: rgba(255, 255, 255, 0.93);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.kicker,
+.sectionHeading > span,
+.parentsCard span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.065em;
+}
+
+.copy h1 {
+  margin: 12px 0 17px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(54px, 5.7vw, 78px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.copy > p {
+  margin: 0;
+  color: var(--body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.meta > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 86px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.meta svg {
+  flex: 0 0 auto;
+  color: var(--pink);
+}
+
+.meta span,
+.meta small,
+.meta strong {
+  display: block;
+}
+
+.meta small {
+  color: #7c7982;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.meta strong {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: 24px;
+  padding: 0 19px;
+  border-radius: 15px;
+  color: #fff;
+  background: #17171d;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.episodes {
+  padding: 96px 0 105px;
+  border-top: 1px solid rgba(23, 23, 29, 0.06);
+  background: #fff;
+}
+
+#episoade {
+  scroll-margin-top: 96px;
+}
+
+.sectionHeading {
+  max-width: 760px;
+}
+
+.sectionHeading h2 {
+  margin: 8px 0 11px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(43px, 4.8vw, 62px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.sectionHeading p {
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.episodeList {
+  display: grid;
+  gap: 11px;
+  margin-top: 29px;
+}
+
+.episodeCard {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  background: #fffdf9;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.episodeCard:hover {
+  transform: translateY(-1px);
+  border-color: rgba(23, 23, 29, 0.13);
+  box-shadow: 0 12px 28px rgba(23, 23, 29, 0.05);
+}
+
+.episodeIndex {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  color: #fff;
+  background: #17171d;
+}
+
+.episodeIndex span {
+  font-size: 18px;
+  font-weight: 950;
+}
+
+.episodeLabel {
+  display: block;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.episodeCopy h3 {
+  margin: 3px 0 5px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.episodeCopy p {
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #6e6b74;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.episodePlay {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  background: #17171d;
+  cursor: pointer;
+}
+
+.parentsSection {
+  padding: 0 0 112px;
+  background: #fff;
+}
+
+.parentsCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: flex-start;
+  gap: 20px;
+  padding: 34px;
+  border-radius: 29px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(126, 97, 242, 0.2), transparent 22rem),
+    #17171d;
+}
+
+.parentsCard > svg {
+  margin-top: 2px;
+  color: #d6cbff;
+}
+
+.parentsCard span {
+  color: #d6cbff;
+}
+
+.parentsCard h2 {
+  max-width: 790px;
+  margin: 7px 0 9px;
+  color: #fff;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(36px, 4vw, 50px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.parentsCard p {
+  max-width: 760px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid rgba(247, 10, 99, 0.3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .media {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .hero {
+    padding: 34px 0 70px;
+  }
+
+  .heroGrid {
+    gap: 30px;
+    margin-top: 22px;
+  }
+
+  .media {
+    min-height: 400px;
+    border-width: 8px;
+    border-radius: 27px;
+  }
+
+  .copy h1 {
+    font-size: clamp(48px, 14.5vw, 60px);
+  }
+
+  .copy > p {
+    font-size: 16px;
+  }
+
+  .meta {
+    grid-template-columns: 1fr;
+  }
+
+  .primaryAction {
+    width: 100%;
+  }
+
+  .episodes {
+    padding: 78px 0 84px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 44px;
+  }
+
+  .episodeCard {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .episodeIndex {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+  }
+
+  .episodePlay {
+    grid-column: 2;
+    width: 100%;
+    height: 46px;
+  }
+
+  .parentsSection {
+    padding-bottom: 82px;
+  }
+
+  .parentsCard {
+    grid-template-columns: 1fr;
+    padding: 28px 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .episodeCard {
+    transition: none !important;
+  }
+
+  .episodeCard:hover {
+    transform: none !important;
+  }
+}
+
+
+/* =========================================================
+   EMISIUNI V1.1 — detail / episode selection polish
+   ========================================================= */
+
+.seriesStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 52px;
+  margin-top: 11px;
+  padding: 11px 13px;
+  border: 1px solid rgba(126, 97, 242, 0.15);
+  border-radius: 15px;
+  color: #5b4aa2;
+  background: #f5f2ff;
+}
+
+.seriesStrip > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.seriesStrip strong {
+  font-weight: 900;
+}
+
+.episodesLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 0.82fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.previewCard {
+  position: sticky;
+  top: 104px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 27px;
+  background: #17171d;
+  box-shadow: 0 20px 50px rgba(23, 23, 29, 0.09);
+}
+
+.previewVisual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 310px;
+  background:
+    radial-gradient(circle at 75% 15%, rgba(126, 97, 242, 0.36), transparent 18rem),
+    radial-gradient(circle at 20% 85%, rgba(247, 10, 99, 0.24), transparent 18rem),
+    #1c1b22;
+}
+
+.previewIcon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 999px;
+  color: #17171d;
+  background: #fff;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+}
+
+.previewDemo {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.045em;
+  backdrop-filter: blur(10px);
+}
+
+.previewCopy {
+  padding: 23px;
+  color: #fff;
+}
+
+.previewCopy > span {
+  color: #d6cbff;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.previewCopy h3 {
+  margin: 5px 0 8px;
+  color: #fff;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.previewCopy > p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 16px;
+  line-height: 1.58;
+}
+
+.previewMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 16px;
+}
+
+.previewMeta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.demoNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 17px;
+  padding: 12px;
+  border-radius: 14px;
+  color: #334936;
+  background: #eef5ec;
+}
+
+.demoNotice svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.demoNotice span {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.episodesLayout .episodeList {
+  margin-top: 0;
+}
+
+.episodesLayout .episodeCard {
+  width: 100%;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.episodeCardActive {
+  border-color: rgba(126, 97, 242, 0.28) !important;
+  background: #f8f6ff !important;
+  box-shadow: 0 12px 28px rgba(83, 65, 155, 0.07);
+}
+
+.episodeCopy {
+  display: block;
+  min-width: 0;
+}
+
+.episodeCopy > strong {
+  display: block;
+  margin: 3px 0 5px;
+  color: var(--ink);
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.episodeDescription {
+  display: block;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.episodeCardActive .episodeIndex {
+  background: #7e61f2;
+}
+
+.episodeCardActive .episodePlay {
+  background: #7e61f2;
+}
+
+@media (max-width: 980px) {
+  .episodesLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .previewCard {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .seriesStrip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .episodesLayout {
+    gap: 18px;
+    margin-top: 23px;
+  }
+
+  .previewVisual {
+    min-height: 240px;
+  }
+
+  .previewCopy {
+    padding: 20px 18px;
+  }
+
+  .previewCopy h3 {
+    font-size: 31px;
+  }
+
+  .episodesLayout .episodeCard {
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+
+  .episodesLayout .episodePlay {
+    grid-column: 2;
+    width: 100%;
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .episodeCardActive {
+    transition: none !important;
+  }
+}

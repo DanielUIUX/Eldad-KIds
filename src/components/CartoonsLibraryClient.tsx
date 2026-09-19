@@ -3,116 +3,53 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  ChevronRight,
   Clock3,
-  Heart,
   Play,
   Search,
+  ShieldCheck,
   Sparkles,
   Tv2,
+  UsersRound,
+  X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import {
+  cartoonAgeFilters,
+  cartoonSeries,
+  type CartoonAge,
+} from "@/data/cartoons";
 import styles from "@/app/desene/CartoonsPage.module.css";
 
-type Episode = {
-  id: number;
-  title: string;
-  series: string;
-  duration: string;
-  age: string;
-  tone: "pink" | "cyan" | "yellow" | "violet";
-};
-
-const episodes: Episode[] = [
-  {
-    id: 1,
-    title: "Curajul de a spune adevărul",
-    series: "Aventuri cu sens",
-    duration: "08:42",
-    age: "6–10 ani",
-    tone: "cyan",
-  },
-  {
-    id: 2,
-    title: "Prietenul care nu pleacă",
-    series: "Aventuri cu sens",
-    duration: "09:10",
-    age: "6–10 ani",
-    tone: "pink",
-  },
-  {
-    id: 3,
-    title: "O inimă mulțumitoare",
-    series: "Povești animate",
-    duration: "07:36",
-    age: "4–8 ani",
-    tone: "yellow",
-  },
-  {
-    id: 4,
-    title: "Când mi-e frică",
-    series: "Povești animate",
-    duration: "08:18",
-    age: "4–8 ani",
-    tone: "violet",
-  },
-  {
-    id: 5,
-    title: "Ajută fără să aștepți",
-    series: "Aventuri cu sens",
-    duration: "09:04",
-    age: "6–10 ani",
-    tone: "cyan",
-  },
-  {
-    id: 6,
-    title: "Dumnezeu este aproape",
-    series: "Povești animate",
-    duration: "07:58",
-    age: "4–8 ani",
-    tone: "pink",
-  },
-];
-
-const series = [
-  {
-    title: "Aventuri cu sens",
-    note: "Credință, alegeri și prietenie",
-    tone: "cyan",
-  },
-  {
-    title: "Povești animate",
-    note: "Povești biblice pe înțelesul copiilor",
-    tone: "violet",
-  },
-  {
-    title: "Eldad Kids Mini",
-    note: "Episoade scurte pentru cei mici",
-    tone: "yellow",
-  },
-];
-
-const filters = ["Toate", "4–8 ani", "6–10 ani"];
-
 export function CartoonsLibraryClient() {
-  const [activeFilter, setActiveFilter] = useState("Toate");
+  const [age, setAge] = useState<CartoonAge>("toate");
   const [query, setQuery] = useState("");
 
-  const visibleEpisodes = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
+  const featured =
+    cartoonSeries.find((series) => series.featured) ?? cartoonSeries[0];
 
-    return episodes.filter((episode) => {
-      const matchesFilter =
-        activeFilter === "Toate" || episode.age === activeFilter;
+  const visibleSeries = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase("ro-RO");
 
+    return cartoonSeries.filter((series) => {
+      const matchesAge = age === "toate" || series.age === age;
       const matchesQuery =
         !normalized ||
-        episode.title.toLowerCase().includes(normalized) ||
-        episode.series.toLowerCase().includes(normalized);
+        `${series.title} ${series.category} ${series.shortDescription}`
+          .toLocaleLowerCase("ro-RO")
+          .includes(normalized);
 
-      return matchesFilter && matchesQuery;
+      return matchesAge && matchesQuery;
     });
-  }, [activeFilter, query]);
+  }, [age, query]);
+
+  const activeAge =
+    cartoonAgeFilters.find((item) => item.id === age)?.label ??
+    "Toate vârstele";
+
+  const totalEpisodes = cartoonSeries.reduce(
+    (total, series) => total + series.episodes.length,
+    0,
+  );
 
   return (
     <main className={styles.page}>
@@ -126,201 +63,220 @@ export function CartoonsLibraryClient() {
               </span>
 
               <h1>
-                Povești care
-                <span> prind viață.</span>
+                Serii care au
+                <span> mai multe povești.</span>
               </h1>
 
               <p>
-                Episoade animate create pentru copii, cu povești ușor de
-                urmărit, personaje memorabile și mesaje care rămân cu ei.
+                Desenele Eldad Kids sunt organizate pe serii. Fiecare serie
+                are propriul univers, propria vârstă recomandată și mai multe
+                episoade.
               </p>
 
-              <div className={styles.heroActions}>
-                <button type="button" className={styles.primaryButton}>
-                  <Play size={18} fill="currentColor" />
-                  Vezi episodul featured
-                </button>
-
-                <a href="#episoade" className={styles.secondaryButton}>
-                  Toate episoadele
-                  <ArrowUpRight size={18} />
-                </a>
-              </div>
-            </div>
-
-            <div className={styles.featured}>
-              <div className={styles.scene}>
-                <span className={styles.sceneLabel}>EPISOD FEATURED · DEMO</span>
-                <span className={styles.sun} />
-                <span className={styles.cloudOne} />
-                <span className={styles.cloudTwo} />
-                <span className={styles.hillOne} />
-                <span className={styles.hillTwo} />
-                <span className={styles.house}>
-                  <i />
-                </span>
-
-                <button type="button" className={styles.mainPlay}>
-                  <Play size={26} fill="currentColor" />
-                </button>
-
-                <div className={styles.sceneCopy}>
-                  <span>Aventuri cu sens</span>
-                  <strong>Curajul de a spune adevărul</strong>
+              <div className={styles.heroFacts}>
+                <div>
+                  <strong>{cartoonSeries.length}</strong>
+                  <span>serii demo</span>
+                </div>
+                <div>
+                  <strong>{totalEpisodes}</strong>
+                  <span>episoade demo</span>
+                </div>
+                <div>
+                  <strong>3–10</strong>
+                  <span>ani</span>
                 </div>
               </div>
+            </div>
 
-              <div className={styles.featuredMeta}>
-                <span>
-                  <Clock3 size={17} />
-                  08:42
+            <Link
+              href={`/desene/${featured.slug}`}
+              className={styles.featuredCard}
+              aria-label={`Vezi seria ${featured.title}`}
+            >
+              <div className={styles.featuredMedia}>
+                <img src={featured.image} alt="" />
+                <span className={styles.featuredShade} />
+
+                {featured.badge && (
+                  <span className={styles.badge}>{featured.badge}</span>
+                )}
+
+                <span className={styles.mainPlay}>
+                  <Play size={25} fill="currentColor" />
                 </span>
-                <span>6–10 ani</span>
-                <span>Episod nou</span>
-              </div>
-            </div>
-          </div>
 
-          <div className={styles.heroStrip}>
-            <div>
-              <span>01</span>
-              <strong>Serii</strong>
-              <small>Universuri diferite</small>
-            </div>
-            <div>
-              <span>02</span>
-              <strong>Episoade</strong>
-              <small>Conținut pentru copii</small>
-            </div>
-            <div>
-              <span>03</span>
-              <strong>Vârste</strong>
-              <small>Experiențe potrivite</small>
-            </div>
+                <div className={styles.featuredCopy}>
+                  <span>{featured.category}</span>
+                  <h2>{featured.title}</h2>
+
+                  <div className={styles.featuredMeta}>
+                    <span>
+                      <UsersRound size={16} />
+                      {featured.age}
+                    </span>
+                    <span>
+                      <Tv2 size={16} />
+                      {featured.episodes.length} episoade
+                    </span>
+                    <span>
+                      <Clock3 size={16} />
+                      {featured.episodes[0]?.duration}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className={styles.seriesSection}>
+      <section className={styles.library} id="serii">
         <div className={styles.shell}>
           <div className={styles.sectionHeading}>
             <div>
-              <span>SERII ELDAD KIDS</span>
-              <h2>Alege universul de azi.</h2>
+              <span className={styles.sectionKicker}>
+                <Sparkles size={18} />
+                SERII ELDAD KIDS
+              </span>
+              <h2>Alege seria de azi.</h2>
             </div>
 
             <p>
-              Fiecare serie are propriul ritm, dar păstrează aceeași direcție
-              Eldad Kids: bucurie, sens și povești ușor de urmărit.
+              Intră într-o serie pentru a vedea toate episoadele și informațiile
+              despre fiecare poveste.
             </p>
           </div>
 
-          <div className={styles.seriesGrid}>
-            {series.map((item) => (
-              <Link href="#episoade" className={styles.seriesCard} key={item.title}>
-                <div
-                  className={`${styles.seriesVisual} ${
-                    styles[`tone${item.tone}`]
-                  }`}
-                >
-                  <span className={styles.seriesBadge}>SERIE</span>
-                  <span className={styles.seriesRingOne} />
-                  <span className={styles.seriesRingTwo} />
-                  <span className={styles.seriesIcon}>
-                    <Play size={24} fill="currentColor" />
-                  </span>
-                </div>
-
-                <div className={styles.seriesCopy}>
-                  <div>
-                    <strong>{item.title}</strong>
-                    <span>{item.note}</span>
-                  </div>
-                  <ArrowUpRight size={18} />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.librarySection} id="episoade">
-        <div className={styles.shell}>
-          <div className={styles.libraryHeading}>
-            <div>
-              <span className={styles.libraryKicker}>
-                <Sparkles size={18} />
-                TOATE EPISOADELE
-              </span>
-              <h2>Ce urmărim astăzi?</h2>
-            </div>
-
-            <div className={styles.search}>
-              <Search size={20} />
+          <div className={styles.toolbar}>
+            <label className={styles.search}>
+              <Search size={19} />
               <input
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Caută un episod..."
-                aria-label="Caută un episod"
+                placeholder="Caută o serie..."
+                aria-label="Caută o serie de desene animate"
               />
+
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Șterge căutarea"
+                >
+                  <X size={18} />
+                </button>
+              )}
+            </label>
+
+            <div className={styles.toolbarLower}>
+              <div
+                className={styles.filters}
+                role="group"
+                aria-label="Filtrează seriile după vârstă"
+              >
+                {cartoonAgeFilters.map((filter) => (
+                  <button
+                    type="button"
+                    key={filter.id}
+                    className={
+                      age === filter.id ? styles.filterActive : ""
+                    }
+                    aria-pressed={age === filter.id}
+                    onClick={() => setAge(filter.id)}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className={styles.resultLine} aria-live="polite">
+                <strong>{visibleSeries.length}</strong>{" "}
+                {visibleSeries.length === 1 ? "serie" : "serii"} ·{" "}
+                {activeAge}
+              </div>
             </div>
           </div>
 
-          <div className={styles.filters}>
-            {filters.map((filter) => (
-              <button
-                type="button"
-                key={filter}
-                className={activeFilter === filter ? styles.filterActive : ""}
-                onClick={() => setActiveFilter(filter)}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-
-          <div className={styles.episodesGrid}>
-            {visibleEpisodes.map((episode) => (
-              <article className={styles.episodeCard} key={episode.id}>
-                <div
-                  className={`${styles.episodeVisual} ${
-                    styles[`tone${episode.tone}`]
-                  }`}
+          <div className={styles.seriesGrid}>
+            {visibleSeries.map((series) => (
+              <article className={styles.seriesCard} key={series.slug}>
+                <Link
+                  href={`/desene/${series.slug}`}
+                  className={styles.seriesMedia}
+                  aria-label={`Vezi seria ${series.title}`}
                 >
-                  <span className={styles.episodeNumber}>
-                    {String(episode.id).padStart(2, "0")}
+                  <img src={series.image} alt="" />
+
+                  {series.badge && (
+                    <span className={styles.cardBadge}>
+                      {series.badge}
+                    </span>
+                  )}
+
+                  <span className={styles.cardPlay}>
+                    <Play size={20} fill="currentColor" />
                   </span>
 
-                  <button type="button" className={styles.episodePlay}>
-                    <Play size={20} fill="currentColor" />
-                  </button>
+                  <span className={styles.episodeCount}>
+                    {series.episodes.length} episoade
+                  </span>
+                </Link>
 
-                  <span className={styles.episodeArcOne} />
-                  <span className={styles.episodeArcTwo} />
-                </div>
+                <div className={styles.seriesCopy}>
+                  <span className={styles.categoryLabel}>
+                    {series.category}
+                  </span>
 
-                <div className={styles.episodeCopy}>
-                  <div>
-                    <span>{episode.series}</span>
-                    <strong>{episode.title}</strong>
+                  <Link
+                    href={`/desene/${series.slug}`}
+                    className={styles.seriesTitle}
+                  >
+                    {series.title}
+                  </Link>
+
+                  <p>{series.shortDescription}</p>
+
+                  <div className={styles.seriesMeta}>
+                    <span>
+                      <UsersRound size={16} />
+                      {series.age}
+                    </span>
+                    <span>
+                      <Clock3 size={16} />
+                      {series.episodes[0]?.duration} primul episod
+                    </span>
                   </div>
 
-                  <button type="button" className={styles.favorite}>
-                    <Heart size={19} />
-                  </button>
-                </div>
-
-                <div className={styles.episodeMeta}>
-                  <span>
-                    <Clock3 size={16} />
-                    {episode.duration}
-                  </span>
-                  <span>{episode.age}</span>
+                  <div className={styles.seriesFooter}>
+                    <span>{series.episodes[0]?.title}</span>
+                    <Link href={`/desene/${series.slug}`}>
+                      Vezi seria
+                      <ArrowUpRight size={17} />
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
+
+          {visibleSeries.length === 0 && (
+            <div className={styles.empty}>
+              <Search size={24} />
+              <strong>Nu am găsit seria.</strong>
+              <p>Încearcă alt termen sau altă categorie de vârstă.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setAge("toate");
+                }}
+              >
+                Resetează filtrarea
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -328,17 +284,21 @@ export function CartoonsLibraryClient() {
         <div className={styles.shell}>
           <div className={styles.parentsCard}>
             <div>
-              <span className={styles.parentsKicker}>PENTRU PĂRINȚI</span>
-              <h2>Știi mereu ce urmărește copilul tău.</h2>
+              <span>
+                <ShieldCheck size={18} />
+                PENTRU PĂRINȚI
+              </span>
+              <h2>Seria, vârsta și episodul sunt clare înainte de redare.</h2>
               <p>
-                Fiecare serie și episod va avea vârsta recomandată, descriere
-                clară și informații despre conținut.
+                Structura este construită pentru ca părintele să poată vedea
+                rapid ce serie urmărește copilul, câte episoade are și care este
+                tema fiecăruia.
               </p>
             </div>
 
-            <Link href="/parinti" className={styles.parentsLink}>
-              Zona pentru părinți
-              <ChevronRight size={20} />
+            <Link href="/parinti">
+              Siguranță & părinți
+              <ArrowUpRight size={18} />
             </Link>
           </div>
         </div>

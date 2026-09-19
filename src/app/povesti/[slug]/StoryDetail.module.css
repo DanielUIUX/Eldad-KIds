@@ -1,0 +1,601 @@
+.page {
+  --ink: #17171d;
+  --body: #5f5d66;
+  --border: rgba(23, 23, 29, 0.085);
+  --pink: #f70a63;
+  color: var(--ink);
+  background: #fffdf8;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.shellNarrow {
+  width: min(860px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 48px 0 82px;
+  background:
+    radial-gradient(circle at 7% 10%, rgba(126, 97, 242, 0.08), transparent 24rem),
+    radial-gradient(circle at 95% 75%, rgba(247, 10, 99, 0.07), transparent 25rem),
+    linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(390px, 1.08fr);
+  align-items: center;
+  gap: 58px;
+  margin-top: 28px;
+}
+
+.cover {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 10px solid #fff;
+  border-radius: 34px;
+  background: #eee9f7;
+  box-shadow: 0 28px 70px rgba(23, 23, 29, 0.1);
+}
+
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverShade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 22, 0) 55%,
+    rgba(18, 18, 22, 0.22) 100%
+  );
+}
+
+.coverCategory {
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #17171d;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 16px;
+  font-weight: 900;
+  backdrop-filter: blur(10px);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.065em;
+}
+
+.heroCopy h1 {
+  margin: 12px 0 16px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(54px, 5.9vw, 80px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.heroCopy > p {
+  margin: 0;
+  color: var(--body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--body);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.reference {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(126, 97, 242, 0.15);
+  border-radius: 17px;
+  background: #f6f3ff;
+}
+
+.reference span,
+.reference strong {
+  display: block;
+}
+
+.reference span {
+  color: #6952c8;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.055em;
+}
+
+.reference strong {
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.readingSection {
+  padding: 88px 0 94px;
+  border-top: 1px solid rgba(23, 23, 29, 0.055);
+  background: #fff;
+}
+
+.reader {
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: #fffdf9;
+  box-shadow: 0 18px 50px rgba(23, 23, 29, 0.045);
+}
+
+.readerToolbar {
+  position: sticky;
+  z-index: 3;
+  top: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 28px 28px 0 0;
+  background: rgba(255, 253, 249, 0.96);
+  backdrop-filter: blur(14px);
+}
+
+.modeSwitch {
+  display: flex;
+  gap: 7px;
+}
+
+.modeSwitch button,
+.textControls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--body);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.modeSwitch button {
+  gap: 7px;
+  padding: 0 13px;
+}
+
+.modeSwitch .modeActive {
+  color: #fff;
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.textControls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.textControls > span {
+  margin-right: 2px;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.textControls button {
+  width: 44px;
+}
+
+.listenPanel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 18px 0;
+  padding: 17px;
+  border-radius: 20px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(126, 97, 242, 0.28), transparent 18rem),
+    #17171d;
+}
+
+.listenIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  color: #17171d;
+  background: #fff;
+}
+
+.listenCopy span,
+.listenCopy strong,
+.listenCopy small {
+  display: block;
+}
+
+.listenCopy span {
+  color: #d6cbff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.listenCopy strong {
+  margin-top: 3px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.listenCopy small {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.listenActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.listenActions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 13px;
+  color: #17171d;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.listenActions .listenPrimary {
+  gap: 7px;
+  min-width: 118px;
+  padding: 0 14px;
+}
+
+.listenActions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.speechWarning {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #fff2f5;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.storyBody {
+  padding: 34px clamp(24px, 6vw, 64px) 44px;
+}
+
+.storyBody p {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #2f2e34;
+  font-size: var(--story-font-size, 20px);
+  font-weight: 600;
+  line-height: 1.82;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.storyBody p + p {
+  margin-top: 8px;
+}
+
+.storyBody .activeParagraph {
+  color: #25252b;
+  background: #f4f1ff;
+  box-shadow: inset 3px 0 0 #7e61f2;
+}
+
+.moralSection {
+  padding: 0 0 112px;
+  background: #fff;
+}
+
+.moralCard,
+.questionsCard {
+  border-radius: 26px;
+}
+
+.moralCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  padding: 28px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(82, 112, 68, 0.3), transparent 20rem),
+    #17171d;
+}
+
+.moralCard > svg {
+  color: #cfe5c8;
+}
+
+.moralCard span,
+.questionsHeading span {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.055em;
+}
+
+.moralCard span {
+  color: #cfe5c8;
+}
+
+.moralCard h2,
+.questionsCard h2 {
+  margin: 6px 0 8px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(32px, 3.6vw, 45px);
+  font-weight: 800;
+  line-height: 0.98;
+}
+
+.moralCard h2 {
+  color: #fff;
+}
+
+.moralCard p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.questionsCard {
+  margin-top: 14px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: #fffdf9;
+}
+
+.questionsHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.questionsHeading > svg {
+  flex: 0 0 auto;
+  color: #f70a63;
+}
+
+.questionsHeading span {
+  color: #c70a51;
+}
+
+.questionsCard h2 {
+  color: var(--ink);
+}
+
+.questionsCard ol {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: questions;
+}
+
+.questionsCard li {
+  counter-increment: questions;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: #38373d;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.questionsCard li::before {
+  content: counter(questions);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #fff;
+  background: #17171d;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid rgba(247, 10, 99, 0.3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cover {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell,
+  .shellNarrow {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .hero {
+    padding: 34px 0 66px;
+  }
+
+  .heroGrid {
+    gap: 28px;
+    margin-top: 22px;
+  }
+
+  .cover {
+    min-height: 390px;
+    border-width: 8px;
+    border-radius: 27px;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(48px, 14.5vw, 60px);
+  }
+
+  .heroCopy > p {
+    font-size: 16px;
+  }
+
+  .readingSection {
+    padding: 66px 0 74px;
+  }
+
+  .reader {
+    border-radius: 22px;
+  }
+
+  .readerToolbar {
+    top: 64px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .modeSwitch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modeSwitch button {
+    width: 100%;
+  }
+
+  .textControls {
+    justify-content: flex-end;
+  }
+
+  .listenPanel {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    margin: 12px 12px 0;
+    padding: 14px;
+  }
+
+  .listenActions {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .listenActions .listenPrimary {
+    flex: 1;
+  }
+
+  .storyBody {
+    padding: 24px 13px 31px;
+  }
+
+  .storyBody p {
+    padding: 10px 11px;
+    line-height: 1.75;
+  }
+
+  .moralSection {
+    padding-bottom: 82px;
+  }
+
+  .moralCard,
+  .questionsCard {
+    padding: 23px 19px;
+    border-radius: 22px;
+  }
+
+  .moralCard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyBody p {
+    transition: none !important;
+  }
+}

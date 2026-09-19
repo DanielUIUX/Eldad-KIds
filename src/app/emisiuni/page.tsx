@@ -1,18 +1,20 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ShowsLibraryClient } from "@/components/ShowsLibraryClient";
 
-export default function PlaceholderPage() {
+export const metadata: Metadata = {
+  title: "Emisiuni | Eldad Kids",
+  description:
+    "Emisiuni Eldad Kids pentru copii și familie, organizate pe teme, vârste și episoade.",
+};
+
+export default function ShowsPage() {
   return (
-    <main className="placeholder-page">
-      <div className="placeholder-card">
-        <span className="placeholder-emoji">🎙️</span>
-        <span className="section-kicker">ELDAD KIDS</span>
-        <h1>Emisiuni</h1>
-        <p>Serii, episoade și conținut original Eldad Kids.</p>
-        <Link href="/" className="button-dark">
-          <ArrowLeft size={18} /> Înapoi la homepage
-        </Link>
-      </div>
-    </main>
+    <>
+      <Header />
+      <ShowsLibraryClient />
+      <Footer />
+    </>
   );
 }

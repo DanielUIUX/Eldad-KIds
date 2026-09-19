@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#282333"/>
+    <stop offset="100%" stop-color="#14141B"/>
+  </linearGradient>
+  <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#17171D" flood-opacity=".13"/>
+  </filter>
+</defs>
+<rect width="1200" height="800" rx="42" fill="url(#bg)"/>
+<circle cx="1035" cy="130" r="180" fill="#7E61F2" opacity=".13"/>
+
+<g filter="url(#s)">
+<circle cx="410" cy="350" r="66" fill="#F2C8A2"/>
+<rect x="354" y="417" width="112" height="205" rx="46" fill="#F70A63"/>
+<rect x="570" y="230" width="14" height="340" rx="7" fill="#FFF"/>
+<circle cx="577" cy="230" r="25" fill="#FFC720"/>
+<path d="M680 300C740 240 810 245 855 292V520C813 477 747 470 680 525V300Z" fill="#25B8D9"/>
+</g>
+
+</svg>

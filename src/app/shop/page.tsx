@@ -1,18 +1,20 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ShopLibraryClient } from "@/components/shop/ShopLibraryClient";
 
-export default function PlaceholderPage() {
+export const metadata: Metadata = {
+  title: "Shop Kids | Eldad Kids",
+  description:
+    "Catalogul Eldad Kids pentru cărți, materiale, accesorii și produse pentru copii și familie.",
+};
+
+export default function ShopPage() {
   return (
-    <main className="placeholder-page">
-      <div className="placeholder-card">
-        <span className="placeholder-emoji">🛍️</span>
-        <span className="section-kicker">ELDAD KIDS</span>
-        <h1>Shop Kids</h1>
-        <p>Produse Eldad Kids conectate inițial la Eldad Shop.</p>
-        <Link href="/" className="button-dark">
-          <ArrowLeft size={18} /> Înapoi la homepage
-        </Link>
-      </div>
-    </main>
+    <>
+      <Header />
+      <ShopLibraryClient />
+      <Footer />
+    </>
   );
 }

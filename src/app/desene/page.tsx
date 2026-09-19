@@ -6,7 +6,7 @@ import { CartoonsLibraryClient } from "@/components/CartoonsLibraryClient";
 export const metadata: Metadata = {
   title: "Desene animate | Eldad Kids",
   description:
-    "Desene animate Eldad Kids, episoade și serii pentru copii, într-o experiență vizuală premium.",
+    "Serii și episoade de desene animate Eldad Kids pentru copii și familie.",
 };
 
 export default function CartoonsPage() {

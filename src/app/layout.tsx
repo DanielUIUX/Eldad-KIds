@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteNavigationUX } from "@/components/SiteNavigationUX";
+import { CartDrawer } from "@/components/shop/CartDrawer";
+import { CartProvider } from "@/context/CartContext";
 
 export const metadata: Metadata = {
   title: "Eldad Kids — Credință. Bucurie. Aventură.",
@@ -16,8 +18,11 @@ export default function RootLayout({
   return (
     <html lang="ro">
       <body>
-        {children}
-        <SiteNavigationUX />
+        <CartProvider>
+          {children}
+          <CartDrawer />
+          <SiteNavigationUX />
+        </CartProvider>
       </body>
     </html>
   );

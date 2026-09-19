@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { useCart } from "@/context/CartContext";
 
 const discover = [
   {
@@ -44,6 +45,7 @@ const discover = [
 ];
 
 export function Header() {
+  const { count, openCart } = useCart();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -136,14 +138,16 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <Link
-            href="/shop"
+          <button
+            type="button"
             className="header-cart"
-            aria-label="Coș Shop Kids — 0 produse"
+            onClick={openCart}
+            aria-label={`Deschide coșul Shop Kids — ${count} ${count === 1 ? "produs" : "produse"}`}
+            style={{ cursor: "pointer", font: "inherit", appearance: "none" }}
           >
             <ShoppingBag size={21} strokeWidth={2.25} />
-            <span className="header-cart-count">0</span>
-          </Link>
+            <span className="header-cart-count">{count}</span>
+          </button>
 
           <Link href="/parinti" className="parents-button desktop-only">
             Pentru părinți
