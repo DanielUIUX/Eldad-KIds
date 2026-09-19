@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+<title>Shop feature</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fbf7ef"/>
+    <stop offset="100%" stop-color="#efe4cf"/>
+  </linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#17171d" flood-opacity="0.12"/>
+  </filter>
+</defs>
+<rect width="1200" height="900" rx="40" fill="url(#bg)"/>
+
+    <rect x="70" y="90" width="1060" height="720" rx="34" fill="#faf7ef" stroke="#ece3d7"/>
+    <text x="120" y="165" fill="#17171d" font-size="34" font-family="Arial, sans-serif" font-weight="700">ELDAD KIDS · SHOP</text>
+    <text x="120" y="220" fill="#f70a63" font-size="58" font-family="Arial, sans-serif" font-weight="900">Produse pentru cei mici</text>
+    <text x="120" y="272" fill="#5e5d65" font-size="28" font-family="Arial, sans-serif" font-weight="600">Tricouri, cărți, rucsacuri și pachete creative</text>
+    <g filter="url(#shadow)">
+      <rect x="210" y="360" width="180" height="220" rx="24" fill="#ffffff" stroke="#e2dacf" stroke-width="8"/>
+      <path d="M250 390L285 368H328L362 390L388 425L348 452L336 428V560H274V428L262 452L222 425L250 390Z" fill="#ffffff" stroke="#dad6d0" stroke-width="6"/>
+      <text x="265" y="505" fill="#f70a63" font-size="28" font-family="Arial, sans-serif" font-weight="900">Kids</text>
+
+      <rect x="420" y="330" width="220" height="280" rx="24" fill="#fff8ef" stroke="#e6dcc9" stroke-width="8"/>
+      <rect x="420" y="330" width="42" height="280" rx="18" fill="#25b8d9"/>
+      <text x="490" y="405" fill="#17171d" font-size="32" font-family="Arial, sans-serif" font-weight="900">Carte de</text>
+      <text x="490" y="445" fill="#17171d" font-size="32" font-family="Arial, sans-serif" font-weight="900">activități</text>
+
+      <rect x="700" y="360" width="220" height="250" rx="36" fill="#25b8d9"/>
+      <rect x="738" y="400" width="144" height="52" rx="16" fill="#ffffff"/>
+      <text x="754" y="434" fill="#f70a63" font-size="24" font-family="Arial, sans-serif" font-weight="900">ELDAD KIDS</text>
+      <path d="M725 388C702 425 693 496 700 570" stroke="#17171d" stroke-width="12" stroke-linecap="round"/>
+      <path d="M900 388C923 425 932 496 925 570" stroke="#17171d" stroke-width="12" stroke-linecap="round"/>
+    </g>
+    
+</svg>

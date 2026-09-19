@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+<title>David și Goliat</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fbf7ef"/>
+    <stop offset="100%" stop-color="#efe4cf"/>
+  </linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#17171d" flood-opacity="0.12"/>
+  </filter>
+</defs>
+<rect width="1200" height="900" rx="40" fill="url(#bg)"/>
+
+    <rect x="70" y="90" width="1060" height="720" rx="34" fill="#fffaf1" stroke="#e7dcc7"/>
+    <circle cx="960" cy="215" r="74" fill="#f8c44e"/>
+    <path d="M140 650C280 560 440 540 620 595C720 627 805 646 920 619C995 601 1060 569 1110 535V810H140V650Z" fill="#c7d98b"/>
+    <path d="M110 710C250 618 392 592 572 641C702 677 815 691 925 672C1008 658 1078 630 1130 590V810H110V710Z" fill="#9fbb60"/>
+    <text x="120" y="165" fill="#17171d" font-size="34" font-family="Arial, sans-serif" font-weight="700">POVESTE ELDAD KIDS</text>
+    <text x="120" y="220" fill="#f70a63" font-size="62" font-family="Arial, sans-serif" font-weight="900">David și Goliat</text>
+    <text x="120" y="275" fill="#5e5d65" font-size="28" font-family="Arial, sans-serif" font-weight="600">Curaj, credință și încredere în Dumnezeu</text>
+
+    <!-- David -->
+    <g filter="url(#shadow)">
+      <circle cx="450" cy="470" r="52" fill="#f0c49a"/>
+      <rect x="408" y="525" width="84" height="145" rx="36" fill="#f70a63"/>
+      <rect x="383" y="545" width="28" height="112" rx="14" fill="#f0c49a"/>
+      <rect x="489" y="545" width="28" height="112" rx="14" fill="#f0c49a"/>
+      <rect x="420" y="665" width="28" height="88" rx="14" fill="#5f86d7"/>
+      <rect x="454" y="665" width="28" height="88" rx="14" fill="#5f86d7"/>
+      <path d="M520 550L585 505" stroke="#6b4728" stroke-width="14" stroke-linecap="round"/>
+      <path d="M563 490Q586 473 600 496" stroke="#6b4728" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <circle cx="606" cy="487" r="16" fill="#ad7a50"/>
+    </g>
+
+    <!-- Goliath -->
+    <g filter="url(#shadow)">
+      <circle cx="790" cy="360" r="64" fill="#efc49f"/>
+      <rect x="725" y="425" width="130" height="250" rx="46" fill="#335296"/>
+      <rect x="690" y="445" width="34" height="155" rx="17" fill="#efc49f"/>
+      <rect x="856" y="445" width="34" height="155" rx="17" fill="#efc49f"/>
+      <rect x="745" y="667" width="34" height="100" rx="17" fill="#403a4f"/>
+      <rect x="801" y="667" width="34" height="100" rx="17" fill="#403a4f"/>
+      <rect x="873" y="430" width="28" height="265" rx="10" fill="#7f5d43"/>
+      <path d="M887 414L942 450L887 485Z" fill="#9fc0df"/>
+    </g>
+
+    <circle cx="588" cy="498" r="8" fill="#17171d"/>
+    <circle cx="610" cy="492" r="6" fill="#17171d"/>
+    <circle cx="628" cy="486" r="4" fill="#17171d"/>
+    
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+<title>Isus liniștește furtuna</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fbf7ef"/>
+    <stop offset="100%" stop-color="#efe4cf"/>
+  </linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#17171d" flood-opacity="0.12"/>
+  </filter>
+</defs>
+<rect width="1200" height="900" rx="40" fill="url(#bg)"/>
+
+    <rect x="70" y="90" width="1060" height="720" rx="34" fill="#fbfcff" stroke="#dde6ef"/>
+    <text x="120" y="165" fill="#17171d" font-size="34" font-family="Arial, sans-serif" font-weight="700">POVESTE ELDAD KIDS</text>
+    <text x="120" y="220" fill="#335296" font-size="58" font-family="Arial, sans-serif" font-weight="900">Isus liniștește furtuna</text>
+    <text x="120" y="275" fill="#5e5d65" font-size="28" font-family="Arial, sans-serif" font-weight="600">Credință și pace chiar și în mijlocul furtunii</text>
+    <rect x="110" y="400" width="980" height="260" rx="40" fill="#dfeefd"/>
+    <path d="M110 520C200 486 252 486 338 520C427 556 503 556 590 520C675 486 744 486 836 520C917 551 991 551 1090 520V676H110V520Z" fill="#73b8f6"/>
+    <path d="M110 555C196 520 272 520 355 555C428 586 506 586 595 555C672 528 754 528 847 555C928 579 1002 579 1090 555V680H110V555Z" fill="#4a8dd0"/>
+    <g filter="url(#shadow)">
+      <path d="M430 520L540 465L734 465L835 525L672 560L560 560Z" fill="#b77a46"/>
+      <path d="M560 455L650 455L670 320L648 318L620 388L600 318L578 320Z" fill="#ffffff"/>
+      <circle cx="595" cy="530" r="14" fill="#f70a63"/>
+      <circle cx="635" cy="538" r="14" fill="#f8c44e"/>
+      <circle cx="675" cy="530" r="14" fill="#ffffff"/>
+    </g>
+    <path d="M860 220C900 170 968 167 1008 220" stroke="#f4c64a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M215 216C272 149 356 149 411 216" stroke="#dce5ef" stroke-width="20" stroke-linecap="round"/>
+    <path d="M300 190C337 150 386 150 424 190" stroke="#dce5ef" stroke-width="16" stroke-linecap="round"/>
+    
+</svg>
