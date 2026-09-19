@@ -1,17 +1,19 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { CheckCircle2, LockKeyhole } from "lucide-react";
+import { CheckCircle2, LockKeyhole, TicketCheck } from "lucide-react";
 import styles from "@/app/evenimente/[slug]/EventDetail.module.css";
 
 type EventRegistrationFormProps = {
   eventTitle: string;
   registrationOpen: boolean;
+  availabilityLabel: string;
 };
 
 export function EventRegistrationForm({
   eventTitle,
   registrationOpen,
+  availabilityLabel,
 }: EventRegistrationFormProps) {
   const [submitted, setSubmitted] = useState(false);
 
@@ -63,7 +65,14 @@ export function EventRegistrationForm({
 
   return (
     <div className={styles.registrationCard}>
-      <span className={styles.demoBadge}>FORMULAR DEMO</span>
+      <div className={styles.registrationTopline}>
+        <span className={styles.demoBadge}>FORMULAR DEMO</span>
+        <span className={styles.availabilityInline}>
+          <TicketCheck size={16} />
+          {availabilityLabel}
+        </span>
+      </div>
+
       <h2>Înscriere prin părinte.</h2>
       <p>
         Structura este pregătită pentru backend. În această versiune datele nu
@@ -73,18 +82,18 @@ export function EventRegistrationForm({
       <form className={styles.form} onSubmit={submitDemo}>
         <label>
           <span>Numele părintelui</span>
-          <input name="parentName" type="text" required />
+          <input name="parentName" type="text" autoComplete="name" required />
         </label>
 
         <div className={styles.formRow}>
           <label>
             <span>Telefon</span>
-            <input name="phone" type="tel" required />
+            <input name="phone" type="tel" autoComplete="tel" required />
           </label>
 
           <label>
             <span>Email</span>
-            <input name="email" type="email" required />
+            <input name="email" type="email" autoComplete="email" required />
           </label>
         </div>
 

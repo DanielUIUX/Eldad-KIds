@@ -4,12 +4,12 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   CalendarDays,
-  Clock3,
   MapPin,
   Music2,
   ShieldCheck,
   Sparkles,
   TentTree,
+  TicketCheck,
   UsersRound,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -49,6 +49,9 @@ export function EventsLibraryClient() {
     if (filter === "toate") return events;
     return events.filter((event) => event.type === filter);
   }, [filter]);
+
+  const activeFilterLabel =
+    eventFilters.find((item) => item.id === filter)?.label ?? "Toate";
 
   const selectFilter = (nextFilter: FilterId) => {
     setFilter(nextFilter);
@@ -132,10 +135,16 @@ export function EventsLibraryClient() {
                 <div className={styles.featuredCopy}>
                   <span>{featured.typeLabel}</span>
                   <h2>{featured.title}</h2>
-                  <p>
-                    <MapPin size={16} />
-                    {featured.city}
-                  </p>
+                  <div className={styles.featuredMeta}>
+                    <p>
+                      <MapPin size={16} />
+                      {featured.city}
+                    </p>
+                    <p>
+                      <TicketCheck size={16} />
+                      {featured.availabilityLabel}
+                    </p>
+                  </div>
                 </div>
 
                 <span className={styles.featuredArrow}>
@@ -190,22 +199,30 @@ export function EventsLibraryClient() {
             </p>
           </div>
 
-          <div
-            className={styles.filters}
-            role="group"
-            aria-label="Filtrează evenimentele"
-          >
-            {eventFilters.map((item) => (
-              <button
-                type="button"
-                key={item.id}
-                className={filter === item.id ? styles.filterActive : ""}
-                aria-pressed={filter === item.id}
-                onClick={() => selectFilter(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className={styles.filterBar}>
+            <div
+              className={styles.filters}
+              role="group"
+              aria-label="Filtrează evenimentele"
+            >
+              {eventFilters.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={filter === item.id ? styles.filterActive : ""}
+                  aria-pressed={filter === item.id}
+                  onClick={() => selectFilter(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <p className={styles.resultCount} aria-live="polite">
+              <strong>{visibleEvents.length}</strong>{" "}
+              {visibleEvents.length === 1 ? "eveniment" : "evenimente"} ·{" "}
+              {activeFilterLabel}
+            </p>
           </div>
 
           <div className={styles.eventsGrid}>
@@ -246,10 +263,17 @@ export function EventsLibraryClient() {
                     </span>
                   </div>
 
-                  <span className={styles.cardLink}>
-                    Vezi detalii
-                    <ArrowUpRight size={17} />
-                  </span>
+                  <div className={styles.cardBottom}>
+                    <span className={styles.availability}>
+                      <TicketCheck size={17} />
+                      {event.availabilityLabel}
+                    </span>
+
+                    <span className={styles.cardLink}>
+                      Detalii
+                      <ArrowUpRight size={17} />
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}

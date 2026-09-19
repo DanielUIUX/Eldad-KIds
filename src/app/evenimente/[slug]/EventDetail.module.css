@@ -489,3 +489,172 @@
     padding: 24px 20px;
   }
 }
+
+
+/* =========================================================
+   EVENTS V1.1 — capacity + schedule + form polish
+   ========================================================= */
+
+#inscriere {
+  scroll-margin-top: 104px;
+}
+
+.capacityStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid rgba(82, 112, 68, 0.16);
+  border-radius: 15px;
+  color: #42523e;
+  background: #f3f6ef;
+}
+
+.capacityStrip > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.capacityStrip strong {
+  color: #283927;
+  font-weight: 900;
+}
+
+.scheduleSection {
+  margin-top: 56px;
+}
+
+.scheduleHeading {
+  max-width: 680px;
+}
+
+.scheduleHeading h2 {
+  margin-bottom: 12px;
+}
+
+.scheduleHeading > p {
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.timeline {
+  display: grid;
+  gap: 0;
+  margin-top: 24px;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  min-height: 118px;
+}
+
+.timelineRail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.timelineDot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  color: #fff;
+  background: #17171d;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.timelineLine {
+  position: absolute;
+  z-index: 1;
+  top: 38px;
+  bottom: 0;
+  width: 2px;
+  background: rgba(23, 23, 29, 0.09);
+}
+
+.timelineCopy {
+  padding: 2px 0 27px;
+}
+
+.timelineCopy > span {
+  display: block;
+  color: #c70a51;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+}
+
+.timelineCopy > strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.timelineCopy > p {
+  margin: 5px 0 0;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.registrationTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.availabilityInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #42523e;
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.availabilityInline svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .capacityStrip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .scheduleSection {
+    margin-top: 44px;
+  }
+
+  .timelineItem {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .registrationTopline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

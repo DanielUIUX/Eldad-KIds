@@ -6,6 +6,12 @@ export type EventType =
 
 export type EventStatus = "open" | "soon" | "full";
 
+export type EventScheduleItem = {
+  time: string;
+  title: string;
+  detail: string;
+};
+
 export type EventItem = {
   slug: string;
   title: string;
@@ -21,9 +27,12 @@ export type EventItem = {
   age: string;
   status: EventStatus;
   statusLabel: string;
+  capacityLabel: string;
+  availabilityLabel: string;
   image: string;
   featured?: boolean;
   highlights: string[];
+  schedule: EventScheduleItem[];
   parentNote: string;
 };
 
@@ -56,12 +65,31 @@ export const events: EventItem[] = [
     age: "4–12 ani",
     status: "open",
     statusLabel: "Înscrieri deschise",
+    capacityLabel: "80 locuri",
+    availabilityLabel: "18 locuri disponibile",
     image: "/eldad-kids/events/v1/zi-de-bucurie.svg",
     featured: true,
     highlights: [
       "Jocuri și activități de grup",
       "Povești biblice explicate pe înțelesul copiilor",
       "Muzică și momente interactive",
+    ],
+    schedule: [
+      {
+        time: "11:00",
+        title: "Primire & jocuri",
+        detail: "Intrare, acomodare și activități scurte de grup.",
+      },
+      {
+        time: "12:00",
+        title: "Povestea zilei",
+        detail: "Moment biblic explicat într-un limbaj potrivit copiilor.",
+      },
+      {
+        time: "13:00",
+        title: "Muzică & activități",
+        detail: "Cântece, jocuri și atelier creativ.",
+      },
     ],
     parentNote:
       "Participarea copilului se face prin părinte sau tutore. Detaliile finale despre program și preluare vor fi comunicate înainte de eveniment.",
@@ -83,11 +111,30 @@ export const events: EventItem[] = [
     age: "5+ ani",
     status: "open",
     statusLabel: "Locuri disponibile",
+    capacityLabel: "220 locuri",
+    availabilityLabel: "Locuri disponibile",
     image: "/eldad-kids/events/v1/cantam-impreuna.svg",
     highlights: [
       "Cântece Eldad Kids live",
       "Momente interactive cu cei mici",
       "Experiență potrivită pentru familie",
+    ],
+    schedule: [
+      {
+        time: "17:30",
+        title: "Acces public",
+        detail: "Intrarea în sală și acomodarea familiilor.",
+      },
+      {
+        time: "18:00",
+        title: "Cântăm împreună",
+        detail: "Program muzical Eldad Kids și momente interactive.",
+      },
+      {
+        time: "19:15",
+        title: "Final",
+        detail: "Încheiere și ieșirea organizată din sală.",
+      },
     ],
     parentNote:
       "Copiii participă însoțiți conform regulilor comunicate pentru locație. Informațiile despre acces vor fi afișate în pagina finală a evenimentului.",
@@ -109,11 +156,30 @@ export const events: EventItem[] = [
     age: "6–13 ani",
     status: "open",
     statusLabel: "Înscrieri deschise",
+    capacityLabel: "120 locuri",
+    availabilityLabel: "Înscrieri disponibile",
     image: "/eldad-kids/events/v1/o-zi-cu-sens.svg",
     highlights: [
       "Activități pe grupe de vârstă",
       "Mesaj biblic explicat simplu",
       "Timp pentru joc și socializare",
+    ],
+    schedule: [
+      {
+        time: "10:30",
+        title: "Bun venit",
+        detail: "Primirea copiilor și activitate de început.",
+      },
+      {
+        time: "11:00",
+        title: "O zi cu sens",
+        detail: "Poveste, muzică și mesaj biblic.",
+      },
+      {
+        time: "12:15",
+        title: "Activități pe grupe",
+        detail: "Jocuri și discuții potrivite vârstei.",
+      },
     ],
     parentNote:
       "Înainte de participare, părintele va avea acces la toate informațiile despre program, locație și persoanele de contact.",
@@ -135,11 +201,30 @@ export const events: EventItem[] = [
     age: "8–14 ani",
     status: "soon",
     statusLabel: "Înscrieri în curând",
+    capacityLabel: "Capacitate în pregătire",
+    availabilityLabel: "Anunțăm curând",
     image: "/eldad-kids/events/v1/tabara-curaj.svg",
     highlights: [
       "Cazare și program organizat",
       "Activități outdoor și jocuri de echipă",
       "Momente biblice și seri tematice",
+    ],
+    schedule: [
+      {
+        time: "ZIUA 1",
+        title: "Sosire & cunoaștere",
+        detail: "Check-in, repartizare și activități de grup.",
+      },
+      {
+        time: "ZIUA 2–3",
+        title: "Aventură & echipă",
+        detail: "Activități outdoor, ateliere și seri tematice.",
+      },
+      {
+        time: "ZIUA 4",
+        title: "Încheiere",
+        detail: "Ultimele activități și pregătirea plecării.",
+      },
     ],
     parentNote:
       "Pentru tabere vom afișa separat perioada, nopțile, masa, cazarea, lista necesară și toate condițiile de participare.",
@@ -161,11 +246,30 @@ export const events: EventItem[] = [
     age: "6–12 ani",
     status: "soon",
     statusLabel: "Detalii în curând",
+    capacityLabel: "24 locuri",
+    availabilityLabel: "Înscrieri în curând",
     image: "/eldad-kids/events/v1/atelier-creativ.svg",
     highlights: [
       "Activități creative ghidate",
       "Materiale pregătite pentru fiecare copil",
       "Grupe mici și ritm potrivit vârstei",
+    ],
+    schedule: [
+      {
+        time: "12:00",
+        title: "Introducere",
+        detail: "Cunoaștere și prezentarea temei atelierului.",
+      },
+      {
+        time: "12:20",
+        title: "Atelier creativ",
+        detail: "Lucru ghidat și activitate practică.",
+      },
+      {
+        time: "13:20",
+        title: "Încheiere",
+        detail: "Prezentarea lucrărilor și concluzia zilei.",
+      },
     ],
     parentNote:
       "Numărul de locuri va fi limitat pentru ca atelierul să rămână ușor de urmărit și bine organizat.",
@@ -187,11 +291,30 @@ export const events: EventItem[] = [
     age: "7–14 ani",
     status: "soon",
     statusLabel: "Calendar în pregătire",
+    capacityLabel: "Capacitate în pregătire",
+    availabilityLabel: "Detalii în curând",
     image: "/eldad-kids/events/v1/weekend-eldad-kids.svg",
     highlights: [
       "Program de weekend",
       "Jocuri de echipă și activități în natură",
       "Seri tematice Eldad Kids",
+    ],
+    schedule: [
+      {
+        time: "VINERI",
+        title: "Sosire",
+        detail: "Cazare, cunoaștere și program de seară.",
+      },
+      {
+        time: "SÂMBĂTĂ",
+        title: "Ziua principală",
+        detail: "Activități în natură, jocuri și seară tematică.",
+      },
+      {
+        time: "DUMINICĂ",
+        title: "Încheiere",
+        detail: "Program scurt și pregătirea plecării.",
+      },
     ],
     parentNote:
       "Detaliile despre transport, cazare și program vor fi publicate înainte de deschiderea înscrierilor.",

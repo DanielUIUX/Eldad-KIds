@@ -8,6 +8,7 @@ import {
   Clock3,
   MapPin,
   ShieldCheck,
+  TicketCheck,
   UsersRound,
 } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -109,6 +110,14 @@ export default async function EventDetailPage({
                   </div>
                 </div>
 
+                <div className={styles.capacityStrip}>
+                  <span>
+                    <TicketCheck size={19} />
+                    <strong>{event.capacityLabel}</strong>
+                  </span>
+                  <span>{event.availabilityLabel}</span>
+                </div>
+
                 <a href="#inscriere" className={styles.primaryAction}>
                   Înscriere prin părinte
                 </a>
@@ -136,6 +145,36 @@ export default async function EventDetailPage({
                   ))}
                 </div>
 
+                <section className={styles.scheduleSection}>
+                  <div className={styles.scheduleHeading}>
+                    <span className={styles.kicker}>PROGRAM</span>
+                    <h2>Cum arată ziua.</h2>
+                    <p>
+                      Program orientativ pentru demonstrația UI. În versiunea
+                      reală va fi administrat din backend.
+                    </p>
+                  </div>
+
+                  <div className={styles.timeline}>
+                    {event.schedule.map((item, index) => (
+                      <div className={styles.timelineItem} key={`${item.time}-${item.title}`}>
+                        <div className={styles.timelineRail}>
+                          <span className={styles.timelineDot}>{index + 1}</span>
+                          {index < event.schedule.length - 1 && (
+                            <span className={styles.timelineLine} />
+                          )}
+                        </div>
+
+                        <div className={styles.timelineCopy}>
+                          <span>{item.time}</span>
+                          <strong>{item.title}</strong>
+                          <p>{item.detail}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
                 <div className={styles.parentNote}>
                   <ShieldCheck size={24} />
                   <div>
@@ -149,6 +188,7 @@ export default async function EventDetailPage({
                 <EventRegistrationForm
                   eventTitle={event.title}
                   registrationOpen={event.status === "open"}
+                  availabilityLabel={event.availabilityLabel}
                 />
               </aside>
             </div>
