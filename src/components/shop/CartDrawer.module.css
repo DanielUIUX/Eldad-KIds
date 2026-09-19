@@ -334,8 +334,8 @@
   margin-bottom: 12px;
   padding: 8px 10px;
   border-radius: 12px;
-  color: #42523e;
-  background: #f3f6ef;
+  color: #356d76;
+  background: #f5f3ef;
 }
 
 .savedStrip svg {
@@ -492,7 +492,7 @@
   height: 54px;
   overflow: hidden;
   border-radius: 14px;
-  background: #edf3e9;
+  background: #eef9fa;
 }
 
 .toastMedia img {
@@ -512,7 +512,7 @@
   border: 2px solid #f8fcf7;
   border-radius: 999px;
   color: #fff;
-  background: #527044;
+  background: #159fb3;
 }
 
 .toastCopy,
@@ -544,7 +544,7 @@
   right: 0;
   bottom: 0;
   height: 3px;
-  background: #527044;
+  background: #159fb3;
   transform-origin: left center;
   animation: toastTimer 2.4s linear forwards;
 }

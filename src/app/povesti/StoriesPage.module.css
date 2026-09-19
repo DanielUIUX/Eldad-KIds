@@ -1,9 +1,9 @@
 
-.page{--ink:#17171d;--muted:#6e6e78;--border:rgba(23,23,29,.075);--pink:#f70a63;--cyan:#1fc6dd;--yellow:#ffc720;--violet:#7e61f2;position:relative;color:var(--ink);background:#fffdf8;overflow:clip}
+.page{--ink:#17171d;--muted:#6e6e78;--border:rgba(23,23,29,.075);--pink:#f70a63;--cyan:#1fc6dd;--yellow:#1fc6dd;--violet:#1fc6dd;position:relative;color:var(--ink);background:#fffdf8;overflow:clip}
 .shell{width:min(1220px,calc(100% - 48px));margin:0 auto}
-.hero{padding:88px 0 38px;background:radial-gradient(circle at 8% 12%,rgba(126,97,242,.12),transparent 28rem),radial-gradient(circle at 92% 82%,rgba(247,10,99,.06),transparent 27rem),linear-gradient(180deg,#fbfaff 0%,#fffdf8 100%)}
+.hero{padding:88px 0 38px;background: #fffdf8}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(430px,.96fr);align-items:center;gap:72px}
-.heroCopy{max-width:700px}.kicker,.libraryKicker{display:inline-flex;align-items:center;gap:9px;color:#6850d4;font-size:16px;font-weight:900;letter-spacing:.08em}
+.heroCopy{max-width:700px}.kicker,.libraryKicker{display:inline-flex;align-items:center;gap:9px;color:#c70a51;font-size:16px;font-weight:900;letter-spacing:.08em}
 .heroCopy h1{margin:18px 0 20px;font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(58px,6.4vw,86px);font-weight:800;line-height:.89;letter-spacing:-.052em}.heroCopy h1 span{color:var(--pink)}
 .heroCopy p{max-width:650px;margin:0;color:var(--muted);font-size:18px;font-weight:600;line-height:1.72}
 .heroActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.primaryButton,.secondaryButton,.parentsLink{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 18px;border-radius:15px;font-size:18px;font-weight:800}
@@ -32,13 +32,13 @@
 .collectionBook,.storyBook{position:absolute;left:50%;top:54%;display:grid;grid-template-columns:1fr 1fr;width:146px;height:100px;transform:translate(-50%,-50%)}.collectionBook i,.storyBook i{background:rgba(255,255,255,.86)}.collectionBook i:first-child,.storyBook i:first-child{border-radius:14px 2px 2px 18px}.collectionBook i:last-child,.storyBook i:last-child{border-radius:2px 14px 18px 2px}
 .collectionOrbitOne,.collectionOrbitTwo,.storyOrbit{position:absolute;border-radius:50%}.collectionOrbitOne,.storyOrbit{right:-58px;bottom:-74px;width:175px;height:175px;border:22px solid rgba(255,255,255,.42)}.collectionOrbitTwo{left:-38px;top:-38px;width:120px;height:120px;border:1px dashed rgba(23,23,29,.14)}
 .collectionCopy,.storyCopy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5px 5px}.collectionCopy strong,.collectionCopy span,.storyCopy strong,.storyCopy span{display:block}.collectionCopy strong,.storyCopy strong{font-size:18px;font-weight:800}.collectionCopy span,.storyCopy span{margin-top:4px;color:var(--muted);font-size:16px}
-.librarySection{background:radial-gradient(circle at 92% 12%,rgba(126,97,242,.08),transparent 25rem),#fbfaff}.libraryHeading{align-items:center}
+.librarySection{background: #fffdf8}.libraryHeading{align-items:center}
 .search{display:flex;align-items:center;gap:10px;width:min(390px,100%);min-height:52px;padding:0 16px;border:1px solid var(--border);border-radius:16px;background:#fff}.search input{width:100%;border:0;outline:0;background:transparent;font-size:16px}
 .filters{display:flex;gap:9px;margin-bottom:22px}.filters button{min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);font-size:16px;font-weight:800}.filters .filterActive{color:#fff;background:var(--ink);border-color:var(--ink)}
 .storyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.storyVisual{min-height:220px}.storyBook{width:132px;height:92px}.storyCopy{align-items:flex-start}.favorite{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:13px;background:#fff}
 .storyMeta{display:flex;gap:8px;padding:0 5px 10px}.storyMeta span{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:999px;background:#f7f6f3;color:var(--muted);font-size:16px}
 .storyActions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 5px 5px}.storyActions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--border);border-radius:13px;background:#fff;font-size:16px;font-weight:800}.storyActions button:last-child{color:#fff;background:var(--ink)}
-.parentsCard{display:grid;grid-template-columns:1.2fr auto;align-items:center;gap:50px;padding:44px;border-radius:32px;color:#fff;background:radial-gradient(circle at 86% 22%,rgba(126,97,242,.22),transparent 22rem),#17171d}.parentsKicker{color:#c4b6ff;font-size:16px;font-weight:900}.parentsCard p{max-width:720px;margin:16px 0 0;color:rgba(255,255,255,.62);font-size:16px;line-height:1.68}.parentsLink{color:var(--ink);background:#fff}
+.parentsCard{display:grid;grid-template-columns:1.2fr auto;align-items:center;gap:50px;padding:44px;border-radius:32px;color:#fff;background: #17171d}.parentsKicker{color:#aeeaf1;font-size:16px;font-weight:900}.parentsCard p{max-width:720px;margin:16px 0 0;color:rgba(255,255,255,.62);font-size:16px;line-height:1.68}.parentsLink{color:var(--ink);background:#fff}
 .audioDock{position:fixed;z-index:72;left:50%;bottom:max(16px, env(safe-area-inset-bottom));display:grid;grid-template-columns:48px minmax(180px,1fr) auto;align-items:center;gap:12px;width:min(690px,calc(100% - 32px));min-height:72px;padding:8px 10px;transform:translateX(-50%);border:1px solid rgba(23,23,29,.08);border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 18px 50px rgba(23,23,29,.14);backdrop-filter:blur(18px)}
 .audioArtwork{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#fff;background:var(--violet);font-size:24px}.audioCopy span,.audioCopy strong{display:block}.audioCopy span{color:#85858f;font-size:16px}.audioCopy strong{font-size:16px}.audioControls{display:flex;align-items:center;gap:9px}.audioPlay{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:13px;color:#fff;background:var(--ink)}
 @media(max-width:1040px){.heroGrid{grid-template-columns:1fr;gap:42px}.storyGrid{grid-template-columns:repeat(2,1fr)}}
@@ -125,7 +125,7 @@
 }
 
 .storySelected .storyCopy > div > strong {
-  color: #6048c3;
+  color: #159fb3;
 }
 
 .emptyPolish {

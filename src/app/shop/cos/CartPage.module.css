@@ -13,7 +13,7 @@
 
 .hero {
   padding: 50px 0 45px;
-  background: linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .backLink {
@@ -394,8 +394,8 @@
   padding: 14px;
   border: 1px solid rgba(82, 112, 68, 0.14);
   border-radius: 16px;
-  color: #42523e;
-  background: #f3f6ef;
+  color: #356d76;
+  background: #f5f3ef;
 }
 
 .savedNote svg {

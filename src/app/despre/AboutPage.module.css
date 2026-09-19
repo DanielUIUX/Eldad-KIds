@@ -15,10 +15,7 @@
 
 .hero {
   padding: 92px 0 96px;
-  background:
-    radial-gradient(circle at 7% 10%, rgba(31, 198, 221, 0.075), transparent 25rem),
-    radial-gradient(circle at 92% 20%, rgba(247, 10, 99, 0.075), transparent 27rem),
-    linear-gradient(180deg, #fffaf6 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .heroGrid {
@@ -254,9 +251,7 @@
   padding: 40px;
   border-radius: 31px;
   color: #fff;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(31, 198, 221, 0.22), transparent 22rem),
-    #17171d;
+  background: #17171d;
 }
 
 .exploreCopy > span {
@@ -363,9 +358,7 @@
 
 .ctaCard {
   color: #fff;
-  background:
-    radial-gradient(circle at 92% 12%, rgba(247, 10, 99, 0.26), transparent 22rem),
-    #17171d;
+  background: #17171d;
 }
 
 .ctaCard > div > span {

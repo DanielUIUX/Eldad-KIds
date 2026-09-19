@@ -19,10 +19,7 @@
 
 .hero {
   padding: 48px 0 82px;
-  background:
-    radial-gradient(circle at 7% 10%, rgba(126, 97, 242, 0.08), transparent 24rem),
-    radial-gradient(circle at 95% 75%, rgba(247, 10, 99, 0.07), transparent 25rem),
-    linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .backLink {
@@ -152,7 +149,7 @@
 }
 
 .reference span {
-  color: #6952c8;
+  color: #159fb3;
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.055em;
@@ -249,9 +246,7 @@
   padding: 17px;
   border-radius: 20px;
   color: #fff;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(126, 97, 242, 0.28), transparent 18rem),
-    #17171d;
+  background: #17171d;
 }
 
 .listenIcon {
@@ -271,7 +266,7 @@
 }
 
 .listenCopy span {
-  color: #d6cbff;
+  color: #aeeaf1;
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.05em;
@@ -355,7 +350,7 @@
 .storyBody .activeParagraph {
   color: #25252b;
   background: #f4f1ff;
-  box-shadow: inset 3px 0 0 #7e61f2;
+  box-shadow: inset 3px 0 0 #1fc6dd;
 }
 
 .moralSection {
@@ -374,13 +369,11 @@
   gap: 18px;
   padding: 28px;
   color: #fff;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(82, 112, 68, 0.3), transparent 20rem),
-    #17171d;
+  background: #17171d;
 }
 
 .moralCard > svg {
-  color: #cfe5c8;
+  color: #aeeaf1;
 }
 
 .moralCard span,
@@ -392,7 +385,7 @@
 }
 
 .moralCard span {
-  color: #cfe5c8;
+  color: #aeeaf1;
 }
 
 .moralCard h2,

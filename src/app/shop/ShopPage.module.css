@@ -17,10 +17,7 @@
 
 .hero {
   padding: 88px 0 90px;
-  background:
-    radial-gradient(circle at 7% 10%, rgba(247, 10, 99, 0.075), transparent 25rem),
-    radial-gradient(circle at 94% 78%, rgba(31, 198, 221, 0.075), transparent 26rem),
-    linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .heroGrid {
@@ -515,9 +512,7 @@
   padding: 42px;
   border-radius: 31px;
   color: #fff;
-  background:
-    radial-gradient(circle at 91% 15%, rgba(247, 10, 99, 0.22), transparent 22rem),
-    #17171d;
+  background: #17171d;
 }
 
 .commerceCard > div > span {
@@ -776,7 +771,7 @@
 }
 
 .addButtonSuccess {
-  background: #527044;
+  background: #159fb3;
 }
 
 .emptyState > span {

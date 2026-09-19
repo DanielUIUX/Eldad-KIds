@@ -21,10 +21,7 @@
 
 .hero {
   padding: 90px 0 74px;
-  background:
-    radial-gradient(circle at 8% 8%, rgba(31, 198, 221, 0.075), transparent 25rem),
-    radial-gradient(circle at 92% 22%, rgba(247, 10, 99, 0.065), transparent 26rem),
-    linear-gradient(180deg, #fffaf6 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .heroGrid {
@@ -171,7 +168,7 @@
   height: 32px;
   border-radius: 10px;
   color: #fff;
-  background: #527044;
+  background: #159fb3;
 }
 
 .panelChecks p {
@@ -350,7 +347,7 @@
 
 .safetyIcon {
   color: #fff;
-  background: #527044;
+  background: #159fb3;
 }
 
 .safetyCard h3 {
@@ -378,8 +375,8 @@
   padding: 16px;
   border: 1px solid rgba(82, 112, 68, 0.14);
   border-radius: 17px;
-  color: #42523e;
-  background: #edf3e9;
+  color: #356d76;
+  background: #eef9fa;
 }
 
 .safetyNote svg {
@@ -414,9 +411,7 @@
 .flowCardDark {
   color: #fff;
   border-color: transparent;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(247, 10, 99, 0.24), transparent 20rem),
-    #17171d;
+  background: #17171d;
 }
 
 .flowCardDark .flowIcon {
@@ -492,9 +487,7 @@
   padding: 40px;
   border-radius: 29px;
   color: #fff;
-  background:
-    radial-gradient(circle at 88% 12%, rgba(31, 198, 221, 0.22), transparent 22rem),
-    #17171d;
+  background: #17171d;
 }
 
 .familyCard > div > span {

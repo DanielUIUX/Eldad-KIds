@@ -14,9 +14,7 @@
 
 .hero {
   padding: 48px 0 96px;
-  background:
-    radial-gradient(circle at 6% 12%, rgba(247, 10, 99, 0.07), transparent 25rem),
-    linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .backLink {
@@ -128,7 +126,7 @@
   height: 32px;
   border-radius: 10px;
   color: #fff;
-  background: #527044;
+  background: #159fb3;
 }
 
 .details strong {
@@ -241,9 +239,7 @@
   padding: 34px;
   border-radius: 29px;
   color: #fff;
-  background:
-    radial-gradient(circle at 92% 18%, rgba(247, 10, 99, 0.2), transparent 22rem),
-    #17171d;
+  background: #17171d;
 }
 
 .parentIcon {
@@ -392,7 +388,7 @@
 
 .localCartNote svg {
   flex: 0 0 auto;
-  color: #527044;
+  color: #159fb3;
 }
 
 .purchaseTotal {
@@ -418,7 +414,7 @@
 }
 
 .addPrimarySuccess {
-  background: #527044;
+  background: #159fb3;
 }
 
 .relatedSection {

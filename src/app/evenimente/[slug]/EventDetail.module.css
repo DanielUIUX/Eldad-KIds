@@ -14,9 +14,7 @@
 
 .hero {
   padding: 54px 0 76px;
-  background:
-    radial-gradient(circle at 4% 10%, rgba(247, 10, 99, 0.07), transparent 25rem),
-    linear-gradient(180deg, #fff9f4 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .backLink {
@@ -229,7 +227,7 @@
   height: 34px;
   border-radius: 11px;
   color: #fff;
-  background: #527044;
+  background: #159fb3;
 }
 
 .highlights strong {
@@ -403,7 +401,7 @@
 
 .successIcon {
   margin: 20px 0 4px;
-  color: #527044;
+  color: #159fb3;
 }
 
 .resetButton {
@@ -509,8 +507,8 @@
   padding: 11px 13px;
   border: 1px solid rgba(82, 112, 68, 0.16);
   border-radius: 15px;
-  color: #42523e;
-  background: #f3f6ef;
+  color: #356d76;
+  background: #f5f3ef;
 }
 
 .capacityStrip > span {
@@ -628,7 +626,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #42523e;
+  color: #356d76;
   font-size: 16px;
   font-weight: 850;
 }

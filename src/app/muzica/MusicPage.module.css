@@ -21,10 +21,7 @@
 .hero {
   position: relative;
   padding: 86px 0 38px;
-  background:
-    radial-gradient(circle at 5% 15%, rgba(31, 198, 221, 0.13), transparent 28rem),
-    radial-gradient(circle at 93% 83%, rgba(247, 10, 99, 0.08), transparent 28rem),
-    linear-gradient(180deg, #f6ffff 0%, #fffdf8 100%);
+  background: #fffdf8;
 }
 
 .heroTop {
@@ -129,9 +126,7 @@
   position: relative;
   min-height: 435px;
   border-radius: 24px;
-  background:
-    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.22), transparent 24%),
-    linear-gradient(145deg, #f70a63, #ff6a9e);
+  background: #f70a63;
   overflow: hidden;
   isolation: isolate;
 }
@@ -521,9 +516,7 @@
 }
 
 .librarySection {
-  background:
-    radial-gradient(circle at 7% 10%, rgba(31, 198, 221, 0.08), transparent 23rem),
-    #f7ffff;
+  background: #f5f3ef;
 }
 
 .libraryHeading {
@@ -747,9 +740,7 @@
   padding: 44px;
   border-radius: 32px;
   color: white;
-  background:
-    radial-gradient(circle at 87% 24%, rgba(31, 198, 221, 0.18), transparent 22rem),
-    #17171d;
+  background: #17171d;
 }
 
 .familyKicker {

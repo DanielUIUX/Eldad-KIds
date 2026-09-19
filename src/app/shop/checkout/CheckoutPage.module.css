@@ -5,9 +5,7 @@
   min-height: 70vh;
   padding: 50px 0 112px;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 5% 8%, rgba(247, 10, 99, 0.06), transparent 24rem),
-    #fffdf8;
+  background: #fffdf8;
 }
 
 .shell {
@@ -251,7 +249,7 @@
 }
 
 .success svg {
-  color: #527044;
+  color: #159fb3;
 }
 
 .success p {
@@ -350,7 +348,7 @@
 
 .stepDone > span {
   color: #fff;
-  background: #527044;
+  background: #159fb3;
 }
 
 .stepActive {
