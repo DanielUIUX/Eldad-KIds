@@ -12822,3 +12822,56 @@ button:focus-visible,
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   SHARED MUSIC PLAYER V1 — HOME MUSIC SECTION
+   ========================================================= */
+
+.music-v124-progress-button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.music-v124-progress-button > span {
+  display: block;
+  min-width: 0;
+  transition: width .18s linear;
+}
+
+.music-v124-volume-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  color: #77747d;
+  background: transparent;
+  cursor: pointer;
+}
+
+.music-v124-volume-button:hover {
+  color: #17171d;
+  background: #f4f2ee;
+}
+
+.music-v124-track {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.music-v124-track-current {
+  box-shadow: inset 3px 0 0 var(--pink);
+}
+
+.music-v124-track:focus-visible,
+.music-v124-progress-button:focus-visible,
+.music-v124-volume-button:focus-visible {
+  outline: 3px solid rgba(247,10,99,.28);
+  outline-offset: 3px;
+}

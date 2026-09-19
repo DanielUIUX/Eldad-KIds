@@ -12,113 +12,37 @@ import {
   Pause,
   Play,
   Search,
-  Shuffle,
-  SkipBack,
-  SkipForward,
   Sparkles,
   Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import styles from "@/app/muzica/MusicPage.module.css";
-
-type Track = {
-  id: number;
-  title: string;
-  category: string;
-  duration: string;
-  accent: "pink" | "cyan" | "yellow" | "violet";
-};
-
-const tracks: Track[] = [
-  {
-    id: 1,
-    title: "Cântăm împreună",
-    category: "Eldad Kids",
-    duration: "3:24",
-    accent: "pink",
-  },
-  {
-    id: 2,
-    title: "Bucuria mea",
-    category: "Laudă",
-    duration: "2:48",
-    accent: "yellow",
-  },
-  {
-    id: 3,
-    title: "Isus mă iubește",
-    category: "Pentru cei mici",
-    duration: "3:12",
-    accent: "cyan",
-  },
-  {
-    id: 4,
-    title: "Cu Tine în fiecare zi",
-    category: "Închinare",
-    duration: "3:05",
-    accent: "violet",
-  },
-  {
-    id: 5,
-    title: "O inimă mulțumitoare",
-    category: "Laudă",
-    duration: "3:37",
-    accent: "pink",
-  },
-  {
-    id: 6,
-    title: "Nu sunt singur",
-    category: "Credință",
-    duration: "2:56",
-    accent: "cyan",
-  },
-  {
-    id: 7,
-    title: "Aleluia, cântăm",
-    category: "Eldad Kids",
-    duration: "3:18",
-    accent: "yellow",
-  },
-  {
-    id: 8,
-    title: "Pacea Ta",
-    category: "Închinare",
-    duration: "3:42",
-    accent: "violet",
-  },
-];
-
-const filters = ["Toate", "Eldad Kids", "Laudă", "Pentru cei mici", "Închinare"];
-
-const playlists = [
-  {
-    title: "Cântăm împreună",
-    subtitle: "12 cântece · 36 min",
-    accent: "pink",
-  },
-  {
-    title: "Dimineți cu bucurie",
-    subtitle: "9 cântece · 28 min",
-    accent: "yellow",
-  },
-  {
-    title: "Pentru cei mici",
-    subtitle: "14 cântece · 41 min",
-    accent: "cyan",
-  },
-  {
-    title: "Momente liniștite",
-    subtitle: "8 cântece · 26 min",
-    accent: "violet",
-  },
-];
+import {
+  musicFilters as filters,
+  musicPlaylists as playlists,
+  musicTracks as tracks,
+  formatPlayerTime,
+} from "@/data/music";
+import { useMusicPlayer } from "@/context/MusicPlayerContext";
 
 export function MusicLibraryClient() {
   const [activeFilter, setActiveFilter] = useState("Toate");
   const [query, setQuery] = useState("");
-  const [currentTrack, setCurrentTrack] = useState<Track>(tracks[0]);
-  const [playing, setPlaying] = useState(false);
+  const {
+    currentTrack,
+    playing,
+    currentTime,
+    duration,
+    volume,
+    muted,
+    playTrack,
+    play,
+    togglePlay,
+    toggleMute,
+    seek,
+  } = useMusicPlayer();
 
   const visibleTracks = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -136,22 +60,6 @@ export function MusicLibraryClient() {
     });
   }, [activeFilter, query]);
 
-  const playTrack = (track: Track) => {
-    if (currentTrack.id === track.id) {
-      setPlaying((value) => !value);
-      return;
-    }
-
-    setCurrentTrack(track);
-    setPlaying(true);
-  };
-
-  const skip = (direction: -1 | 1) => {
-    const index = tracks.findIndex((track) => track.id === currentTrack.id);
-    const next = (index + direction + tracks.length) % tracks.length;
-    setCurrentTrack(tracks[next]);
-    setPlaying(true);
-  };
 
   return (
     <main className={styles.page}>
@@ -178,7 +86,7 @@ export function MusicLibraryClient() {
                 <button
                   type="button"
                   className={styles.primaryButton}
-                  onClick={() => setPlaying(true)}
+                  onClick={play}
                 >
                   <Play size={18} fill="currentColor" />
                   Începe să asculți
@@ -224,7 +132,7 @@ export function MusicLibraryClient() {
                 <button
                   type="button"
                   className={styles.roundPlay}
-                  onClick={() => setPlaying((value) => !value)}
+                  onClick={togglePlay}
                   aria-label={playing ? "Pauză" : "Redă"}
                 >
                   {playing ? (
@@ -237,13 +145,44 @@ export function MusicLibraryClient() {
                 <div className={styles.featuredTrackCopy}>
                   <span>ACUM REDĂ</span>
                   <strong>{currentTrack.title}</strong>
+                  <small className={styles.featuredTime}>{formatPlayerTime(currentTime)} / {formatPlayerTime(duration)}</small>
                 </div>
 
                 <div className={styles.progress}>
-                  <span className={playing ? styles.progressActive : ""} />
+                  <button
+                    type="button"
+                    className={styles.progressSeek}
+                    onClick={(event) => {
+                      const rect = event.currentTarget.getBoundingClientRect();
+                      const ratio = (event.clientX - rect.left) / rect.width;
+                      seek(Math.max(0, Math.min(duration, ratio * duration)));
+                    }}
+                    aria-label="Schimbă poziția în cântec"
+                  >
+                    <span
+                      style={{
+                        width: `${
+                          duration > 0
+                            ? Math.min(100, (currentTime / duration) * 100)
+                            : 0
+                        }%`,
+                      }}
+                    />
+                  </button>
                 </div>
 
-                <Volume2 size={19} />
+                <button
+                  type="button"
+                  className={styles.featuredVolume}
+                  onClick={toggleMute}
+                  aria-label={muted ? "Activează sunetul" : "Dezactivează sunetul"}
+                >
+                  {muted || volume === 0 ? (
+                    <VolumeX size={19} />
+                  ) : (
+                    <Volume2 size={19} />
+                  )}
+                </button>
               </div>
             </div>
           </div>
@@ -287,7 +226,7 @@ export function MusicLibraryClient() {
                 type="button"
                 key={playlist.title}
                 className={styles.playlistCard}
-                onClick={() => setPlaying(true)}
+                onClick={play}
               >
                 <div
                   className={`${styles.playlistVisual} ${
@@ -487,51 +426,6 @@ export function MusicLibraryClient() {
         </div>
       </section>
 
-      <div className={styles.playerDock} aria-label="Player muzical Eldad Kids">
-        <div className={styles.playerDockArtwork}>
-          <span>♪</span>
-        </div>
-
-        <div className={styles.playerDockCopy}>
-          <span>ACUM LA ELDAD KIDS</span>
-          <strong>{currentTrack.title}</strong>
-        </div>
-
-        <div className={styles.playerDockControls}>
-          <button type="button" aria-label="Amestecă">
-            <Shuffle size={18} />
-          </button>
-          <button
-            type="button"
-            onClick={() => skip(-1)}
-            aria-label="Cântecul anterior"
-          >
-            <SkipBack size={19} fill="currentColor" />
-          </button>
-          <button
-            type="button"
-            className={styles.playerDockMain}
-            onClick={() => setPlaying((value) => !value)}
-            aria-label={playing ? "Pauză" : "Redă"}
-          >
-            {playing ? (
-              <Pause size={20} fill="currentColor" />
-            ) : (
-              <Play size={20} fill="currentColor" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => skip(1)}
-            aria-label="Cântecul următor"
-          >
-            <SkipForward size={19} fill="currentColor" />
-          </button>
-          <button type="button" aria-label="Volum">
-            <Volume2 size={19} />
-          </button>
-        </div>
-      </div>
     </main>
   );
 }

@@ -5,6 +5,8 @@ import { SiteNavigationUX } from "@/components/SiteNavigationUX";
 import { SkipToContent } from "@/components/SkipToContent";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { CartProvider } from "@/context/CartContext";
+import { MusicPlayerProvider } from "@/context/MusicPlayerContext";
+import { GlobalMusicPlayer } from "@/components/GlobalMusicPlayer";
 
 export const metadata: Metadata = {
   title: "Eldad Kids — Credință. Bucurie. Aventură.",
@@ -22,9 +24,12 @@ export default function RootLayout({
       <body>
         <SkipToContent />
         <CartProvider>
-          {children}
-          <CartDrawer />
-          <SiteNavigationUX />
+          <MusicPlayerProvider>
+            {children}
+            <GlobalMusicPlayer />
+            <CartDrawer />
+            <SiteNavigationUX />
+          </MusicPlayerProvider>
         </CartProvider>
       </body>
     </html>

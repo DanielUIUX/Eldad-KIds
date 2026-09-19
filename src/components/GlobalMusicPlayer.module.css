@@ -1,0 +1,331 @@
+.player {
+  position: fixed;
+  z-index: 72;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 50px minmax(170px, 1fr) minmax(110px, 0.8fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(860px, calc(100% - 32px));
+  min-height: 76px;
+  padding: 9px 11px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(23, 23, 29, 0.08);
+  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 55px rgba(23, 23, 29, 0.15);
+  backdrop-filter: blur(18px);
+}
+
+.artwork {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  color: #fff;
+  background: #f70a63;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.copy > span,
+.copy > strong {
+  display: block;
+}
+
+.copy > span {
+  color: #85858f;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.055em;
+}
+
+.copy > strong {
+  overflow: hidden;
+  margin-top: 2px;
+  color: #17171d;
+  font-size: 16px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.meta span {
+  color: #8a8890;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.meta span + span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: #a40b47;
+  background: #fff0f5;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.progressWrap {
+  min-width: 110px;
+}
+
+.progressInput {
+  --player-progress: 0%;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.progressInput::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      to right,
+      #f70a63 0 var(--player-progress),
+      #e8e7ea var(--player-progress) 100%
+    );
+}
+
+.progressInput::-webkit-slider-thumb {
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f70a63;
+  box-shadow: 0 2px 8px rgba(23, 23, 29, 0.2);
+}
+
+.progressInput::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #e8e7ea;
+}
+
+.progressInput::-moz-range-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: #f70a63;
+}
+
+.progressInput::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f70a63;
+  box-shadow: 0 2px 8px rgba(23, 23, 29, 0.2);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.controlButton,
+.mainButton {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.controlButton {
+  color: #707079;
+  background: transparent;
+}
+
+.controlButton:hover,
+.controlActive {
+  color: #17171d;
+  background: #f2f1ee;
+}
+
+.mainButton {
+  width: 50px;
+  height: 50px;
+  color: #fff;
+  background: #17171d;
+}
+
+.volumeWrap {
+  position: relative;
+}
+
+.volumePopover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: grid;
+  grid-template-columns: 38px 130px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid rgba(23, 23, 29, 0.09);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(23, 23, 29, 0.16);
+}
+
+.volumePopover button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 11px;
+  color: #17171d;
+  background: #f5f3ef;
+  cursor: pointer;
+}
+
+.volumePopover input {
+  width: 130px;
+  accent-color: #f70a63;
+  cursor: pointer;
+}
+
+.volumePopover span {
+  min-width: 42px;
+  color: #5f5d66;
+  font-size: 16px;
+  font-weight: 850;
+  text-align: right;
+}
+
+.player button:focus-visible,
+.player input:focus-visible {
+  outline: 3px solid rgba(247, 10, 99, 0.28);
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .player {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    width: min(690px, calc(100% - 22px));
+    min-height: 72px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .artwork {
+    width: 46px;
+    height: 46px;
+  }
+
+  .progressWrap {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin-top: -6px;
+  }
+
+  .controls {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 2px;
+    border-top: 1px solid rgba(23, 23, 29, 0.065);
+  }
+
+  .player {
+    padding-bottom: 8px;
+  }
+
+  .volumePopover {
+    right: -2px;
+  }
+}
+
+@media (max-width: 520px) {
+  .player {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 9px 10px;
+    width: calc(100% - 16px);
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .artwork {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .copy > span {
+    font-size: 16px;
+  }
+
+  .copy > strong {
+    font-size: 16px;
+  }
+
+  .meta {
+    gap: 6px;
+  }
+
+  .progressWrap {
+    grid-column: 1 / -1;
+  }
+
+  .controls {
+    grid-column: 1 / -1;
+  }
+
+  .controlButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mainButton {
+    width: 46px;
+    height: 46px;
+  }
+
+  .volumePopover {
+    right: -1px;
+    grid-template-columns: 38px minmax(115px, 1fr) auto;
+    width: min(270px, calc(100vw - 28px));
+  }
+
+  .volumePopover input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player,
+  .controlButton,
+  .mainButton {
+    transition: none !important;
+  }
+}

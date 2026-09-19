@@ -162,7 +162,7 @@ export function HomeMotion() {
 
     // Header shrink + intelligent floating-player compact mode.
     const header = document.querySelector<HTMLElement>(".site-header");
-    const player = document.querySelector<HTMLElement>(".floating-player");
+    const player = document.querySelector<HTMLElement>(".global-music-player");
     let lastScrollY = window.scrollY;
     let scrollRaf = 0;
 
@@ -257,118 +257,6 @@ export function HomeMotion() {
       window.removeEventListener("scroll", onParallax);
       window.removeEventListener("resize", onParallax);
       if (parallaxRaf) window.cancelAnimationFrame(parallaxRaf);
-    });
-
-    // Mobile directional-gesture guard for the two sliders that were
-    // still catching diagonal/vertical swipes on Android.
-    // Povești and Shop are intentionally left on native behavior because
-    // they already feel correct in testing.
-    const guardedSliderSelector =
-      ".episode-grid, .events-v13-mini-grid, .events-v13-filter-row";
-    const guardedSliders = Array.from(
-      document.querySelectorAll<HTMLElement>(guardedSliderSelector)
-    );
-
-    guardedSliders.forEach((slider) => {
-      let startX = 0;
-      let startY = 0;
-      let startScrollLeft = 0;
-      let axis: "x" | "y" | null = null;
-      let movedX = 0;
-
-      const getTouch = (event: TouchEvent) =>
-        event.touches[0] ?? event.changedTouches[0];
-
-      const onTouchStart = (event: TouchEvent) => {
-        if (window.innerWidth > 760) return;
-
-        const touch = getTouch(event);
-        if (!touch) return;
-
-        startX = touch.clientX;
-        startY = touch.clientY;
-        startScrollLeft = slider.scrollLeft;
-        axis = null;
-        movedX = 0;
-      };
-
-      const onTouchMove = (event: TouchEvent) => {
-        if (window.innerWidth > 760) return;
-
-        const touch = getTouch(event);
-        if (!touch) return;
-
-        const dx = touch.clientX - startX;
-        const dy = touch.clientY - startY;
-        movedX = dx;
-
-        if (!axis) {
-          const absX = Math.abs(dx);
-          const absY = Math.abs(dy);
-
-          if (Math.max(absX, absY) < 8) return;
-
-          // Require a clearly horizontal gesture before we take control.
-          // Anything ambiguous remains vertical page scroll.
-          axis = absX > absY * 1.28 ? "x" : "y";
-        }
-
-        if (axis !== "x") return;
-
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        slider.scrollLeft = startScrollLeft - dx;
-      };
-
-      const onTouchEnd = () => {
-        if (window.innerWidth > 760 || axis !== "x") {
-          axis = null;
-          return;
-        }
-
-        // Gentle snap only after an intentional horizontal gesture.
-        // It never fires during vertical scrolling.
-        const cards = Array.from(
-          slider.querySelectorAll<HTMLElement>(
-            ".episode-card, .events-v13-mini-card, .events-v13-filter-row > span"
-          )
-        );
-
-        if (cards.length && Math.abs(movedX) > 18) {
-          const current = slider.scrollLeft;
-          let closest = cards[0];
-          let distance = Math.abs(cards[0].offsetLeft - current);
-
-          cards.forEach((card) => {
-            const nextDistance = Math.abs(card.offsetLeft - current);
-            if (nextDistance < distance) {
-              closest = card;
-              distance = nextDistance;
-            }
-          });
-
-          slider.scrollTo({
-            left: Math.max(0, closest.offsetLeft),
-            behavior: "smooth",
-          });
-        }
-
-        axis = null;
-      };
-
-      slider.addEventListener("touchstart", onTouchStart, { passive: true });
-      slider.addEventListener("touchmove", onTouchMove, { passive: false });
-      slider.addEventListener("touchend", onTouchEnd, { passive: true });
-      slider.addEventListener("touchcancel", onTouchEnd, { passive: true });
-
-      cleanups.push(() => {
-        slider.removeEventListener("touchstart", onTouchStart);
-        slider.removeEventListener("touchmove", onTouchMove);
-        slider.removeEventListener("touchend", onTouchEnd);
-        slider.removeEventListener("touchcancel", onTouchEnd);
-      });
     });
 
     // Shop mobile intentionally stays visually stable:

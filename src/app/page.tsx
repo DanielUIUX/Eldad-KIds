@@ -8,7 +8,6 @@ import { EventsSection } from "@/components/EventsSection";
 import { ShopSection } from "@/components/ShopSection";
 import { ParentsSection } from "@/components/ParentsSection";
 import { Footer } from "@/components/Footer";
-import { FloatingPlayer } from "@/components/FloatingPlayer";
 import { HomeMotion } from "@/components/HomeMotion";
 import { MobileCarouselController } from "@/components/MobileCarouselController";
 
@@ -29,7 +28,6 @@ export default function Home() {
         <ParentsSection />
       </main>
       <Footer />
-      <FloatingPlayer />
     </>
   );
 }

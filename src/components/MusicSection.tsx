@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -5,40 +7,41 @@ import {
   Pause,
   Play,
   Volume2,
+  VolumeX,
 } from "lucide-react";
+import { formatPlayerTime, musicTracks } from "@/data/music";
+import { useMusicPlayer } from "@/context/MusicPlayerContext";
 
-const tracks = [
-  {
-    index: "01",
-    title: "Cântăm împreună",
-    category: "Eldad Kids",
-    duration: "03:24",
-    tone: "music-v124-track-cyan",
-  },
-  {
-    index: "02",
-    title: "Bucuria mea",
-    category: "Laudă",
-    duration: "02:48",
-    tone: "music-v124-track-yellow",
-  },
-  {
-    index: "03",
-    title: "Isus mă iubește",
-    category: "Pentru cei mici",
-    duration: "03:12",
-    tone: "music-v124-track-pink",
-  },
-  {
-    index: "04",
-    title: "Cu Tine în fiecare zi",
-    category: "Închinare",
-    duration: "03:05",
-    tone: "music-v124-track-violet",
-  },
-];
+const tracks = musicTracks.slice(0, 4).map((track, index) => ({
+  ...track,
+  index: String(index + 1).padStart(2, "0"),
+  durationLabel: track.duration.padStart(5, "0"),
+  tone:
+    track.accent === "cyan"
+      ? "music-v124-track-cyan"
+      : track.accent === "yellow"
+        ? "music-v124-track-yellow"
+        : track.accent === "violet"
+          ? "music-v124-track-violet"
+          : "music-v124-track-pink",
+}));
 
 export function MusicSection() {
+  const {
+    currentTrack,
+    playing,
+    currentTime,
+    duration,
+    volume,
+    muted,
+    playTrack,
+    togglePlay,
+    toggleMute,
+    seek,
+  } = useMusicPlayer();
+
+  const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
   return (
     <section className="music-v124-section">
       <div className="section-shell">
@@ -93,21 +96,52 @@ export function MusicSection() {
             </div>
 
             <div className="music-v124-now">
-              <button type="button" aria-label="Pauză">
-                <Pause size={17} fill="currentColor" />
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={playing ? "Pauză" : "Redă"}
+              >
+                {playing ? (
+                  <Pause size={17} fill="currentColor" />
+                ) : (
+                  <Play size={17} fill="currentColor" />
+                )}
               </button>
 
               <div className="music-v124-now-copy">
                 <span>ACUM REDĂ</span>
-                <strong>Cântăm împreună</strong>
+                <strong>{currentTrack.title}</strong>
               </div>
 
-              <div className="music-v124-progress" aria-hidden="true">
-                <span />
-              </div>
+              <button
+                type="button"
+                className="music-v124-progress music-v124-progress-button"
+                onClick={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const ratio = (event.clientX - rect.left) / rect.width;
+                  seek(Math.max(0, Math.min(duration, ratio * duration)));
+                }}
+                aria-label="Schimbă poziția în cântec"
+              >
+                <span style={{ width: `${progress}%` }} />
+              </button>
 
-              <span className="music-v124-time">1:08 / 3:24</span>
-              <Volume2 className="music-v124-volume" size={18} />
+              <span className="music-v124-time">
+                {formatPlayerTime(currentTime)} / {formatPlayerTime(duration)}
+              </span>
+
+              <button
+                type="button"
+                className="music-v124-volume-button"
+                onClick={toggleMute}
+                aria-label={muted ? "Activează sunetul" : "Dezactivează sunetul"}
+              >
+                {muted || volume === 0 ? (
+                  <VolumeX size={18} />
+                ) : (
+                  <Volume2 size={18} />
+                )}
+              </button>
             </div>
           </div>
 
@@ -125,35 +159,46 @@ export function MusicSection() {
             </div>
 
             <div className="music-v124-tracks">
-              {tracks.map((track, index) => (
-                <Link href="/muzica" className="music-v124-track" key={track.index}>
-                  <span className="music-v124-track-index">{track.index}</span>
+              {tracks.map((track) => {
+                const isCurrent = currentTrack.id === track.id;
 
-                  <span className={`music-v124-cover ${track.tone}`}>
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
+                return (
+                  <button
+                    type="button"
+                    className={`music-v124-track ${
+                      isCurrent ? "music-v124-track-current" : ""
+                    }`}
+                    key={track.id}
+                    onClick={() => playTrack(track)}
+                  >
+                    <span className="music-v124-track-index">{track.index}</span>
 
-                  <span className="music-v124-track-copy">
-                    <strong>{track.title}</strong>
-                    <small>{track.category}</small>
-                  </span>
+                    <span className={`music-v124-cover ${track.tone}`}>
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
 
-                  <span className="music-v124-track-duration">
-                    {track.duration}
-                  </span>
+                    <span className="music-v124-track-copy">
+                      <strong>{track.title}</strong>
+                      <small>{track.category}</small>
+                    </span>
 
-                  <span className="music-v124-track-action">
-                    {index === 0 ? (
-                      <Pause size={14} fill="currentColor" />
-                    ) : (
-                      <Play size={14} fill="currentColor" />
-                    )}
-                  </span>
-                </Link>
-              ))}
+                    <span className="music-v124-track-duration">
+                      {track.durationLabel}
+                    </span>
+
+                    <span className="music-v124-track-action">
+                      {isCurrent && playing ? (
+                        <Pause size={14} fill="currentColor" />
+                      ) : (
+                        <Play size={14} fill="currentColor" />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="music-v124-bottom">
@@ -174,8 +219,8 @@ export function MusicSection() {
         <div className="music-v124-footnote">
           <span>♪</span>
           <p>
-            În pagina Muzică vom conecta playerul la conținutul real Eldad Kids
-            și îl vom păstra activ în timp ce utilizatorul navighează pe site.
+            Playerul muzical este comun în Eldad Kids: aceeași piesă și aceeași
+            stare continuă când navighezi între pagini.
           </p>
         </div>
       </div>
