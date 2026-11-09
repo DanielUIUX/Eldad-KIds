@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SongsPlayer } from "@/components/SongsPlayer";
+import { musicVideos } from "@/data/songs";
 
 export function MusicSection() {
   return (
@@ -25,7 +26,7 @@ export function MusicSection() {
           </div>
         </div>
 
-        <SongsPlayer limit={4} />
+        <SongsPlayer items={musicVideos} />
       </div>
     </section>
   );

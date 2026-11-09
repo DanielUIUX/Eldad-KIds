@@ -41,3 +41,9 @@ export const songs: Song[] = [
     thumbnail: "/eldad-kids/music/0YbhOZSBHYU.jpg",
   },
 ];
+
+/** Cele două cântece animate, prezentate ca desene animate. */
+export const animatedSongs = songs.filter((song) => song.kind === "Cântec animat");
+
+/** Videoclipurile oficiale, fără cele animate. */
+export const musicVideos = songs.filter((song) => song.kind !== "Cântec animat");

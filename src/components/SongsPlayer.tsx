@@ -2,16 +2,21 @@
 
 import { ExternalLink, Play } from "lucide-react";
 import { useState } from "react";
-import { eldadKidsChannelUrl, songs } from "@/data/songs";
+import { eldadKidsChannelUrl, songs, type Song } from "@/data/songs";
 import styles from "./SongsPlayer.module.css";
 
 type SongsPlayerProps = {
-  /** Câte cântece apar în listă. Implicit toate. */
-  limit?: number;
+  /** Videoclipurile din listă. Implicit toate cântecele. */
+  items?: Song[];
+  /** Textul linkului către canalul YouTube. */
+  channelLabel?: string;
 };
 
-export function SongsPlayer({ limit }: SongsPlayerProps) {
-  const list = limit ? songs.slice(0, limit) : songs;
+export function SongsPlayer({
+  items = songs,
+  channelLabel = "Toate cântecele pe YouTube",
+}: SongsPlayerProps) {
+  const list = items;
   const [index, setIndex] = useState(0);
   // Videoclipul se încarcă de pe YouTube abia după ce apeși Play.
   const [started, setStarted] = useState(false);
@@ -85,7 +90,7 @@ export function SongsPlayer({ limit }: SongsPlayerProps) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Toate cântecele pe YouTube
+          {channelLabel}
           <ExternalLink size={16} />
         </a>
         <p className={styles.note}>
