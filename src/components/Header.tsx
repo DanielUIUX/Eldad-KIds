@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { useCart } from "@/context/CartContext";
 import styles from "./HeaderNavV2.module.css";
 
 const mainLinks = [
@@ -40,7 +39,6 @@ function routeIsActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
-  const { count, openCart } = useCart();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -111,23 +109,6 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <button
-            type="button"
-            className="header-cart"
-            onClick={openCart}
-            aria-label={`Deschide coșul Shop Kids — ${count} ${
-              count === 1 ? "produs" : "produse"
-            }`}
-            style={{
-              cursor: "pointer",
-              font: "inherit",
-              appearance: "none",
-            }}
-          >
-            <ShoppingBag size={21} strokeWidth={2.25} />
-            <span className="header-cart-count">{count}</span>
-          </button>
-
           <Link
             href="/inscrieri"
             className={`parents-button desktop-only ${

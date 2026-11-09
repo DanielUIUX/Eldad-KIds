@@ -302,7 +302,7 @@ export function ParentsPageClient() {
               <span className={styles.flowKicker}>SHOP KIDS</span>
               <h2>Copilul poate descoperi. Părintele cumpără.</h2>
               <p>
-                Coșul și plata sunt pentru adulți. Plata se activează odată cu deschiderea magazinului.
+                Produsele pentru copii sunt alese din Eldad Shop, iar comanda și plata se fac pe eldadshop.ro, de către adult.
               </p>
 
               <Link href="/shop">
