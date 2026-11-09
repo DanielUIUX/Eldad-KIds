@@ -142,7 +142,7 @@ export function GlobalMusicPlayer() {
             </div>
 
             <div className={styles.bigArt} aria-hidden>
-              ♪
+              {currentTrack.cover ? <img src={currentTrack.cover} alt="" /> : "♪"}
             </div>
 
             <div className={styles.sheetTitle}>
@@ -237,7 +237,7 @@ export function GlobalMusicPlayer() {
             aria-label={open ? "Închide playerul extins" : "Deschide playerul extins"}
           >
             <span className={styles.artwork} aria-hidden>
-              ♪
+              {currentTrack.cover ? <img src={currentTrack.cover} alt="" /> : "♪"}
             </span>
             <span className={styles.copy}>
               <strong>{currentTrack.title}</strong>

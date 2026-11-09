@@ -12,104 +12,22 @@ export type MusicTrack = {
    * Playerul global știe deja să folosească un <audio> real.
    */
   audioSrc?: string;
+  /** Copertă reală, când o avem. Altfel folosim culoarea de accent. */
+  cover?: string;
 };
 
 export const musicTracks: MusicTrack[] = [
-  {
-    id: 1,
-    title: "Cântăm împreună",
-    category: "Eldad Kids",
-    duration: "3:24",
-    durationSeconds: 204,
-    accent: "pink",
-  },
-  {
-    id: 2,
-    title: "Bucuria mea",
-    category: "Laudă",
-    duration: "2:48",
-    durationSeconds: 168,
-    accent: "yellow",
-  },
-  {
-    id: 3,
-    title: "Isus mă iubește",
-    category: "Pentru cei mici",
-    duration: "3:12",
-    durationSeconds: 192,
-    accent: "cyan",
-  },
-  {
-    id: 4,
-    title: "Cu Tine în fiecare zi",
-    category: "Închinare",
-    duration: "3:05",
-    durationSeconds: 185,
-    accent: "violet",
-  },
-  {
-    id: 5,
-    title: "O inimă mulțumitoare",
-    category: "Laudă",
-    duration: "3:37",
-    durationSeconds: 217,
-    accent: "pink",
-  },
-  {
-    id: 6,
-    title: "Nu sunt singur",
-    category: "Credință",
-    duration: "2:56",
-    durationSeconds: 176,
-    accent: "cyan",
-  },
-  {
-    id: 7,
-    title: "Aleluia, cântăm",
-    category: "Eldad Kids",
-    duration: "3:18",
-    durationSeconds: 198,
-    accent: "yellow",
-  },
-  {
-    id: 8,
-    title: "Pacea Ta",
-    category: "Închinare",
-    duration: "3:42",
-    durationSeconds: 222,
-    accent: "violet",
-  },
-];
-
-export const musicFilters = [
-  "Toate",
-  "Eldad Kids",
-  "Laudă",
-  "Pentru cei mici",
-  "Închinare",
-];
-
-export const musicPlaylists = [
-  {
-    title: "Cântăm împreună",
-    subtitle: "12 cântece · 36 min",
-    accent: "pink" as MusicAccent,
-  },
-  {
-    title: "Dimineți cu bucurie",
-    subtitle: "9 cântece · 28 min",
-    accent: "yellow" as MusicAccent,
-  },
-  {
-    title: "Pentru cei mici",
-    subtitle: "14 cântece · 41 min",
-    accent: "cyan" as MusicAccent,
-  },
-  {
-    title: "Momente liniștite",
-    subtitle: "8 cântece · 26 min",
-    accent: "violet" as MusicAccent,
-  },
+  { id: 1, title: "Alo, Alo", category: "Eldad Kids", duration: "2:52", durationSeconds: 172, accent: "pink", audioSrc: "/eldad-kids/audio/alo-alo.mp3" },
+  { id: 2, title: "Laudă", category: "Laudă", duration: "3:00", durationSeconds: 180, accent: "yellow", audioSrc: "/eldad-kids/audio/lauda.mp3" },
+  { id: 3, title: "Mare și Sfânt", category: "Închinare", duration: "3:46", durationSeconds: 226, accent: "violet", audioSrc: "/eldad-kids/audio/mare-si-sfant.mp3" },
+  { id: 4, title: "În fiecare zi", category: "Eldad Kids", duration: "4:46", durationSeconds: 286, accent: "cyan", audioSrc: "/eldad-kids/audio/in-fiecare-zi.mp3" },
+  { id: 5, title: "Dorința mea", category: "Închinare", duration: "3:50", durationSeconds: 230, accent: "pink", audioSrc: "/eldad-kids/audio/dorinta-mea.mp3" },
+  { id: 6, title: "Lupta de la Gabaon", category: "Povești biblice", duration: "4:14", durationSeconds: 254, accent: "yellow", audioSrc: "/eldad-kids/audio/lupta-de-la-gabaon.mp3" },
+  { id: 7, title: "Învață de la Iov", category: "Povești biblice", duration: "3:53", durationSeconds: 233, accent: "cyan", audioSrc: "/eldad-kids/audio/invata-de-la-iov.mp3" },
+  { id: 8, title: "Veniți copii de pretutindeni", category: "Eldad Kids", duration: "3:15", durationSeconds: 195, accent: "violet", audioSrc: "/eldad-kids/audio/veniti-copii-de-pretutindeni.mp3", cover: "/eldad-kids/music/7zzRrV9M4-U.jpg" },
+  { id: 9, title: "A frânt temeliile morții", category: "Eldad & Eldad Kids", duration: "3:52", durationSeconds: 232, accent: "pink", audioSrc: "/eldad-kids/audio/a-frant-temeliile-mortii.mp3" },
+  { id: 10, title: "Ce minunat e Dumnezeu", category: "Live", duration: "4:30", durationSeconds: 270, accent: "cyan", audioSrc: "/eldad-kids/audio/ce-minunat-e-dumnezeu.mp3" },
+  { id: 11, title: "Azi mă închin", category: "Colind", duration: "3:52", durationSeconds: 232, accent: "yellow", audioSrc: "/eldad-kids/audio/azi-ma-inchin.mp3", cover: "/eldad-kids/music/fOm5SpZdsE4.jpg" },
 ];
 
 export function formatPlayerTime(value: number) {

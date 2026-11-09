@@ -34,3 +34,20 @@
   font-weight: 600;
   line-height: 1.6;
 }
+
+.audio {
+  margin-top: 72px;
+}
+
+.audio h2 {
+  margin: 8px 0 12px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.audio .lead {
+  margin-bottom: 24px;
+}
