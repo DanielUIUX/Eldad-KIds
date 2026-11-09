@@ -10,11 +10,14 @@ type SongsPlayerProps = {
   items?: Song[];
   /** Textul linkului către canalul YouTube. */
   channelLabel?: string;
+  /** "side": lista lângă video. "stacked": video lat, lista dedesubt. */
+  layout?: "side" | "stacked";
 };
 
 export function SongsPlayer({
   items = songs,
   channelLabel = "Toate cântecele pe YouTube",
+  layout = "side",
 }: SongsPlayerProps) {
   const list = items;
   const [index, setIndex] = useState(0);
@@ -28,7 +31,7 @@ export function SongsPlayer({
   };
 
   return (
-    <div className={styles.wrap}>
+    <div className={`${styles.wrap} ${layout === "stacked" ? styles.stacked : ""}`}>
       <div className={styles.stage}>
         {started ? (
           <iframe

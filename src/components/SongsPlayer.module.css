@@ -167,8 +167,63 @@
   outline-offset: 3px;
 }
 
+/* Varianta "stacked": video lat sus, lista de cărți dedesubt. */
+.stacked {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.stacked .side {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  align-items: start;
+}
+
+.stacked .now,
+.stacked .channel,
+.stacked .note {
+  grid-column: 1 / -1;
+}
+
+.stacked .now h3 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.stacked .list {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stacked .item {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 10px 14px;
+  border-radius: 20px;
+}
+
+.stacked .item img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.stacked .copy,
+.stacked .itemPlay {
+  padding-inline: 4px;
+}
+
+.stacked .itemPlay {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .stacked .list {
     grid-template-columns: 1fr;
   }
 }

@@ -17,16 +17,21 @@ export default function CartoonsPage() {
       <Header />
       <main className={styles.page} id="main-content">
         <div className={styles.shell}>
-          <span className={styles.kicker}>DESENE ANIMATE</span>
-          <h1>Povești din Biblie, în desene animate.</h1>
-          <p className={styles.lead}>
-            Cântecele animate Eldad Kids spun povestea lui Samuel și a lui Daniel
-            pe înțelesul copiilor. Deocamdată sunt două, iar cele noi apar pe
-            canalul nostru de YouTube.
-          </p>
+          <div className={styles.head}>
+            <div>
+              <span className={styles.kicker}>DESENE ANIMATE</span>
+              <h1>Povești din Biblie, în desene animate.</h1>
+            </div>
+            <p className={styles.lead}>
+              Cântecele animate Eldad Kids spun povestea lui Samuel și a lui
+              Daniel pe înțelesul copiilor. Deocamdată sunt două, iar cele noi
+              apar pe canalul nostru de YouTube.
+            </p>
+          </div>
 
           <SongsPlayer
             items={animatedSongs}
+            layout="stacked"
             channelLabel="Toate desenele pe YouTube"
           />
         </div>

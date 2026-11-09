@@ -16,7 +16,7 @@
 }
 
 .page h1 {
-  max-width: 18ch;
+  
   margin: 10px 0 14px;
   font-family: "Baloo 2", "Nunito", sans-serif;
   font-size: clamp(38px, 6vw, 64px);
@@ -26,9 +26,27 @@
   text-wrap: balance;
 }
 
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+
+.head h1 {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}
+
 .lead {
   max-width: 60ch;
-  margin: 0 0 36px;
+  margin: 0;
   color: #5f5d66;
   font-size: 18px;
   font-weight: 600;
