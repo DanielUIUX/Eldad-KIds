@@ -43,10 +43,7 @@ export function ShopSection() {
         <div className="shop-v13-heading">
           <div>
             <span className="section-kicker">SHOP KIDS</span>
-            <h2>
-              O parte din Eldad Kids
-              <span> merge cu tine.</span>
-            </h2>
+            <h2>Produse Eldad Kids pentru copii.</h2>
           </div>
 
           <div className="shop-v13-heading-aside">
@@ -130,8 +127,7 @@ export function ShopSection() {
             </div>
 
             <p>
-              Produsele de mai jos sunt demonstrative până introducem catalogul
-              real al magazinului.
+              Colecțiile și prețurile finale apar în curând, odată cu deschiderea magazinului.
             </p>
           </div>
 

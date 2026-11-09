@@ -299,7 +299,7 @@ export function CartDrawer() {
             </div>
 
             <div className={styles.subtotal}>
-              <span>Subtotal demo</span>
+              <span>Subtotal orientativ</span>
               <strong>{formatShopPrice(subtotal)}</strong>
             </div>
 

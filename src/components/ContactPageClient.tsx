@@ -105,15 +105,13 @@ export function ContactPageClient() {
               <span>SCRIE-NE</span>
               <h2>Mesaj simplu, fără pași inutili.</h2>
               <p>
-                În această etapă formularul validează doar experiența UI.
-                Trimiterea reală va fi conectată odată cu backend-ul.
+                Trimiterea mesajelor se activează în curând.
               </p>
 
               <div className={styles.demoNote}>
                 <HelpCircle size={20} />
                 <p>
-                  Nu introducem încă adrese sau telefoane fictive. Când avem
-                  datele oficiale Eldad, le adăugăm aici.
+                  Adresa și numărul de telefon oficiale se adaugă aici în curând.
                 </p>
               </div>
             </div>
@@ -121,12 +119,10 @@ export function ContactPageClient() {
             {submitted ? (
               <div className={styles.successCard} role="status" aria-live="polite">
                 <CheckCircle2 size={46} />
-                <span>FORMULAR DEMO</span>
-                <h2>Interfața funcționează.</h2>
+                <span>ÎN CURÂND</span>
+                <h2>Mesajul nu a fost trimis.</h2>
                 <p>
-                  Mesajul nu a fost trimis și nu a fost salvat. Următorul pas
-                  tehnic va conecta formularul la backend și la destinația
-                  oficială de contact.
+                  Trimiterea mesajelor nu este activă încă. Revino în curând.
                 </p>
 
                 <button type="button" onClick={() => setSubmitted(false)}>
@@ -192,8 +188,7 @@ export function ContactPageClient() {
                 </button>
 
                 <p id="contact-demo-disclaimer" className={styles.formDisclaimer}>
-                  Formular demonstrativ: datele nu sunt încă transmise sau
-                  salvate.
+                  Mesajele nu se trimit încă. Trimiterea se activează în curând.
                 </p>
               </form>
             )}

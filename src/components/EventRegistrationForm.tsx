@@ -94,16 +94,16 @@ export function EventRegistrationForm({
   if (submitted) {
     return (
       <div className={styles.registrationCard} role="status" aria-live="polite">
-        <span className={styles.demoBadge}>DEMO · NESALVAT</span>
+        <span className={styles.demoBadge}>ÎN CURÂND</span>
         <CheckCircle2 className={styles.successIcon} size={38} />
         <h2>
           {waitlist
-            ? "Ai ajuns pe lista de așteptare."
-            : "Înscrierea este completă."}
+            ? "Lista de așteptare se deschide în curând."
+            : "Formularul se activează în curând."}
         </h2>
         <p>
-          Așa va arăta confirmarea pentru {eventTitle}. Datele nu au fost
-          trimise sau salvate, pentru că baza de date nu este conectată încă.
+          Înscrierea la {eventTitle} nu a fost trimisă. Formularul se
+          activează în curând, iar datele de mai sus nu au fost salvate.
         </p>
 
         <button

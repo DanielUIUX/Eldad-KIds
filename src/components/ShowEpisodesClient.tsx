@@ -31,7 +31,7 @@ export function ShowEpisodesClient({
           </span>
 
           <span className={styles.previewDemo}>
-            PLAYER VIDEO — DEMO
+            VIDEO ÎN CURÂND
           </span>
         </div>
 
@@ -54,8 +54,7 @@ export function ShowEpisodesClient({
           <div className={styles.demoNotice}>
             <Check size={17} />
             <span>
-              Selecția episodului este funcțională. Video-ul oficial va fi
-              conectat în etapa de conținut/backend.
+              Video-ul oficial al episodului se publică în curând.
             </span>
           </div>
         </div>

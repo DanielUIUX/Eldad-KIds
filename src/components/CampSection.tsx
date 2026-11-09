@@ -92,7 +92,7 @@ export function CampSection() {
               <span>IULIE</span>
             </div>
 
-            <span className="camp-v127-demo">CONȚINUT DEMONSTRATIV</span>
+            <span className="camp-v127-demo">ÎN CURÂND</span>
           </div>
 
           <div className="camp-v127-copy">

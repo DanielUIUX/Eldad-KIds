@@ -44,7 +44,7 @@ export function ProductPurchaseCard({ product }: { product: ShopProduct }) {
     <div className={styles.purchaseCard}>
       <div className={styles.purchaseTop}>
         <div>
-          <span className={styles.demoLabel}>PRODUS DEMO</span>
+          <span className={styles.demoLabel}>ÎN CURÂND</span>
           <div className={styles.price}>{formatShopPrice(product.price)}</div>
         </div>
 
@@ -55,8 +55,7 @@ export function ProductPurchaseCard({ product }: { product: ShopProduct }) {
       </div>
 
       <p>
-        Preț demonstrativ. Plata, livrarea și stocul real vor fi conectate în
-        etapa de checkout/backend.
+        Preț orientativ. Plata și livrarea se activează odată cu deschiderea magazinului.
       </p>
 
       <div className={styles.quantityRow}>

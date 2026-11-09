@@ -33,7 +33,7 @@ export function CheckoutDemoClient() {
         <div className={styles.heading}>
           <span>
             <LockKeyhole size={18} />
-            CHECKOUT DEMO
+            COMANDĂ
           </span>
           <h1>Pregătim comanda.</h1>
           <p>
@@ -70,12 +70,10 @@ export function CheckoutDemoClient() {
         ) : submitted ? (
           <div className={styles.success}>
             <CheckCircle2 size={42} />
-            <span>DEMO UI</span>
-            <h2>Fluxul de checkout este pregătit vizual.</h2>
+            <span>ÎN CURÂND</span>
+            <h2>Comanda nu a fost trimisă.</h2>
             <p>
-              Nicio comandă nu a fost trimisă. Următorul pas tehnic va fi
-              conectarea la backend, metode de livrare și procesatorul de
-              plată.
+              Plata și livrarea se activează odată cu deschiderea magazinului.
             </p>
             <Link href="/shop">Înapoi la catalog</Link>
           </div>
@@ -166,21 +164,20 @@ export function CheckoutDemoClient() {
               <div className={styles.paymentPlaceholder}>
                 <LockKeyhole size={20} />
                 <div>
-                  <strong>Plata nu este conectată în V1.1.</strong>
+                  <strong>Plata nu este activă încă.</strong>
                   <span>
-                    Aici vom integra ulterior metodele reale de plată și
-                    confirmarea comenzii.
+                    Metodele de plată apar aici la deschiderea magazinului.
                   </span>
                 </div>
               </div>
 
               <button type="submit">
-                Simulează plasarea comenzii
+                Verifică comanda
               </button>
             </form>
 
             <aside className={styles.summary}>
-              <span>SUMAR DEMO</span>
+              <span>SUMAR</span>
               <h2>
                 {count} {count === 1 ? "produs" : "produse"}
               </h2>
@@ -204,7 +201,7 @@ export function CheckoutDemoClient() {
               </div>
 
               <p>
-                Livrarea și taxele nu sunt calculate în această demonstrație.
+                Livrarea și taxele nu sunt calculate încă.
               </p>
             </aside>
           </div>

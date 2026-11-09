@@ -39,7 +39,7 @@ export const shopProducts: ShopProduct[] = [
     shortDescription:
       "Rucsac compact pentru ieșiri, școală duminicală și activități Eldad Kids.",
     description:
-      "Un produs demo creat pentru a testa experiența Shop Kids: vizual clar, informații simple și un flux de cumpărare ușor de urmărit de către părinte.",
+      "Rucsac cu design Eldad Kids, gândit pentru ieșiri, școală duminicală și activități.",
     price: 89,
     image: "/eldad-kids/shop/v1/rucsac.svg",
     badge: "Popular",
@@ -58,7 +58,7 @@ export const shopProducts: ShopProduct[] = [
     shortDescription:
       "Jocuri, provocări și pagini creative gândite pentru timp de calitate.",
     description:
-      "O carte demo pentru catalogul Shop Kids, construită ca exemplu pentru viitoarele produse editoriale și materiale educative Eldad Kids.",
+      "Carte cu jocuri, provocări și pagini de colorat, pentru timp de calitate acasă.",
     price: 39,
     image: "/eldad-kids/shop/v1/carte-activitati.svg",
     badge: "Nou",
@@ -76,13 +76,13 @@ export const shopProducts: ShopProduct[] = [
     shortDescription:
       "Tricou Eldad Kids cu un mesaj simplu și o grafică jucăușă.",
     description:
-      "Produs demo folosit pentru a valida pagina de produs, viitoarele variante de mărime și integrarea cu stocul.",
+      "Tricou Eldad Kids cu grafică jucăușă, în mai multe mărimi.",
     price: 69,
     image: "/eldad-kids/shop/v1/tricou-bucurie.svg",
     details: [
-      "Produs demo pentru variante de mărime",
+      "Mai multe mărimi pentru copii",
       "Grafică Eldad Kids",
-      "Pregătit pentru viitoare opțiuni de stoc",
+      "Detalii despre material în curând",
     ],
   },
   {
@@ -91,16 +91,16 @@ export const shopProducts: ShopProduct[] = [
     category: "pachete",
     categoryLabel: "Pachete",
     shortDescription:
-      "Un set demo cu activități, cartonașe și materiale pentru copii.",
+      "Set cu activități, cartonașe și materiale pentru copii.",
     description:
-      "Pachet gândit ca exemplu de produs compus. Mai târziu poate fi conectat la stoc, variante și produse incluse.",
+      "Un pachet cu mai multe materiale creative, potrivit pentru duminica în familie sau pentru grupa de copii.",
     price: 119,
     image: "/eldad-kids/shop/v1/pachet-creativ.svg",
     badge: "Pachet",
     details: [
       "Mai multe materiale într-un singur set",
       "Potrivit pentru activități de grup",
-      "Structură pregătită pentru produse compuse",
+      "Conținutul exact se confirmă în curând",
     ],
   },
   {
@@ -111,13 +111,13 @@ export const shopProducts: ShopProduct[] = [
     shortDescription:
       "Carduri ilustrate pentru memorare, conversații și momente în familie.",
     description:
-      "Un produs demo pentru zona de materiale educative și devoționale pentru copii și familie.",
+      "Carduri ilustrate cu versete, pentru memorare și conversații în familie.",
     price: 49,
     image: "/eldad-kids/shop/v1/carduri-versete.svg",
     details: [
       "Format ușor de folosit",
       "Conținut potrivit pentru familie",
-      "Produs editorial demo",
+      "Ilustrații pentru copii",
     ],
   },
   {

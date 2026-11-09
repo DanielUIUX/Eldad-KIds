@@ -4,8 +4,8 @@ import { Footer } from "@/components/Footer";
 import { CheckoutDemoClient } from "@/components/shop/CheckoutDemoClient";
 
 export const metadata: Metadata = {
-  title: "Checkout demo | Shop Kids",
-  description: "Flux demonstrativ de checkout pentru Shop Kids.",
+  title: "Comandă | Shop Kids",
+  description: "Comanda din Shop Kids.",
 };
 
 export default function CheckoutPage() {

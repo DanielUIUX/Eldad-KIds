@@ -48,10 +48,7 @@ export function MusicSection() {
         <div className="music-v124-heading">
           <div>
             <span className="section-kicker">MUZICĂ</span>
-            <h2>
-              Muzică pentru fiecare
-              <span> moment de bucurie.</span>
-            </h2>
+            <h2>Cântece de ascultat și de cântat acasă.</h2>
           </div>
 
           <div className="music-v124-heading-aside">
@@ -155,7 +152,7 @@ export function MusicSection() {
                 <h3>Hai să cântăm.</h3>
               </div>
 
-              <span className="music-v124-library-count">4 melodii demo</span>
+              <span className="music-v124-library-count">Lista completă în curând</span>
             </div>
 
             <div className="music-v124-tracks">

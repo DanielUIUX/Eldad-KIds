@@ -112,7 +112,7 @@ export default async function CartoonSeriesPage({
                     primul episod
                   </span>
 
-                  <span>Conținut demo</span>
+                  <span>Episoade în curând</span>
                 </div>
 
                 <a href="#episoade" className={styles.primaryAction}>

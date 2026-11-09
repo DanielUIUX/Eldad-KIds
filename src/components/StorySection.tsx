@@ -32,10 +32,7 @@ export function StorySection() {
         <div className="story-v125-heading">
           <div>
             <span className="section-kicker story-v125-kicker">POVEȘTI</span>
-            <h2>
-              O poveste bună
-              <span> rămâne cu tine.</span>
-            </h2>
+            <h2>Povești de citit sau de ascultat.</h2>
           </div>
 
           <div className="story-v125-heading-aside">
@@ -127,8 +124,7 @@ export function StorySection() {
             </div>
 
             <p>
-              Titlurile sunt demonstrative până adăugăm biblioteca reală Eldad
-              Kids.
+              Biblioteca de povești se completează în curând.
             </p>
           </div>
 

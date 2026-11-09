@@ -76,11 +76,11 @@ export function CartoonsLibraryClient() {
               <div className={styles.heroFacts}>
                 <div>
                   <strong>{cartoonSeries.length}</strong>
-                  <span>serii demo</span>
+                  <span>serii</span>
                 </div>
                 <div>
                   <strong>{totalEpisodes}</strong>
-                  <span>episoade demo</span>
+                  <span>episoade</span>
                 </div>
                 <div>
                   <strong>3–10</strong>

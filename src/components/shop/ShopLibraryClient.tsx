@@ -96,8 +96,8 @@ export function ShopLibraryClient() {
                 <div>
                   <Sparkles size={20} />
                   <span>
-                    <strong>Catalog demonstrativ</strong>
-                    <small>Produsele și prețurile sunt momentan demo.</small>
+                    <strong>Magazinul se deschide în curând</strong>
+                    <small>Prețurile sunt orientative.</small>
                   </span>
                 </div>
               </div>
@@ -145,8 +145,7 @@ export function ShopLibraryClient() {
             </div>
 
             <p>
-              Filtrele și căutarea sunt funcționale în frontend. Stocul și
-              comenzile reale le conectăm în etapa de backend.
+              Căutarea și filtrele funcționează. Comenzile se activează odată cu deschiderea magazinului.
             </p>
           </div>
 

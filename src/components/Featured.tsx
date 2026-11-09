@@ -37,7 +37,7 @@ export function Featured() {
         <div className="video-showcase-heading">
           <div>
             <span className="section-kicker">DESENE ANIMATE</span>
-            <h2>Povești care prind viață.</h2>
+            <h2>Desenele și episoadele noi.</h2>
           </div>
 
           <div className="video-heading-aside">
@@ -95,7 +95,7 @@ export function Featured() {
 
             <div className="video-feature-meta">
               <span><Clock3 size={15} /> 12 min</span>
-              <span>Episod demonstrativ</span>
+              <span>Episodul se publică în curând</span>
             </div>
 
             <div className="video-feature-actions">
@@ -118,7 +118,7 @@ export function Featured() {
               <h3>Episoade pentru următoarea aventură</h3>
             </div>
             <span className="episode-shelf-note">
-              Titlurile sunt demo până adăugăm conținutul Eldad Kids real.
+              Episoadele complete se publică în curând.
             </span>
           </div>
 

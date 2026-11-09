@@ -34,7 +34,7 @@ export function CartoonEpisodesClient({
             <Play size={30} fill="currentColor" />
           </span>
           <span className={styles.previewDemo}>
-            PLAYER VIDEO — DEMO
+            VIDEO ÎN CURÂND
           </span>
         </div>
 

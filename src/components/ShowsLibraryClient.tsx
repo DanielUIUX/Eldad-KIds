@@ -86,9 +86,9 @@ export function ShowsLibraryClient() {
                 <div>
                   <Sparkles size={20} />
                   <span>
-                    <strong>Episoade demonstrative</strong>
+                    <strong>Episoade în curând</strong>
                     <small>
-                      Structura este pregătită pentru conținut real.
+                      Seriile se completează pe parcurs.
                     </small>
                   </span>
                 </div>

@@ -194,8 +194,7 @@ export function EventsLibraryClient() {
             </div>
 
             <p>
-              Datele de mai jos sunt demonstrative până introducem calendarul
-              real Eldad Kids.
+              Calendarul se actualizează pe măsură ce confirmăm datele fiecărui eveniment.
             </p>
           </div>
 

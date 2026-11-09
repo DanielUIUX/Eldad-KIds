@@ -84,7 +84,7 @@ const faqItems = [
   {
     question: "Cum funcționează înscrierea la evenimente?",
     answer:
-      "Fluxul este gândit pentru părinte sau tutore. În etapa actuală unele formulare sunt demonstrative; conectarea la backend va face înscrierile reale.",
+      "Înscrierea o face părintele sau tutorele, în câțiva pași și fără cont. Formularul se activează odată cu deschiderea fiecărui eveniment.",
   },
   {
     question: "Shop Kids este același lucru cu Eldad Shop?",
@@ -302,9 +302,7 @@ export function ParentsPageClient() {
               <span className={styles.flowKicker}>SHOP KIDS</span>
               <h2>Copilul poate descoperi. Părintele cumpără.</h2>
               <p>
-                Coșul și checkout-ul aparțin fluxului adultului. În etapa
-                actuală, checkout-ul este încă demonstrativ până la conectarea
-                backend-ului.
+                Coșul și plata sunt pentru adulți. Plata se activează odată cu deschiderea magazinului.
               </p>
 
               <Link href="/shop">

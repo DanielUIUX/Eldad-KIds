@@ -176,11 +176,11 @@ export function CartPageClient() {
                 </div>
 
                 <div className={styles.shippingNote}>
-                  Livrarea și metoda de plată nu sunt calculate în V1.1.
+                  Livrarea și metoda de plată nu sunt calculate încă.
                 </div>
 
                 <div className={styles.totalRow}>
-                  <span>Subtotal demo</span>
+                  <span>Subtotal orientativ</span>
                   <strong>{formatShopPrice(subtotal)}</strong>
                 </div>
 
@@ -194,8 +194,7 @@ export function CartPageClient() {
                 </Link>
 
                 <p>
-                  Checkout-ul este demonstrativ și nu procesează plăți sau
-                  comenzi reale.
+                  Comanda nu se poate plasa încă. Magazinul se deschide în curând.
                 </p>
               </aside>
             </div>

@@ -150,8 +150,7 @@ export default async function EventDetailPage({
                     <span className={styles.kicker}>PROGRAM</span>
                     <h2>Cum arată ziua.</h2>
                     <p>
-                      Program orientativ pentru demonstrația UI. În versiunea
-                      reală va fi administrat din backend.
+                      Program orientativ. Părinții primesc programul final înainte de eveniment.
                     </p>
                   </div>
 

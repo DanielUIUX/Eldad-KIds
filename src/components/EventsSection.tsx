@@ -47,10 +47,7 @@ export function EventsSection() {
         <div className="events-v13-heading">
           <div>
             <span className="section-kicker">EVENIMENTE & EXPERIENȚE</span>
-            <h2>
-              Aventuri care se transformă
-              <span> în amintiri.</span>
-            </h2>
+            <h2>Următoarele evenimente pentru copii.</h2>
           </div>
 
           <div className="events-v13-heading-aside">
@@ -82,7 +79,7 @@ export function EventsSection() {
             <span className="events-v13-visual-overlay" />
             <span className="events-v13-badge">
               <Sparkles size={16} />
-              EVENIMENT FEATURED · TABĂRĂ
+              ÎN FOCUS · TABĂRĂ
             </span>
 
             <div className="events-v13-date-card">
@@ -92,7 +89,7 @@ export function EventsSection() {
           </div>
 
           <div className="events-v13-copy">
-            <span className="events-v13-label">ELDAD KIDS CAMP · DEMO</span>
+            <span className="events-v13-label">TABĂRĂ ELDAD KIDS · ÎN CURÂND</span>
 
             <h3>Prietenie. Aventură. Credință.</h3>
 

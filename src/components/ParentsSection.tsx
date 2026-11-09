@@ -37,10 +37,7 @@ export function ParentsSection() {
               PENTRU PĂRINȚI
             </span>
 
-            <h2>
-              Copiii descoperă.
-              <span> Părinții rămân informați.</span>
-            </h2>
+            <h2>Copiii descoperă. Părinții rămân informați.</h2>
 
             <p className="parents-v129-lead">
               Eldad Kids este construit ca o experiență pentru copii, dar cu

@@ -107,7 +107,7 @@ export default async function ShowDetailPage({
                     <Tv2 size={18} />
                     <strong>{show.episodes.length} episoade</strong>
                   </span>
-                  <span>Serie demo Eldad Kids</span>
+                  <span>Serie Eldad Kids</span>
                 </div>
 
                 <a href="#episoade" className={styles.primaryAction}>
