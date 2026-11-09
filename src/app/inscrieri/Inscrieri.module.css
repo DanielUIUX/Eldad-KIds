@@ -1,0 +1,132 @@
+.page {
+  padding: 132px 0 96px;
+  color: #17171d;
+}
+
+.shell {
+  width: min(860px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.kicker {
+  color: #f70a63;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.page h1 {
+  margin: 10px 0 14px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0 0 36px;
+  color: #5f5d66;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.group {
+  margin: 28px 0 12px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px 14px 14px;
+  border: 1px solid rgba(23, 23, 29, 0.09);
+  border-radius: 22px;
+  color: inherit;
+  background: #fff;
+  text-decoration: none;
+  box-shadow: 0 14px 38px rgba(23, 23, 29, 0.06);
+}
+
+.card:hover {
+  border-color: rgba(247, 10, 99, 0.4);
+}
+
+.card:focus-visible {
+  outline: 3px solid rgba(247, 10, 99, 0.35);
+  outline-offset: 3px;
+}
+
+.muted {
+  opacity: 0.82;
+}
+
+.date {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  border-radius: 16px;
+  color: #fff;
+  background: #17171d;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.body strong {
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.body small {
+  color: #5f5d66;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cta {
+  padding: 12px 20px;
+  border-radius: 999px;
+  color: #fff;
+  background: #f70a63;
+  font-weight: 900;
+}
+
+.muted .cta {
+  color: #17171d;
+  background: #f1eee9;
+}
+
+@media (max-width: 620px) {
+  .card {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .cta {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}

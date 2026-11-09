@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  ChevronDown,
+  ChevronUp,
   Pause,
   Play,
   Shuffle,
@@ -11,17 +13,30 @@ import {
   VolumeX,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { formatPlayerTime } from "@/data/music";
+import { useEffect, useState, type CSSProperties } from "react";
+import { formatPlayerTime, type MusicAccent } from "@/data/music";
 import { useMusicPlayer } from "@/context/MusicPlayerContext";
 import styles from "./GlobalMusicPlayer.module.css";
 
+const ACCENTS: Record<MusicAccent, string> = {
+  pink: "#f70a63",
+  cyan: "#1fa3b8",
+  yellow: "#d98a12",
+  violet: "#7e61f2",
+};
+
 export function GlobalMusicPlayer() {
   const pathname = usePathname();
-  const [volumeOpen, setVolumeOpen] = useState(false);
-  const volumeWrapRef = useRef<HTMLDivElement | null>(null);
+  // Ecranul extins se închide singur când se schimbă pagina.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const setOpen = (value: boolean | ((current: boolean) => boolean)) => {
+    const next = typeof value === "function" ? value(open) : value;
+    setOpenPath(next ? pathname : null);
+  };
 
   const {
+    tracks,
     currentTrack,
     playing,
     shuffle,
@@ -38,157 +53,150 @@ export function GlobalMusicPlayer() {
     setVolume,
     toggleMute,
     seek,
+    selectTrack,
   } = useMusicPlayer();
 
   const isStoriesRoute = pathname === "/povesti" || pathname.startsWith("/povesti/");
 
   useEffect(() => {
-    if (isStoriesRoute && playing) {
-      pause();
-    }
+    if (isStoriesRoute && playing) pause();
   }, [isStoriesRoute, pause, playing]);
 
   useEffect(() => {
-    const onPointerDown = (event: PointerEvent) => {
-      if (
-        volumeWrapRef.current &&
-        !volumeWrapRef.current.contains(event.target as Node)
-      ) {
-        setVolumeOpen(false);
-      }
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenPath(null);
     };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
-    document.addEventListener("pointerdown", onPointerDown);
+  // Controale și copertă pe ecranul de blocare.
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    const session = navigator.mediaSession;
+
+    if (typeof MediaMetadata !== "undefined") {
+      session.metadata = new MediaMetadata({
+        title: currentTrack.title,
+        artist: "Eldad Kids",
+        album: currentTrack.category,
+      });
+    }
+
+    session.playbackState = playing ? "playing" : "paused";
+    session.setActionHandler("play", togglePlay);
+    session.setActionHandler("pause", togglePlay);
+    session.setActionHandler("previoustrack", previous);
+    session.setActionHandler("nexttrack", next);
 
     return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
+      session.setActionHandler("play", null);
+      session.setActionHandler("pause", null);
+      session.setActionHandler("previoustrack", null);
+      session.setActionHandler("nexttrack", null);
     };
-  }, []);
+  }, [currentTrack, playing, togglePlay, previous, next]);
 
-  if (isStoriesRoute) {
-    return null;
-  }
+  if (isStoriesRoute) return null;
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const accent = ACCENTS[currentTrack.accent] ?? ACCENTS.pink;
+  const vars = {
+    "--player-progress": `${progress}%`,
+    "--player-accent": accent,
+  } as CSSProperties;
+  const mutedNow = muted || volume === 0;
 
   return (
-    <div
-      className={`global-music-player ${styles.player}`}
-      aria-label="Player muzical Eldad Kids"
-    >
-      <div className={styles.artwork} aria-hidden>
-        ♪
-      </div>
-
-      <div className={styles.copy}>
-        <span>ACUM LA ELDAD KIDS</span>
-        <strong>{currentTrack.title}</strong>
-
-        <div className={styles.meta}>
-          <span>
-            {formatPlayerTime(currentTime)} / {formatPlayerTime(duration)}
-          </span>
-        </div>
-      </div>
-
-      <div className={styles.progressWrap}>
-        <input
-          type="range"
-          min={0}
-          max={Math.max(duration, 1)}
-          step={1}
-          value={Math.min(currentTime, duration)}
-          onChange={(event) => seek(Number(event.target.value))}
-          aria-label="Poziția în cântec"
-          className={styles.progressInput}
-          style={{ "--player-progress": `${progress}%` } as CSSProperties}
+    <>
+      {open && (
+        <button
+          type="button"
+          className={styles.scrim}
+          aria-label="Închide playerul"
+          onClick={() => setOpen(false)}
         />
-      </div>
+      )}
 
-      <div className={styles.controls}>
-        <button
-          type="button"
-          className={`${styles.controlButton} ${
-            shuffle ? styles.controlActive : ""
-          }`}
-          onClick={toggleShuffle}
-          aria-label={shuffle ? "Dezactivează amestecarea" : "Amestecă piesele"}
-          aria-pressed={shuffle}
-        >
-          <Shuffle size={19} />
-        </button>
-
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={previous}
-          aria-label="Cântecul anterior"
-        >
-          <SkipBack size={20} fill="currentColor" />
-        </button>
-
-        <button
-          type="button"
-          className={styles.mainButton}
-          onClick={togglePlay}
-          aria-label={playing ? "Pauză" : "Redă"}
-        >
-          {playing ? (
-            <Pause size={23} fill="currentColor" />
-          ) : (
-            <Play size={23} fill="currentColor" />
-          )}
-        </button>
-
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={next}
-          aria-label="Cântecul următor"
-        >
-          <SkipForward size={20} fill="currentColor" />
-        </button>
-
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={stop}
-          aria-label="Oprește și revino la început"
-        >
-          <Square size={17} fill="currentColor" />
-        </button>
-
-        <div className={styles.volumeWrap} ref={volumeWrapRef}>
-          <button
-            type="button"
-            className={`${styles.controlButton} ${
-              volumeOpen ? styles.controlActive : ""
-            }`}
-            onClick={() => setVolumeOpen((value) => !value)}
-            aria-label="Reglează volumul"
-            aria-expanded={volumeOpen}
-          >
-            {muted || volume === 0 ? (
-              <VolumeX size={20} />
-            ) : (
-              <Volume2 size={20} />
-            )}
-          </button>
-
-          {volumeOpen && (
-            <div className={styles.volumePopover}>
+      <section
+        className={`global-music-player ${styles.player} ${open ? styles.isOpen : ""}`}
+        aria-label="Player muzical Eldad Kids"
+        style={vars}
+      >
+        {open && (
+          <div className={styles.sheet}>
+            <div className={styles.sheetTop}>
+              <span>ACUM LA ELDAD KIDS</span>
               <button
                 type="button"
-                onClick={toggleMute}
-                aria-label={muted ? "Activează sunetul" : "Dezactivează sunetul"}
+                className={styles.iconButton}
+                onClick={() => setOpen(false)}
+                aria-label="Închide playerul extins"
               >
-                {muted || volume === 0 ? (
-                  <VolumeX size={19} />
-                ) : (
-                  <Volume2 size={19} />
-                )}
+                <ChevronDown size={22} />
               </button>
+            </div>
 
+            <div className={styles.bigArt} aria-hidden>
+              ♪
+            </div>
+
+            <div className={styles.sheetTitle}>
+              <strong>{currentTrack.title}</strong>
+              <span>{currentTrack.category}</span>
+            </div>
+
+            <div className={styles.seek}>
+              <input
+                type="range"
+                min={0}
+                max={Math.max(duration, 1)}
+                step={1}
+                value={Math.min(currentTime, duration)}
+                onChange={(event) => seek(Number(event.target.value))}
+                aria-label="Poziția în cântec"
+                className={styles.progressInput}
+              />
+              <div>
+                <span>{formatPlayerTime(currentTime)}</span>
+                <span>{formatPlayerTime(duration)}</span>
+              </div>
+            </div>
+
+            <div className={styles.sheetControls}>
+              <button
+                type="button"
+                className={`${styles.iconButton} ${shuffle ? styles.on : ""}`}
+                onClick={toggleShuffle}
+                aria-pressed={shuffle}
+                aria-label={shuffle ? "Dezactivează amestecarea" : "Amestecă piesele"}
+              >
+                <Shuffle size={20} />
+              </button>
+              <button type="button" className={styles.iconButton} onClick={previous} aria-label="Cântecul anterior">
+                <SkipBack size={24} fill="currentColor" />
+              </button>
+              <button type="button" className={styles.bigPlay} onClick={togglePlay} aria-label={playing ? "Pauză" : "Redă"}>
+                {playing ? <Pause size={30} fill="currentColor" /> : <Play size={30} fill="currentColor" />}
+              </button>
+              <button type="button" className={styles.iconButton} onClick={next} aria-label="Cântecul următor">
+                <SkipForward size={24} fill="currentColor" />
+              </button>
+              <button type="button" className={styles.iconButton} onClick={stop} aria-label="Oprește și revino la început">
+                <Square size={18} fill="currentColor" />
+              </button>
+            </div>
+
+            <div className={styles.volume}>
+              <button
+                type="button"
+                className={styles.iconButton}
+                onClick={toggleMute}
+                aria-label={mutedNow ? "Activează sunetul" : "Dezactivează sunetul"}
+              >
+                {mutedNow ? <VolumeX size={20} /> : <Volume2 size={20} />}
+              </button>
               <input
                 type="range"
                 min={0}
@@ -198,12 +206,61 @@ export function GlobalMusicPlayer() {
                 onChange={(event) => setVolume(Number(event.target.value))}
                 aria-label="Volum"
               />
-
-              <span>{Math.round((muted ? 0 : volume) * 100)}%</span>
             </div>
-          )}
+
+            <ul className={styles.queue} aria-label="Lista de redare">
+              {tracks.map((track) => (
+                <li key={track.id}>
+                  <button
+                    type="button"
+                    onClick={() => selectTrack(track, true)}
+                    aria-current={track.id === currentTrack.id ? "true" : undefined}
+                  >
+                    <strong>{track.title}</strong>
+                    <span>{track.duration}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className={styles.mini}>
+          <button
+            type="button"
+            className={styles.miniInfo}
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-label={open ? "Închide playerul extins" : "Deschide playerul extins"}
+          >
+            <span className={styles.artwork} aria-hidden>
+              ♪
+            </span>
+            <span className={styles.copy}>
+              <strong>{currentTrack.title}</strong>
+              <span>{currentTrack.category}</span>
+            </span>
+            <span className={styles.chev} aria-hidden>
+              <ChevronUp size={18} />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={styles.mainButton}
+            onClick={togglePlay}
+            aria-label={playing ? "Pauză" : "Redă"}
+          >
+            {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
+          </button>
+
+          <button type="button" className={styles.iconButton} onClick={next} aria-label="Cântecul următor">
+            <SkipForward size={22} fill="currentColor" />
+          </button>
+
+          <span className={styles.line} aria-hidden />
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

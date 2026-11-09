@@ -12875,3 +12875,8 @@ button:focus-visible,
   outline: 3px solid rgba(247,10,99,.28);
   outline-offset: 3px;
 }
+
+/* Mini-playerul fix nu trebuie să acopere ultimul conținut al paginii. */
+body:has(.global-music-player) {
+  padding-bottom: 88px;
+}

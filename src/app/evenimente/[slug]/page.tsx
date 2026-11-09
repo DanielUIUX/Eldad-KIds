@@ -189,6 +189,9 @@ export default async function EventDetailPage({
                   eventTitle={event.title}
                   registrationOpen={event.status === "open"}
                   availabilityLabel={event.availabilityLabel}
+                  ageMin={event.ageMin}
+                  ageMax={event.ageMax}
+                  seatsLeft={event.seatsLeft}
                 />
               </aside>
             </div>

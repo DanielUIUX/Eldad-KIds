@@ -34,6 +34,11 @@ export type EventItem = {
   highlights: string[];
   schedule: EventScheduleItem[];
   parentNote: string;
+  /** Limitele de vârstă pentru validarea înscrierii. */
+  ageMin?: number;
+  ageMax?: number;
+  /** Număr exact de locuri libere, când îl cunoaștem. */
+  seatsLeft?: number;
 };
 
 export const eventFilters: Array<{
@@ -63,6 +68,9 @@ export const events: EventItem[] = [
     location: "Centrul Eldad",
     city: "Câmpulung Moldovenesc",
     age: "4–12 ani",
+    ageMin: 4,
+    ageMax: 12,
+    seatsLeft: 18,
     status: "open",
     statusLabel: "Înscrieri deschise",
     capacityLabel: "80 locuri",
@@ -109,6 +117,8 @@ export const events: EventItem[] = [
     location: "Sala Bucovina",
     city: "Suceava",
     age: "5+ ani",
+    ageMin: 5,
+    ageMax: 17,
     status: "open",
     statusLabel: "Locuri disponibile",
     capacityLabel: "220 locuri",
@@ -154,6 +164,8 @@ export const events: EventItem[] = [
     location: "Casa de Cultură",
     city: "Vatra Dornei",
     age: "6–13 ani",
+    ageMin: 6,
+    ageMax: 13,
     status: "open",
     statusLabel: "Înscrieri deschise",
     capacityLabel: "120 locuri",

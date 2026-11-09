@@ -656,3 +656,151 @@
     flex-direction: column;
   }
 }
+
+/* Înscriere în pași */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  color: var(--body);
+  background: #f4f1ec;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.steps i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 14px;
+  background: rgba(23, 23, 29, 0.1);
+}
+
+.stepOn {
+  color: var(--ink) !important;
+  background: #ffe3ee !important;
+}
+
+.stepOn i {
+  color: #fff;
+  background: var(--pink);
+}
+
+.stepDone i {
+  color: #fff;
+  background: #159fb3;
+}
+
+.child {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fbfaf7;
+}
+
+.child legend {
+  padding: 0 6px;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.fieldHint {
+  color: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fieldError {
+  color: #c20a4d;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.form input[aria-invalid="true"] {
+  border-color: var(--pink);
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btnRow .submitButton {
+  flex: 1 1 160px;
+}
+
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--ink);
+  background: #f1eee9;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.review {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: #f7f5f1;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.review span {
+  color: var(--body);
+  font-weight: 600;
+}
+
+.waitNote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #8a3a0c;
+  background: #fff1dd;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.submitButton {
+  padding: 0 22px;
+}
+
+.submitButton:hover,
+.ghostButton:hover {
+  filter: brightness(0.96);
+}
+
+@media (max-width: 520px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
