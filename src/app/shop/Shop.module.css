@@ -69,6 +69,7 @@
 
 .grid {
   display: grid;
+  align-items: stretch;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
@@ -128,4 +129,8 @@
   .grid {
     grid-template-columns: 1fr;
   }
+}
+
+.grid > * {
+  min-width: 0;
 }

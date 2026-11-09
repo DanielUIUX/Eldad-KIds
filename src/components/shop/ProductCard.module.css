@@ -1,6 +1,8 @@
 .card {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
   overflow: hidden;
   border: 1px solid rgba(23, 23, 29, 0.09);
   border-radius: 24px;
@@ -8,19 +10,23 @@
   box-shadow: 0 14px 38px rgba(23, 23, 29, 0.06);
 }
 
+/* Imaginea: pătrat, umple cadrul, nu împinge cardul mai lat. */
 .media {
   position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
   background: #f6f4ef;
 }
 
 .media img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 18px;
+  max-width: 100%;
+  object-fit: cover;
   transition: transform 0.3s ease;
 }
 
@@ -29,6 +35,10 @@
 }
 
 .placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
   color: #c20a4d;
   font-size: 40px;
 }
@@ -47,39 +57,57 @@
 }
 
 .body {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   gap: 8px;
+  min-width: 0;
   padding: 16px 18px 18px;
 }
 
+/* Titlul pe cel mult 2 rânduri, descrierea pe 3: cardurile rămân aliniate. */
 .body h3 {
+  display: -webkit-box;
+  min-height: 2.3em;
   margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-family: "Baloo 2", "Nunito", sans-serif;
   font-size: 20px;
   font-weight: 800;
   line-height: 1.15;
-  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .body p {
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   color: #5f5d66;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .footer {
-  display: grid;
-  gap: 12px;
-  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .price {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: baseline;
+  white-space: nowrap;
 }
 
 .price strong {
@@ -95,17 +123,19 @@
 
 .buy {
   display: inline-flex;
+  flex: 1 1 100%;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  padding: 0 18px;
+  padding: 0 16px;
   border-radius: 999px;
   color: #fff;
   background: #17171d;
   font-size: 15px;
   font-weight: 850;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .buy:hover {
@@ -125,5 +155,12 @@
 
   .card:hover .media img {
     transform: none;
+  }
+}
+
+/* Pe o singură coloană nu mai e nevoie de înălțime rezervată pentru titlu. */
+@media (max-width: 560px) {
+  .body h3 {
+    min-height: 0;
   }
 }
