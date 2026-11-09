@@ -57,7 +57,7 @@
 
 .heroCopy h1 span {
   display: block;
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .heroCopy > p {
@@ -199,7 +199,7 @@
 
 .heroStrip > div > svg {
   flex: 0 0 auto;
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .heroStrip span,

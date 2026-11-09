@@ -4,7 +4,7 @@
 .hero{padding:88px 0 38px;background: #fffdf8}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(430px,.96fr);align-items:center;gap:72px}
 .heroCopy{max-width:700px}.kicker,.libraryKicker{display:inline-flex;align-items:center;gap:9px;color:#c70a51;font-size:16px;font-weight:900;letter-spacing:.08em}
-.heroCopy h1{margin:18px 0 20px;font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(58px,6.4vw,86px);font-weight:800;line-height:.89;letter-spacing:-.052em}.heroCopy h1 span{color:var(--pink)}
+.heroCopy h1{margin:18px 0 20px;font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(58px,6.4vw,86px);font-weight:800;line-height:.89;letter-spacing:-.052em}.heroCopy h1 span{color: var(--pink-text)}
 .heroCopy p{max-width:650px;margin:0;color:var(--muted);font-size:18px;font-weight:600;line-height:1.72}
 .heroActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.primaryButton,.secondaryButton,.parentsLink{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 18px;border-radius:15px;font-size:18px;font-weight:800}
 .primaryButton{border:0;color:#fff;background:var(--ink)}.secondaryButton{border:1px solid var(--border);background:#fff}

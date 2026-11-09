@@ -60,7 +60,7 @@
 }
 
 .heroCopy h1 span {
-  color: var(--music-pink);
+  color: var(--pink-text);
 }
 
 .heroCopy > p {
@@ -355,7 +355,7 @@
 
 .discoveryStrip span {
   grid-row: 1 / 3;
-  color: var(--music-pink);
+  color: var(--pink-text);
   font-size: 16px;
   font-weight: 900;
 }
@@ -391,7 +391,7 @@
 }
 
 .sectionHeading > div > span {
-  color: var(--music-pink);
+  color: var(--pink-text);
   font-size: 16px;
   font-weight: 900;
 }

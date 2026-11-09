@@ -52,7 +52,7 @@
 
 .heroCopy h1 span {
   display: block;
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .heroCopy > p {

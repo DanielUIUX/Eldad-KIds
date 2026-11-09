@@ -147,7 +147,7 @@
 
 .meta svg {
   flex: 0 0 auto;
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .meta span,

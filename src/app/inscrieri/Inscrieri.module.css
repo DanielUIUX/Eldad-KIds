@@ -9,7 +9,7 @@
 }
 
 .kicker {
-  color: #f70a63;
+  color: var(--pink-text);
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.13em;

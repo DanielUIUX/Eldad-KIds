@@ -58,7 +58,7 @@
 
 .heroCopy h1 span {
   display: block;
-  color: var(--events-pink);
+  color: var(--pink-text);
 }
 
 .heroCopy > p {
@@ -94,7 +94,7 @@
 
 .heroTrust svg {
   flex: 0 0 auto;
-  color: var(--events-pink);
+  color: var(--pink-text);
 }
 
 .heroTrust span,

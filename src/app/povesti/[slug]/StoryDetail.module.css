@@ -423,7 +423,7 @@
 
 .questionsHeading > svg {
   flex: 0 0 auto;
-  color: #f70a63;
+  color: var(--pink-text);
 }
 
 .questionsHeading span {

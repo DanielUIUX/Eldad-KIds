@@ -22,13 +22,13 @@ export function Hero() {
           </p>
 
           <div className="hero-actions">
-            <Link href="#descopera" className="button-primary">
-              Descoperă Eldad Kids
+            <Link href="/inscrieri" className="button-primary">
+              Înscrie copilul la un eveniment
               <ArrowRight size={17} />
             </Link>
-            <Link href="/desene" className="button-secondary">
+            <Link href="/muzica" className="button-secondary">
               <Play size={16} fill="currentColor" />
-              Vezi ce e nou
+              Ascultă muzică
             </Link>
           </div>
 

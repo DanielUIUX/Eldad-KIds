@@ -20,10 +20,10 @@ export default function Home() {
       <main>
         <Hero />
         <ExploreGrid />
+        <EventsSection />
         <Featured />
         <MusicSection />
         <StorySection />
-        <EventsSection />
         <ShopSection />
         <ParentsSection />
       </main>
