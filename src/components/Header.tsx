@@ -5,71 +5,32 @@ import { usePathname } from "next/navigation";
 import {
   BookOpen,
   CalendarDays,
-  ChevronDown,
   Headphones,
   Info,
   Mail,
   Mic2,
   PlayCircle,
   ShoppingBag,
+  Users,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useCart } from "@/context/CartContext";
 import styles from "./HeaderNavV2.module.css";
 
-const discover = [
-  {
-    label: "Muzică",
-    note: "Cântă cu noi",
-    href: "/muzica",
-    icon: Headphones,
-    tone: "cyan",
-  },
-  {
-    label: "Desene animate",
-    note: "Serii și episoade",
-    href: "/desene",
-    icon: PlayCircle,
-    tone: "pink",
-  },
-  {
-    label: "Povești",
-    note: "Citește sau ascultă",
-    href: "/povesti",
-    icon: BookOpen,
-    tone: "violet",
-  },
-  {
-    label: "Emisiuni",
-    note: "Descoperim împreună",
-    href: "/emisiuni",
-    icon: Mic2,
-    tone: "yellow",
-  },
+const mainLinks = [
+  { label: "Muzică", href: "/muzica", icon: Headphones },
+  { label: "Desene", href: "/desene", icon: PlayCircle },
+  { label: "Povești", href: "/povesti", icon: BookOpen },
+  { label: "Emisiuni", href: "/emisiuni", icon: Mic2 },
+  { label: "Evenimente", href: "/evenimente", icon: CalendarDays },
+  { label: "Pentru părinți", href: "/parinti", icon: Users },
 ];
 
-const utilityLinks = [
-  {
-    label: "Evenimente",
-    href: "/evenimente",
-    icon: CalendarDays,
-  },
-  {
-    label: "Shop Kids",
-    href: "/shop",
-    icon: ShoppingBag,
-  },
-  {
-    label: "Despre noi",
-    href: "/despre",
-    icon: Info,
-  },
-  {
-    label: "Contact",
-    href: "/contact",
-    icon: Mail,
-  },
+const moreLinks = [
+  { label: "Shop Kids", href: "/shop", icon: ShoppingBag },
+  { label: "Despre noi", href: "/despre", icon: Info },
+  { label: "Contact", href: "/contact", icon: Mail },
 ];
 
 function routeIsActive(pathname: string, href: string) {
@@ -83,10 +44,6 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const discoverActive = discover.some((item) =>
-    routeIsActive(pathname, item.href),
-  );
 
   const openMenu = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -137,63 +94,13 @@ export function Header() {
           className={`desktop-nav ${styles.desktopNav}`}
           aria-label="Navigație principală"
         >
-          <div className="nav-dropdown">
-            <button
-              className={`nav-link nav-link-button ${
-                discoverActive ? styles.activeNav : ""
-              }`}
-              type="button"
-              aria-label="Deschide meniul Descoperă"
-            >
-              Descoperă
-              <ChevronDown size={17} strokeWidth={2.5} />
-            </button>
-
-            <div className="mega-menu">
-              <div className="mega-head">
-                <span>Universul Eldad Kids</span>
-                <small>Alege aventura de azi</small>
-              </div>
-
-              <div className="mega-grid">
-                {discover.map((item) => {
-                  const Icon = item.icon;
-                  const active = routeIsActive(pathname, item.href);
-
-                  return (
-                    <Link
-                      href={item.href}
-                      key={item.href}
-                      className={`mega-item ${
-                        active ? styles.activeMegaItem : ""
-                      }`}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      <span className={`mega-icon mega-icon-${item.tone}`}>
-                        <Icon size={21} strokeWidth={2.3} />
-                      </span>
-
-                      <span className="mega-copy">
-                        <strong>{item.label}</strong>
-                        <small>{item.note}</small>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-
-            </div>
-          </div>
-
-          {utilityLinks.map((item) => {
+          {mainLinks.map((item) => {
             const active = routeIsActive(pathname, item.href);
 
             return (
               <Link
                 key={item.href}
-                className={`nav-link ${
-                  item.href === "/shop" ? "nav-shop-link" : ""
-                } ${active ? styles.activeNav : ""}`}
+                className={`nav-link ${active ? styles.activeNav : ""}`}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
               >
@@ -222,18 +129,15 @@ export function Header() {
           </button>
 
           <Link
-            href="/parinti"
+            href="/inscrieri"
             className={`parents-button desktop-only ${
-              routeIsActive(pathname, "/parinti")
-                ? styles.parentsActive
-                : ""
+              routeIsActive(pathname, "/inscrieri") ? styles.parentsActive : ""
             }`}
             aria-current={
-              routeIsActive(pathname, "/parinti") ? "page" : undefined
+              routeIsActive(pathname, "/inscrieri") ? "page" : undefined
             }
           >
-            Pentru părinți
-            <span aria-hidden>↗</span>
+            Înscrieri
           </Link>
 
           <button
@@ -268,12 +172,12 @@ export function Header() {
             aria-hidden={!open}
           >
             <div className="mobile-menu-head mobile-menu-stagger">
-              <span>Descoperă</span>
+              <span>Meniu</span>
               <small>Lumea Eldad Kids</small>
             </div>
 
             <div className="mobile-discover">
-              {discover.map((item, index) => {
+              {mainLinks.map((item, index) => {
                 const Icon = item.icon;
                 const active = routeIsActive(pathname, item.href);
 
@@ -286,9 +190,7 @@ export function Header() {
                       active ? styles.mobileActive : ""
                     }`}
                     style={
-                      {
-                        "--menu-index": index + 1,
-                      } as React.CSSProperties
+                      { "--menu-index": index + 1 } as React.CSSProperties
                     }
                     tabIndex={open ? 0 : -1}
                     aria-current={active ? "page" : undefined}
@@ -300,16 +202,27 @@ export function Header() {
               })}
             </div>
 
-            <div
-              className={`${styles.mobileUtilityHead} mobile-menu-stagger`}
-              style={{ "--menu-index": 5 } as React.CSSProperties}
+            <Link
+              className={`parents-button mobile-menu-stagger ${
+                styles.mobileParents
+              } ${
+                routeIsActive(pathname, "/inscrieri")
+                  ? styles.parentsActive
+                  : ""
+              }`}
+              href="/inscrieri"
+              onClick={closeMenu}
+              style={{ "--menu-index": 8 } as React.CSSProperties}
+              tabIndex={open ? 0 : -1}
+              aria-current={
+                routeIsActive(pathname, "/inscrieri") ? "page" : undefined
+              }
             >
-              <span>Mai mult</span>
-              <small>Evenimente, shop și informații</small>
-            </div>
+              Înscrieri
+            </Link>
 
             <div className={styles.mobileUtilityGrid}>
-              {utilityLinks.map((item, index) => {
+              {moreLinks.map((item, index) => {
                 const Icon = item.icon;
                 const active = routeIsActive(pathname, item.href);
 
@@ -322,9 +235,7 @@ export function Header() {
                       active ? styles.mobileActive : ""
                     }`}
                     style={
-                      {
-                        "--menu-index": index + 6,
-                      } as React.CSSProperties
+                      { "--menu-index": index + 9 } as React.CSSProperties
                     }
                     tabIndex={open ? 0 : -1}
                     aria-current={active ? "page" : undefined}
@@ -337,26 +248,6 @@ export function Header() {
                 );
               })}
             </div>
-
-            <Link
-              className={`parents-button mobile-menu-stagger ${
-                styles.mobileParents
-              } ${
-                routeIsActive(pathname, "/parinti")
-                  ? styles.parentsActive
-                  : ""
-              }`}
-              href="/parinti"
-              onClick={closeMenu}
-              style={{ "--menu-index": 10 } as React.CSSProperties}
-              tabIndex={open ? 0 : -1}
-              aria-current={
-                routeIsActive(pathname, "/parinti") ? "page" : undefined
-              }
-            >
-              Pentru părinți
-              <span>↗</span>
-            </Link>
           </div>
         </>
       )}
