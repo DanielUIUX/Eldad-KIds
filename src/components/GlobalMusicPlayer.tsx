@@ -37,6 +37,7 @@ export function GlobalMusicPlayer() {
 
   const {
     tracks,
+    hasRealAudio,
     currentTrack,
     playing,
     shuffle,
@@ -98,7 +99,9 @@ export function GlobalMusicPlayer() {
     };
   }, [currentTrack, playing, togglePlay, previous, next]);
 
-  if (isStoriesRoute) return null;
+  // Fără fișiere audio reale, mini-playerul nu are ce reda: cântecele sunt
+  // videoclipuri YouTube, redate în pagină.
+  if (isStoriesRoute || !hasRealAudio) return null;
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
   const accent = ACCENTS[currentTrack.accent] ?? ACCENTS.pink;
