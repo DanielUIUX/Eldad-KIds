@@ -14,8 +14,9 @@
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'system';
+const MODE = 'store';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -1785,6 +1786,128 @@ async function dsLayout() {
   const first = dsFind('DS · Copertă'); if (first) figma.viewport.scrollAndZoomIntoView([first]);
 }
 
+// ---------- Pachet App Store / Google Play (v12): pagină separată, nu atinge ecranele ----------
+const ST_PAGE = '🚀 Store Pack';
+const ST_SHOTS = [
+  [['Home'], 'Muzică, povești și video pentru copii', 'Totul într-un singur loc, cu Eldad Kids', 'pink'],
+  [['Muzică'], 'Cântecele Eldad Kids, oricând', '11 cântece și playlisturi pentru fiecare moment', 'cyan'],
+  [['Playlist · La culcare'], 'Liniște la culcare', 'Cântece pentru seară și temporizator de somn', 'night'],
+  [['Video'], 'Cântece animate și clipuri', 'Cu echipa Eldad Kids, de pe canalul oficial', 'violet'],
+  [['Povești'], 'Povești din Biblie', 'De citit împreună sau de ascultat', 'yellow'],
+  [['Modul copil · Acasă'], 'Modul copil, un spațiu sigur', 'Fără linkuri externe, cu timp de ecran ales de părinte', 'cyan'],
+  [['04 Cont creat · CTA Comunitate', '05 Home · CTA după login'], 'Comunitatea părinților', 'Resurse, evenimente și tabere, într-un grup WhatsApp', 'pink'],
+];
+let STP = null;
+async function stPage() {
+  if (STP) return STP;
+  STP = figma.root.children.find(p => p.name === ST_PAGE);
+  if (!STP) { STP = figma.createPage(); STP.name = ST_PAGE; }
+  return STP;
+}
+function stFrame(name, w, h, bg, x, y) {
+  const f = figma.createFrame(); f.name = name; f.resize(w, h); f.fills = [P(bg)]; f.clipsContent = true; STP.appendChild(f); f.x = x; f.y = y; return f;
+}
+function stCircle(p, d, x, y, color, op) { const e = figma.createEllipse(); e.resize(d, d); e.x = x; e.y = y; e.fills = [Object.assign(P(color), { opacity: op })]; p.appendChild(e); return e; }
+function stLabel(text, x, y) { const t = T(text, { f: 'Baloo 2', st: 'ExtraBold', sz: 64, c: 'ink' }); STP.appendChild(t); t.x = x; t.y = y; return t; }
+function stNote(text, x, y, w) { const t = T(text, { st: 'SemiBold', sz: 22, c: 'muted', wrap: true, lh: 140 }); STP.appendChild(t); t.resize(w, t.height); t.textAutoResize = 'HEIGHT'; t.x = x; t.y = y; return t; }
+function stFind(names) { for (const n of names) { const f = frameByName(n); if (f) return f; } return null; }
+
+// --- iconița ---
+function stIconA(size) { // logoul pe fundal crem, cu bule de culoare
+  const f = figma.createFrame(); f.name = 'Icon A'; f.resize(size, size); f.fills = [P('warm')]; f.clipsContent = true;
+  const k = size / 1024;
+  stCircle(f, 520 * k, -140 * k, -120 * k, 'pink-soft', 1); stCircle(f, 420 * k, 700 * k, 680 * k, 'cyan-soft', 1); stCircle(f, 260 * k, 760 * k, 40 * k, 'yellow-soft', 1);
+  const l = logo(Math.round(860 * k)); f.appendChild(l); l.x = (size - l.width) / 2; l.y = (size - l.height) / 2; return f;
+}
+function stIconB(size) { // logoul pe un card alb, pe roz
+  const f = figma.createFrame(); f.name = 'Icon B'; f.resize(size, size); f.fills = [P('pink')]; f.clipsContent = true;
+  const k = size / 1024;
+  stCircle(f, 640 * k, 560 * k, -260 * k, 'paper', 0.14); stCircle(f, 420 * k, -160 * k, 720 * k, 'paper', 0.12);
+  const card = figma.createFrame(); card.name = 'Card'; card.resize(880 * k, 500 * k); card.cornerRadius = 120 * k; card.fills = [P('paper')]; f.appendChild(card); card.x = 72 * k; card.y = 262 * k;
+  const l = logo(Math.round(760 * k)); f.appendChild(l); l.x = (size - l.width) / 2; l.y = (size - l.height) / 2; return f;
+}
+function stIconC(size) { // semn simplu, lizibil la mărimi mici: notă muzicală + carte
+  const f = figma.createFrame(); f.name = 'Icon C'; f.resize(size, size); f.fills = [P('pink')]; f.clipsContent = true;
+  const k = size / 1024;
+  stCircle(f, 700 * k, 520 * k, -240 * k, 'yellow', 1); stCircle(f, 520 * k, -180 * k, 700 * k, 'violet', 1);
+  const disc = figma.createEllipse(); disc.resize(620 * k, 620 * k); disc.x = 202 * k; disc.y = 202 * k; disc.fills = [P('paper')]; f.appendChild(disc);
+  const n = I(ic.music, 'pink', Math.round(360 * k)); f.appendChild(n); n.x = (size - n.width) / 2; n.y = (size - n.height) / 2 + 10 * k; return f;
+}
+function stIconPreviews(make, name, x, y) {
+  const row = F(name + ' · previzualizare', 'HORIZONTAL', { gap: 40, align: 'MAX', fill: 'paper', r: 32, px: 40, py: 40 }); STP.appendChild(row); row.x = x; row.y = y;
+  for (const [s, lab, round] of [[180, 'iPhone 60 pt @3x', 0.2237], [120, 'iPhone 60 pt @2x', 0.2237], [87, 'Setări @3x', 0.2237], [192, 'Android (cerc)', 0.5], [120, 'Android (squircle)', 0.3]]) {
+    const c = F('Size ' + s, 'VERTICAL', { gap: 12, align: 'CENTER' }); row.appendChild(c);
+    const ic2 = make(s); ic2.cornerRadius = Math.round(s * round); c.appendChild(ic2);
+    c.appendChild(T(s + ' px · ' + lab, { st: 'Bold', sz: 16, c: 'muted' }));
+  }
+}
+async function stIcons() {
+  await stPage();
+  stLabel('Iconița aplicației', 0, -200);
+  stNote('Trei variante, la 1024 × 1024 px, fără transparență și fără colțuri rotunjite: magazinele aplică singure masca. Dedesubt, cum arată la mărimile reale. Logoul complet are textul mic: la 60 px se citește greu, de aceea există și varianta C, un semn simplu.', 0, -110, 2400);
+  const makers = [['A · Logo pe crem', stIconA], ['B · Logo pe card, pe roz', stIconB], ['C · Semn simplu', stIconC]];
+  makers.forEach(([n, m], i) => {
+    const f = m(1024); f.name = 'App Icon ' + n; STP.appendChild(f); f.x = i * 1224; f.y = 0;
+    stIconPreviews(m, 'App Icon ' + n, i * 1224, 1100);
+  });
+}
+
+// --- ecranul de pornire și feature graphic ---
+async function stSplash() {
+  await stPage(); const Y = 1700;
+  stLabel('Ecran de pornire și grafică Google Play', 0, Y - 200);
+  const a = stFrame('Splash · iOS', 390, 844, 'warm', 0, Y);
+  stCircle(a, 300, -120, -90, 'pink-soft', 1); stCircle(a, 240, 250, 700, 'cyan-soft', 1); stCircle(a, 120, 300, 90, 'yellow-soft', 1);
+  const l = logo(240); a.appendChild(l); l.x = 75; l.y = 422 - l.height / 2 - 20;
+  const tg = T('Muzică, povești și bucurie', { st: 'Bold', sz: 16, c: 'muted' }); a.appendChild(tg); tg.x = (390 - tg.width) / 2; tg.y = 470;
+  const dots = F('Loader', 'HORIZONTAL', { gap: 8 }); a.appendChild(dots); ['pink', 'cyan', 'yellow'].forEach(c => { const d = figma.createEllipse(); d.resize(10, 10); d.fills = [P(c)]; dots.appendChild(d); }); dots.x = 165; dots.y = 760;
+  const b = stFrame('Splash · Android 12+', 390, 844, 'warm', 520, Y);
+  const disc = figma.createEllipse(); disc.resize(192, 192); disc.x = 99; disc.y = 326; disc.fills = [P('paper')]; b.appendChild(disc);
+  const icn = stIconA(160); icn.cornerRadius = 80; b.appendChild(icn); icn.x = 115; icn.y = 342;
+  stNote('iOS: imaginea de lansare, cu logoul centrat pe fundalul warm. Android 12+: sistemul arată iconița centrată pe culoarea de fundal (#FFFDF8), apoi aplicația.', 0, Y + 900, 900);
+  const fg = stFrame('Google Play · Feature graphic', 1024, 500, 'pink', 1040, Y);
+  stCircle(fg, 520, 700, -200, 'yellow', 1); stCircle(fg, 300, -100, 300, 'violet', 1);
+  const card = figma.createFrame(); card.name = 'Logo Card'; card.resize(360, 240); card.cornerRadius = 48; card.fills = [P('paper')]; fg.appendChild(card); card.x = 70; card.y = 130;
+  const fl = logo(300); fg.appendChild(fl); fl.x = 100; fl.y = 250 - fl.height / 2;
+  const ht = T('Muzică, povești și video pentru copii', { f: 'Baloo 2', st: 'ExtraBold', sz: 52, c: 'paper', wrap: true, lh: 105 }); fg.appendChild(ht); ht.resize(500, ht.height); ht.textAutoResize = 'HEIGHT'; ht.x = 480; ht.y = 250 - ht.height / 2;
+}
+
+// --- capturi pentru magazine ---
+function stPhone(src, k) {
+  const ph = F('Phone', 'HORIZONTAL', { fill: 'ink', r: 62, px: 14, py: 14 });
+  const scr = figma.createFrame(); scr.name = 'Screen'; scr.resize(390, 844); scr.cornerRadius = 48; scr.clipsContent = true; scr.fills = [P('warm')]; ph.appendChild(scr);
+  const c = src.clone(); scr.appendChild(c); c.x = 0; c.y = 0;
+  const isl = figma.createFrame(); isl.name = 'Dynamic Island'; isl.resize(122, 36); isl.cornerRadius = 18; isl.fills = [P('ink')]; scr.appendChild(isl); isl.x = 134; isl.y = 11;
+  ph.rescale(k); return ph;
+}
+function stShot(spec, i, sz) {
+  const [names, head, sub, tone] = spec; const src = stFind(names); if (!src) return false;
+  const night = tone === 'night';
+  const bg = night ? 'night' : TONE[tone][0];
+  const f = stFrame(sz.tag + ' · ' + (i + 1) + ' · ' + names[0], sz.w, sz.h, bg, sz.x + i * (sz.w + 120), sz.y);
+  stCircle(f, sz.w * 0.9, sz.w * 0.45, sz.h * 0.42, night ? 'violet' : (tone === 'pink' ? 'pink' : tone), night ? 0.35 : 0.22);
+  const ht = T(head, { f: 'Baloo 2', st: 'ExtraBold', sz: sz.hs, c: night ? 'paper' : 'ink', wrap: true, lh: 102, center: true }); f.appendChild(ht); ht.resize(sz.w - sz.pad * 2, ht.height); ht.textAutoResize = 'HEIGHT'; ht.x = sz.pad; ht.y = sz.top;
+  const st = T(sub, { st: 'Bold', sz: sz.ss, c: night ? 'border' : 'muted', wrap: true, lh: 130, center: true }); f.appendChild(st); st.resize(sz.w - sz.pad * 2, st.height); st.textAutoResize = 'HEIGHT'; st.x = sz.pad; st.y = ht.y + ht.height + sz.ss * 0.6;
+  const ph = stPhone(src, sz.k); f.appendChild(ph); ph.x = (sz.w - ph.width) / 2; ph.y = sz.phoneY;
+  return true;
+}
+async function stShots() {
+  await stPage(); const Y = 3100;
+  const IOS = { tag: 'App Store 6.9″', w: 1320, h: 2868, k: 2.4, hs: 108, ss: 50, pad: 110, top: 190, phoneY: 690, x: 0, y: Y };
+  const AND = { tag: 'Google Play', w: 1080, h: 1920, k: 1.5, hs: 76, ss: 36, pad: 80, top: 110, phoneY: 470, x: 0, y: Y + 2868 + 600 };
+  stLabel('Capturi App Store · 1320 × 2868 (iPhone 6,9″)', 0, Y - 200);
+  stLabel('Capturi Google Play · 1080 × 1920', 0, AND.y - 200);
+  const made = []; const missing = [];
+  ST_SHOTS.forEach((s, i) => { const ok = stShot(s, i, IOS); stShot(s, i, AND); (ok ? made : missing).push(s[0][0]); });
+  report.push('   ' + made.length + ' capturi × 2 magazine' + (missing.length ? ' · lipsesc: ' + missing.join(', ') : ''));
+}
+async function stReset() {
+  await stPage(); let n = 0;
+  for (const c of STP.children.slice()) { c.remove(); n++; }
+  report.push('   ' + n + ' elemente vechi șterse de pe pagina Store Pack');
+}
+async function stShow() { await figma.setCurrentPageAsync(STP); const f = STP.children.find(n => n.name.indexOf('App Icon') === 0); if (f) figma.viewport.scrollAndZoomIntoView(STP.children.slice(0, 8)); }
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -1833,6 +1956,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'store') {
+    await step('Pagina Store Pack pregătită', stReset);
+    await step('Iconița aplicației: 3 variante + previzualizări', stIcons);
+    await step('Ecran de pornire iOS / Android și feature graphic', stSplash);
+    await step('Capturi App Store și Google Play', stShots);
+    await step('Deschid pagina Store Pack', stShow);
   } else if (MODE === 'system') {
     await step('Variabile: nuanțe închise, succes, noapte, spațiere și raze', dsVariables);
     await step('Stiluri de text Eldad/…', dsTextStyles);

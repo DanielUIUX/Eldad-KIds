@@ -26,7 +26,13 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'system'` (**setarea actuală**): pagina nouă **🎨 Design System**. Ecranele nu se modifică.
+- `'store'` (**setarea actuală**): pagina nouă **🚀 Store Pack**. Ecranele nu se modifică.
+  - iconița aplicației: 3 variante la 1024 px, cu previzualizări la mărimile reale (iPhone, Android cerc și squircle);
+  - ecranul de pornire pentru iOS și pentru Android 12+, plus feature graphic pentru Google Play (1024 × 500);
+  - 7 capturi App Store (1320 × 2868) și 7 Google Play (1080 × 1920), cu ecranele reale în telefon și titluri.
+
+  Textele și deciziile pentru magazine sunt în `docs/store-listing.md`. La fiecare rulare, pagina se refă de la zero.
+- `'system'`: rulat pe 11.11.2026, toți pașii OK: pagina nouă **🎨 Design System**. Ecranele nu se modifică.
   - variabile noi: `cyan-dark`, `yellow-dark`, `violet-dark`, `success`, `night` (în Eldad Colors) și colecția **Eldad Spacing** (spațieri și raze);
   - 11 stiluri de text `Eldad/…` (Display, H1, H2, Card title, Reading, Body, Body small, Label, Caption, Button, Button small);
   - fundații: copertă și principii, culori cu contrastul calculat, tipografie, spațiere și raze, iconițe;
