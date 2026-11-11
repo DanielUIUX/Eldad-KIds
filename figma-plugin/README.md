@@ -26,7 +26,8 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'small1'` (**setarea actuală**): ecrane mici, lotul 1 (polish).
+- `'small2'` (**setarea actuală**): ecranele din Cont refăcute (Setări, Notificări, Siguranță & confidențialitate, Editare profil, Înscrierile mele, Descărcările mele). Rândurile de setări au acum titlul grupului deasupra cardului (ca în Cont), iconițe mai mari și mai mult spațiu.
+- `'small1'`: rulat pe 11.11.2026, toți pașii OK: ecrane mici, lotul 1 (polish).
   - **Căutare**: rezultate din toate categoriile (poveste, video, cântec), căutări recente, „Populare acum”, plus ecranul nou **Căutare · fără rezultate** cu sugestii;
   - **Favorite · gol**: ilustrație nouă și două butoane;
   - **Despre**: carduri cu principiile, cardul închis „Copilul explorează…”, ce găsești în aplicație;

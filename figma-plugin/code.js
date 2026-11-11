@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'small2' = ecranele din Cont (Setări, Notificări, Siguranță, Editare profil, Înscrierile mele, Descărcările mele), cu rândurile noi.
 //       'small1' = Căutare (+ fără rezultate), Favorite · gol, Despre, Comunitate părinți, Contact (polish).
 //       'kid3' = Modul copil refăcut (polish): Acasă, Ascultă, Privește, Citește, mai jucăușe.
 //       'shop2' = Shop Kids, Evenimente și Eveniment · Detaliu refăcute (polish).
@@ -30,7 +31,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'small1';
+const MODE = 'small2';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -1274,9 +1275,9 @@ const icA = {
 function iconOf(k) { return icA[k] || ic[k]; }
 function setRow(p, k, label, opts = {}) {
   // opts: { sub, right: 'on'|'off'|'chev'|'ext'|string, bg, fg, danger, name, last }
-  const r = F(opts.name || 'Setting ' + label, 'HORIZONTAL', { px: 14, py: 11, gap: 12, align: 'CENTER' }); add(p, r, true); if (!opts.last) divider(r);
-  const b = box('i', opts.bg || 'soft', 34, 11); b.appendChild(I(iconOf(k), opts.fg || 'ink', 18)); r.appendChild(b);
-  const tx = F('t', 'VERTICAL', { gap: 1 }); add(r, tx, true); tx.appendChild(T(label, { st: 'Bold', sz: 15, c: opts.danger ? 'pink-text' : 'ink' })); if (opts.sub) add(tx, T(opts.sub, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, lh: 135 }), true);
+  const r = F(opts.name || 'Setting ' + label, 'HORIZONTAL', { px: 10, py: 12, gap: 12, align: 'CENTER' }); add(p, r, true); if (!opts.last) divider(r);
+  const b = box('i', opts.bg || 'soft', 36, 12); b.appendChild(I(iconOf(k), opts.fg || 'ink', 18)); r.appendChild(b);
+  const tx = F('t', 'VERTICAL', { gap: 2 }); add(r, tx, true); tx.appendChild(T(label, { st: opts.danger ? 'ExtraBold' : 'Bold', sz: 15, c: opts.danger ? 'pink-text' : 'ink' })); if (opts.sub) add(tx, T(opts.sub, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, lh: 135 }), true);
   const rt = opts.right || 'chev';
   if (rt === 'on' || rt === 'off') r.appendChild(toggle(rt === 'on'));
   else if (rt === 'chev') r.appendChild(I(ic.chev, 'muted', 18));
@@ -1285,8 +1286,9 @@ function setRow(p, k, label, opts = {}) {
   return r;
 }
 function group(c, title, rows) {
-  if (title) sec(c, title);
-  const g = F('Group · ' + (title || 'fără titlu'), 'VERTICAL', { fill: 'paper', r: 20, py: 4 }); add(c, g, true);
+  const wrap = F('Section · ' + (title || 'fără titlu'), 'VERTICAL', { gap: 8 }); add(c, wrap, true);
+  if (title) wrap.appendChild(T(title.toUpperCase(), { st: 'ExtraBold', sz: 12, c: 'muted' }));
+  const g = F('Group · ' + (title || 'fără titlu'), 'VERTICAL', { fill: 'paper', r: 22, px: 6, py: 4 }); add(wrap, g, true);
   rows.forEach((row, i) => setRow(g, row[0], row[1], Object.assign({}, row[2] || {}, { last: i === rows.length - 1 })));
   return g;
 }
@@ -2999,6 +3001,18 @@ async function replaceSmall1() {
   report.push('   ' + out.join(', '));
 }
 
+// ---------- Ecrane mici, lotul 2: ecranele din Cont (polish prin rândurile comune) ----------
+async function replaceAccountScreens() {
+  const out = [];
+  for (const [name, fn] of [[ACC.safety, buildSafety], [ACC.enroll, buildEnrollments], [ACC.notif, buildNotifications], [ACC.settings, buildSettings], [ACC.profile, buildProfile], [PL.downloads, buildDownloads]]) {
+    const old = frameByName(name); if (!old) { out.push('lipsește ' + name); continue; }
+    const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
+    const n = fn(); n.paddingTop = 0; const cc = n.children.find(k => k.name === 'Content'); if (cc) { cc.paddingTop = 58; cc.itemSpacing = 20; }
+    p.insertChild(i, n); n.x = x; n.y = y; old.remove(); out.push(name);
+  }
+  report.push('   ' + out.join(', '));
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -3047,6 +3061,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'small2') {
+    await step('Ecranele din Cont refăcute (polish)', replaceAccountScreens);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'small1') {
     await step('Ecrane mici, lotul 1 (polish)', replaceSmall1);
     await step('Secțiuni potrivite după ecrane', fitSections);
