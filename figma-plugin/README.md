@@ -26,7 +26,13 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'small2'` (**setarea actuală**): ecranele din Cont refăcute (Setări, Notificări, Siguranță & confidențialitate, Editare profil, Înscrierile mele, Descărcările mele). Rândurile de setări au acum titlul grupului deasupra cardului (ca în Cont), iconițe mai mari și mai mult spațiu.
+- `'small3'` (**setarea actuală**): ultimele ecrane mici refăcute (polish).
+  - **Eveniment · Înscriere**: rezumatul evenimentului, numele copilului, vârsta (4–12), nevoi speciale, părintele din cont, telefon, acorduri, bara de jos;
+  - **Înscriere confirmată**: confetti, bilet cu evenimentul și copilul, comunitatea, Gata / Adaugă în calendar;
+  - **Resetare parolă** și **Link trimis**, în stilul ecranelor de intrare;
+  - **Cont creat**: cardul comunității pe violet, cu butonul WhatsApp;
+  - **Ieși din cont**: noul Cont, cu o fereastră care urcă de jos.
+- `'small2'`: rulat pe 11.11.2026, toți pașii OK: ecranele din Cont refăcute (Setări, Notificări, Siguranță & confidențialitate, Editare profil, Înscrierile mele, Descărcările mele). Rândurile de setări au acum titlul grupului deasupra cardului (ca în Cont), iconițe mai mari și mai mult spațiu.
 - `'small1'`: rulat pe 11.11.2026, toți pașii OK: ecrane mici, lotul 1 (polish).
   - **Căutare**: rezultate din toate categoriile (poveste, video, cântec), căutări recente, „Populare acum”, plus ecranul nou **Căutare · fără rezultate** cu sugestii;
   - **Favorite · gol**: ilustrație nouă și două butoane;
