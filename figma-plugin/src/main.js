@@ -3176,7 +3176,7 @@ function buildNoInternet() {
   const dl = F('Offline Downloads', 'VERTICAL', { fill: 'paper', r: 22, px: 6, py: 4 }); add(c, dl, true);
   [['În mașină', '6 cântece · descărcat', 'cyan', icP.car], ['Lupta de la Gabaon', 'Povești biblice · 4:14', 'yellow', ic.music]].forEach(([t, m, tone, svg], i, a) => {
     const r = F('Offline Row', 'HORIZONTAL', { px: 10, py: 10, gap: 12, align: 'CENTER' }); add(dl, r, true); if (i < a.length - 1) divider(r);
-    const cv = box('Cover', TONE[tone][0], 48, 14); cv.appendChild(I(svg, TONE[tone][1], 22)); r.appendChild(cv);
+    const cv = box(svg === icP.car ? 'Playlist Icon' : 'Cover', TONE[tone][0], 48, 14); cv.appendChild(I(svg, TONE[tone][1], 22)); r.appendChild(cv);
     const tx = F('Info', 'VERTICAL', { gap: 2 }); add(r, tx, true); tx.appendChild(T(t, { st: 'ExtraBold', sz: 15 })); tx.appendChild(T(m, { st: 'SemiBold', sz: 12, c: 'muted' }));
     const pb = box('Play', 'pink', 36, 18); pb.appendChild(I(ic.play, 'paper', 14, true)); r.appendChild(pb);
   });
