@@ -26,7 +26,11 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'waitlist'` (**setarea actuală**): starea „eveniment plin”.
+- `'audit'` (**setarea actuală**): verificare finală, **nu modifică ecranele**. Pune pe canvas cardul „Audit report” cu:
+  - textele sub contrastul WCAG AA (4,5:1, sau 3:1 pentru text mare), calculat față de fundalul real din spatele fiecărui text;
+  - elementele apăsabile mai mici de 44 × 44 px;
+  - diacriticele cu sedilă (ş/ţ în loc de ș/ț) și textele rămase cu „desen”.
+- `'waitlist'`: rulat pe 11.11.2026, toți pașii OK: starea „eveniment plin”.
   - **Eveniment · Plin**: detaliul evenimentului cu „Locuri epuizate”, bara de locuri plină, nota despre lista de așteptare și butonul „Intră pe lista de așteptare”;
   - **Listă de așteptare**: confirmarea cu locul pe listă (4) și ce urmează (notificare, 24 de ore pentru confirmare, ieșire oricând).
 - `'offline'`: rulat pe 11.11.2026, toți pașii OK: starea fără internet.

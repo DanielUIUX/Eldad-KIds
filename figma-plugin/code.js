@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'audit' = verificare finală: contrast WCAG, ținte de atingere, diacritice, texte vechi. Nu modifică ecranele.
 //       'waitlist' = eveniment plin: Eveniment · Plin și Listă de așteptare.
 //       'offline' = starea fără internet: Home · offline (banner) și ecranul Fără internet.
 //       'small3' = Înscriere, Înscriere confirmată, Resetare parolă, Link trimis, Cont creat, Ieși din cont (polish).
@@ -34,7 +35,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'waitlist';
+const MODE = 'audit';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -3238,6 +3239,63 @@ async function buildFullEventScreens() {
   report.push('   ' + out.join(', '));
 }
 
+// ---------- Verificare finală: contrast, ținte de atingere, texte ----------
+function auLum(c) { const f = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
+function auRatio(a, b) { const x = auLum(a), y = auLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function auBlend(fg, op, bg) { return { r: fg.r * op + bg.r * (1 - op), g: fg.g * op + bg.g * (1 - op), b: fg.b * op + bg.b * (1 - op) }; }
+function auBg(node) {
+  // urcă prin părinți până la primul fundal opac; amestecă straturile semi-transparente peste el
+  const layers = [];
+  for (let n = node.parent; n && n.type !== 'PAGE' && n.type !== 'SECTION'; n = n.parent) {
+    if (!('fills' in n) || !Array.isArray(n.fills)) continue;
+    const vis = n.fills.filter(f => f.visible !== false);
+    if (!vis.length) continue;
+    const f = vis[vis.length - 1];
+    if (f.type === 'IMAGE') return null;
+    if (f.type === 'SOLID') { const op = f.opacity == null ? 1 : f.opacity; if (op >= 0.95) { let c = f.color; for (let i = layers.length - 1; i >= 0; i--) c = auBlend(layers[i].c, layers[i].op, c); return c; } layers.push({ c: f.color, op }); continue; }
+    if (f.type.indexOf('GRADIENT') === 0) { const st = f.gradientStops; const c = { r: (st[0].color.r + st[st.length - 1].color.r) / 2, g: (st[0].color.g + st[st.length - 1].color.g) / 2, b: (st[0].color.b + st[st.length - 1].color.b) / 2 }; let cc = c; for (let i = layers.length - 1; i >= 0; i--) cc = auBlend(layers[i].c, layers[i].op, cc); return cc; }
+  }
+  return { r: 1, g: 1, b: 1 };
+}
+function auDimmed(node, root) { for (let n = node; n && n !== root.parent; n = n.parent) { if ('opacity' in n && n.opacity < 0.9) return true; if (n.visible === false) return true; } return false; }
+async function runAudit() {
+  const items = { contrast: [], touch: [], diac: [], words: [] };
+  const screens = screensOnPage().filter(n => n.type === 'FRAME');
+  for (const s of screens) {
+    for (const t of s.findAll(n => n.type === 'TEXT')) {
+      if (auDimmed(t, s)) continue;
+      const ch = t.characters || '';
+      if (/[şţŞŢ]/.test(ch)) items.diac.push(s.name + ' › „' + ch.slice(0, 40) + '”');
+      if (/\bdesen/i.test(ch)) items.words.push(s.name + ' › „' + ch.slice(0, 40) + '”');
+      if (!Array.isArray(t.fills) || !t.fills.length || t.fills[0].type !== 'SOLID') continue;
+      const bg = auBg(t); if (!bg) continue;
+      const f = t.fills[0]; const fg = auBlend(f.color, f.opacity == null ? 1 : f.opacity, bg);
+      const r = auRatio(fg, bg);
+      const size = typeof t.fontSize === 'number' ? t.fontSize : 14; const style = t.fontName && t.fontName.style ? t.fontName.style : '';
+      const large = size >= 24 || (size >= 18.5 && /Bold|Black/.test(style));
+      const need = large ? 3 : 4.5;
+      if (r < need - 0.05) items.contrast.push({ s: s.name, t: ch.slice(0, 32), r: r.toFixed(2), need });
+    }
+    for (const n of s.findAll(k => 'reactions' in k && k.reactions && k.reactions.length)) {
+      if (n.width < 44 || n.height < 44) items.touch.push(s.name + ' › ' + n.name + ' (' + Math.round(n.width) + '×' + Math.round(n.height) + ')');
+    }
+  }
+  // raport separat pe canvas
+  const old = figma.currentPage.findOne(n => n.name === 'Audit report'); if (old) old.remove();
+  const r = F('Audit report', 'VERTICAL', { fill: 'paper', r: 20, px: 24, py: 20, gap: 6, stroke: 'border' }); r.counterAxisSizingMode = 'FIXED'; r.resize(900, 10); r.primaryAxisSizingMode = 'AUTO';
+  r.appendChild(T('Verificare finală · ' + screens.length + ' ecrane', { f: 'Baloo 2', st: 'ExtraBold', sz: 24 }));
+  const sec2 = (title, list) => { r.appendChild(T(title + ' · ' + list.length, { st: 'ExtraBold', sz: 16, c: list.length ? 'pink-text' : '#2f7a39' })); list.slice(0, 40).forEach(l => add(r, T('• ' + l, { st: 'SemiBold', sz: 12, wrap: true }), true)); if (list.length > 40) r.appendChild(T('… încă ' + (list.length - 40), { st: 'Bold', sz: 12, c: 'muted' })); };
+  // contrast: grupat pe text + raport (aceleași elemente apar pe mai multe ecrane)
+  const grp = {}; items.contrast.forEach(c => { const k = c.t + ' · ' + c.r + ':1 (min ' + c.need + ')'; (grp[k] = grp[k] || []).push(c.s); });
+  sec2('Contrast sub WCAG AA', Object.keys(grp).map(k => k + ' — ' + grp[k].length + ' ecr. (' + grp[k].slice(0, 2).join(', ') + ')'));
+  sec2('Ținte de atingere sub 44 px', items.touch);
+  sec2('Diacritice cu sedilă (ş/ţ în loc de ș/ț)', items.diac);
+  sec2('Texte cu „desen”', items.words);
+  figma.currentPage.appendChild(r); r.x = -1700; r.y = -1100;
+  report.push('   contrast: ' + Object.keys(grp).length + ' tipuri (' + items.contrast.length + ' texte) · ținte mici: ' + items.touch.length + ' · ş/ţ: ' + items.diac.length + ' · „desen”: ' + items.words.length);
+  report.push('   detaliile sunt în cardul „Audit report”, în stânga raportului');
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -3286,6 +3344,8 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'audit') {
+    await step('Verificare finală (nu modifică nimic)', runAudit);
   } else if (MODE === 'waitlist') {
     await step('Eveniment plin și listă de așteptare', buildFullEventScreens);
     await step('Secțiuni potrivite după ecrane', fitSections);
