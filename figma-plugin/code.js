@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'account2' = Cont refăcut (polish): profil, comunitate, Modul copil, meniuri grupate.
 //       'video2' = Video și Player video refăcute (polish); Player video pe temă închisă.
 //       'story' = Poveste · Detaliu refăcut (polish): ilustrație pe toată lățimea, foaie de lectură, bară de ascultare.
 //       'stories' = Povești refăcut (polish): continuă să citești, povestea zilei, grilă de povești.
@@ -25,7 +26,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'video2';
+const MODE = 'account2';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -818,6 +819,7 @@ async function buildPrototype() {
   if (frameByName('Setări')) {
     await link('Cont', byName('Row Siguranță & confidențialitate'), 'Siguranță & confidențialitate');
     await link('Cont', byName('Row Setări'), 'Setări');
+    await link('Cont', byName('Gear'), 'Setări');
     await link('Cont', byName('Profile'), 'Editare profil');
     await link('Home', byName('Notificări'), 'Notificări');
     await link('Siguranță & confidențialitate', byName('Setting Modul copil'), 'Modul copil · Setare');
@@ -2420,6 +2422,76 @@ async function replaceVideoScreens() {
   }
 }
 
+// ---------- Cont v2 (polish) ----------
+function contGroup(c, title, name, rows) {
+  if (title) c.appendChild(T(title.toUpperCase(), { st: 'ExtraBold', sz: 12, c: 'muted' }));
+  const g = F(name, 'VERTICAL', { fill: 'paper', r: 22, px: 6, py: 4 }); add(c, g, true);
+  rows.forEach(([label, icon, bg, fg, right], i) => {
+    const r = F('Row ' + label, 'HORIZONTAL', { px: 10, py: 12, gap: 12, align: 'CENTER' }); add(g, r, true); if (i < rows.length - 1) divider(r);
+    const b = box('i', bg, 36, 12); b.appendChild(I(icon, fg, 18)); r.appendChild(b);
+    add(r, T(label, { st: 'Bold', sz: 15 }), true);
+    if (right) r.appendChild(right);
+    r.appendChild(I(label === 'Shop Kids' ? ic.ext : ic.chev, 'muted', 18));
+  });
+  return g;
+}
+function meta(t, bg, fg) { if (!bg) return T(t, { st: 'Bold', sz: 13, c: 'muted' }); const b = F('Badge', 'HORIZONTAL', { fill: bg, r: 8, px: 7, py: 2 }); b.appendChild(T(t, { st: 'ExtraBold', sz: 11, c: fg })); return b; }
+function buildCont2(x, y) {
+  const s = screen('Cont', x, y, false); const c = body(s, 14, false); c.paddingTop = 58;
+  const hd = F('Header', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, hd, true);
+  hd.appendChild(T('Contul meu', { f: 'Baloo 2', st: 'ExtraBold', sz: 30 }));
+  const gear = iconBtn('alert', 'ink', 'Gear'); gear.children.forEach(k => k.remove()); gear.appendChild(I(icA.gear, 'ink', 22)); hd.appendChild(gear);
+  // profil
+  const pf = F('Profile', 'HORIZONTAL', { fill: 'paper', r: 24, px: 14, py: 14, gap: 14, align: 'CENTER' }); add(c, pf, true);
+  const av = box('Avatar', 'violet-soft', 64, 32); av.appendChild(T('MP', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, c: 'violetD' })); pf.appendChild(av);
+  const ed = box('Edit', 'paper', 24, 12); ed.strokes = [P('border')]; ed.strokeWeight = 1.5; ed.appendChild(I('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>', 'ink', 12)); av.appendChild(ed); ed.layoutPositioning = 'ABSOLUTE'; ed.x = 42; ed.y = 42;
+  const pt = F('Info', 'VERTICAL', { gap: 3 }); add(pf, pt, true);
+  pt.appendChild(T('Maria Popescu', { f: 'Baloo 2', st: 'ExtraBold', sz: 21, lh: 110 }));
+  pt.appendChild(T('maria@exemplu.ro', { st: 'SemiBold', sz: 13, c: 'muted' }));
+  const bd = F('Badge', 'HORIZONTAL', { fill: 'pink-soft', r: 8, px: 8, py: 3, gap: 4, align: 'CENTER' }); bd.appendChild(I(ic.shield, 'pink-text', 11)); bd.appendChild(T('Cont de părinte', { st: 'ExtraBold', sz: 11, c: 'pink-text' })); pt.appendChild(bd);
+  const eh = I(ic.chev, 'muted', 20); eh.name = 'Edit Hint'; pf.appendChild(eh);
+  // comunitatea
+  const cb = F('Community Banner', 'HORIZONTAL', { r: 24, px: 16, py: 16, gap: 12, align: 'CENTER' }); add(c, cb, true);
+  cb.fills = [gradPaint(HEX.violet, HEX.violetD)]; cb.clipsContent = true; deco(cb, 140, 250, -60, wPaint(0.1));
+  const ib = box('Icon', null, 48, 16); ib.fills = [wPaint(0.2)]; ib.appendChild(I(ic.users, 'paper', 24)); cb.appendChild(ib);
+  const ct = F('Text', 'VERTICAL', { gap: 2 }); add(cb, ct, true);
+  ct.appendChild(wText('Comunitatea părinților', { st: 'ExtraBold', sz: 16 }));
+  add(ct, wText('Grup WhatsApp: sfaturi, evenimente, rugăciune', { st: 'SemiBold', sz: 12, wrap: true, lh: 135 }, 0.9), true);
+  const go = F('Go', 'HORIZONTAL', { fill: 'paper', r: 18, px: 12, py: 8 }); go.appendChild(T('Intră', { st: 'ExtraBold', sz: 13, c: 'violetD' })); cb.appendChild(go);
+  // modul copil, evidențiat
+  const km = F('Row Modul copil', 'HORIZONTAL', { fill: 'yellow-soft', r: 22, px: 14, py: 14, gap: 12, align: 'CENTER' }); add(c, km, true);
+  const kb = box('i', 'paper', 44, 14); kb.appendChild(I(icK.smile, 'yellowD', 22)); km.appendChild(kb);
+  const kt = F('Text', 'VERTICAL', { gap: 2 }); add(km, kt, true);
+  const kr = F('Title', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); kt.appendChild(kr); kr.appendChild(T('Modul copil', { st: 'ExtraBold', sz: 15 })); kr.appendChild(meta('NOU', 'pink', 'paper'));
+  add(kt, T('Un spațiu sigur doar pentru copii, cu timp de ecran', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+  km.appendChild(I(ic.chev, 'ink', 18));
+  // grupuri
+  contGroup(c, 'Activitatea mea', 'Menu', [
+    ['Favorite', ic.heart, 'pink-soft', 'pink'],
+    ['Descărcările mele', icP.download, 'cyan-soft', 'cyanD', meta('9 cântece')],
+    ['Înscrierile mele', ic.cal, 'yellow-soft', 'yellowD', meta('1 eveniment')],
+  ]);
+  contGroup(c, 'Eldad Kids', 'Menu Eldad', [
+    ['Shop Kids', ic.bag, 'pink-soft', 'pink'],
+    ['Evenimente & tabere', ic.star, 'violet-soft', 'violetD'],
+  ]);
+  contGroup(c, 'Ajutor și setări', 'Menu 2', [
+    ['Setări', icA.gear, 'soft', 'ink'],
+    ['Siguranță & confidențialitate', ic.lock, 'soft', 'ink'],
+    ['Despre Eldad Kids', ic.alert, 'soft', 'ink'],
+    ['Contact', ic.mail, 'soft', 'ink'],
+  ]);
+  const lo = F('Row Ieși din cont', 'HORIZONTAL', { fill: 'paper', r: 22, py: 14, gap: 8, align: 'CENTER', justify: 'CENTER' }); add(c, lo, true);
+  lo.appendChild(I('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>', 'pink-text', 18)); lo.appendChild(T('Ieși din cont', { st: 'ExtraBold', sz: 15, c: 'pink-text' }));
+  const v = F('Version', 'HORIZONTAL', { justify: 'CENTER' }); add(c, v, true); v.appendChild(T('Eldad Kids · versiunea 1.0', { st: 'SemiBold', sz: 12, c: 'muted' }));
+  tab(s, 'Cont'); return s;
+}
+async function replaceCont() {
+  const old = frameByName('Cont'); if (!old) throw new Error('nu găsesc Cont');
+  const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
+  const n = buildCont2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2468,6 +2540,11 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'account2') {
+    await step('Cont refăcut (polish)', replaceCont);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'video2') {
     await step('Video + Player video refăcute (polish)', replaceVideoScreens);
     await step('Secțiuni potrivite după ecrane', fitSections);

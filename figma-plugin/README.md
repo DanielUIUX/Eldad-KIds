@@ -26,7 +26,12 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'video2'` (**setarea actuală**): **Video** și **Player video** refăcute (polish).
+- `'account2'` (**setarea actuală**): **Cont** refăcut (polish).
+  - antet cu Setări, cardul de profil (avatar cu creion, insigna „Cont de părinte”);
+  - comunitatea pe un card violet în gradient, cu butonul „Intră”;
+  - Modul copil evidențiat pe galben;
+  - meniurile grupate: Activitatea mea, Eldad Kids, Ajutor și setări; „Ieși din cont” separat și versiunea aplicației.
+- `'video2'`: rulat pe 11.11.2026, toți pașii OK: **Video** și **Player video** refăcute (polish).
   - Video: cardul mare cu Samuel (NOU, butoanele Urmărește și favorit), două carusele (Cântece animate, Cu echipa Eldad Kids), cardul canalului YouTube, nota pentru părinți;
   - Player video pe temă închisă: playerul pe toată lățimea, detaliile, Favorit / Pe YouTube / Trimite, legătura spre poveste și „Urmează”.
 - `'story'`: rulat pe 11.11.2026, toți pașii OK: **Poveste · Detaliu** refăcut (polish).
