@@ -26,7 +26,15 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'shop2'` (**setarea actuală**): **Shop Kids**, **Evenimente** și **Eveniment · Detaliu** refăcute (polish).
+- `'kid3'` (**setarea actuală**): **Modul copil** refăcut (polish), mai jucăuș.
+  - forme de culoare pe fundal, timpul rămas cu bară de progres, lacătul pentru părinte ca buton rotund, titluri mari;
+  - dale mari pe Acasă, cu cerc decorativ și săgeată, plus „Continuă” cu coperțile reale;
+  - Ascultă: card roz în gradient cu coperta, progres și butoane mari, grilă de cântece cu play pe copertă;
+  - Privește și Citește: carduri mai mari, cu coperțile și ilustrațiile reale;
+  - bara de jos a copilului, ca o pastilă plutitoare.
+
+  Ecranele Setare, Pentru părinți, Pauză și Video rămân cum erau.
+- `'shop2'`: rulat pe 11.11.2026, toți pașii OK: **Shop Kids**, **Evenimente** și **Eveniment · Detaliu** refăcute (polish).
   - Shop: banner roz în gradient, cartea recomandată (Heidi, -17%), grilă cu restul cărților (titlu, autor, preț, „Stoc epuizat”), butoane spre eldadshop.ro;
   - Evenimente: cele 4 evenimente reale de pe site (Zi de bucurie, Cântăm împreună LIVE, O zi cu sens, Tabăra Curaj), cu ilustrațiile lor, starea înscrierilor și „Înscrie copilul”;
   - Eveniment · Detaliu: ilustrația pe toată lățimea, 4 carduri cu data, ora, locul, vârsta, locurile libere, programul ca linie de timp și bara de jos cu „Înscrie copilul”.

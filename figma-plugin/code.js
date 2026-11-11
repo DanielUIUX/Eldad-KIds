@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'kid3' = Modul copil refăcut (polish): Acasă, Ascultă, Privește, Citește, mai jucăușe.
 //       'shop2' = Shop Kids, Evenimente și Eveniment · Detaliu refăcute (polish).
 //       'auth2' = Welcome, Onboarding 2–3, Login, Register refăcute (polish) + variantele cu erori.
 //       'account2' = Cont refăcut (polish): profil, comunitate, Modul copil, meniuri grupate.
@@ -28,7 +29,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'shop2';
+const MODE = 'kid3';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -2752,6 +2753,114 @@ async function replaceShopEvents() {
   report.push('   ' + out.join(', '));
 }
 
+// ---------- Modul copil v2 (polish): mai jucăuș ----------
+function kidBlobs(s, a, b) {
+  const mk = (d, x, y, col, op) => { const e = figma.createEllipse(); e.name = 'Blob'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]), opacity: op }]; s.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y; };
+  mk(260, 230, -110, a, 1); mk(180, -90, 210, b, 1);
+}
+function kidTop2(c, title, sub) {
+  const top = F('Top', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
+  const time = F('Time Left', 'HORIZONTAL', { fill: 'paper', r: 22, px: 12, py: 9, gap: 8, align: 'CENTER', stroke: 'border', sw: 1 }); top.appendChild(time);
+  const cb = box('i', 'yellow-soft', 26, 13); cb.appendChild(I(ic.clock, 'yellowD', 15)); time.appendChild(cb);
+  const tt = F('t', 'VERTICAL', { gap: 4 }); time.appendChild(tt); tt.appendChild(T('Mai ai 18 minute', { st: 'ExtraBold', sz: 13 }));
+  const bar = figma.createFrame(); bar.name = 'Bar'; bar.resize(104, 5); bar.cornerRadius = 3; bar.fills = [P('soft')]; const f = figma.createRectangle(); f.resize(62, 5); f.cornerRadius = 3; f.fills = [P('yellow')]; bar.appendChild(f); tt.appendChild(bar);
+  const lock = box('Parent Lock', 'paper', 44, 22); lock.strokes = [P('border')]; lock.strokeWeight = 1; lock.strokeAlign = 'INSIDE'; lock.appendChild(I(ic.lock, 'muted', 18)); top.appendChild(lock);
+  const g = F('Title', 'VERTICAL', { gap: 0 }); add(c, g, true);
+  g.appendChild(T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 40, lh: 105 })); if (sub) g.appendChild(T(sub, { f: 'Baloo 2', st: 'Bold', sz: 20, c: 'muted' }));
+}
+function kidTabBar2(active) {
+  const bar = F('Kid Tab Bar', 'VERTICAL', { px: 16 }); bar.paddingTop = 8; bar.paddingBottom = 26;
+  const pill = F('Pill', 'HORIZONTAL', { fill: 'paper', r: 32, px: 8, py: 8, justify: 'SPACE_BETWEEN', align: 'CENTER', stroke: 'border', sw: 1 }); add(bar, pill, true);
+  for (const [l, k, bg, fg] of KID_TABS) {
+    const on = l === active; const it = F('Kid Tab ' + l, 'VERTICAL', { gap: 2, align: 'CENTER', px: 14, py: 8, r: 24, fill: on ? bg : null });
+    it.appendChild(I(k === 'home' ? homeIcon : ic[k], on ? fg : 'muted', 28, k === 'play' && on)); it.appendChild(T(l, { st: on ? 'ExtraBold' : 'Bold', sz: 13, c: on ? 'ink' : 'muted' })); pill.appendChild(it);
+  }
+  return bar;
+}
+function playBadge(parent, size, x, y) { const pb = box('Play', 'paper', size, size / 2); pb.appendChild(I(ic.play, 'pink', Math.round(size * 0.4), true)); parent.appendChild(pb); pb.layoutPositioning = 'ABSOLUTE'; pb.x = x; pb.y = y; return pb; }
+function buildKidHome2(x, y) {
+  const s = screen(KID.home, x, y, false); const c = body(s, 20, false); c.paddingTop = 58;
+  kidBlobs(s, 'pink-soft', 'yellow-soft');
+  kidTop2(c, 'Salut! 👋', 'Ce facem azi?');
+  [['Ascultă', 'Cântece Eldad Kids', 'cyan', 'music'], ['Privește', 'Cântece animate și clipuri', 'violet', 'play'], ['Citește', 'Povești din Biblie', 'yellow', 'book']].forEach(([l, sub, tone, k]) => {
+    const t = F('Kid Tile ' + l, 'HORIZONTAL', { fill: TONE[tone][0], r: 30, px: 16, py: 16, gap: 14, align: 'CENTER' }); add(c, t, true); t.clipsContent = true;
+    deco(t, 150, 250, -40, { type: 'SOLID', color: hx(HEX[tone]), opacity: 0.25 });
+    const b = box('Icon', 'paper', 76, 26); b.appendChild(I(ic[k], TONE[tone][1], 38, k === 'play')); t.appendChild(b);
+    const tx = F('t', 'VERTICAL', { gap: 0 }); add(t, tx, true); tx.appendChild(T(l, { f: 'Baloo 2', st: 'ExtraBold', sz: 30, lh: 110 })); add(tx, T(sub, { st: 'Bold', sz: 14, c: 'muted', wrap: true }), true);
+    const go = box('Go', 'paper', 40, 20); go.appendChild(I(ic.chev, TONE[tone][1], 20)); t.appendChild(go);
+  });
+  c.appendChild(T('Continuă', { f: 'Baloo 2', st: 'ExtraBold', sz: 24 }));
+  const row = F('Recent', 'HORIZONTAL', { gap: 12 }); add(c, row, true);
+  const a = F('Kid Recent Song', 'VERTICAL', { fill: 'paper', r: 24, px: 10, py: 10, gap: 8 }); add(row, a, true);
+  const ac = box('Cover', 'pink-soft', 149, 18, 110); add(a, ac, true); ac.appendChild(I(ic.music, 'pink', 32)); playBadge(ac, 36, 104, 66);
+  a.appendChild(T('Alo, Alo', { st: 'ExtraBold', sz: 16 })); a.appendChild(T('Cântec', { st: 'Bold', sz: 12, c: 'muted' }));
+  const v = F('Kid Recent Video', 'VERTICAL', { fill: 'paper', r: 24, px: 10, py: 10, gap: 8 }); add(row, v, true);
+  const vt = videoThumb(149, 110, 18, 36); add(v, vt, true);
+  v.appendChild(T('Samuel', { st: 'ExtraBold', sz: 16 })); v.appendChild(T('Cântec animat', { st: 'Bold', sz: 12, c: 'muted' }));
+  const tb = kidTabBar2('Acasă'); s.appendChild(tb); tb.layoutSizingHorizontal = 'FILL';
+  return s;
+}
+function buildKidListen2(x, y) {
+  const s = screen(KID2.listen, x, y, false); const c = body(s, 20, false); c.paddingTop = 58;
+  kidBlobs(s, 'cyan-soft', 'pink-soft');
+  kidTop2(c, 'Ascultă', 'Cântece Eldad Kids');
+  const np = F('Kid Now Playing', 'VERTICAL', { r: 32, px: 18, py: 20, gap: 14, align: 'CENTER' }); add(c, np, true);
+  np.fills = [gradPaint(HEX.pink, HEX['pink-text'])]; np.clipsContent = true; deco(np, 200, 220, -80, wPaint(0.1)); deco(np, 120, -50, 220, wPaint(0.08));
+  const cv = box('Cover', 'paper', 180, 30); cv.appendChild(I(ic.music, 'pink', 60)); cv.strokes = [wPaint(0.6)]; cv.strokeWeight = 4; cv.strokeAlign = 'INSIDE'; np.appendChild(cv);
+  np.appendChild(wText('Alo, Alo', { f: 'Baloo 2', st: 'ExtraBold', sz: 32, lh: 105 }));
+  const pr = figma.createFrame(); pr.name = 'Progress'; pr.resize(260, 8); pr.cornerRadius = 4; pr.fills = [wPaint(0.3)]; const pf = figma.createRectangle(); pf.resize(104, 8); pf.cornerRadius = 4; pf.fills = [P('paper')]; pr.appendChild(pf); np.appendChild(pr);
+  const ctr = F('Controls', 'HORIZONTAL', { gap: 26, align: 'CENTER' }); np.appendChild(ctr);
+  const prev = box('Prev', null, 56, 28); prev.fills = [wPaint(0.22)]; prev.appendChild(I(icH.prev, 'paper', 24, true)); ctr.appendChild(prev);
+  const pp = box('Play/Pause', 'paper', 88, 44); pp.appendChild(I(icK.pause, 'pink', 36, true)); ctr.appendChild(pp);
+  const nx = box('Next', null, 56, 28); nx.fills = [wPaint(0.22)]; nx.appendChild(I(icH.next, 'paper', 24, true)); ctr.appendChild(nx);
+  c.appendChild(T('Alege un cântec', { f: 'Baloo 2', st: 'ExtraBold', sz: 24 }));
+  const g = F('Grid', 'HORIZONTAL', { gap: 12 }); g.layoutWrap = 'WRAP'; g.counterAxisSpacing = 14; add(c, g, true);
+  KID_SONGS.forEach(([t, tone]) => {
+    const card = F('Kid Song', 'VERTICAL', { fill: 'paper', r: 24, px: 10, py: 10, gap: 8 }); g.appendChild(card); card.counterAxisSizingMode = 'FIXED'; card.resize(169, 10); card.primaryAxisSizingMode = 'AUTO';
+    const cv2 = box('Cover', TONE[tone][0], 149, 18, 149); add(card, cv2, true); cv2.appendChild(I(ic.music, TONE[tone][1], 44)); playBadge(cv2, 40, 101, 101);
+    add(card, T(t, { st: 'ExtraBold', sz: 16, lines: 2, lh: 120 }), true);
+  });
+  const tb = kidTabBar2('Ascultă'); s.appendChild(tb); tb.layoutSizingHorizontal = 'FILL';
+  return s;
+}
+function buildKidWatch2(x, y) {
+  const s = screen(KID2.watch, x, y, false); const c = body(s, 20, false); c.paddingTop = 58;
+  kidBlobs(s, 'violet-soft', 'yellow-soft');
+  kidTop2(c, 'Privește', 'Cântece animate și clipuri');
+  VIDEOS.forEach(v => {
+    const card = F('Kid Video Card', 'VERTICAL', { fill: 'paper', r: 28, px: 10, py: 10, gap: 10 }); add(c, card, true);
+    const th = videoThumb(330, 186, 22, 76); add(card, th, true);
+    const tx = F('t', 'HORIZONTAL', { px: 6, gap: 8, align: 'CENTER' }); tx.paddingBottom = 4; add(card, tx, true); add(tx, T(v[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 24, wrap: true, lh: 105 }), true);
+    const an = v[3] === 'animat'; const tag = F('Tag', 'HORIZONTAL', { fill: an ? 'yellow-soft' : 'cyan-soft', r: 12, px: 10, py: 5 }); tag.appendChild(T(an ? 'Animat' : 'Cu echipa', { st: 'ExtraBold', sz: 13, c: an ? 'yellowD' : 'cyanD' })); tx.appendChild(tag);
+  });
+  const tb = kidTabBar2('Privește'); s.appendChild(tb); tb.layoutSizingHorizontal = 'FILL';
+  return s;
+}
+function buildKidRead2(x, y) {
+  const s = screen(KID2.read, x, y, false); const c = body(s, 20, false); c.paddingTop = 58;
+  kidBlobs(s, 'yellow-soft', 'cyan-soft');
+  kidTop2(c, 'Citește', 'Povești din Biblie');
+  const g = F('Grid', 'HORIZONTAL', { gap: 12 }); g.layoutWrap = 'WRAP'; g.counterAxisSpacing = 14; add(c, g, true);
+  STORIES.forEach(st => {
+    const card = F('Kid Story', 'VERTICAL', { fill: 'paper', r: 24, px: 10, py: 10, gap: 8 }); g.appendChild(card); card.counterAxisSizingMode = 'FIXED'; card.resize(169, 10); card.primaryAxisSizingMode = 'AUTO';
+    const cv = box('Cover', TONE[st[4]][0], 149, 18, 128); add(card, cv, true); cv.appendChild(I(ic.book, TONE[st[4]][1], 40));
+    add(card, T(st[0], { st: 'ExtraBold', sz: 16, lines: 3, lh: 120 }), true);
+    const m = F('Meta', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); card.appendChild(m);
+    const hb = box('Listen', 'pink-soft', 26, 13); hb.appendChild(I(ic.headph, 'pink', 14)); m.appendChild(hb); m.appendChild(T(st[2], { st: 'Bold', sz: 12, c: 'muted' }));
+  });
+  const tb = kidTabBar2('Citește'); s.appendChild(tb); tb.layoutSizingHorizontal = 'FILL';
+  return s;
+}
+async function replaceKidScreens() {
+  const out = [];
+  for (const [name, build] of [[KID.home, buildKidHome2], [KID2.listen, buildKidListen2], [KID2.watch, buildKidWatch2], [KID2.read, buildKidRead2]]) {
+    const old = frameByName(name); if (!old) { out.push('lipsește ' + name); continue; }
+    const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
+    const n = build(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove(); out.push(name.replace('Modul copil · ', ''));
+  }
+  report.push('   ' + out.join(', '));
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2800,6 +2909,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'kid3') {
+    await step('Modul copil refăcut (polish)', replaceKidScreens);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'shop2') {
     await step('Shop Kids, Evenimente, Eveniment · Detaliu refăcute (polish)', replaceShopEvents);
     await step('Secțiuni potrivite după ecrane', fitSections);
