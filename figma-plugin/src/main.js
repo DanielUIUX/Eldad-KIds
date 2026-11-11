@@ -1382,7 +1382,7 @@ const PL = { list: 'Playlist · La culcare', timer: 'Playlist · Temporizator', 
 function playlistCard(pl, w = 200) {
   const night = pl.icon === 'moon';
   const card = F('Playlist Card ' + pl.name, 'VERTICAL', { fill: night ? '#2b2350' : TONE[pl.tone][0], r: 24, px: 16, py: 16, gap: 10 });
-  card.counterAxisSizingMode = 'FIXED'; card.resize(w, 10);
+  card.counterAxisSizingMode = 'FIXED'; card.resize(w, 120); card.primaryAxisSizingMode = 'AUTO'; card.clipsContent = false;
   const b = box('Icon', night ? '#3d3270' : 'paper', 44, 15); b.appendChild(I(icP[pl.icon], night ? 'yellow' : TONE[pl.tone][1], 22, night)); card.appendChild(b);
   const tx = F('t', 'VERTICAL', { gap: 2 }); card.appendChild(tx); tx.layoutSizingHorizontal = 'FILL';
   tx.appendChild(T(pl.name, { f: 'Baloo 2', st: 'ExtraBold', sz: 20, c: night ? 'paper' : 'ink' }));
@@ -1392,6 +1392,7 @@ function playlistCard(pl, w = 200) {
 function playlistsRow(name) {
   const row = F(name, 'HORIZONTAL', { gap: 12 }); row.clipsContent = true;
   PLAYLISTS.forEach(pl => row.appendChild(playlistCard(pl)));
+  row.counterAxisSizingMode = 'AUTO'; row.counterAxisAlignItems = 'MIN';
   return row;
 }
 function songRowInst(parent, title, meta) {
@@ -1490,6 +1491,17 @@ async function addPlaylistsToScreens() {
   }
 }
 
+// Cardurile de playlist ieșiseră turtite (înălțime fixă): le face să-și urmeze conținutul.
+async function repairPlaylistRows() {
+  let n = 0;
+  for (const s of screensOnPage()) {
+    if (!('findAll' in s)) continue;
+    for (const card of s.findAll(k => k.type === 'FRAME' && k.name.indexOf('Playlist Card ') === 0)) { card.primaryAxisSizingMode = 'AUTO'; card.clipsContent = false; n++; }
+    for (const row of s.findAll(k => k.type === 'FRAME' && ['Home Playlists', 'Music Playlists', 'Other Playlists'].indexOf(k.name) >= 0)) { row.counterAxisSizingMode = 'AUTO'; row.counterAxisAlignItems = 'MIN'; }
+  }
+  report.push('   ' + n + ' carduri de playlist reparate');
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -1541,6 +1553,7 @@ async function main() {
   } else if (MODE === 'playlists') {
     await step('Ecranele: Playlist, Temporizator de somn, Descărcările mele', buildPlaylistScreens);
     await step('Playlisturile pe Acasă și în Muzică, rândul din Cont', addPlaylistsToScreens);
+    await step('Cardurile de playlist la înălțimea corectă', repairPlaylistRows);
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu playlisturi)', buildPrototype);
