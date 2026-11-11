@@ -3386,6 +3386,7 @@ async function main() {
   } else if (MODE === 'rename') {
     await step('Daniel Bran și „Ce minunat e Dumnezeu” în tot fișierul', renameEverywhere);
     await step('Coperțile reale (pentru noul cântec)', applyCovers);
+    await step('Verificare finală (nu modifică nimic)', runAudit);
   } else if (MODE === 'audit') {
     await step('Verificare finală (nu modifică nimic)', runAudit);
   } else if (MODE === 'waitlist') {
