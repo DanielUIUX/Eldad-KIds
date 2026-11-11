@@ -3156,7 +3156,7 @@ function offlineBanner() {
 function buildHomeOffline() {
   const home = frameByName('Home'); if (!home) throw new Error('nu găsesc Home');
   const s = home.clone(); s.name = 'Home · offline';
-  const c = s.children.find(k => k.name === 'Content');
+  const c = s.children.find(k => k.name === 'Content'); if (!c) { s.remove(); throw new Error('Home nu are stratul Content'); }
   const g = c.children.find(k => k.name === 'Greeting'); const idx = g ? c.children.indexOf(g) + 1 : 1;
   const b = offlineBanner(); c.insertChild(idx, b); b.layoutSizingHorizontal = 'FILL';
   const srch = c.children.find(k => k.name === 'Search'); if (srch) srch.opacity = 0.45;
