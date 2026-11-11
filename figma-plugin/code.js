@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'auth2' = Welcome, Onboarding 2–3, Login, Register refăcute (polish) + variantele cu erori.
 //       'account2' = Cont refăcut (polish): profil, comunitate, Modul copil, meniuri grupate.
 //       'video2' = Video și Player video refăcute (polish); Player video pe temă închisă.
 //       'story' = Poveste · Detaliu refăcut (polish): ilustrație pe toată lățimea, foaie de lectură, bară de ascultare.
@@ -26,7 +27,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'account2';
+const MODE = 'auth2';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -722,6 +723,9 @@ async function buildPrototype() {
   await link('Onboarding 3 · Comunitate', 'Explorează fără cont', 'Home');
   await link('02 Login', 'Intră în cont', '05 Home · CTA după login');
   await link('02 Login', 'Continuă cu Google', '05 Home · CTA după login');
+  await link('02 Login', 'Continuă cu Apple', '05 Home · CTA după login');
+  await link('03 Register', 'Continuă cu Google', '04 Cont creat · CTA Comunitate');
+  await link('03 Register', 'Continuă cu Apple', '04 Cont creat · CTA Comunitate');
   await link('02 Login', 'Ai uitat parola?', 'Resetare parolă');
   await link('02 Login', 'Nu ai cont? Creează unul', '03 Register');
   await link('Login · eroare', 'Intră în cont', '05 Home · CTA după login');
@@ -2493,6 +2497,122 @@ async function replaceCont() {
   const n = buildCont2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
 }
 
+// ---------- Welcome, Onboarding, Login, Register v2 (polish) ----------
+const icAuth = {
+  google: '<path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.5a4.7 4.7 0 0 1-2 3.1v2.5h3.3c1.9-1.8 3-4.4 3-7.5Z"/><path d="M12 22c2.7 0 5-.9 6.8-2.4l-3.3-2.5c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.8v2.6A10 10 0 0 0 12 22Z"/><path d="M6.2 13.8a6 6 0 0 1 0-3.8V7.4H2.8a10 10 0 0 0 0 9Z"/><path d="M12 5.9c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.8 7.4L6.2 10c.8-2.4 3.1-4.1 5.8-4.1Z"/>',
+  apple: '<path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8A4.8 4.8 0 0 0 4.1 9.6c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.4-4.1ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/>',
+};
+function authBlobs(s) {
+  const mk = (d, x, y, col) => { const e = figma.createEllipse(); e.name = 'Blob'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]) }]; s.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y; return e; };
+  mk(300, -140, -120, 'pink-soft'); mk(220, 250, 40, 'cyan-soft'); mk(160, 290, 560, 'yellow-soft');
+}
+function socialBtns(p) {
+  const g = F('Social', 'VERTICAL', { gap: 10 }); add(p, g, true);
+  const gb = F('Google Button', 'HORIZONTAL', { fill: 'paper', r: 26, gap: 10, align: 'CENTER', justify: 'CENTER', stroke: 'border', sw: 1.5 }); add(g, gb, true); gb.counterAxisSizingMode = 'FIXED'; gb.resize(350, 52); gb.layoutSizingHorizontal = 'FILL';
+  gb.appendChild(I(icAuth.google, 'ink', 20, true)); gb.appendChild(T('Continuă cu Google', { st: 'ExtraBold', sz: 16 }));
+  const ab = F('Apple Button', 'HORIZONTAL', { fill: 'ink', r: 26, gap: 10, align: 'CENTER', justify: 'CENTER' }); add(g, ab, true); ab.counterAxisSizingMode = 'FIXED'; ab.resize(350, 52); ab.layoutSizingHorizontal = 'FILL';
+  ab.appendChild(I(icAuth.apple, 'paper', 20, true)); ab.appendChild(T('Continuă cu Apple', { st: 'ExtraBold', sz: 16, c: 'paper' }));
+  const or = F('Or', 'HORIZONTAL', { gap: 12, align: 'CENTER' }); add(p, or, true);
+  const line = () => { const l = figma.createRectangle(); l.resize(100, 1); l.fills = [P('border')]; or.appendChild(l); l.layoutGrow = 1; };
+  line(); or.appendChild(T('sau cu email', { st: 'Bold', sz: 13, c: 'muted' })); line();
+}
+function onboard2(name, idx, title, sub, bubbles, first) {
+  const w = screen(name, 0, 0, true); w.paddingLeft = w.paddingRight = 20; w.paddingTop = 58; w.paddingBottom = 34; w.counterAxisAlignItems = 'CENTER'; w.itemSpacing = 18; w.clipsContent = true;
+  authBlobs(w);
+  const top = F('Top', 'HORIZONTAL', { justify: first ? 'MAX' : 'SPACE_BETWEEN', align: 'CENTER' }); add(w, top, true);
+  if (!first) top.appendChild(roundBtn('Înapoi', ic.back, 'ink'));
+  const ex = F('Skip', 'HORIZONTAL', { fill: 'paper', r: 18, px: 14, py: 9, stroke: 'border', sw: 1 }); ex.appendChild(T('Explorează fără cont', { st: 'ExtraBold', sz: 14, c: 'pink-text' })); top.appendChild(ex);
+  spacer(w); w.appendChild(logo(first ? 230 : 170));
+  const art = F('Illustration', 'HORIZONTAL', { gap: 14, align: 'CENTER', justify: 'CENTER' }); w.appendChild(art);
+  bubbles.forEach(([t, k, s, rot]) => { const b = box('Bubble ' + k, TONE[t][0], s, s / 3); b.strokes = [P('paper')]; b.strokeWeight = 4; b.strokeAlign = 'OUTSIDE'; b.appendChild(I(ic[k], TONE[t][1], s * 0.45, k === 'play')); b.rotation = rot; art.appendChild(b); });
+  const cp = F('Copy', 'VERTICAL', { gap: 10 }); add(w, cp, true);
+  add(cp, T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 32, wrap: true, center: true, lh: 102 }), true);
+  add(cp, T(sub, { st: 'SemiBold', sz: 16, c: 'muted', wrap: true, center: true, lh: 145 }), true);
+  if (first) {
+    const facts = F('Facts', 'HORIZONTAL', { gap: 8, justify: 'CENTER' }); add(cp, facts, true);
+    [['11 cântece', 'cyan'], ['6 povești', 'yellow'], ['4 video', 'violet']].forEach(([t, tone]) => { const f = F('Fact', 'HORIZONTAL', { fill: TONE[tone][0], r: 12, px: 10, py: 5 }); f.appendChild(T(t, { st: 'ExtraBold', sz: 12, c: TONE[tone][1] })); facts.appendChild(f); });
+  }
+  const dots = F('Pager', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); [0, 1, 2].forEach(i => { const r = figma.createRectangle(); r.resize(i === idx ? 24 : 8, 8); r.cornerRadius = 4; r.fills = [P(i === idx ? 'pink' : 'border')]; dots.appendChild(r); }); w.appendChild(dots);
+  spacer(w);
+  const ac = F('Actions', 'VERTICAL', { gap: 12 }); add(w, ac, true);
+  btnP(ac, idx === 1 ? 'Mai departe' : 'Creează cont de părinte'); btnS(ac, 'Am deja cont');
+  if (first) add(ac, T('Continuând, ești de acord cu Termenii și Politica de confidențialitate.', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, center: true }), true);
+  return w;
+}
+function authHead(c, title, sub) {
+  const top = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
+  top.appendChild(roundBtn('Înapoi', ic.back, 'ink')); top.appendChild(logo(96)); top.appendChild(fixedSpace(44, 44));
+  const tb = F('Title', 'VERTICAL', { gap: 6 }); add(c, tb, true);
+  add(tb, T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 32, wrap: true, lh: 102 }), true);
+  add(tb, T(sub, { st: 'SemiBold', sz: 15, c: 'muted', wrap: true, lh: 145 }), true);
+}
+function buildLogin2() {
+  const s = screen('02 Login', 0, 0, false); const c = body(s, 20, false); c.paddingTop = 58; c.paddingBottom = 34;
+  authHead(c, 'Bine ai revenit!', 'Intră în contul de părinte ca să-ți vezi favoritele, descărcările și înscrierile.');
+  socialBtns(c);
+  const form = F('Form', 'VERTICAL', { gap: 14 }); add(c, form, true);
+  input(form, 'Email', 'nume@exemplu.ro'); input(form, 'Parolă', '••••••••', true);
+  const opt = F('Options', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(form, opt, true);
+  const rm = F('Remember', 'HORIZONTAL', { gap: 8, align: 'CENTER' }); opt.appendChild(rm);
+  const bx = box('Box', 'pink', 22, 7); bx.appendChild(I(ic.check, 'paper', 14)); rm.appendChild(bx); rm.appendChild(T('Ține-mă minte', { st: 'SemiBold', sz: 14 }));
+  opt.appendChild(T('Ai uitat parola?', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  btnP(c, 'Intră în cont');
+  const sw = F('Switch', 'HORIZONTAL', { justify: 'CENTER' }); add(c, sw, true); sw.appendChild(T('Nu ai cont? Creează unul', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  const note = F('Parent Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 16, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(c, note, true);
+  note.appendChild(I(ic.shield, 'cyanD', 18)); add(note, T('Contul e doar pentru părinți. Copiii folosesc aplicația din Modul copil.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  return s;
+}
+function buildRegister2() {
+  const s = screen('03 Register', 0, 0, false); const c = body(s, 20, false); c.paddingTop = 58; c.paddingBottom = 34;
+  authHead(c, 'Cont de părinte', 'Durează un minut. Îți salvăm favoritele, descărcările și înscrierile.');
+  socialBtns(c);
+  const form = F('Form', 'VERTICAL', { gap: 14 }); add(c, form, true);
+  input(form, 'Nume', 'Maria Popescu'); input(form, 'Email', 'nume@exemplu.ro'); input(form, 'Parolă', 'Minimum 8 caractere', true);
+  const hint = F('Password Hint', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); form.appendChild(hint); hint.appendChild(I(ic.check, HEX.success, 14)); hint.appendChild(T('Cel puțin 8 caractere, cu o cifră', { st: 'Bold', sz: 12, c: 'muted' }));
+  const cons = F('Consents', 'VERTICAL', { gap: 12, fill: 'paper', r: 18, px: 14, py: 14 }); add(c, cons, true);
+  checkRow(cons, 'Confirm că sunt părinte sau tutore', true);
+  checkRow(cons, 'Accept Termenii și Politica de confidențialitate', true);
+  checkRow(cons, 'Vreau noutăți despre evenimente (opțional)', false);
+  btnP(c, 'Creează contul');
+  const sw = F('Switch', 'HORIZONTAL', { justify: 'CENTER' }); add(c, sw, true); sw.appendChild(T('Ai deja cont? Intră', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  return s;
+}
+function swapFrame(name, n) {
+  const old = frameByName(name); if (!old) { n.remove(); return false; }
+  const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y; p.insertChild(i, n); n.x = x; n.y = y; old.remove(); return true;
+}
+function loginErrorFrom(src) {
+  const s = src.clone(); s.name = 'Login · eroare';
+  const form = s.findOne(n => n.name === 'Form'); form.parent.insertChild(form.parent.children.indexOf(form), (() => { const b = errorBanner('Email sau parolă greșită. Mai încearcă o dată.'); return b; })());
+  const ban = s.findOne(n => n.name === 'Error Banner'); if (ban) ban.layoutSizingHorizontal = 'FILL';
+  const inputs = form.findAll(n => n.type === 'INSTANCE' && n.name === 'Input Field');
+  inputs.forEach(markFieldError); if (inputs[1]) form.insertChild(form.children.indexOf(inputs[1]) + 1, errorText('Verifică parola și încearcă din nou.'));
+  return s;
+}
+function registerErrorsFrom(src) {
+  const s = src.clone(); s.name = 'Register · erori';
+  const form = s.findOne(n => n.name === 'Form');
+  const inputs = form.findAll(n => n.type === 'INSTANCE' && n.name === 'Input Field');
+  if (inputs[1]) { inputs[1].setProperties({ [K.iT]: 'maria@exemplu' }); markFieldError(inputs[1]); form.insertChild(form.children.indexOf(inputs[1]) + 1, errorText('Adresa de email nu pare corectă.')); }
+  if (inputs[2]) { inputs[2].setProperties({ [K.iT]: '••••' }); markFieldError(inputs[2]); form.insertChild(form.children.indexOf(inputs[2]) + 1, errorText('Parola are nevoie de cel puțin 8 caractere.')); }
+  const hint = s.findOne(n => n.name === 'Password Hint'); if (hint) hint.remove();
+  const cons = s.findOne(n => n.name === 'Consents'); const first = cons && cons.children[0];
+  if (first) { const bx = first.findOne(n => n.name === 'Box'); bx.children.forEach(ch => ch.remove()); bx.fills = [P('paper')]; bx.strokes = [P('pink-text')]; bx.strokeWeight = 2; bx.strokeAlign = 'INSIDE'; cons.insertChild(1, errorText('Confirmă că ești părinte sau tutore ca să continui.')); }
+  return s;
+}
+async function replaceAuthScreens() {
+  const out = [];
+  const W = [['01 Welcome', 0, 'Cântece, povești și video despre Isus', 'Un loc sigur pentru copii, administrat de părinți.', [['cyan', 'music', 84, -8], ['yellow', 'book', 108, 0], ['violet', 'play', 84, 8]], true],
+    ['Onboarding 2 · Povești', 1, 'Povești de citit și de ascultat', 'Povești biblice pe înțelesul copiilor, cu întrebări pentru discuția în familie.', [['yellow', 'book', 84, -8], ['violet', 'heart', 108, 0], ['cyan', 'headph', 84, 8]], false],
+    ['Onboarding 3 · Comunitate', 2, 'O comunitate pentru părinți', 'Resurse pentru acasă, evenimente și tabere, într-un grup WhatsApp doar pentru părinți.', [['pink', 'users', 84, -8], ['violet', 'cal', 108, 0], ['yellow', 'star', 84, 8]], false]];
+  for (const [n, i, t, sub, b, first] of W) if (swapFrame(n, onboard2(n, i, t, sub, b, first))) out.push(n);
+  const lg = buildLogin2(); if (swapFrame('02 Login', lg)) out.push('Login');
+  const rg = buildRegister2(); if (swapFrame('03 Register', rg)) out.push('Register');
+  if (frameByName('Login · eroare')) { swapFrame('Login · eroare', loginErrorFrom(lg)); out.push('Login · eroare'); }
+  if (frameByName('Register · erori')) { swapFrame('Register · erori', registerErrorsFrom(rg)); out.push('Register · erori'); }
+  report.push('   ' + out.length + ' ecrane refăcute: ' + out.join(', '));
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2541,6 +2661,10 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'auth2') {
+    await step('Welcome, Onboarding, Login, Register refăcute (polish)', replaceAuthScreens);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'account2') {
     await step('Cont refăcut (polish)', replaceCont);
     await step('Secțiuni potrivite după ecrane', fitSections);

@@ -26,7 +26,11 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'account2'` (**setarea actuală**): **Cont** refăcut (polish).
+- `'auth2'` (**setarea actuală**): ecranele de intrare refăcute (polish).
+  - Welcome și Onboarding 2–3: forme de culoare pe fundal, logo, ilustrații cu contur alb, „11 cântece · 6 povești · 4 video”, pager, butoane și nota legală;
+  - Login și Register: butoanele Google și **Apple** (Apple cere „Sign in with Apple” când există login cu Google), „sau cu email”, formular, „Ține-mă minte”, indiciu pentru parolă, acorduri pe card;
+  - Login · eroare și Register · erori, refăcute din noile ecrane.
+- `'account2'`: rulat pe 11.11.2026, toți pașii OK: **Cont** refăcut (polish).
   - antet cu Setări, cardul de profil (avatar cu creion, insigna „Cont de părinte”);
   - comunitatea pe un card violet în gradient, cu butonul „Intră”;
   - Modul copil evidențiat pe galben;
