@@ -14,6 +14,7 @@
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'waitlist' = eveniment plin: Eveniment · Plin și Listă de așteptare.
 //       'offline' = starea fără internet: Home · offline (banner) și ecranul Fără internet.
 //       'small3' = Înscriere, Înscriere confirmată, Resetare parolă, Link trimis, Cont creat, Ieși din cont (polish).
 //       'small2' = ecranele din Cont (Setări, Notificări, Siguranță, Editare profil, Înscrierile mele, Descărcările mele), cu rândurile noi.
@@ -30,7 +31,7 @@
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'offline';
+const MODE = 'waitlist';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -829,6 +830,12 @@ async function buildPrototype() {
     await link('Muzică', byName('Shuffle'), 'Player');
     await link('Player', byName('Queue'), 'BACK');
     await link('Player', byName('Up Next'), 'BACK');
+  }
+  // Eveniment plin
+  if (frameByName('Listă de așteptare')) {
+    await link('Eveniment · Plin', 'Intră pe lista de așteptare', 'Listă de așteptare');
+    await link('Listă de așteptare', 'Gata', frameByName('Înscrierile mele') ? 'Înscrierile mele' : 'Evenimente');
+    await link('Listă de așteptare', 'Vezi alte evenimente', 'Evenimente');
   }
   // Fără internet
   if (frameByName('Fără internet')) {
@@ -2674,9 +2681,9 @@ function buildEvents2(x, y) {
   add(pn, T('Copilul se înscrie prin părinte sau tutore. Înscrierile tale le găsești în Cont → Înscrierile mele.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
   return s;
 }
-function buildEventDetail2(x, y) {
-  const e = EVENTS2[0];
-  const s = screen('Eveniment · Detaliu', x, y, false); s.itemSpacing = -32;
+function buildEventDetail2(x, y, full) {
+  const e = full ? Object.assign({}, EVENTS2[0], { status: 'Locuri epuizate', open: false }) : EVENTS2[0];
+  const s = screen(full ? 'Eveniment · Plin' : 'Eveniment · Detaliu', x, y, false); s.itemSpacing = -32;
   const hero = figma.createFrame(); hero.name = 'Hero'; hero.resize(390, 300); hero.fills = [P('yellow-soft')]; hero.clipsContent = true; s.appendChild(hero); hero.layoutSizingHorizontal = 'FILL';
   const art = box('Event Art', 'yellow-soft', 390, 0, 300); art.appendChild(I(ic.star, 'yellowD', 80)); hero.appendChild(art); art.x = 0; art.y = 0;
   const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); hero.appendChild(tb); tb.primaryAxisSizingMode = 'FIXED'; tb.resize(350, 44); tb.x = 20; tb.y = 54;
@@ -2692,9 +2699,10 @@ function buildEventDetail2(x, y) {
     f.appendChild(T(l, { st: 'Bold', sz: 12, c: 'muted' })); f.appendChild(T(v, { st: 'ExtraBold', sz: 15 }));
   });
   const seats = F('Seats', 'VERTICAL', { fill: 'paper', r: 18, px: 14, py: 14, gap: 8 }); add(c, seats, true);
-  const sh = F('Head', 'HORIZONTAL', { justify: 'SPACE_BETWEEN' }); add(seats, sh, true); sh.appendChild(T('Locuri', { st: 'ExtraBold', sz: 14 })); sh.appendChild(T('18 libere din 80', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
-  const sb = figma.createFrame(); sb.name = 'Seats Bar'; sb.resize(322, 8); sb.cornerRadius = 4; sb.fills = [P('soft')]; const sf = figma.createRectangle(); sf.resize(251, 8); sf.cornerRadius = 4; sf.fills = [P('yellow')]; sb.appendChild(sf); seats.appendChild(sb); sb.layoutSizingHorizontal = 'FILL';
-  seats.appendChild(T('62 de copii înscriși · se umple repede', { st: 'SemiBold', sz: 12, c: 'muted' }));
+  const sh = F('Head', 'HORIZONTAL', { justify: 'SPACE_BETWEEN' }); add(seats, sh, true); sh.appendChild(T('Locuri', { st: 'ExtraBold', sz: 14 })); sh.appendChild(T(full ? '0 libere din 80' : '18 libere din 80', { st: 'ExtraBold', sz: 14, c: full ? 'muted' : 'pink-text' }));
+  const sb = figma.createFrame(); sb.name = 'Seats Bar'; sb.resize(322, 8); sb.cornerRadius = 4; sb.fills = [P('soft')]; const sf = figma.createRectangle(); sf.resize(full ? 322 : 251, 8); sf.cornerRadius = 4; sf.fills = [P(full ? 'muted' : 'yellow')]; sb.appendChild(sf); seats.appendChild(sb); sb.layoutSizingHorizontal = 'FILL';
+  seats.appendChild(T(full ? '80 de copii înscriși · lista de așteptare e deschisă' : '62 de copii înscriși · se umple repede', { st: 'SemiBold', sz: 12, c: 'muted' }));
+  if (full) { const wl = F('Waitlist Note', 'HORIZONTAL', { fill: 'yellow-soft', r: 18, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(c, wl, true); wl.appendChild(I(ic.clock, 'yellowD', 20)); add(wl, T('Dacă se eliberează un loc, primul de pe listă primește o notificare și are 24 de ore să confirme.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true); }
   sec(c, 'Ce vor face copiii');
   const hl = F('Highlights', 'VERTICAL', { gap: 10 }); add(c, hl, true);
   ['Jocuri și activități de grup', 'Povești biblice explicate pe înțelesul copiilor', 'Muzică și momente interactive'].forEach(h => { const r = F('Highlight', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); add(hl, r, true); const bx = box('ok', 'yellow-soft', 28, 14); bx.appendChild(I(ic.check, 'yellowD', 15)); r.appendChild(bx); add(r, T(h, { st: 'SemiBold', sz: 15, wrap: true }), true); });
@@ -2711,8 +2719,8 @@ function buildEventDetail2(x, y) {
   const pn = F('Parent Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 18, px: 14, py: 12, gap: 10 }); add(c, pn, true); pn.appendChild(I(ic.shield, 'cyanD', 20));
   add(pn, T('Participarea copilului se face prin părinte sau tutore. Detaliile finale despre program și preluare vor fi comunicate înainte de eveniment.', { st: 'SemiBold', sz: 13, wrap: true, lh: 145 }), true);
   const bar = bottomBar(s); bar.layoutMode = 'HORIZONTAL'; bar.counterAxisAlignItems = 'CENTER'; bar.itemSpacing = 14;
-  const bt = F('Info', 'VERTICAL'); bar.appendChild(bt); bt.appendChild(T('18 locuri libere', { st: 'ExtraBold', sz: 15 })); bt.appendChild(T('Sâm., 24 oct · 11:00', { st: 'SemiBold', sz: 12, c: 'muted' }));
-  const bp = btnP(bar, 'Înscrie copilul'); bp.layoutSizingHorizontal = 'FILL';
+  const bt = F('Info', 'VERTICAL'); bar.appendChild(bt); bt.appendChild(T(full ? 'Locuri epuizate' : '18 locuri libere', { st: 'ExtraBold', sz: 15, c: full ? 'pink-text' : 'ink' })); bt.appendChild(T(full ? '3 pe lista de așteptare' : 'Sâm., 24 oct · 11:00', { st: 'SemiBold', sz: 12, c: 'muted' }));
+  const bp = btnP(bar, full ? 'Intră pe lista de așteptare' : 'Înscrie copilul'); bp.layoutSizingHorizontal = 'FILL';
   return s;
 }
 function productCard2(parent, p) {
@@ -3196,6 +3204,37 @@ async function buildOfflineScreens() {
   report.push('   ' + out.join(', '));
 }
 
+// ---------- Eveniment plin + listă de așteptare ----------
+function buildWaitlistDone() {
+  const s = screen('Listă de așteptare', 0, 0, true); s.paddingLeft = s.paddingRight = 20; s.paddingTop = 58; s.paddingBottom = 34; s.itemSpacing = 16; s.counterAxisAlignItems = 'CENTER'; s.clipsContent = true;
+  confetti(s);
+  spacer(s);
+  const ib = box('Icon', 'yellow-soft', 88, 44); ib.appendChild(I(ic.clock, 'yellowD', 42)); s.appendChild(ib);
+  titleBlock(s, 'Ești pe lista de așteptare', 'Andrei e pe locul 4 pe listă pentru Zi de bucurie Eldad Kids. Te anunțăm imediat ce se eliberează un loc.', true);
+  const pos = F('Position', 'HORIZONTAL', { fill: 'paper', r: 22, px: 16, py: 14, gap: 14, align: 'CENTER' }); add(s, pos, true);
+  const nb = box('Nr', 'yellow', 56, 18); nb.appendChild(T('4', { f: 'Baloo 2', st: 'ExtraBold', sz: 28 })); pos.appendChild(nb);
+  const pt = F('t', 'VERTICAL', { gap: 2 }); add(pos, pt, true); pt.appendChild(T('Locul tău pe listă', { st: 'ExtraBold', sz: 15 })); pt.appendChild(T('Sâm., 24 oct · 11:00 · Câmpulung Moldovenesc', { st: 'SemiBold', sz: 12, c: 'muted' }));
+  const steps = F('Steps', 'VERTICAL', { fill: 'paper', r: 22, px: 6, py: 4 }); add(s, steps, true);
+  [['alert', 'Primești o notificare și un email', 'Când se eliberează un loc pentru Andrei'], ['clock', 'Ai 24 de ore să confirmi', 'Altfel locul trece la următorul de pe listă'], ['x', 'Poți ieși oricând de pe listă', 'Din Cont → Înscrierile mele']].forEach(([k, t, d], i, a) => {
+    const r = F('Step', 'HORIZONTAL', { px: 10, py: 11, gap: 12, align: 'CENTER' }); add(steps, r, true); if (i < a.length - 1) divider(r);
+    const b = box('i', 'soft', 34, 11); b.appendChild(I(ic[k], 'ink', 17)); r.appendChild(b);
+    const tx = F('t', 'VERTICAL', { gap: 1 }); add(r, tx, true); add(tx, T(t, { st: 'ExtraBold', sz: 14, wrap: true }), true); add(tx, T(d, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+  });
+  spacer(s);
+  const ac = F('Actions', 'VERTICAL', { gap: 12 }); add(s, ac, true); btnP(ac, 'Gata'); btnS(ac, 'Vezi alte evenimente');
+  return s;
+}
+async function buildFullEventScreens() {
+  const ref = frameByName('Eveniment · Detaliu'); if (!ref) throw new Error('nu găsesc Eveniment · Detaliu');
+  const out = [];
+  for (const [name, build] of [['Eveniment · Plin', () => buildEventDetail2(0, 0, true)], ['Listă de așteptare', buildWaitlistDone]]) {
+    const old = frameByName(name); const n = build();
+    if (old) { const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y; p.insertChild(i, n); n.x = x; n.y = y; old.remove(); out.push(name + ' (refăcut)'); }
+    else { placeInSection(ref, n, true); out.push(name + ' (nou)'); }
+  }
+  report.push('   ' + out.join(', '));
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -3244,6 +3283,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'waitlist') {
+    await step('Eveniment plin și listă de așteptare', buildFullEventScreens);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'offline') {
     await step('Starea fără internet: Home · offline și Fără internet', buildOfflineScreens);
     await step('Secțiuni potrivite după ecrane', fitSections);

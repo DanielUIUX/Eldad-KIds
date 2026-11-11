@@ -356,7 +356,7 @@ Coperțile și ilustrațiile reale sunt puse peste tot, prin modul `covers`, car
 
 Rămâne de făcut:
 1. Linkul de invitație al grupului WhatsApp.
-2. Polish pe ecranele mici: Căutare, Părinți, Contact, Despre, Favorite, Setări, Notificări, Siguranță, Editare profil, Înscriere, Înscriere confirmată, Descărcări, Resetare parolă, Link trimis, Cont creat.
-3. Starea „Căutare fără rezultate”, starea offline globală, lista de așteptare pentru un eveniment plin.
+2. ~~Polish pe ecranele mici~~: făcut pe 11.11.2026 (modurile `small1`–`small3`).
+3. ~~Stările „Căutare fără rezultate”, offline, eveniment plin cu listă de așteptare~~: făcute pe 11.11.2026 (modurile `small1`, `offline`, `waitlist`).
 4. Ilustrații dedicate fiecărei povești. Cele de acum vin din datele site-ului și nu se potrivesc toate cu povestea.
 5. Deciziile pentru publicare din `docs/store-listing.md` și alegerea iconiței, după feedbackul final.
