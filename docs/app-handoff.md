@@ -338,14 +338,25 @@ Dacă sistemul are activat **Reduce Motion**, se scot plutirea și efectul „po
 
 ---
 
-## 10. Stare (10.11.2026)
-Construite în Figma cu pluginul local `figma-plugin/` (modul build plus modul fix, toți pașii OK, verificate pe captură și video):
-- Pagini lungi: Acasă, Muzică, Povești, Desene, Poveste · Detaliu, Shop Kids (8 produse), Eveniment · Detaliu.
-- Stări și ecrane noi: Onboarding 2–3, Login · eroare, Register · erori, Resetare parolă, Link trimis, Home · se încarcă, Căutare, Shop · eroare, Cont · Ieși din cont, Favorite · gol, Înscriere confirmată, Despre.
-- Corecturile de contrast din 9.2 și rearanjarea canvasului.
+## 10. Stare (11.11.2026)
+Construite în Figma cu pluginul local `figma-plugin/`. Fiecare mod a rulat cu toți pașii OK și a fost verificat pe capturi și video.
+
+**Polish (11.11.2026)**: ecranele de mai jos au fost refăcute cu aceleași nume de elemente, așa că legăturile de prototip se refac singure.
+- **Acasă**: card „Continuă să asculți” în gradient, dale, carusele, povestea zilei, eveniment, Eldad Shop. Variantele „se încarcă” și „după login” sunt aliniate.
+- **Muzică**: cele 11 cântece. **Player** nou, pe tot ecranul, care urcă de jos.
+- **Video** și **Player video**, acesta din urmă pe temă închisă.
+- **Povești** și **Poveste · Detaliu**: ilustrație pe toată lățimea, foaie de lectură, bară de ascultare.
+- **Cont**, cu meniuri grupate.
+- **Welcome**, Onboarding 2–3, **Login**, **Register** (cu „Continuă cu Apple”) și variantele cu erori.
+- **Shop Kids**, **Evenimente** (cele 4 evenimente reale) și **Eveniment · Detaliu**.
+- **Modul copil**: Acasă, Ascultă, Privește, Citește.
+- Separat: playlisturi, temporizator și descărcări. Pagina **🎨 Design System** cu variabile, stiluri de text și componente cu stări. Pagina **🚀 Store Pack** (vezi `docs/store-listing.md`).
+
+Coperțile și ilustrațiile reale sunt puse peste tot, prin modul `covers`, care rulează la fiecare refacere.
 
 Rămâne de făcut:
 1. Linkul de invitație al grupului WhatsApp.
-2. Coperți și ilustrații reale în locul blocurilor colorate (imaginile din `public/eldad-kids/`).
+2. Polish pe ecranele mici: Căutare, Părinți, Contact, Despre, Favorite, Setări, Notificări, Siguranță, Editare profil, Înscriere, Înscriere confirmată, Descărcări, Resetare parolă, Link trimis, Cont creat.
 3. Starea „Căutare fără rezultate”, starea offline globală, lista de așteptare pentru un eveniment plin.
-4. Prototip interactiv: e construit în plugin (modul `prototype`). Mai trebuie verificat în Figma, cu dispozitivul setat pe iPhone 14/15 (390×844).
+4. Ilustrații dedicate fiecărei povești. Cele de acum vin din datele site-ului și nu se potrivesc toate cu povestea.
+5. Deciziile pentru publicare din `docs/store-listing.md` și alegerea iconiței, după feedbackul final.
