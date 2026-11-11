@@ -2755,7 +2755,8 @@ async function replaceShopEvents() {
 
 // ---------- Modul copil v2 (polish): mai jucăuș ----------
 function kidBlobs(s, a, b) {
-  const mk = (d, x, y, col, op) => { const e = figma.createEllipse(); e.name = 'Blob'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]), opacity: op }]; s.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y; };
+  s.clipsContent = true;
+  const mk = (d, x, y, col, op) => { const e = figma.createEllipse(); e.name = 'Blob'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]), opacity: op }]; s.insertChild(0, e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y; };
   mk(260, 230, -110, a, 1); mk(180, -90, 210, b, 1);
 }
 function kidTop2(c, title, sub) {
