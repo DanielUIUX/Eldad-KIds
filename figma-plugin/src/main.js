@@ -1843,8 +1843,8 @@ function stIconPreviews(make, name, x, y) {
 }
 async function stIcons() {
   await stPage();
-  stLabel('Iconița aplicației', 0, -200);
-  stNote('Trei variante, la 1024 × 1024 px, fără transparență și fără colțuri rotunjite: magazinele aplică singure masca. Dedesubt, cum arată la mărimile reale. Logoul complet are textul mic: la 60 px se citește greu, de aceea există și varianta C, un semn simplu.', 0, -110, 2400);
+  stLabel('Iconița aplicației', 0, -460);
+  stNote('Trei variante, la 1024 × 1024 px, fără transparență și fără colțuri rotunjite: magazinele aplică singure masca. Dedesubt, cum arată la mărimile reale. Logoul complet are textul mic: la 60 px se citește greu, de aceea există și varianta C, un semn simplu.', 0, -360, 2400);
   const makers = [['A · Logo pe crem', stIconA], ['B · Logo pe card, pe roz', stIconB], ['C · Semn simplu', stIconC]];
   makers.forEach(([n, m], i) => {
     const f = m(1024); f.name = 'App Icon ' + n; STP.appendChild(f); f.x = i * 1224; f.y = 0;
@@ -1862,9 +1862,8 @@ async function stSplash() {
   const tg = T('Muzică, povești și bucurie', { st: 'Bold', sz: 16, c: 'muted' }); a.appendChild(tg); tg.x = (390 - tg.width) / 2; tg.y = 470;
   const dots = F('Loader', 'HORIZONTAL', { gap: 8 }); a.appendChild(dots); ['pink', 'cyan', 'yellow'].forEach(c => { const d = figma.createEllipse(); d.resize(10, 10); d.fills = [P(c)]; dots.appendChild(d); }); dots.x = 165; dots.y = 760;
   const b = stFrame('Splash · Android 12+', 390, 844, 'warm', 520, Y);
-  const disc = figma.createEllipse(); disc.resize(192, 192); disc.x = 99; disc.y = 326; disc.fills = [P('paper')]; b.appendChild(disc);
-  const icn = stIconA(160); icn.cornerRadius = 80; b.appendChild(icn); icn.x = 115; icn.y = 342;
-  stNote('iOS: imaginea de lansare, cu logoul centrat pe fundalul warm. Android 12+: sistemul arată iconița centrată pe culoarea de fundal (#FFFDF8), apoi aplicația.', 0, Y + 900, 900);
+  const icn = stIconC(192); icn.cornerRadius = 96; b.appendChild(icn); icn.x = 99; icn.y = 326;
+  stNote('iOS: imaginea de lansare, cu logoul centrat pe fundalul warm. Android 12+: sistemul arată iconița (aici varianta C) centrată pe culoarea de fundal (#FFFDF8), apoi aplicația.', 0, Y + 900, 900);
   const fg = stFrame('Google Play · Feature graphic', 1024, 500, 'pink', 1040, Y);
   stCircle(fg, 520, 700, -200, 'yellow', 1); stCircle(fg, 300, -100, 300, 'violet', 1);
   const card = figma.createFrame(); card.name = 'Logo Card'; card.resize(360, 240); card.cornerRadius = 48; card.fills = [P('paper')]; fg.appendChild(card); card.x = 70; card.y = 130;
