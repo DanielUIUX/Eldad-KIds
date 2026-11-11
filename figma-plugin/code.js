@@ -17,12 +17,13 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'stories' = Povești refăcut (polish): continuă să citești, povestea zilei, grilă de povești.
 //       'music' = Muzică refăcut + ecranul nou Player (pe tot ecranul), cu legăturile spre el.
 //       'home2' = aliniază „Home · se încarcă” și „05 Home · CTA după login” la noul Acasă.
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'music';
+const MODE = 'stories';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -755,6 +756,8 @@ async function buildPrototype() {
   await link('Povești', byName('Story Row'), 'Poveste · Detaliu');
   await link('Povești', byName('Continue Reading'), 'Poveste · Detaliu');
   await link('Povești', 'Citește povestea', 'Poveste · Detaliu');
+  await link('Povești', byName('Featured Story'), 'Poveste · Detaliu');
+  await link('Povești', byName('Listen Button'), 'Poveste · Detaliu');
   await link('Video', byName('Caută'), 'Căutare');
   await link('Video', byName('Video Feature'), 'Player video');
   await link('Video', byName('Video Card'), 'Player video');
@@ -2204,6 +2207,61 @@ async function replaceMuzica() {
   report.push('   Muzică refăcut, Player nou');
 }
 
+// ---------- Povești v2 (polish) ----------
+function buildPovesti2(x, y) {
+  const s = screen('Povești', x, y, false); const c = body(s, 22, false); c.paddingTop = 58;
+  header(c, 'Povești', '6 povești din Biblie');
+  chips(c, ['Toate', 'Curaj', 'Încredere', 'Ascultare', 'Generozitate']);
+  // continuă să citești
+  const st2 = STORIES[2];
+  const cr = F('Continue Reading', 'HORIZONTAL', { fill: 'paper', r: 22, px: 12, py: 12, gap: 14, align: 'CENTER', stroke: 'border', sw: 1 }); add(c, cr, true);
+  const cv = box('Cover', 'cyan-soft', 72, 16); cv.appendChild(I(ic.book, 'cyanD', 28)); cr.appendChild(cv);
+  const ct = F('Text', 'VERTICAL', { gap: 4 }); add(cr, ct, true);
+  ct.appendChild(T('CONTINUĂ SĂ CITEȘTI', { st: 'ExtraBold', sz: 11, c: 'cyanD' }));
+  add(ct, T(st2[0], { st: 'ExtraBold', sz: 16, lines: 1 }), true);
+  const pr = F('Progress', 'HORIZONTAL', { gap: 8, align: 'CENTER' }); add(ct, pr, true);
+  const tr = figma.createFrame(); tr.name = 'Bar'; tr.resize(120, 6); tr.cornerRadius = 3; tr.fills = [P('soft')]; const f = figma.createRectangle(); f.resize(72, 6); f.cornerRadius = 3; f.fills = [P('cyanD')]; tr.appendChild(f); pr.appendChild(tr); tr.layoutSizingHorizontal = 'FILL';
+  pr.appendChild(T('60%', { st: 'Bold', sz: 12, c: 'muted' }));
+  const go = box('Go', 'cyanD', 40, 20); go.appendChild(I(ic.chev, 'paper', 20)); cr.appendChild(go);
+  // povestea zilei
+  sec(c, 'Povestea zilei');
+  const s0 = STORIES[0];
+  const fe = F('Featured Story', 'VERTICAL', { r: 28, px: 16, py: 16, gap: 12 }); add(c, fe, true);
+  fe.fills = [gradPaint(HEX.violet, HEX.violetD)]; fe.clipsContent = true;
+  deco(fe, 220, 200, -90, wPaint(0.1));
+  const art = box('Story Art', 'paper', 318, 22, 160); art.appendChild(I(ic.book, 'violetD', 56)); add(fe, art, true);
+  fe.appendChild(wText('POVESTEA ZILEI · ' + s0[5].toUpperCase(), { st: 'ExtraBold', sz: 11 }, 0.9));
+  add(fe, wText(s0[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 26, wrap: true, lh: 105 }), true);
+  add(fe, wText(s0[6], { st: 'SemiBold', sz: 14, wrap: true, lh: 145 }, 0.92), true);
+  const tags = F('Tags', 'HORIZONTAL', { gap: 6 }); fe.appendChild(tags);
+  [s0[1], s0[2], s0[3]].forEach(t => { const g = F('Tag', 'HORIZONTAL', { r: 10, px: 9, py: 4 }); g.fills = [wPaint(0.2)]; g.appendChild(wText(t, { st: 'ExtraBold', sz: 12 })); tags.appendChild(g); });
+  const acts = F('Actions', 'HORIZONTAL', { gap: 10 }); add(fe, acts, true);
+  const b1 = pillBtn('Read Button', 'Citește povestea', ic.book, 'paper', 'violetD'); b1.strokes = []; grow(acts, b1); b1.layoutSizingVertical = 'HUG';
+  const b2 = F('Listen Button', 'HORIZONTAL', { r: 24, px: 16, py: 13, gap: 8, align: 'CENTER', justify: 'CENTER' }); b2.fills = [wPaint(0.2)]; b2.appendChild(I(ic.headph, 'paper', 18)); b2.appendChild(wText('Ascultă', { st: 'ExtraBold', sz: 15 })); acts.appendChild(b2);
+  // toate poveștile, în grilă
+  const hd = sec(c, 'Toate poveștile'); hd.appendChild(T('6', { st: 'ExtraBold', sz: 14, c: 'muted' }));
+  const grid = F('Stories Grid', 'HORIZONTAL', { gap: 12 }); grid.layoutWrap = 'WRAP'; grid.counterAxisSpacing = 16; add(c, grid, true);
+  STORIES.forEach(st => {
+    const card = F('Story Row', 'VERTICAL', { gap: 8 }); grid.appendChild(card); card.counterAxisSizingMode = 'FIXED'; card.resize(169, 10); card.primaryAxisSizingMode = 'AUTO';
+    const cov = box('Cover', TONE[st[4]][0], 169, 20, 132); cov.appendChild(I(ic.book, TONE[st[4]][1], 36)); card.appendChild(cov);
+    const bd = F('Theme', 'HORIZONTAL', { fill: TONE[st[4]][0], r: 8, px: 8, py: 3 }); bd.appendChild(T(st[1], { st: 'ExtraBold', sz: 11, c: st[4] === 'pink' ? 'pink-text' : TONE[st[4]][1] })); card.appendChild(bd);
+    add(card, T(st[0], { st: 'ExtraBold', sz: 15, lines: 2, lh: 125 }), true);
+    const m = F('Meta', 'HORIZONTAL', { gap: 5, align: 'CENTER' }); card.appendChild(m); m.appendChild(I(ic.headph, 'muted', 13)); m.appendChild(T(st[2] + ' · ' + st[3], { st: 'Bold', sz: 12, c: 'muted' }));
+  });
+  // pentru părinți
+  const note = F('Parent Note', 'HORIZONTAL', { fill: 'yellow-soft', r: 22, px: 14, py: 14, gap: 12 }); add(c, note, true);
+  const nb = box('Icon', 'paper', 40, 13); nb.appendChild(I(ic.shield, 'yellowD', 20)); note.appendChild(nb);
+  const nt = F('Text', 'VERTICAL', { gap: 3 }); add(note, nt, true);
+  nt.appendChild(T('Pentru părinți', { st: 'ExtraBold', sz: 15 }));
+  add(nt, T('Fiecare poveste are referința biblică, „Ce învățăm” și întrebări pentru discuția în familie.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  mini(s); tab(s, 'Povești'); return s;
+}
+async function replacePovesti() {
+  const old = frameByName('Povești'); if (!old) throw new Error('nu găsesc Povești');
+  const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
+  const n = buildPovesti2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2252,6 +2310,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'stories') {
+    await step('Povești refăcut (polish)', replacePovesti);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'music') {
     await step('Muzică refăcut + Player nou', replaceMuzica);
     await step('Secțiuni potrivite după ecrane', fitSections);

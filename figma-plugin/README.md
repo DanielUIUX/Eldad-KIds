@@ -26,7 +26,12 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'music'` (**setarea actuală**): **Muzică** refăcut și ecranul nou **Player**, pe tot ecranul.
+- `'stories'` (**setarea actuală**): **Povești** refăcut (polish).
+  - „Continuă să citești” cu copertă, progres și buton;
+  - povestea zilei pe un card violet în gradient, cu ilustrația, referința biblică și butoanele Citește / Ascultă;
+  - toate cele 6 povești într-o grilă de 2 coloane, cu ilustrația, tema, durata și vârsta;
+  - nota pentru părinți.
+- `'music'`: rulat pe 11.11.2026, toți pașii OK: **Muzică** refăcut și ecranul nou **Player**, pe tot ecranul.
   - Muzică: butoanele „Ascultă tot” și „Amestecă”, playlisturile, toate cele 11 cântece (primul marcat „se redă”) și o notă despre descărcări;
   - Player: copertă mare, titlu și favorite, progres, controale (amestecă, înapoi, pauză, înainte, repetă), unelte (temporizator, descarcă, trimite, listă), „Urmează”;
   - Mini Player, cardul „Continuă să asculți”, cardurile de cântece și rândurile din Muzică deschid Playerul, care urcă de jos.
