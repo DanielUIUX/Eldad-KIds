@@ -3309,6 +3309,8 @@ async function renameEverywhere() {
       let v = t.characters, orig = v;
       for (const [a, b] of NAME_SWAP) if (v.indexOf(a) >= 0) v = v.split(a).join(b);
       if (v === 'MP') v = 'DB';
+      if (v === 'Siguranța copilului, în mâna ta') v = 'Tu decizi ce vede copilul';
+      if (v === '-1:43') { let top = t; while (top.parent && top.parent.type !== 'SECTION' && top.parent.type !== 'PAGE') top = top.parent; if (top.name === 'Player' || top.name.indexOf('App Store') === 0 || top.name.indexOf('Google Play') === 0) v = '-3:21'; }
       if (inNowCtx(t)) {
         if (v === 'Alo, Alo') v = NOW;
         v = v.replace('1:09 / 2:52', '1:09 / 4:30').replace('1:09 din 2:52', '1:09 din 4:30');
