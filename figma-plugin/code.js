@@ -1689,7 +1689,8 @@ async function dsSet(p, title, desc, comps, cols, cellW) {
   const set = figma.combineAsVariants(comps, blk); set.name = title;
   set.layoutMode = 'HORIZONTAL'; set.layoutWrap = 'WRAP'; set.itemSpacing = 24; set.counterAxisSpacing = 24;
   set.paddingLeft = set.paddingRight = set.paddingTop = set.paddingBottom = 24;
-  set.primaryAxisSizingMode = 'FIXED'; set.counterAxisSizingMode = 'AUTO'; set.resize(cols * cellW + (cols - 1) * 24 + 48, 100);
+  set.primaryAxisSizingMode = 'FIXED'; set.resize(cols * cellW + (cols - 1) * 24 + 48 + 8, 100);
+  set.counterAxisSizingMode = 'AUTO'; set.clipsContent = false;
   set.fills = [P('warm')]; set.cornerRadius = 20; set.strokes = [P('violet')]; set.strokeWeight = 1.5; set.dashPattern = [8, 6];
   set.description = desc;
   return set;
@@ -1698,7 +1699,7 @@ function dsButton(type, state) {
   const bg = { Primary: state === 'Pressed' ? 'pink-text' : 'pink', Secondary: state === 'Pressed' ? 'soft' : 'paper', Ghost: state === 'Pressed' ? 'pink-soft' : null }[type];
   const col = type === 'Primary' ? 'paper' : type === 'Secondary' ? 'ink' : 'pink-text';
   const f = F('b', 'HORIZONTAL', { fill: bg, r: 26, px: 24, align: 'CENTER', justify: 'CENTER', gap: 10, stroke: type === 'Secondary' ? 'border' : null });
-  f.primaryAxisSizingMode = 'FIXED'; f.counterAxisSizingMode = 'FIXED'; f.resize(300, 52);
+  f.primaryAxisSizingMode = 'FIXED'; f.counterAxisSizingMode = 'FIXED'; f.resize(240, 52);
   const t = T('Continuă', { st: 'ExtraBold', sz: type === 'Primary' ? 19 : 16, c: col }); f.appendChild(t);
   if (state === 'Loading') { t.visible = false; f.appendChild(dsSpinner(col)); }
   if (state === 'Disabled') f.opacity = 0.4;
@@ -1750,10 +1751,9 @@ function dsToggle(on) { return dsComp(toggle(on), 'Activ=' + (on ? 'Da' : 'Nu'))
 
 async function dsComponents() {
   await dsPage();
-  if (dsFind('DS · Componente cu stări')) { report.push('   componentele existau deja, le-am păstrat'); return; }
   const f = await dsDoc('DS · Componente cu stări', 'Componente cu stări', 'Seturi de variante pentru elementele interactive. Componentele folosite deja în ecrane (Button/Primary, Input Field etc.) rămân neschimbate; aici sunt toate stările lor, ca referință pentru design și dezvoltare.');
   const bt = []; for (const ty of ['Primary', 'Secondary', 'Ghost']) for (const s of ['Default', 'Pressed', 'Disabled', 'Loading']) bt.push(dsButton(ty, s));
-  await dsSet(f, 'Button', 'Primary: CTA, unul pe ecran. Apăsat = pink-text și scale 0,98. Încărcare = spinner, lățimea rămâne. Dezactivat = opacitate 40%. Text 19 px pe roz, pentru contrast.', bt, 3, 300);
+  await dsSet(f, 'Button', 'Rânduri: Primary, Secondary, Ghost. Coloane: Default, Pressed, Disabled, Loading. Primary: CTA, unul pe ecran. Apăsat = pink-text și scale 0,98. Încărcare = spinner, lățimea rămâne. Dezactivat = opacitate 40%. Text 19 px pe roz, pentru contrast.', bt, 4, 240);
   await dsSet(f, 'Input', 'Focus: contur 2 px pink. Eroare: contur 2 px pink-text și mesaj sub câmp. Dezactivat: fundal soft, text muted.', ['Default', 'Focus', 'Filled', 'Error', 'Disabled'].map(dsInput), 3, 320);
   await dsSet(f, 'Chip', 'Filtre pe o singură linie, derulabile. Selectat = fundal ink.', [dsChip(false), dsChip(true)], 2, 110);
   await dsSet(f, 'Toggle', 'Pornit = verde success (contrast 3:1 cu fundalul).', [dsToggle(false), dsToggle(true)], 2, 48);

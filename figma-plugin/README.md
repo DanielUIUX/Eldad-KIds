@@ -33,7 +33,7 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
   - componente cu toate stările: Button (Primary/Secondary/Ghost × Default/Pressed/Disabled/Loading), Input (5 stări), Chip, Toggle, Checkbox, Radio, Badge, Icon Button;
   - componentele din aplicație, la un loc.
 
-  Se poate rula din nou: paginile de documentație se refac, iar componentele cu stări existente sunt păstrate.
+  Se poate rula din nou: toate paginile se refac, inclusiv seturile cu stări (atenție: instanțele făcute din ele s-ar detașa). Rulat pe 11.11.2026, toți pașii OK; a doua rulare corectează seturile tăiate și pune butoanele în tabel 3 × 4.
 - `'playlists'`: rulat pe 11.11.2026, toți pașii OK. Playlisturi pe momente, cu cântecele reale grupate:
   - Dimineața (4 cântece), În mașină (6), La culcare (3);
   - ecranul **Playlist · La culcare**, cu temporizatorul de somn într-o fereastră care urcă de jos;
