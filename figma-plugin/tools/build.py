@@ -47,6 +47,8 @@ SHOWS = {
 EVENTS = {
     "Zi de bucurie Eldad Kids": "events/v1/zi-de-bucurie.svg",
     "Cântăm împreună LIVE": "events/v1/cantam-impreuna.svg",
+    "O zi cu sens": "events/v1/o-zi-cu-sens.svg",
+    "Tabăra Curaj": "events/v1/tabara-curaj.svg",
 }
 # Video: titlu → copertă YouTube 16:9 (src/data/songs.ts)
 VIDEOS = {

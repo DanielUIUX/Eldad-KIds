@@ -26,7 +26,11 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'auth2'` (**setarea actuală**): ecranele de intrare refăcute (polish).
+- `'shop2'` (**setarea actuală**): **Shop Kids**, **Evenimente** și **Eveniment · Detaliu** refăcute (polish).
+  - Shop: banner roz în gradient, cartea recomandată (Heidi, -17%), grilă cu restul cărților (titlu, autor, preț, „Stoc epuizat”), butoane spre eldadshop.ro;
+  - Evenimente: cele 4 evenimente reale de pe site (Zi de bucurie, Cântăm împreună LIVE, O zi cu sens, Tabăra Curaj), cu ilustrațiile lor, starea înscrierilor și „Înscrie copilul”;
+  - Eveniment · Detaliu: ilustrația pe toată lățimea, 4 carduri cu data, ora, locul, vârsta, locurile libere, programul ca linie de timp și bara de jos cu „Înscrie copilul”.
+- `'auth2'`: rulat pe 11.11.2026, toți pașii OK: ecranele de intrare refăcute (polish).
   - Welcome și Onboarding 2–3: forme de culoare pe fundal, logo, ilustrații cu contur alb, „11 cântece · 6 povești · 4 video”, pager, butoane și nota legală;
   - Login și Register: butoanele Google și **Apple** (Apple cere „Sign in with Apple” când există login cu Google), „sau cu email”, formular, „Ține-mă minte”, indiciu pentru parolă, acorduri pe card;
   - Login · eroare și Register · erori, refăcute din noile ecrane.
