@@ -2159,14 +2159,14 @@ function buildMuzica2(x, y) {
 }
 function buildPlayer() {
   const s = screen('Player', 0, 0, true); s.fills = [gradPaint('#ffe3ee', HEX.warm)];
-  const c = F('Content', 'VERTICAL', { gap: 18, px: 24 }); c.paddingTop = 58; c.paddingBottom = 34; s.appendChild(c); c.layoutSizingHorizontal = 'FILL'; c.layoutSizingVertical = 'FILL';
+  const c = F('Content', 'VERTICAL', { gap: 14, px: 24 }); c.paddingTop = 54; c.paddingBottom = 30; s.appendChild(c); c.layoutSizingHorizontal = 'FILL'; c.layoutSizingVertical = 'FILL';
   const top = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
   const dn = iconBtn('back', 'ink', 'Înapoi'); dn.children.forEach(k => k.remove()); dn.appendChild(I(icM.down, 'ink', 22)); top.appendChild(dn);
   const ctx = F('Context', 'VERTICAL', { align: 'CENTER' }); top.appendChild(ctx);
   ctx.appendChild(T('SE REDĂ DIN', { st: 'ExtraBold', sz: 11, c: 'pink-text' })); ctx.appendChild(T('Toate cântecele', { st: 'ExtraBold', sz: 15 }));
   const mo = iconBtn('back', 'ink', 'More'); mo.children.forEach(k => k.remove()); mo.appendChild(I(icM.more, 'ink', 22)); top.appendChild(mo);
-  const np = F('Now Playing', 'VERTICAL', { gap: 20, align: 'CENTER' }); add(c, np, true);
-  const cov = box('Cover', 'pink-soft', 280, 32); cov.appendChild(I(ic.music, 'pink', 88)); np.appendChild(cov);
+  const np = F('Now Playing', 'VERTICAL', { gap: 16, align: 'CENTER' }); add(c, np, true);
+  const cov = box('Cover', 'pink-soft', 250, 30); cov.appendChild(I(ic.music, 'pink', 80)); np.appendChild(cov);
   const tr = F('Title Row', 'HORIZONTAL', { gap: 12, align: 'CENTER' }); add(np, tr, true);
   const ti = F('Titles', 'VERTICAL', { gap: 2 }); add(tr, ti, true);
   ti.appendChild(T('Alo, Alo', { f: 'Baloo 2', st: 'ExtraBold', sz: 30, lh: 105 })); ti.appendChild(T('Eldad Kids', { st: 'Bold', sz: 16, c: 'muted' }));
