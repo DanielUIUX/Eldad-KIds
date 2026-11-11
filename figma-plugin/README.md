@@ -26,7 +26,8 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'audit'` (**setarea actuală**): verificare finală, **nu modifică ecranele**. Pune pe canvas cardul „Audit report” cu:
+- `'rename'` (**setarea actuală**): în tot fișierul (App Screens, Design System, Store Pack), părintele devine **Daniel Bran** (inițiale DB, daniel@exemplu.ro, copilul Andrei Bran), iar cântecul care se redă devine **Ce minunat e Dumnezeu** (4:30): cardul de pe Acasă, mini playerul, Playerul, Modul copil și rândul marcat din Muzică. Pune apoi coperta potrivită. Codul pluginului folosește deja noile valori, deci și refacerile viitoare le păstrează.
+- `'audit'`: verificare finală: verificare finală, **nu modifică ecranele**. Pune pe canvas cardul „Audit report” cu:
   - textele sub contrastul WCAG AA (4,5:1, sau 3:1 pentru text mare), calculat față de fundalul real din spatele fiecărui text;
   - elementele apăsabile mai mici de 44 × 44 px;
   - diacriticele cu sedilă (ş/ţ în loc de ș/ț) și textele rămase cu „desen”.
