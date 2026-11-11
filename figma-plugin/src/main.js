@@ -14,10 +14,11 @@
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'home2' = aliniază „Home · se încarcă” și „05 Home · CTA după login” la noul Acasă.
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'home';
+const MODE = 'home2';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -2062,6 +2063,45 @@ async function replaceHome() {
   old.remove();
 }
 
+// Variantele lui Acasă, aliniate la noul design
+function skel(p, w, h, r, name) { const b = box(name || 'Skeleton', 'soft', w, r, h); p.appendChild(b); return b; }
+function buildHomeLoading(x, y) {
+  const s = screen('Home · se încarcă', x, y, true); const c = body(s, 22); c.paddingTop = 58;
+  const top = F('Top', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true); top.appendChild(logo(104));
+  const r = F('Actions', 'HORIZONTAL', { gap: 10 }); top.appendChild(r); skel(r, 44, 44, 22); skel(r, 44, 44, 22);
+  const g = F('Greeting', 'VERTICAL', { gap: 8 }); add(c, g, true); skel(g, 120, 14, 7); skel(g, 170, 30, 10);
+  add(c, box('Search', 'soft', 350, 18, 52), true);
+  const card = add(c, box('Continue Listening', 'soft', 350, 28, 236), true);
+  const pulse = box('Shine', 'paper', 90, 45, 90); pulse.opacity = 0.6; card.appendChild(pulse);
+  add(c, box('Community Banner', 'soft', 350, 22, 76), true);
+  const grid = F('Explore Grid', 'HORIZONTAL', { gap: 12 }); grid.layoutWrap = 'WRAP'; grid.counterAxisSpacing = 12; add(c, grid, true);
+  for (let i = 0; i < 4; i++) skel(grid, 169, 124, 22);
+  const note = F('Note', 'HORIZONTAL', { gap: 8, align: 'CENTER', justify: 'CENTER' }); add(c, note, true);
+  note.appendChild(I(ic.music, 'muted', 16)); note.appendChild(T('Pregătim cântecele…', { st: 'Bold', sz: 13, c: 'muted' }));
+  tab(s, 'Acasă'); return s;
+}
+async function alignHomeVariants() {
+  const home = frameByName('Home'); if (!home) throw new Error('nu găsesc Home');
+  const out = [];
+  const oldL = frameByName('Home · se încarcă');
+  if (oldL) { const p = oldL.parent, i = p.children.indexOf(oldL), x = oldL.x, y = oldL.y; const n = buildHomeLoading(x, y); p.insertChild(i, n); n.x = x; n.y = y; oldL.remove(); out.push('scheletul refăcut'); }
+  const oldC = frameByName('05 Home · CTA după login');
+  if (oldC) {
+    const sc = oldC.children.find(k => k.name === 'Scrim');
+    if (!sc) out.push('CTA: nu găsesc Scrim, l-am lăsat neschimbat');
+    else {
+      const keep = oldC.children.slice(oldC.children.indexOf(sc));
+      const geo = keep.map(k => [k, k.x, k.y]);
+      const n = home.clone(); n.name = '05 Home · CTA după login';
+      const p = oldC.parent, i = p.children.indexOf(oldC); p.insertChild(i, n); n.x = oldC.x; n.y = oldC.y;
+      n.primaryAxisSizingMode = 'FIXED'; n.resize(390, 844); n.clipsContent = true; n.numberOfFixedChildren = 0;
+      for (const [k, x, y] of geo) { n.appendChild(k); if (n.layoutMode !== 'NONE') k.layoutPositioning = 'ABSOLUTE'; k.x = x; k.y = y; }
+      oldC.remove(); out.push('CTA pe noul Acasă (' + keep.length + ' straturi mutate)');
+    }
+  }
+  report.push('   ' + (out.join(' · ') || 'nimic de aliniat'));
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2110,6 +2150,10 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'home2') {
+    await step('Variantele lui Acasă aliniate', alignHomeVariants);
+    await step('Coperțile reale', applyCovers);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'home') {
     await step('Acasă refăcut (polish)', replaceHome);
     await step('Secțiuni potrivite după ecrane', fitSections);

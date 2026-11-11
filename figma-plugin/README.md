@@ -26,7 +26,10 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'home'` (**setarea actuală**): ecranul **Acasă** refăcut (polish). Păstrează numele elementelor, așa că legăturile de prototip se refac singure.
+- `'home2'` (**setarea actuală**): aliniază la noul Acasă cele două variante ale lui:
+  - **Home · se încarcă**: schelet refăcut pe noul aranjament;
+  - **05 Home · CTA după login**: noul Acasă, cu fereastra „Bine ai revenit” mutată peste el.
+- `'home'`: rulat pe 11.11.2026, toți pașii OK: ecranul **Acasă** refăcut (polish). Păstrează numele elementelor, așa că legăturile de prototip se refac singure.
   - card nou „Continuă să asculți”: gradient roz, copertă mare, progres cu buton, controale (favorite, înapoi, play, înainte, temporizator);
   - antet cu logo, clopoțel cu punct de notificare, avatar și salut;
   - bannerul comunității cu iconiță și săgeată;
