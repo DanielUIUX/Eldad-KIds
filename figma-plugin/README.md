@@ -26,7 +26,13 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'kid3'` (**setarea actuală**): **Modul copil** refăcut (polish), mai jucăuș.
+- `'small1'` (**setarea actuală**): ecrane mici, lotul 1 (polish).
+  - **Căutare**: rezultate din toate categoriile (poveste, video, cântec), căutări recente, „Populare acum”, plus ecranul nou **Căutare · fără rezultate** cu sugestii;
+  - **Favorite · gol**: ilustrație nouă și două butoane;
+  - **Despre**: carduri cu principiile, cardul închis „Copilul explorează…”, ce găsești în aplicație;
+  - **Comunitate părinți**: card violet, ce primești, nota de siguranță și butonul WhatsApp (încă linkul provizoriu);
+  - **Contact**: subiecte, formular și nota pentru adulți.
+- `'kid3'`: rulat pe 11.11.2026, toți pașii OK: **Modul copil** refăcut (polish), mai jucăuș.
   - forme de culoare pe fundal, timpul rămas cu bară de progres, lacătul pentru părinte ca buton rotund, titluri mari;
   - dale mari pe Acasă, cu cerc decorativ și săgeată, plus „Continuă” cu coperțile reale;
   - Ascultă: card roz în gradient cu coperta, progres și butoane mari, grilă de cântece cu play pe copertă;
