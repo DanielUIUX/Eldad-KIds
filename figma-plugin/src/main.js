@@ -1269,7 +1269,7 @@ const icA = {
   history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
   smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
 };
-function iconOf(k) { return icA[k] || ic[k]; }
+function iconOf(k) { return icA[k] || ic[k] || (k === 'info' ? ic.alert : ic.chev); }
 function setRow(p, k, label, opts = {}) {
   // opts: { sub, right: 'on'|'off'|'chev'|'ext'|string, bg, fg, danger, name, last }
   const r = F(opts.name || 'Setting ' + label, 'HORIZONTAL', { px: 10, py: 12, gap: 12, align: 'CENTER' }); add(p, r, true); if (!opts.last) divider(r);
@@ -1293,7 +1293,7 @@ function buildSafety() {
   const s = screen(ACC.safety, 0, 0, false); const c = body(s, 18, false); topBar(c, 'Siguranță');
   const hero = F('Hero', 'HORIZONTAL', { fill: 'cyan-soft', r: 24, px: 16, py: 16, gap: 14, align: 'CENTER' }); add(c, hero, true);
   const hb = box('Icon', 'paper', 52, 18); hb.appendChild(I(ic.shield, 'cyanD', 28)); hero.appendChild(hb);
-  const ht = F('t', 'VERTICAL', { gap: 4 }); add(hero, ht, true); add(ht, T('Siguranța copilului, în mâna ta', { f: 'Baloo 2', st: 'ExtraBold', sz: 19, wrap: true }), true);
+  const ht = F('t', 'VERTICAL', { gap: 4 }); add(hero, ht, true); add(ht, T('Tu decizi ce vede copilul', { f: 'Baloo 2', st: 'ExtraBold', sz: 20, wrap: true }), true);
   add(ht, T('Copiii nu au cont, profil public sau chat. Tu alegi ce văd și cât timp.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
   group(c, 'Controlul părintelui', [
     ['smile', 'Modul copil', { sub: 'Ce vede copilul, timp de ecran, ieșire protejată', bg: 'yellow-soft', fg: 'yellowD', name: 'Setting Modul copil' }],
