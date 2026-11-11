@@ -17,7 +17,8 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
-const MODE = 'playlists';
+//       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
+const MODE = 'system';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -1505,6 +1506,288 @@ async function repairPlaylistRows() {
   report.push('   ' + n + ' carduri de playlist reparate');
 }
 
+// ---------- Design System (v11): pagină separată, nu atinge ecranele ----------
+const DS_PAGE = '🎨 Design System';
+const DS_NEW_COLORS = { cyanD: 'cyan-dark', yellowD: 'yellow-dark', violetD: 'violet-dark', success: 'success', night: 'night' };
+const DS_COLORS = [
+  ['Neutre', [['ink', 'Text principal, chip activ, mini player'], ['muted', 'Text secundar, iconițe inactive'], ['warm', 'Fundalul ecranelor'], ['paper', 'Carduri, câmpuri, tab bar'], ['soft', 'Separatoare, stări apăsate'], ['border', 'Contururi: câmpuri, chipuri, butoane secundare']]],
+  ['Brand', [['pink', 'CTA principal, tab activ'], ['pink-text', 'Linkuri, prețuri, erori, buton apăsat'], ['pink-soft', 'Fundal tab activ, badge-uri']]],
+  ['Tonuri de conținut', [['cyan', 'Accent Muzică'], ['cyan-soft', 'Fundal copertă cyan'], ['cyanD', 'Iconițe pe cyan-soft'], ['yellow', 'Accent Povești, evenimente'], ['yellow-soft', 'Fundal copertă galbenă'], ['yellowD', 'Iconițe pe yellow-soft'], ['violet', 'Accent Video, comunitate'], ['violet-soft', 'Fundal copertă violet'], ['violetD', 'Iconițe pe violet-soft']]],
+  ['Stări și teme', [['success', 'Succes, comutator pornit'], ['night', 'Tema de noapte (La culcare)']]],
+];
+const DS_TEXT = [
+  ['Display', 'Baloo 2', 'ExtraBold', 32, 105, 'Titlul paginii, Welcome', 'Bună dimineața, Maria'],
+  ['H1', 'Baloo 2', 'ExtraBold', 28, 110, 'Titlu de detaliu: poveste, eveniment', 'David și uriașul Goliat'],
+  ['H2', 'Baloo 2', 'Bold', 21, 120, 'Titluri de secțiune', 'Pentru fiecare moment'],
+  ['Card title', 'Baloo 2', 'ExtraBold', 20, 110, 'Titluri de card, prețuri', 'La culcare'],
+  ['Reading', 'Nunito', 'Regular', 17, 155, 'Textul poveștilor', 'Cu mult timp în urmă, poporul Israel era pregătit de luptă împotriva filistenilor.'],
+  ['Body', 'Nunito', 'SemiBold', 15, 140, 'Descrieri', 'Cântece liniștite pentru seară, cu temporizator de somn.'],
+  ['Body small', 'Nunito', 'SemiBold', 14, 140, 'Texte secundare, note', 'Muzica se oprește singură, încet.'],
+  ['Label', 'Nunito', 'Bold', 13, 130, 'Etichete de câmp, chipuri', 'Adresa de email'],
+  ['Caption', 'Nunito', 'SemiBold', 12, 130, 'Metadate: durată, vârstă', 'Închinare · 3:46'],
+  ['Button', 'Nunito', 'ExtraBold', 19, 120, 'Buton principal (contrast pe roz)', 'Creează cont'],
+  ['Button small', 'Nunito', 'ExtraBold', 16, 120, 'Buton secundar, acțiuni mici', 'Am deja cont'],
+];
+const DS_SPACE = [['space-2xs', 4, 'Între titlu și metadate'], ['space-xs', 6, 'Între rândurile de cântec'], ['space-sm', 8, 'Între chipuri, iconiță și text'], ['space-md', 12, 'Grilă, padding în rând'], ['space-lg', 16, 'Padding de card'], ['space-xl', 20, 'Marginea laterală a ecranului'], ['space-2xl', 24, 'Între secțiunile paginii'], ['safe-top', 54, 'Zona de sus (status bar)'], ['safe-bottom', 34, 'Indicatorul home']];
+const DS_RADIUS = [['radius-sm', 10, 'Badge-uri'], ['radius-md', 16, 'Câmpuri, coperți mici'], ['radius-lg', 22, 'Carduri, dale'], ['radius-xl', 28, 'Hero, foi de jos'], ['radius-pill', 26, 'Butoane de 52 px']];
+let DSP = null; const STY = {};
+HEX.night = '#2b2350';
+
+async function dsPage() {
+  if (DSP) return DSP;
+  DSP = figma.root.children.find(p => p.name === DS_PAGE);
+  if (!DSP) { DSP = figma.createPage(); DSP.name = DS_PAGE; }
+  await figma.setCurrentPageAsync(DSP);
+  return DSP;
+}
+function dsFind(name) { return DSP.children.find(n => n.name === name); }
+function dsLum(h) { const c = hx(h); const f = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
+function dsRatio(a, b) { const x = dsLum(a), y = dsLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function dsVerdict(r) { return r >= 4.5 ? 'AA' : r >= 3 ? 'AA text mare' : 'doar decor'; }
+
+async function dsVariables() {
+  HEX.night = '#2b2350';
+  const coll = await figma.variables.getVariableCollectionByIdAsync(V.ink.variableCollectionId);
+  const existing = await figma.variables.getLocalVariablesAsync('COLOR');
+  let made = 0;
+  for (const k in DS_NEW_COLORS) {
+    let v = existing.find(x => x.name === DS_NEW_COLORS[k]);
+    if (!v) { v = figma.variables.createVariable(DS_NEW_COLORS[k], coll, 'COLOR'); v.setValueForMode(coll.defaultModeId, Object.assign(hx(HEX[k]), { a: 1 })); made++; }
+    V[k] = v;
+  }
+  if (BORDER) V.border = BORDER;
+  const colls = await figma.variables.getLocalVariableCollectionsAsync();
+  let sp = colls.find(c => c.name === 'Eldad Spacing');
+  if (!sp) sp = figma.variables.createVariableCollection('Eldad Spacing');
+  const floats = await figma.variables.getLocalVariablesAsync('FLOAT');
+  for (const [name, val] of DS_SPACE.concat(DS_RADIUS)) {
+    if (floats.find(x => x.name === name && x.variableCollectionId === sp.id)) continue;
+    const v = figma.variables.createVariable(name, sp, 'FLOAT'); v.setValueForMode(sp.modes[0].modeId, val);
+    v.scopes = name.indexOf('radius') === 0 ? ['CORNER_RADIUS'] : ['GAP', 'WIDTH_HEIGHT']; made++;
+  }
+  report.push('   ' + made + ' variabile noi (culori + spațiere și raze)');
+}
+
+async function dsTextStyles() {
+  const have = await figma.getLocalTextStylesAsync(); let made = 0;
+  for (const [name, fam, st, sz, lh] of DS_TEXT) {
+    const full = 'Eldad/' + name; let s = have.find(x => x.name === full);
+    if (!s) { s = figma.createTextStyle(); s.name = full; s.fontName = { family: fam, style: st }; s.fontSize = sz; s.lineHeight = { unit: 'PERCENT', value: lh }; made++; }
+    STY[name] = s;
+  }
+  report.push('   ' + made + ' stiluri de text noi (Eldad/…)');
+}
+async function TS(s, styleName, o = {}) {
+  const d = DS_TEXT.find(x => x[0] === styleName);
+  const t = T(s, Object.assign({ f: d[1], st: d[2], sz: d[3], lh: d[4] }, o));
+  if (STY[styleName]) { try { await t.setTextStyleIdAsync(STY[styleName].id); } catch (e) { } if (o.c) t.fills = [P(o.c)]; }
+  return t;
+}
+
+async function dsDoc(name, title, sub) {
+  await dsPage();
+  const old = dsFind(name); if (old) old.remove();
+  const f = F(name, 'VERTICAL', { fill: 'paper', r: 32, px: 56, py: 56, gap: 36 });
+  f.counterAxisSizingMode = 'FIXED'; f.resize(1240, 100); f.primaryAxisSizingMode = 'AUTO'; DSP.appendChild(f);
+  const h = F('Header', 'VERTICAL', { gap: 8 }); add(f, h, true);
+  h.appendChild(T('ELDAD KIDS · DESIGN SYSTEM', { st: 'ExtraBold', sz: 13, c: 'pink-text' }));
+  h.appendChild(await TS(title, 'Display'));
+  if (sub) add(h, await TS(sub, 'Body', { c: 'muted', wrap: true }), true);
+  return f;
+}
+function dsWrap(p, name, gap = 16) { const w = F(name, 'HORIZONTAL', { gap }); w.layoutWrap = 'WRAP'; w.counterAxisSpacing = gap; add(p, w, true); return w; }
+async function dsGroupTitle(p, t, sub) { const g = F('Group · ' + t, 'VERTICAL', { gap: 4 }); add(p, g, true); g.appendChild(await TS(t, 'H2')); if (sub) add(g, await TS(sub, 'Body small', { c: 'muted', wrap: true }), true); }
+
+async function dsCover() {
+  const f = await dsDoc('DS · Copertă', 'Design System', 'Fundațiile și componentele aplicației Eldad Kids. Culorile și spațierile sunt variabile Figma, textele folosesc stilurile Eldad/…, iar componentele au toate stările documentate în docs/app-handoff.md.');
+  const lr = F('Logo Row', 'HORIZONTAL', { gap: 24, align: 'CENTER' }); add(f, lr, true); lr.appendChild(logo(220));
+  lr.appendChild(T('Versiunea 1.0 · 11.11.2026', { st: 'Bold', sz: 15, c: 'muted' }));
+  await dsGroupTitle(f, 'Principii');
+  const w = dsWrap(f, 'Principles');
+  const pr = [['pink', 'heart', 'Cald și jucăuș', 'Forme rotunjite, culori vii pe fundal cald, fonturi prietenoase (Baloo 2 și Nunito).'], ['cyan', 'shield', 'Sigur pentru copii', 'Fără linkuri externe în Modul copil, poartă pentru părinți, pauză blândă la final.'], ['yellow', 'star', 'Simplu de atins', 'Ținte de minim 44 px, butoane de 52 px, texte mari, o acțiune principală pe ecran.'], ['violet', 'sparkle', 'Plat, fără umbre', 'Separarea vine din culoare și spațiu. Doar foaia de jos stă peste un fundal întunecat.']];
+  for (const [tone, icon, t, d] of pr) {
+    const c = F('Principle ' + t, 'VERTICAL', { fill: TONE[tone][0], r: 24, px: 20, py: 20, gap: 10 }); c.counterAxisSizingMode = 'FIXED'; c.resize(266, 100); c.primaryAxisSizingMode = 'AUTO'; w.appendChild(c);
+    const b = box('Icon', 'paper', 44, 14); b.appendChild(I(ic[icon], TONE[tone][1], 22)); c.appendChild(b);
+    c.appendChild(await TS(t, 'Card title')); add(c, await TS(d, 'Body small', { wrap: true }), true);
+  }
+}
+
+async function dsColors() {
+  const f = await dsDoc('DS · Culori', 'Culori', 'Toate culorile sunt variabile în colecția Eldad Colors. Contrastul e calculat pentru text de culoarea respectivă pe alb (paper); pentru culorile de fundal contează textul pus pe ele.');
+  for (const [g, list] of DS_COLORS) {
+    await dsGroupTitle(f, g);
+    const w = dsWrap(f, 'Swatches ' + g);
+    for (const [k, use] of list) {
+      const hex = HEX[k]; const c = F('Swatch ' + k, 'VERTICAL', { fill: 'paper', r: 20, stroke: 'border', sw: 1 }); c.counterAxisSizingMode = 'FIXED'; c.resize(214, 100); c.primaryAxisSizingMode = 'AUTO'; c.clipsContent = true; w.appendChild(c);
+      const sw = F('Color', 'HORIZONTAL', { fill: k }); sw.primaryAxisSizingMode = 'FIXED'; sw.counterAxisSizingMode = 'FIXED'; sw.resize(214, 92); add(c, sw, true);
+      const tx = F('Info', 'VERTICAL', { px: 14, py: 12, gap: 3 }); add(c, tx, true);
+      tx.appendChild(T((DS_NEW_COLORS[k] || k), { st: 'ExtraBold', sz: 15 }));
+      tx.appendChild(T(hex.toUpperCase(), { st: 'Bold', sz: 12, c: 'muted' }));
+      add(tx, T(use, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, lh: 135 }), true);
+      const r = dsRatio(hex, HEX.paper);
+      const bg = r >= 4.5 ? '#dff3e1' : r >= 3 ? HEX['yellow-soft'] : HEX.soft;
+      const bd = F('Contrast', 'HORIZONTAL', { fill: bg, r: 8, px: 8, py: 3 }); tx.appendChild(bd);
+      bd.appendChild(T(r.toFixed(1) + ':1 pe alb · ' + dsVerdict(r), { st: 'Bold', sz: 11, c: r >= 3 ? 'ink' : 'muted' }));
+    }
+  }
+}
+
+async function dsType() {
+  const f = await dsDoc('DS · Tipografie', 'Tipografie', 'Două fonturi Google: Baloo 2 pentru titluri, Nunito pentru text. Stilurile se numesc Eldad/… și respectă mărirea textului din sistem (Dynamic Type / Font scale).');
+  for (const [name, fam, st, sz, lh, use, sample] of DS_TEXT) {
+    const r = F('Type ' + name, 'HORIZONTAL', { gap: 32, py: 18, align: 'CENTER' }); add(f, r, true); divider(r);
+    const m = F('Meta', 'VERTICAL', { gap: 3 }); m.counterAxisSizingMode = 'FIXED'; m.resize(300, 10); m.primaryAxisSizingMode = 'AUTO'; r.appendChild(m);
+    m.appendChild(T('Eldad/' + name, { st: 'ExtraBold', sz: 15 }));
+    m.appendChild(T(fam + ' ' + st + ' · ' + sz + ' / ' + lh + '%', { st: 'Bold', sz: 12, c: 'muted' }));
+    add(m, T(use, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+    add(r, await TS(sample, name, { wrap: true }), true);
+  }
+}
+
+async function dsSpacing() {
+  const f = await dsDoc('DS · Spațiere și raze', 'Spațiere și raze', 'Valorile sunt variabile în colecția Eldad Spacing. Marginea laterală e 20 px pe toate ecranele (lățime utilă 350 px la 390 px).');
+  await dsGroupTitle(f, 'Spațiere');
+  for (const [n, v, use] of DS_SPACE) {
+    const r = F('Space ' + n, 'HORIZONTAL', { gap: 20, align: 'CENTER' }); add(f, r, true);
+    const l = F('Label', 'VERTICAL'); l.counterAxisSizingMode = 'FIXED'; l.resize(180, 10); l.primaryAxisSizingMode = 'AUTO'; r.appendChild(l); l.appendChild(T(n, { st: 'ExtraBold', sz: 14 })); l.appendChild(T(v + ' px', { st: 'Bold', sz: 12, c: 'muted' }));
+    const bar = box('Bar', 'pink-soft', v * 4, 6, 28); bar.strokes = [P('pink')]; bar.strokeWeight = 1; bar.strokeAlign = 'INSIDE'; r.appendChild(bar);
+    r.appendChild(T(use, { st: 'SemiBold', sz: 13, c: 'muted' }));
+  }
+  await dsGroupTitle(f, 'Raze', 'Designul e plat: fără umbre. Raze mari, prietenoase.');
+  const w = dsWrap(f, 'Radii', 24);
+  for (const [n, v, use] of DS_RADIUS) {
+    const c = F('Radius ' + n, 'VERTICAL', { gap: 10 }); w.appendChild(c);
+    const b = box('Shape', 'violet-soft', 140, v, 104); b.strokes = [P('violet')]; b.strokeWeight = 1.5; b.strokeAlign = 'INSIDE'; c.appendChild(b);
+    c.appendChild(T(n + ' · ' + v + ' px', { st: 'ExtraBold', sz: 14 })); c.appendChild(T(use, { st: 'SemiBold', sz: 12, c: 'muted' }));
+  }
+  await dsGroupTitle(f, 'Suprapuneri');
+  const ov = F('Scrim sample', 'HORIZONTAL', { fill: 'ink', r: 22, px: 20, py: 20, gap: 12, align: 'CENTER' }); ov.opacity = 1; add(f, ov, true);
+  ov.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
+  ov.appendChild(T('Scrim: #17171D la 55%, doar sub foile de jos și dialoguri', { st: 'Bold', sz: 14, c: 'paper' }));
+}
+
+async function dsIcons() {
+  const f = await dsDoc('DS · Iconițe', 'Iconițe', 'Stil Lucide: contur 2 px, capete rotunjite, grilă 24 px. Mărimi: 18 / 20 / 22 / 24 px. Pe fundaluri -soft, iconița folosește nuanța închisă a tonului.');
+  const seen = {}; const all = [];
+  for (const set of [ic, typeof icP !== 'undefined' ? icP : {}, typeof icA !== 'undefined' ? icA : {}, typeof icK !== 'undefined' ? icK : {}]) for (const k in set) { if (seen[set[k]]) continue; seen[set[k]] = 1; all.push([k, set[k]]); }
+  const w = dsWrap(f, 'Icon Grid', 12);
+  for (const [k, svg] of all) {
+    const c = F('Icon ' + k, 'VERTICAL', { fill: 'warm', r: 16, py: 14, gap: 8, align: 'CENTER' }); c.counterAxisSizingMode = 'FIXED'; c.resize(100, 10); c.primaryAxisSizingMode = 'AUTO'; w.appendChild(c);
+    try { c.appendChild(I(svg, 'ink', 28)); } catch (e) { }
+    c.appendChild(T(k, { st: 'Bold', sz: 11, c: 'muted' }));
+  }
+  report.push('   ' + all.length + ' iconițe');
+}
+
+// --- componente cu stări ---
+function dsComp(frame, name) { const c = figma.createComponentFromNode(frame); c.name = name; return c; }
+function dsTextProp(c, t, label, val) { const key = c.addComponentProperty(label, 'TEXT', val); t.componentPropertyReferences = { characters: key }; }
+function dsSpinner(col) { const s = figma.createEllipse(); s.name = 'Spinner'; s.resize(22, 22); s.arcData = { startingAngle: 0, endingAngle: Math.PI * 1.5, innerRadius: 0.76 }; s.fills = [P(col)]; return s; }
+async function dsSet(p, title, desc, comps, cols, cellW) {
+  const blk = F('Block · ' + title, 'VERTICAL', { gap: 14 }); add(p, blk, true);
+  blk.appendChild(await TS(title, 'H2')); add(blk, await TS(desc, 'Body small', { c: 'muted', wrap: true }), true);
+  const set = figma.combineAsVariants(comps, blk); set.name = title;
+  set.layoutMode = 'HORIZONTAL'; set.layoutWrap = 'WRAP'; set.itemSpacing = 24; set.counterAxisSpacing = 24;
+  set.paddingLeft = set.paddingRight = set.paddingTop = set.paddingBottom = 24;
+  set.primaryAxisSizingMode = 'FIXED'; set.counterAxisSizingMode = 'AUTO'; set.resize(cols * cellW + (cols - 1) * 24 + 48, 100);
+  set.fills = [P('warm')]; set.cornerRadius = 20; set.strokes = [P('violet')]; set.strokeWeight = 1.5; set.dashPattern = [8, 6];
+  set.description = desc;
+  return set;
+}
+function dsButton(type, state) {
+  const bg = { Primary: state === 'Pressed' ? 'pink-text' : 'pink', Secondary: state === 'Pressed' ? 'soft' : 'paper', Ghost: state === 'Pressed' ? 'pink-soft' : null }[type];
+  const col = type === 'Primary' ? 'paper' : type === 'Secondary' ? 'ink' : 'pink-text';
+  const f = F('b', 'HORIZONTAL', { fill: bg, r: 26, px: 24, align: 'CENTER', justify: 'CENTER', gap: 10, stroke: type === 'Secondary' ? 'border' : null });
+  f.primaryAxisSizingMode = 'FIXED'; f.counterAxisSizingMode = 'FIXED'; f.resize(300, 52);
+  const t = T('Continuă', { st: 'ExtraBold', sz: type === 'Primary' ? 19 : 16, c: col }); f.appendChild(t);
+  if (state === 'Loading') { t.visible = false; f.appendChild(dsSpinner(col)); }
+  if (state === 'Disabled') f.opacity = 0.4;
+  const c = dsComp(f, 'Type=' + type + ', State=' + state); dsTextProp(c, t, 'Etichetă', 'Continuă'); return c;
+}
+function dsInput(state) {
+  const f = F('i', 'VERTICAL', { gap: 8 }); f.counterAxisSizingMode = 'FIXED'; f.resize(320, 10); f.primaryAxisSizingMode = 'AUTO';
+  const lab = T('Email', { st: 'Bold', sz: 13 }); f.appendChild(lab);
+  const st = { Focus: ['pink', 2], Error: ['pink-text', 2] }[state] || ['border', 1.5];
+  const fld = F('Field', 'HORIZONTAL', { fill: state === 'Disabled' ? 'soft' : 'paper', r: 16, px: 16, gap: 10, align: 'CENTER', stroke: st[0], sw: st[1] }); add(f, fld, true);
+  fld.counterAxisSizingMode = 'FIXED'; fld.resize(320, 52); fld.layoutSizingHorizontal = 'FILL';
+  fld.appendChild(I(ic.mail, state === 'Focus' ? 'pink-text' : 'muted', 20));
+  const empty = state === 'Default' || state === 'Disabled';
+  const t = T(empty ? 'ex. maria@exemplu.ro' : 'maria@exemplu.ro', { st: 'SemiBold', sz: 16, c: empty ? 'muted' : 'ink' }); fld.appendChild(t);
+  if (state === 'Focus') { const cr = figma.createRectangle(); cr.name = 'Caret'; cr.resize(2, 22); cr.fills = [P('pink')]; fld.appendChild(cr); }
+  if (state === 'Error') f.appendChild(errorText('Adresa de email nu pare corectă'));
+  const c = dsComp(f, 'State=' + state); dsTextProp(c, lab, 'Etichetă', 'Email'); dsTextProp(c, t, 'Text', t.characters); return c;
+}
+function dsChip(on) {
+  const f = F('c', 'HORIZONTAL', { fill: on ? 'ink' : 'paper', r: 18, px: 14, py: 8, stroke: on ? null : 'border', sw: 1 });
+  const t = T('Închinare', { st: 'Bold', sz: 13, c: on ? 'paper' : 'ink' }); f.appendChild(t);
+  const c = dsComp(f, 'Selectat=' + (on ? 'Da' : 'Nu')); dsTextProp(c, t, 'Etichetă', 'Închinare'); return c;
+}
+function dsCheck(state) {
+  const f = F('k', 'HORIZONTAL', { gap: 12, align: 'CENTER' });
+  const on = state === 'Bifat', err = state === 'Eroare';
+  const b = box('Box', on ? 'pink' : 'paper', 24, 7); if (!on) { b.strokes = [P(err ? 'pink-text' : 'border')]; b.strokeWeight = err ? 2 : 1.5; b.strokeAlign = 'INSIDE'; } else b.appendChild(I(ic.check, 'paper', 16)); f.appendChild(b);
+  const t = T('Accept termenii și condițiile', { st: 'SemiBold', sz: 14, c: err ? 'pink-text' : 'ink' }); f.appendChild(t);
+  const c = dsComp(f, 'Stare=' + state); dsTextProp(c, t, 'Etichetă', t.characters); return c;
+}
+function dsRadio(on) {
+  const f = F('r', 'HORIZONTAL', { gap: 12, align: 'CENTER' });
+  const d = box('Radio', 'paper', 24, 12); d.strokes = [P(on ? 'pink' : 'border')]; d.strokeWeight = 2; d.strokeAlign = 'INSIDE'; if (on) { const e = figma.createEllipse(); e.resize(12, 12); e.fills = [P('pink')]; d.appendChild(e); } f.appendChild(d);
+  const t = T('30 de minute', { st: 'SemiBold', sz: 14 }); f.appendChild(t);
+  const c = dsComp(f, 'Selectat=' + (on ? 'Da' : 'Nu')); dsTextProp(c, t, 'Etichetă', t.characters); return c;
+}
+function dsBadge(tone) {
+  const names = { pink: 'Roz', cyan: 'Cyan', yellow: 'Galben', violet: 'Violet' };
+  const f = F('g', 'HORIZONTAL', { fill: TONE[tone][0], r: 10, px: 10, py: 4 });
+  const t = T('NOU', { st: 'ExtraBold', sz: 12, c: tone === 'pink' ? 'pink-text' : TONE[tone][1] }); f.appendChild(t);
+  const c = dsComp(f, 'Ton=' + names[tone]); dsTextProp(c, t, 'Text', 'NOU'); return c;
+}
+function dsIconBtn(state) {
+  const b = box('ib', state === 'Apăsat' ? 'soft' : 'paper', 44, 22); b.strokes = [P('border')]; b.strokeWeight = 1.5; b.strokeAlign = 'INSIDE'; b.appendChild(I(ic.heart, 'ink', 22));
+  if (state === 'Dezactivat') b.opacity = 0.4;
+  return dsComp(b, 'Stare=' + state);
+}
+function dsToggle(on) { return dsComp(toggle(on), 'Activ=' + (on ? 'Da' : 'Nu')); }
+
+async function dsComponents() {
+  await dsPage();
+  if (dsFind('DS · Componente cu stări')) { report.push('   componentele existau deja, le-am păstrat'); return; }
+  const f = await dsDoc('DS · Componente cu stări', 'Componente cu stări', 'Seturi de variante pentru elementele interactive. Componentele folosite deja în ecrane (Button/Primary, Input Field etc.) rămân neschimbate; aici sunt toate stările lor, ca referință pentru design și dezvoltare.');
+  const bt = []; for (const ty of ['Primary', 'Secondary', 'Ghost']) for (const s of ['Default', 'Pressed', 'Disabled', 'Loading']) bt.push(dsButton(ty, s));
+  await dsSet(f, 'Button', 'Primary: CTA, unul pe ecran. Apăsat = pink-text și scale 0,98. Încărcare = spinner, lățimea rămâne. Dezactivat = opacitate 40%. Text 19 px pe roz, pentru contrast.', bt, 3, 300);
+  await dsSet(f, 'Input', 'Focus: contur 2 px pink. Eroare: contur 2 px pink-text și mesaj sub câmp. Dezactivat: fundal soft, text muted.', ['Default', 'Focus', 'Filled', 'Error', 'Disabled'].map(dsInput), 3, 320);
+  await dsSet(f, 'Chip', 'Filtre pe o singură linie, derulabile. Selectat = fundal ink.', [dsChip(false), dsChip(true)], 2, 110);
+  await dsSet(f, 'Toggle', 'Pornit = verde success (contrast 3:1 cu fundalul).', [dsToggle(false), dsToggle(true)], 2, 48);
+  await dsSet(f, 'Checkbox', 'Eroare: contur 2 px pink-text, textul devine pink-text.', ['Gol', 'Bifat', 'Eroare'].map(dsCheck), 3, 260);
+  await dsSet(f, 'Radio', 'Pentru alegeri unice (timp de ecran, temporizator).', [dsRadio(false), dsRadio(true)], 2, 160);
+  await dsSet(f, 'Badge', 'Etichete scurte (NOU, vârstă, categorie) pe fundalul -soft al tonului.', ['pink', 'cyan', 'yellow', 'violet'].map(dsBadge), 4, 60);
+  await dsSet(f, 'Icon Button', 'Butoane rotunde de 44 px: Înapoi, Caută, Favorite.', ['Normal', 'Apăsat', 'Dezactivat'].map(dsIconBtn), 3, 44);
+}
+
+async function dsAppComponents() {
+  const f = await dsDoc('DS · Componente din aplicație', 'Componente din aplicație', 'Instanțe ale componentelor principale folosite în ecrane. Sursa lor e secțiunea Componente de pe pagina App Screens; o modificare acolo se vede peste tot.');
+  const w = dsWrap(f, 'App Components', 32);
+  const item = async (title, note, node, width) => {
+    const c = F('Item · ' + title, 'VERTICAL', { gap: 10 }); c.counterAxisSizingMode = 'FIXED'; c.resize(width || 350, 10); c.primaryAxisSizingMode = 'AUTO'; w.appendChild(c);
+    c.appendChild(T(title, { st: 'ExtraBold', sz: 15 })); add(c, T(note, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+    if (node) { c.appendChild(node); if (width !== 0 && node.type === 'INSTANCE' && !title.startsWith('Brand')) node.layoutSizingHorizontal = 'FILL'; }
+  };
+  await item('Brand/Logo', 'Logoul oficial. Pe Welcome și în Onboarding.', logo(200));
+  await item('Button/Primary', 'Etichetă (text). 52 px, roz, text 19 px.', BP.createInstance());
+  if (BS) await item('Button/Secondary', 'Etichetă (text). 52 px, alb cu contur.', BS.createInstance());
+  await item('Input Field', 'Etichetă, Text, Ochi (parolă).', IN.createInstance());
+  if (SONG) await item('Song Row', 'Titlu, Detalii. 68 px, copertă 52 px.', SONG.createInstance());
+  if (MP) await item('Mini Player', 'Titlu, Detalii. 60 px, fundal ink.', MP.createInstance());
+  for (const v of SET.children) await item('Tab Bar · ' + v.name, 'Variantă a setului Tab Bar.', v.createInstance(), 390);
+}
+
+async function dsLayout() {
+  await dsPage();
+  const order = ['DS · Copertă', 'DS · Culori', 'DS · Tipografie', 'DS · Spațiere și raze', 'DS · Iconițe', 'DS · Componente cu stări', 'DS · Componente din aplicație'];
+  let x = 0;
+  for (const n of order) { const fr = dsFind(n); if (!fr) continue; fr.x = x; fr.y = 0; x += fr.width + 160; }
+  const first = dsFind('DS · Copertă'); if (first) figma.viewport.scrollAndZoomIntoView([first]);
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -1553,6 +1836,17 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'system') {
+    await step('Variabile: nuanțe închise, succes, noapte, spațiere și raze', dsVariables);
+    await step('Stiluri de text Eldad/…', dsTextStyles);
+    await step('Copertă și principii', dsCover);
+    await step('Culori (cu contrast)', dsColors);
+    await step('Tipografie', dsType);
+    await step('Spațiere și raze', dsSpacing);
+    await step('Iconițe', dsIcons);
+    await step('Componente cu stări: Button, Input, Chip, Toggle, Checkbox, Radio, Badge, Icon Button', dsComponents);
+    await step('Componentele din aplicație, la un loc', dsAppComponents);
+    await step('Aranjare pe pagină', dsLayout);
   } else if (MODE === 'playlists') {
     await step('Ecranele: Playlist, Temporizator de somn, Descărcările mele', buildPlaylistScreens);
     await step('Playlisturile pe Acasă și în Muzică, rândul din Cont', addPlaylistsToScreens);

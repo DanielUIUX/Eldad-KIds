@@ -26,7 +26,15 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'playlists'` (**setarea actuală**): playlisturi pe momente, cu cântecele reale grupate:
+- `'system'` (**setarea actuală**): pagina nouă **🎨 Design System**. Ecranele nu se modifică.
+  - variabile noi: `cyan-dark`, `yellow-dark`, `violet-dark`, `success`, `night` (în Eldad Colors) și colecția **Eldad Spacing** (spațieri și raze);
+  - 11 stiluri de text `Eldad/…` (Display, H1, H2, Card title, Reading, Body, Body small, Label, Caption, Button, Button small);
+  - fundații: copertă și principii, culori cu contrastul calculat, tipografie, spațiere și raze, iconițe;
+  - componente cu toate stările: Button (Primary/Secondary/Ghost × Default/Pressed/Disabled/Loading), Input (5 stări), Chip, Toggle, Checkbox, Radio, Badge, Icon Button;
+  - componentele din aplicație, la un loc.
+
+  Se poate rula din nou: paginile de documentație se refac, iar componentele cu stări existente sunt păstrate.
+- `'playlists'`: rulat pe 11.11.2026, toți pașii OK. Playlisturi pe momente, cu cântecele reale grupate:
   - Dimineața (4 cântece), În mașină (6), La culcare (3);
   - ecranul **Playlist · La culcare**, cu temporizatorul de somn într-o fereastră care urcă de jos;
   - ecranul **Descărcările mele**;

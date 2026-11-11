@@ -19,6 +19,11 @@ Utilizatori:
 
 ## 2. Design tokens
 
+> **Pagina Figma „🎨 Design System”** conține toate fundațiile de mai jos:
+> - variabilele: colecția Eldad Colors, plus `cyan-dark`, `yellow-dark`, `violet-dark`, `success` și `night`; colecția Eldad Spacing, cu spațierile și razele;
+> - stilurile de text `Eldad/…`;
+> - seturile de componente cu toate stările din secțiunea 6: Button, Input, Chip, Toggle, Checkbox, Radio, Badge, Icon Button.
+
 Toate culorile sunt variabile Figma în colecția **Eldad Colors** și au aceleași nume ca variabilele CSS din `src/app/globals.css`.
 
 ### Culori
