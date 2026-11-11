@@ -26,7 +26,10 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'small3'` (**setarea actuală**): ultimele ecrane mici refăcute (polish).
+- `'offline'` (**setarea actuală**): starea fără internet.
+  - **Home · offline**: Acasă cu un banner închis „Ești offline · Poți asculta ce ai descărcat” (duce la Descărcări), iar conținutul care cere internet e estompat;
+  - **Fără internet**: ecran pentru tabul Video (sau Shop) fără conexiune: ilustrație, mesaj, ce ai descărcat (cu play), „Reîncearcă” și „Mergi la Descărcări”.
+- `'small3'`: rulat pe 11.11.2026, toți pașii OK: ultimele ecrane mici refăcute (polish).
   - **Eveniment · Înscriere**: rezumatul evenimentului, numele copilului, vârsta (4–12), nevoi speciale, părintele din cont, telefon, acorduri, bara de jos;
   - **Înscriere confirmată**: confetti, bilet cu evenimentul și copilul, comunitatea, Gata / Adaugă în calendar;
   - **Resetare parolă** și **Link trimis**, în stilul ecranelor de intrare;

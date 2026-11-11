@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'offline' = starea fără internet: Home · offline (banner) și ecranul Fără internet.
 //       'small3' = Înscriere, Înscriere confirmată, Resetare parolă, Link trimis, Cont creat, Ieși din cont (polish).
 //       'small2' = ecranele din Cont (Setări, Notificări, Siguranță, Editare profil, Înscrierile mele, Descărcările mele), cu rândurile noi.
 //       'small1' = Căutare (+ fără rezultate), Favorite · gol, Despre, Comunitate părinți, Contact (polish).
@@ -32,7 +33,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'small3';
+const MODE = 'offline';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -831,6 +832,13 @@ async function buildPrototype() {
     await link('Muzică', byName('Shuffle'), 'Player');
     await link('Player', byName('Queue'), 'BACK');
     await link('Player', byName('Up Next'), 'BACK');
+  }
+  // Fără internet
+  if (frameByName('Fără internet')) {
+    await link('Home · offline', byName('Offline Banner'), 'Descărcările mele');
+    await link('Fără internet', 'Reîncearcă', 'Video');
+    await link('Fără internet', 'Mergi la Descărcări', 'Descărcările mele');
+    await link('Fără internet', byName('Offline Row'), frameByName('Player') ? 'Player' : 'Muzică');
   }
   // Ecranele din Cont
   if (frameByName('Setări')) {
@@ -3137,6 +3145,60 @@ async function replaceSmall3() {
   report.push('   ' + out.join(', '));
 }
 
+// ---------- Starea fără internet ----------
+const icOff = { wifiOff: '<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M19 12.9a10 10 0 0 0-2.3-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5"/><path d="m2 2 20 20"/>' };
+function offlineBanner() {
+  const b = F('Offline Banner', 'HORIZONTAL', { fill: 'ink', r: 20, px: 14, py: 12, gap: 12, align: 'CENTER' });
+  const ib = box('Icon', null, 40, 13); ib.fills = [wPaint(0.12)]; ib.appendChild(I(icOff.wifiOff, 'paper', 20)); b.appendChild(ib);
+  const t = F('Text', 'VERTICAL', { gap: 2 }); b.appendChild(t); t.layoutGrow = 1;
+  t.appendChild(T('Ești offline', { st: 'ExtraBold', sz: 15, c: 'paper' }));
+  t.appendChild(T('Poți asculta ce ai descărcat', { st: 'SemiBold', sz: 12, c: 'border' }));
+  const go = F('Go', 'HORIZONTAL', { fill: 'paper', r: 16, px: 12, py: 8 }); go.appendChild(T('Descărcări', { st: 'ExtraBold', sz: 13 })); b.appendChild(go);
+  return b;
+}
+function buildHomeOffline() {
+  const home = frameByName('Home'); if (!home) throw new Error('nu găsesc Home');
+  const s = home.clone(); s.name = 'Home · offline';
+  const c = s.children.find(k => k.name === 'Content');
+  const g = c.children.find(k => k.name === 'Greeting'); const idx = g ? c.children.indexOf(g) + 1 : 1;
+  const b = offlineBanner(); c.insertChild(idx, b); b.layoutSizingHorizontal = 'FILL';
+  const srch = c.children.find(k => k.name === 'Search'); if (srch) srch.opacity = 0.45;
+  for (const n of ['Videos Carousel', 'Products Carousel', 'Event Row', 'Story of the Day', 'Community Banner']) { const k = c.findOne(x => x.name === n); if (k) k.opacity = 0.4; }
+  for (const t of c.findAll(x => x.type === 'TEXT' && x.characters === 'Pauză la 1:09')) { t.characters = 'Descărcat · merge offline'; }
+  return s;
+}
+function buildNoInternet() {
+  const s = screen('Fără internet', 0, 0, true); s.clipsContent = true; const c = body(s, 18); c.paddingTop = 58; c.counterAxisAlignItems = 'CENTER';
+  const mk = (d, x, y, col) => { const e = figma.createEllipse(); e.name = 'Blob'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]) }]; s.insertChild(0, e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y; };
+  mk(260, 220, -100, 'cyan-soft'); mk(160, -70, 380, 'yellow-soft');
+  const hd = F('Header', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, hd, true);
+  hd.appendChild(T('Video', { f: 'Baloo 2', st: 'ExtraBold', sz: 30 }));
+  spacer(c);
+  const ill = box('Illustration', 'paper', 120, 60); ill.strokes = [P('border')]; ill.strokeWeight = 1; ill.appendChild(I(icOff.wifiOff, 'cyanD', 54)); c.appendChild(ill);
+  titleBlock(c, 'Nu ai conexiune la internet', 'Video-urile și magazinul au nevoie de internet. Între timp, poți asculta ce ai descărcat.', true);
+  const dl = F('Offline Downloads', 'VERTICAL', { fill: 'paper', r: 22, px: 6, py: 4 }); add(c, dl, true);
+  [['În mașină', '6 cântece · descărcat', 'cyan', icP.car], ['Lupta de la Gabaon', 'Povești biblice · 4:14', 'yellow', ic.music]].forEach(([t, m, tone, svg], i, a) => {
+    const r = F('Offline Row', 'HORIZONTAL', { px: 10, py: 10, gap: 12, align: 'CENTER' }); add(dl, r, true); if (i < a.length - 1) divider(r);
+    const cv = box('Cover', TONE[tone][0], 48, 14); cv.appendChild(I(svg, TONE[tone][1], 22)); r.appendChild(cv);
+    const tx = F('Info', 'VERTICAL', { gap: 2 }); add(r, tx, true); tx.appendChild(T(t, { st: 'ExtraBold', sz: 15 })); tx.appendChild(T(m, { st: 'SemiBold', sz: 12, c: 'muted' }));
+    const pb = box('Play', 'pink', 36, 18); pb.appendChild(I(ic.play, 'paper', 14, true)); r.appendChild(pb);
+  });
+  spacer(c);
+  const ac = F('Actions', 'VERTICAL', { gap: 12 }); add(c, ac, true); btnP(ac, 'Reîncearcă'); btnS(ac, 'Mergi la Descărcări');
+  tab(s, 'Video');
+  return s;
+}
+async function buildOfflineScreens() {
+  const home = frameByName('Home'); if (!home) throw new Error('nu găsesc Home');
+  const out = [];
+  for (const [name, build] of [['Home · offline', buildHomeOffline], ['Fără internet', buildNoInternet]]) {
+    const old = frameByName(name); const n = build();
+    if (old) { const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y; p.insertChild(i, n); n.x = x; n.y = y; old.remove(); out.push(name + ' (refăcut)'); }
+    else { placeInSection(home, n, true); out.push(name + ' (nou)'); }
+  }
+  report.push('   ' + out.join(', '));
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -3185,6 +3247,11 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'offline') {
+    await step('Starea fără internet: Home · offline și Fără internet', buildOfflineScreens);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'small3') {
     await step('Ecrane mici, lotul 3 (polish)', replaceSmall3);
     await step('Secțiuni potrivite după ecrane', fitSections);
