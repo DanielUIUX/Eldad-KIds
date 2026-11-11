@@ -2421,8 +2421,9 @@ async function replaceVideoScreens() {
 
 // ---------- Cont v2 (polish) ----------
 function contGroup(c, title, name, rows) {
-  if (title) c.appendChild(T(title.toUpperCase(), { st: 'ExtraBold', sz: 12, c: 'muted' }));
-  const g = F(name, 'VERTICAL', { fill: 'paper', r: 22, px: 6, py: 4 }); add(c, g, true);
+  const wrap = F('Group · ' + (title || name), 'VERTICAL', { gap: 8 }); add(c, wrap, true);
+  if (title) { const l = T(title.toUpperCase(), { st: 'ExtraBold', sz: 12, c: 'muted' }); wrap.appendChild(l); l.name = 'Group Title'; }
+  const g = F(name, 'VERTICAL', { fill: 'paper', r: 22, px: 6, py: 4 }); add(wrap, g, true);
   rows.forEach(([label, icon, bg, fg, right], i) => {
     const r = F('Row ' + label, 'HORIZONTAL', { px: 10, py: 12, gap: 12, align: 'CENTER' }); add(g, r, true); if (i < rows.length - 1) divider(r);
     const b = box('i', bg, 36, 12); b.appendChild(I(icon, fg, 18)); r.appendChild(b);
@@ -2434,7 +2435,7 @@ function contGroup(c, title, name, rows) {
 }
 function meta(t, bg, fg) { if (!bg) return T(t, { st: 'Bold', sz: 13, c: 'muted' }); const b = F('Badge', 'HORIZONTAL', { fill: bg, r: 8, px: 7, py: 2 }); b.appendChild(T(t, { st: 'ExtraBold', sz: 11, c: fg })); return b; }
 function buildCont2(x, y) {
-  const s = screen('Cont', x, y, false); const c = body(s, 14, false); c.paddingTop = 58;
+  const s = screen('Cont', x, y, false); const c = body(s, 18, false); c.paddingTop = 58;
   const hd = F('Header', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, hd, true);
   hd.appendChild(T('Contul meu', { f: 'Baloo 2', st: 'ExtraBold', sz: 30 }));
   const gear = iconBtn('alert', 'ink', 'Gear'); gear.children.forEach(k => k.remove()); gear.appendChild(I(icA.gear, 'ink', 22)); hd.appendChild(gear);
