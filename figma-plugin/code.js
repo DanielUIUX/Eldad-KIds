@@ -795,7 +795,6 @@ async function buildPrototype() {
   await link('Cont · Ieși din cont', byName('Scrim'), 'Cont');
   await link('Favorite · gol', 'Explorează muzica', 'Muzică');
   await link('Comunitate părinți', byName('CTA'), WHATSAPP_URL);
-  await link('Evenimente', s => s.findAll(n => n.type === 'INSTANCE' && n.parent && n.parent.name === 'Event Card'), 'Eveniment · Detaliu');
   await link('Evenimente', byName('Event Card'), 'Eveniment · Detaliu');
   await link('Evenimente', byName('Enroll'), 'Eveniment · Înscriere');
   await link('Shop Kids', byName('Featured Product'), SHOP_URL);
@@ -2708,7 +2707,7 @@ function productCard2(parent, p) {
   if (old) { const b = F('Sale', 'HORIZONTAL', { fill: 'pink', r: 8, px: 7, py: 3 }); b.appendChild(T('-17%', { st: 'ExtraBold', sz: 11, c: 'paper' })); cv.appendChild(b); b.layoutPositioning = 'ABSOLUTE'; b.x = 8; b.y = 8; }
   if (!inStock) { const b = F('Sold Out', 'HORIZONTAL', { fill: 'ink', r: 8, px: 7, py: 3 }); b.appendChild(T('Stoc epuizat', { st: 'ExtraBold', sz: 11, c: 'paper' })); cv.appendChild(b); b.layoutPositioning = 'ABSOLUTE'; b.x = 8; b.y = 8; }
   add(card, T(title, { st: 'ExtraBold', sz: 14, lines: 2, lh: 125 }), true);
-  add(card, T(author || 'Eldad Shop', { st: 'SemiBold', sz: 12, c: 'muted', lines: 1 }), true);
+  add(card, T(author || 'Carte pentru copii', { st: 'SemiBold', sz: 12, c: 'muted', lines: 1 }), true);
   const pr = F('Price Row', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(card, pr, true);
   const pc = F('Price', 'VERTICAL'); pr.appendChild(pc);
   pc.appendChild(T(price, { f: 'Baloo 2', st: 'ExtraBold', sz: 18, c: inStock ? 'pink-text' : 'muted' }));
