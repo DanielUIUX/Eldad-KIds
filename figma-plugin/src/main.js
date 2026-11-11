@@ -1,0 +1,1446 @@
+// Eldad Kids – App Builder (plugin local de dezvoltare)
+// Rulează în fișierul Figma „Eldad Kids App”. Completează ecranele aplicației
+// și le aranjează pe canvas. Fiecare pas e izolat: dacă unul eșuează, restul
+// continuă, iar la final apare un raport pe canvas („Plugin report”).
+
+// MODE: 'fix' = aplică doar corecturile v2 (pentru fișierul unde a rulat deja v1).
+//       'build' = construiește totul de la zero (prima rulare).
+//       'covers' = pune coperțile reale (imaginile din code.js, generate de tools/build.py).
+//       'sections' = transformă rândurile în secțiuni Figma (titluri lizibile la orice zoom).
+//       'prototype' = legături între ecrane, bare fixe la derulare, puncte de start.
+//       'video' = tabul Video cu cele 4 videoclipuri reale + ecranul Player video.
+//       'polish' = finisări mici după verificarea video.
+//       'kid' = Modul copil: setare, ecranul copilului, poarta pentru părinți, pauza.
+//       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
+//       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
+const MODE = 'account';
+const PAGE_NAME = '📱 App Screens';
+const ID = {
+  logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
+  povesti: '5:13', desene: '8:319', story: '8:408', shop: '8:445', evDetail: '9:409',
+  home: '16:231', homeSheet: '8:199', contCreat: '7:187', login: '7:98', register: '7:139', cont: '9:176',
+};
+const VAR_IDS = {
+  ink: 'VariableID:1:3', muted: 'VariableID:1:5', warm: 'VariableID:1:6', paper: 'VariableID:1:7', soft: 'VariableID:1:8',
+  pink: 'VariableID:1:9', 'pink-text': 'VariableID:1:10', 'pink-soft': 'VariableID:1:11', cyan: 'VariableID:1:12',
+  'cyan-soft': 'VariableID:1:13', yellow: 'VariableID:1:14', 'yellow-soft': 'VariableID:1:15', violet: 'VariableID:1:16',
+  'violet-soft': 'VariableID:1:17',
+};
+const HEX = {
+  ink: '#17171d', muted: '#6e6e78', paper: '#ffffff', warm: '#fffdf8', soft: '#f6f4ef', border: '#e4dfd6',
+  pink: '#f70a63', 'pink-text': '#c20a4d', 'pink-soft': '#ffd4e4', cyan: '#1fc6dd', 'cyan-soft': '#c9f4f7',
+  yellow: '#ffc720', 'yellow-soft': '#ffefae', violet: '#7e61f2', 'violet-soft': '#e1d8ff',
+  cyanD: '#0b8da1', yellowD: '#8d6a00', violetD: '#6544cb', success: '#3f9a4a',
+};
+const TONE = { pink: ['pink-soft', 'pink'], yellow: ['yellow-soft', 'yellowD'], cyan: ['cyan-soft', 'cyanD'], violet: ['violet-soft', 'violetD'] };
+
+const ic = {
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  tv: '<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/>',
+  bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  back: '<path d="m15 18-6-6 6-6"/>', chev: '<path d="m9 18 6-6-6-6"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>', heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>', plus: '<path d="M12 5v14M5 12h14"/>', search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>', lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>', wifi: '<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 14 0M2 8.8a15 15 0 0 1 20 0"/><path d="m2 2 20 20"/>',
+  headph: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', star: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+  ext: '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>', clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', text: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+  sparkle: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
+};
+
+let V = {}, BORDER = null, LOGO, BP, BS, IN, SET, SONG, MP;
+const K = {};
+const report = [];
+
+// ---------- helpers ----------
+function hx(h) { return { r: parseInt(h.slice(1, 3), 16) / 255, g: parseInt(h.slice(3, 5), 16) / 255, b: parseInt(h.slice(5, 7), 16) / 255 }; }
+function P(k) {
+  if (k === 'border' && BORDER) return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: hx(HEX.border) }, 'color', BORDER);
+  if (V[k]) return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: hx(HEX[k] || '#000000') }, 'color', V[k]);
+  return { type: 'SOLID', color: hx(k[0] === '#' ? k : HEX[k]) };
+}
+function AL(dir) { const f = figma.createFrame(); f.layoutMode = dir; f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'AUTO'; f.fills = []; f.clipsContent = false; return f; }
+function F(name, dir, o = {}) {
+  const f = AL(dir); f.name = name; f.fills = o.fill ? [P(o.fill)] : [];
+  if (o.r != null) f.cornerRadius = o.r; f.itemSpacing = o.gap || 0;
+  f.paddingLeft = f.paddingRight = o.px || 0; f.paddingTop = f.paddingBottom = o.py || 0;
+  if (o.align) f.counterAxisAlignItems = o.align; if (o.justify) f.primaryAxisAlignItems = o.justify;
+  if (o.stroke) { f.strokes = [P(o.stroke)]; f.strokeWeight = o.sw || 1.5; f.strokeAlign = 'INSIDE'; }
+  return f;
+}
+function T(s, o = {}) {
+  const t = figma.createText(); t.fontName = { family: o.f || 'Nunito', style: o.st || 'Regular' }; t.characters = s;
+  t.fontSize = o.sz || 14; t.fills = [P(o.c || 'ink')];
+  if (o.wrap || o.lines) t.textAutoResize = 'HEIGHT';
+  if (o.lines) { t.textTruncation = 'ENDING'; t.maxLines = o.lines; }
+  if (o.center) t.textAlignHorizontal = 'CENTER';
+  if (o.lh) t.lineHeight = { unit: 'PERCENT', value: o.lh };
+  return t;
+}
+function I(inner, color, size = 24, solid = false) {
+  const h = color[0] === '#' ? color : HEX[color];
+  const n = figma.createNodeFromSvg(`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${solid ? h : 'none'}" stroke="${h}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`);
+  n.resize(size, size); n.name = 'icon'; return n;
+}
+function add(p, c, fill) { p.appendChild(c); if (fill) c.layoutSizingHorizontal = 'FILL'; return c; }
+function grow(p, c) { p.appendChild(c); c.layoutSizingHorizontal = 'FILL'; c.layoutSizingVertical = 'FILL'; return c; }
+function box(name, bg, w, r, h) { const f = F(name, 'HORIZONTAL', { fill: bg, r, align: 'CENTER', justify: 'CENTER' }); f.primaryAxisSizingMode = 'FIXED'; f.counterAxisSizingMode = 'FIXED'; f.resize(w, h || w); return f; }
+function spacer(p) { const s = F('Spacer', 'VERTICAL'); return grow(p, s); }
+function screen(name, x, y, fixed = true) {
+  const s = AL('VERTICAL'); s.name = name; s.counterAxisSizingMode = 'FIXED'; s.primaryAxisSizingMode = 'FIXED'; s.resize(390, 844);
+  if (fixed) s.clipsContent = true; else s.primaryAxisSizingMode = 'AUTO';
+  s.fills = [P('warm')]; s.x = x; s.y = y; s.setPluginData('fixed', fixed ? '1' : '0'); return s;
+}
+function body(s, gap, fixed = true) {
+  const c = F('Content', 'VERTICAL', { gap, px: 20 }); c.paddingTop = 54; c.paddingBottom = 24;
+  s.appendChild(c); c.layoutSizingHorizontal = 'FILL'; if (fixed) { c.layoutSizingVertical = 'FILL'; c.clipsContent = true; }
+  return c;
+}
+function propKey(comp, prefix) { return Object.keys(comp.componentPropertyDefinitions).find(k => k.startsWith(prefix)); }
+function btnP(p, l) { const i = BP.createInstance(); p.appendChild(i); i.layoutSizingHorizontal = 'FILL'; i.setProperties({ [K.bp]: l }); return i; }
+function btnS(p, l) { const i = BS.createInstance(); p.appendChild(i); i.layoutSizingHorizontal = 'FILL'; i.setProperties({ [K.bs]: l }); return i; }
+function input(p, l, t, eye = false) { const i = IN.createInstance(); p.appendChild(i); i.layoutSizingHorizontal = 'FILL'; i.setProperties({ [K.iL]: l, [K.iT]: t, [K.iE]: eye }); return i; }
+function logo(w) { const i = LOGO.createInstance(); i.resize(w, Math.round(w / 2.12)); return i; }
+function tab(s, a) { const v = SET.children.find(c => c.name === 'Active=' + a) || SET.children[0]; if (!v) return; const i = v.createInstance(); s.appendChild(i); i.layoutSizingHorizontal = 'FILL'; }
+function mini(s) { const d = F('Mini Player Dock', 'VERTICAL', { px: 20, py: 8 }); s.appendChild(d); d.layoutSizingHorizontal = 'FILL'; const i = MP.createInstance(); d.appendChild(i); i.layoutSizingHorizontal = 'FILL'; }
+function iconBtn(k, c = 'ink', name = 'Btn') { const b = box(name, 'paper', 44, 22); b.strokes = [P('border')]; b.strokeWeight = 1.5; b.strokeAlign = 'INSIDE'; b.appendChild(I(ic[k], c, 22)); return b; }
+function fixedSpace(w, h) { const s = F('sp', 'HORIZONTAL'); s.primaryAxisSizingMode = 'FIXED'; s.counterAxisSizingMode = 'FIXED'; s.resize(w, h); return s; }
+function topBar(p, title, rights = []) {
+  const t = F('Top Bar', 'HORIZONTAL', { align: 'CENTER', justify: 'SPACE_BETWEEN' }); add(p, t, true);
+  t.appendChild(iconBtn('back', 'ink', 'Înapoi'));
+  if (typeof title === 'string') t.appendChild(T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 20 })); else t.appendChild(title);
+  const r = F('Right', 'HORIZONTAL', { gap: 8 }); rights.forEach(n => r.appendChild(n)); if (!rights.length) r.appendChild(fixedSpace(44, 44)); t.appendChild(r);
+  return t;
+}
+function header(p, title, sub, right) {
+  const h = F('Header', 'HORIZONTAL', { align: 'CENTER', justify: 'SPACE_BETWEEN' }); add(p, h, true);
+  const l = F('Titles', 'VERTICAL'); l.appendChild(T(sub, { st: 'Bold', sz: 13, c: 'muted' })); l.appendChild(T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 30 })); h.appendChild(l);
+  h.appendChild(right || iconBtn('search', 'ink', 'Caută'));
+}
+function sec(p, t, link) { const r = F('Section · ' + t, 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(p, r, true); r.appendChild(T(t, { f: 'Baloo 2', st: 'Bold', sz: 21 })); if (link) r.appendChild(T(link, { st: 'ExtraBold', sz: 14, c: 'pink-text' })); return r; }
+function chips(p, arr, active = 0) {
+  const c = F('Filters', 'HORIZONTAL', { gap: 8 }); add(p, c, true); c.clipsContent = true;
+  arr.forEach((l, i) => { const on = i === active; const x = F('Chip', 'HORIZONTAL', { fill: on ? 'ink' : 'paper', r: 18, px: 14, py: 8, stroke: on ? null : 'border', sw: 1 }); x.appendChild(T(l, { st: 'Bold', sz: 13, c: on ? 'paper' : 'ink' })); c.appendChild(x); });
+  return c;
+}
+function carousel(p, name) { const c = F(name, 'HORIZONTAL', { gap: 12 }); add(p, c, true); c.clipsContent = true; return c; }
+function divider(r) { r.strokes = [P('soft')]; r.strokeAlign = 'INSIDE'; r.strokeTopWeight = 0; r.strokeLeftWeight = 0; r.strokeRightWeight = 0; r.strokeBottomWeight = 1; }
+function listRow(p, o) {
+  // o: {title, meta, desc, tone, icon, thumbW, thumbH, last}
+  const r = F(o.name || 'Row', 'HORIZONTAL', { fill: 'paper', r: 18, px: 10, py: 10, gap: 12, align: 'CENTER' }); add(p, r, true);
+  const [bg, fg] = TONE[o.tone]; const th = box('Cover', bg, o.thumbW || 56, 14, o.thumbH || o.thumbW || 56); th.appendChild(I(ic[o.icon], fg, o.iconSize || 24, o.icon === 'play')); r.appendChild(th);
+  const tx = F('Info', 'VERTICAL', { gap: 3 }); add(r, tx, true);
+  add(tx, T(o.title, { st: 'ExtraBold', sz: 15, lines: 2 }), true);
+  if (o.desc) add(tx, T(o.desc, { st: 'SemiBold', sz: 12, c: 'muted', lines: 2, lh: 135 }), true);
+  add(tx, T(o.meta, { st: 'Bold', sz: 12, c: o.metaColor || 'muted' }), true);
+  r.appendChild(I(ic.chev, 'muted', 20));
+  return r;
+}
+function bottomBar(s, name = 'Action Bar') {
+  const b = F(name, 'VERTICAL', { fill: 'paper', px: 20, py: 12, gap: 10 }); b.paddingBottom = 30;
+  b.strokes = [P('border')]; b.strokeAlign = 'INSIDE'; b.strokeTopWeight = 1; b.strokeBottomWeight = 0; b.strokeLeftWeight = 0; b.strokeRightWeight = 0;
+  s.appendChild(b); b.layoutSizingHorizontal = 'FILL'; return b;
+}
+function checkRow(p, label, on, error) {
+  const r = F('Checkbox', 'HORIZONTAL', { gap: 12, align: 'CENTER' }); add(p, r, true);
+  const c = box('Box', on ? 'pink' : 'paper', 24, 7); if (!on) { c.strokes = [P(error ? 'pink-text' : 'border')]; c.strokeWeight = error ? 2 : 1.5; c.strokeAlign = 'INSIDE'; } else c.appendChild(I(ic.check, 'paper', 16));
+  r.appendChild(c); add(r, T(label, { st: 'SemiBold', sz: 14, wrap: true }), true); return r;
+}
+function errorText(msg) { const r = F('Error', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); r.appendChild(I(ic.alert, 'pink-text', 14)); r.appendChild(T(msg, { st: 'Bold', sz: 12, c: 'pink-text' })); return r; }
+function markFieldError(inst) { const f = inst.findOne(n => n.name === 'Field'); if (f) { f.strokes = [P('pink-text')]; f.strokeWeight = 2; } }
+function successCircle(size = 76) { const b = box('Success', HEX.success, size, size / 2); b.appendChild(I(ic.check, 'paper', size * 0.52)); return b; }
+function titleBlock(p, a, b, center) { const g = F('Title', 'VERTICAL', { gap: 6 }); add(p, g, true); add(g, T(a, { f: 'Baloo 2', st: 'ExtraBold', sz: 28, wrap: true, lh: 110, center }), true); if (b) add(g, T(b, { st: 'SemiBold', sz: 15, c: 'muted', wrap: true, lh: 145, center }), true); return g; }
+async function replace(id, build) { const old = await figma.getNodeByIdAsync(id); const x = old ? old.x : 0, y = old ? old.y : 0; const res = build(x, y); if (old) old.remove(); return res; }
+
+async function step(name, fn) {
+  try { await fn(); report.push('OK · ' + name); }
+  catch (e) { report.push('EROARE · ' + name + ' — ' + String(e && e.message ? e.message : e).slice(0, 160)); }
+}
+
+// ---------- 1. Contrast ----------
+async function fixContrast() {
+  // Buton principal: text 19 px ExtraBold = „text mare” WCAG → alb pe roz trece AA (≥3:1)
+  const t = BP.findOne(n => n.type === 'TEXT'); t.fontSize = 19;
+  // Tab activ: eticheta în pink-text (4.6:1 pe pink-soft)
+  for (const v of SET.children) for (const tabNode of v.children) {
+    if (tabNode.fills && tabNode.fills.length) tabNode.findAll(n => n.type === 'TEXT').forEach(x => { x.fills = [P('pink-text')]; });
+  }
+  // Text roz-deschis pe roz → alb
+  for (const id of [ID.home, ID.homeSheet]) {
+    const s = await figma.getNodeByIdAsync(id); if (!s) continue;
+    s.findAll(n => n.type === 'TEXT' && (n.characters === 'Continuă să asculți' || n.characters === '1:09 din 2:52')).forEach(x => { x.fills = [P('paper')]; });
+  }
+  // Cerc de succes mai închis (≥3:1 pentru bifa albă)
+  const cc = await figma.getNodeByIdAsync(ID.contCreat); if (cc) { const s = cc.findOne(n => n.name === 'Success'); if (s) s.fills = [P(HEX.success)]; }
+}
+
+// ---------- 2. Banner comunitate cu buton de închidere ----------
+async function homeBannerClose() {
+  for (const id of [ID.home, ID.homeSheet]) {
+    const s = await figma.getNodeByIdAsync(id); if (!s) continue;
+    const b = s.findOne(n => n.name === 'Community Banner'); if (!b || b.findOne(n => n.name === 'Închide banner')) continue;
+    const x = box('Închide banner', 'paper', 24, 12); x.appendChild(I(ic.x, 'muted', 14)); b.appendChild(x);
+    x.layoutPositioning = 'ABSOLUTE'; x.x = b.width - 30; x.y = 6;
+  }
+}
+
+// ---------- 3. Pagini lungi ----------
+const STORIES = [
+  ['David și uriașul Goliat', 'Curaj', '7–8 min', '6–10 ani', 'violet', '1 Samuel 17', 'David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.'],
+  ['Daniel în groapa cu lei', 'Credincioșie', '7 min', '6–10 ani', 'yellow', 'Daniel 6', 'Daniel a continuat să se roage lui Dumnezeu chiar atunci când o lege nedreaptă încerca să-l oprească.'],
+  ['Isus potolește furtuna', 'Încredere', '5–6 min', '4–8 ani', 'cyan', 'Marcu 4:35–41', 'Ucenicii s-au speriat când o furtună puternică a lovit barca, dar au descoperit că Isus era cu ei.'],
+  ['Samuel Îl ascultă pe Dumnezeu', 'Ascultare', '5–6 min', '4–8 ani', 'pink', '1 Samuel 3:1–10', 'Samuel era încă un copil atunci când Dumnezeu l-a chemat, iar el a învățat să răspundă.'],
+  ['Isus hrănește mulțimea', 'Generozitate', '6–7 min', '5–9 ani', 'yellow', 'Ioan 6:1–13', 'Un băiat a oferit puținul pe care îl avea, iar Isus l-a folosit pentru a hrăni o mulțime întreagă.'],
+  ['Zacheu și întâlnirea cu Isus', 'Schimbare', '6 min', '5–9 ani', 'violet', 'Luca 19:1–10', 'Zacheu voia doar să-L vadă pe Isus, dar întâlnirea cu El i-a schimbat felul de a trăi.'],
+];
+const SHOWS = [
+  ['Clubul Curajului', 'Aventură & joc', '6–12 ani', '15–20 min', 'violet', 'Provocări, jocuri și lecții despre curaj și prietenie.'],
+  ['Biblia pentru mine', 'Biblia pe înțelesul copiilor', '5–11 ani', '10–15 min', 'yellow', 'Biblia explicată simplu, vizual și fără cuvinte complicate.'],
+  ['Cântăm împreună', 'Muzică', '3–12 ani', '12–18 min', 'cyan', 'Cântece, mișcare și momente interactive pentru cei mici.'],
+  ['Întrebări mari pentru oameni mici', 'Pentru familie', '7+ ani', '15 min', 'pink', 'Răspunsuri simple la întrebările mari pe care le au copiii.'],
+  ['Misiunea de azi', 'Aventură & joc', '8–13 ani', '20 min', 'violet', 'O misiune nouă, o provocare și o lecție de caracter.'],
+  ['Familia mea', 'Pentru familie', '5+ ani', '12–16 min', 'cyan', 'Relații, emoții și viață de familie explicate cu grijă.'],
+];
+const PRODUCTS = [
+  ['Heidi – Johanna Spyri', '25,00 lei', '30,00 lei', true, 'pink'],
+  ['De-aș avea un nas verde – Povestiri creștine pentru copii', '45,00 lei', null, true, 'cyan'],
+  ['Darul tău prețios', '45,00 lei', null, true, 'yellow'],
+  ['Cel mai bun dintre toți – Max Lucado', '45,00 lei', null, true, 'violet'],
+  ['Ești al meu', '45,00 lei', null, true, 'cyan'],
+  ['Ești prețios', '45,00 lei', null, true, 'pink'],
+  ['Fă următorul pas – Elisabeth Elliot', '30,00 lei', null, false, 'yellow'],
+  ['Prințul predicatorilor – Charles Spurgeon', '30,00 lei', null, true, 'violet'],
+];
+
+function buildPovesti(x, y) {
+  const s = screen('Povești', x, y, false); const c = body(s, 20, false);
+  header(c, 'Povești', '6 povești biblice');
+  chips(c, ['Toate', 'Curaj', 'Încredere', 'Ascultare', 'Generozitate']);
+  // continuă să citești
+  const cr = F('Continue Reading', 'HORIZONTAL', { fill: 'paper', r: 20, px: 12, py: 12, gap: 12, align: 'CENTER' }); add(c, cr, true);
+  const cv = box('Cover', 'cyan-soft', 52, 14); cv.appendChild(I(ic.book, 'cyanD', 24)); cr.appendChild(cv);
+  const ct = F('Text', 'VERTICAL', { gap: 6 }); add(cr, ct, true);
+  ct.appendChild(T('Continuă să citești', { st: 'Bold', sz: 12, c: 'muted' })); ct.appendChild(T('Isus potolește furtuna', { st: 'ExtraBold', sz: 15 }));
+  const tr = figma.createFrame(); tr.name = 'Progress 60%'; tr.resize(200, 5); tr.cornerRadius = 3; tr.fills = [P('soft')]; const f = figma.createRectangle(); f.resize(120, 5); f.fills = [P('cyan')]; tr.appendChild(f); ct.appendChild(tr); tr.layoutSizingHorizontal = 'FILL';
+  cr.appendChild(I(ic.chev, 'muted', 20));
+  // povestea zilei
+  sec(c, 'Povestea zilei');
+  const fe = F('Featured Story', 'VERTICAL', { fill: 'violet-soft', r: 28, px: 20, py: 18, gap: 10 }); add(c, fe, true);
+  const art = box('Art', 'paper', 310, 22, 120); add(fe, art, true); art.appendChild(I(ic.book, 'violetD', 56));
+  const tags = F('Tags', 'HORIZONTAL', { gap: 6 }); fe.appendChild(tags);
+  ['Curaj', '7–8 min', '6–10 ani'].forEach(t => { const g = F('Tag', 'HORIZONTAL', { fill: 'paper', r: 10, px: 8, py: 4 }); g.appendChild(T(t, { st: 'ExtraBold', sz: 12 })); tags.appendChild(g); });
+  add(fe, T('David și uriașul Goliat', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, wrap: true, lh: 105 }), true);
+  add(fe, T(STORIES[0][6], { st: 'SemiBold', sz: 14, wrap: true, lh: 145 }), true);
+  const btn = F('Button', 'HORIZONTAL', { fill: 'violetD', r: 22, px: 18, py: 11, gap: 8, align: 'CENTER' }); btn.appendChild(I(ic.book, 'paper', 16)); btn.appendChild(T('Citește povestea', { st: 'ExtraBold', sz: 15, c: 'paper' })); fe.appendChild(btn);
+  // toate
+  sec(c, 'Toate poveștile', '6');
+  const list = F('Stories', 'VERTICAL', { gap: 10 }); add(c, list, true);
+  STORIES.forEach(st => listRow(list, { name: 'Story Row', title: st[0], desc: st[6], meta: `${st[1]} · ${st[2]} · ${st[3]}`, tone: st[4], icon: 'book', thumbW: 64 }));
+  // părinți
+  const note = F('Parent Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 18, px: 14, py: 12, gap: 10 }); add(c, note, true);
+  note.appendChild(I(ic.shield, 'cyanD', 20)); add(note, T('Pentru părinți: fiecare poveste are referința biblică și întrebări de discuție la final.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  mini(s); tab(s, 'Povești'); return s;
+}
+
+function buildDesene(x, y) {
+  const s = screen('Desene', x, y, false); const c = body(s, 20, false);
+  header(c, 'Desene', 'Serii pentru copii');
+  chips(c, ['Toate', 'Biblia', 'Muzică', 'Aventură', 'Familie']);
+  const fe = F('Featured Show', 'VERTICAL', { fill: 'violet', r: 26 }); add(c, fe, true); fe.clipsContent = true;
+  const th = box('Thumb', 'violet-soft', 350, 0, 170); add(fe, th, true); const pc = box('Play', 'paper', 64, 32); pc.appendChild(I(ic.play, 'violetD', 26, true)); th.appendChild(pc);
+  const fi = F('Info', 'VERTICAL', { px: 18, py: 16, gap: 6 }); add(fe, fi, true);
+  const bd = F('Badge', 'HORIZONTAL', { fill: 'yellow', r: 10, px: 8, py: 3 }); bd.appendChild(T('Recomandat · Aventură & joc', { st: 'ExtraBold', sz: 11 })); fi.appendChild(bd);
+  fi.appendChild(T('Clubul Curajului', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, c: 'paper' }));
+  add(fi, T(SHOWS[0][5], { st: 'SemiBold', sz: 14, c: 'violet-soft', wrap: true }), true);
+  fi.appendChild(T('6–12 ani · 15–20 min / episod', { st: 'ExtraBold', sz: 12, c: 'paper' }));
+  sec(c, 'Pe vârste');
+  const ages = F('Age Filters', 'HORIZONTAL', { gap: 10 }); add(c, ages, true);
+  [['3–5 ani', 'pink-soft'], ['6–9 ani', 'yellow-soft'], ['10+ ani', 'cyan-soft']].forEach(([a, bg]) => { const t = F('Age', 'VERTICAL', { fill: bg, r: 18, px: 12, py: 14, align: 'CENTER' }); add(ages, t, true); t.appendChild(T(a, { f: 'Baloo 2', st: 'ExtraBold', sz: 17 })); });
+  sec(c, 'Toate seriile', '6');
+  const list = F('Shows', 'VERTICAL', { gap: 10 }); add(c, list, true);
+  SHOWS.forEach(sh => listRow(list, { name: 'Show Row', title: sh[0], desc: sh[5], meta: `${sh[2]} · ${sh[3]}`, tone: sh[4], icon: 'play', thumbW: 96, thumbH: 72, iconSize: 22 }));
+  const note = F('Parent Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 18, px: 14, py: 12, gap: 10 }); add(c, note, true);
+  note.appendChild(I(ic.shield, 'cyanD', 20)); add(note, T('Vârsta recomandată și durata apar înainte de fiecare episod, ca să alegi ușor.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  mini(s); tab(s, 'Desene'); return s;
+}
+
+function buildStory(x, y) {
+  const s = screen('Poveste · Detaliu', x, y, false); const c = body(s, 18, false);
+  const aa = iconBtn('text', 'ink', 'Mărime text'); const fav = iconBtn('heart', 'pink', 'Favorit');
+  topBar(c, 'Poveste', [aa, fav]);
+  const art = box('Story Art', 'violet-soft', 350, 28, 190); add(c, art, true); art.appendChild(I(ic.book, 'violetD', 80));
+  const meta = F('Meta', 'HORIZONTAL', { gap: 8 }); add(c, meta, true);
+  [['Curaj', 'violet-soft'], ['7–8 min', 'soft'], ['6–10 ani', 'soft']].forEach(([t, bg]) => { const m = F('Tag', 'HORIZONTAL', { fill: bg, r: 12, px: 10, py: 5 }); m.appendChild(T(t, { st: 'ExtraBold', sz: 12 })); meta.appendChild(m); });
+  const tb = F('Title', 'VERTICAL', { gap: 4 }); add(c, tb, true); add(tb, T('David și uriașul Goliat', { f: 'Baloo 2', st: 'ExtraBold', sz: 30, wrap: true, lh: 105 }), true); tb.appendChild(T('1 Samuel 17', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  const paras = [
+    'Cu mult timp în urmă, poporul Israel era pregătit de luptă împotriva filistenilor. Cele două armate stăteau pe dealuri opuse, iar între ele era o vale. În fiecare zi, din tabăra filistenilor ieșea un războinic uriaș pe nume Goliat.',
+    'Goliat era foarte înalt, purta o armură grea și îi provoca pe israeliți să trimită un singur om care să lupte cu el. Când îl auzeau, soldații se temeau și nimeni nu voia să înainteze.',
+    'Într-o zi, David a venit în tabără ca să le aducă mâncare fraților săi mai mari. David nu era soldat. Era un tânăr păstor care avea grijă de oile tatălui său. Când l-a auzit pe Goliat batjocorind poporul lui Dumnezeu, David s-a întrebat de ce toți se temeau atât de tare.',
+    'David și-a amintit cum Dumnezeu îl ajutase să-și apere turma atunci când veniseră animale sălbatice. El știa că nu era cel mai puternic dintre oameni, dar avea încredere în Dumnezeu.',
+    'Regele Saul i-a oferit armura lui, însă era prea grea pentru David. Așa că David a mers spre vale cu ceea ce știa să folosească: praștia lui și câteva pietre netede.',
+    'Goliat a râs când l-a văzut. Dar David i-a spus că nu vine bazându-se pe sabie sau suliță, ci în Numele Domnului. A pus o piatră în praștie, a rotit-o și a aruncat-o. Piatra l-a lovit pe Goliat, iar uriașul a căzut.',
+    'În acea zi, toți au văzut că Dumnezeu poate lucra și prin cineva pe care ceilalți îl consideră prea mic sau prea slab. David nu a câștigat pentru că era cel mai mare, ci pentru că a ales să se încreadă în Dumnezeu.',
+  ];
+  const txt = F('Story Text', 'VERTICAL', { gap: 14 }); add(c, txt, true);
+  paras.forEach(p => add(txt, T(p, { sz: 17, wrap: true, lh: 155 }), true));
+  const mor = F('Moral', 'VERTICAL', { fill: 'yellow-soft', r: 20, px: 16, py: 16, gap: 6 }); add(c, mor, true);
+  const mh = F('Head', 'HORIZONTAL', { gap: 8, align: 'CENTER' }); mh.appendChild(I(ic.star, 'yellowD', 18, true)); mh.appendChild(T('Ce învățăm', { st: 'ExtraBold', sz: 14 })); mor.appendChild(mh);
+  add(mor, T('Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.', { st: 'SemiBold', sz: 15, wrap: true, lh: 150 }), true);
+  sec(c, 'Hai să vorbim');
+  const qs = F('Discussion', 'VERTICAL', { fill: 'paper', r: 20, px: 4, py: 4 }); add(c, qs, true);
+  ['De ce se temeau soldații de Goliat?', 'În ce și-a pus David încrederea?', 'Ce lucru pare foarte mare sau greu pentru tine și ai putea să-I ceri lui Dumnezeu curaj?'].forEach((q, i, a) => {
+    const r = F('Question', 'HORIZONTAL', { px: 12, py: 12, gap: 12 }); add(qs, r, true); if (i < a.length - 1) divider(r);
+    const n = box('Nr', 'violet-soft', 28, 14); n.appendChild(T(String(i + 1), { st: 'ExtraBold', sz: 13, c: 'violetD' })); r.appendChild(n);
+    add(r, T(q, { st: 'Bold', sz: 15, wrap: true, lh: 140 }), true);
+  });
+  sec(c, 'Alte povești', 'Toate');
+  const car = carousel(c, 'More Stories');
+  STORIES.slice(1, 4).forEach(st => { const card = F('Story Card', 'VERTICAL', { gap: 8 }); car.appendChild(card); const cv = box('Cover', TONE[st[4]][0], 150, 20, 110); cv.appendChild(I(ic.book, TONE[st[4]][1], 36)); card.appendChild(cv); const t = T(st[0], { st: 'ExtraBold', sz: 14, lines: 2 }); t.resize(150, 20); t.textAutoResize = 'HEIGHT'; card.appendChild(t); card.appendChild(T(`${st[1]} · ${st[2]}`, { st: 'SemiBold', sz: 12, c: 'muted' })); });
+  const bar = bottomBar(s, 'Audio Bar'); bar.layoutMode = 'HORIZONTAL'; bar.layoutSizingHorizontal = 'FILL'; bar.counterAxisAlignItems = 'CENTER'; bar.itemSpacing = 12;
+  const lb = box('Listen', 'pink', 52, 26); lb.appendChild(I(ic.headph, 'paper', 24)); bar.appendChild(lb);
+  const bt = F('Text', 'VERTICAL'); add(bar, bt, true); bt.appendChild(T('Ascultă povestea', { st: 'ExtraBold', sz: 15 })); bt.appendChild(T('Citită cu voce · 7 min', { st: 'SemiBold', sz: 12, c: 'muted' }));
+  const q = F('Q', 'HORIZONTAL', { fill: 'soft', r: 16, px: 12, py: 8 }); q.appendChild(T('3 întrebări', { st: 'ExtraBold', sz: 12 })); bar.appendChild(q);
+  return s;
+}
+
+function productCard(row, p) {
+  const [name, price, old, inStock, tone] = p;
+  const card = F('Product Card', 'VERTICAL', { fill: 'paper', r: 22, px: 10, py: 10, gap: 8 }); add(row, card, true);
+  if (!inStock) card.name = 'Product Card · Stoc epuizat';
+  const cv = box('Cover', TONE[tone][0], 150, 16, 110); add(card, cv, true); cv.appendChild(I(ic.book, TONE[tone][1], 38));
+  if (!inStock) cv.opacity = 0.5;
+  if (old) { const b = F('Sale', 'HORIZONTAL', { fill: 'pink', r: 8, px: 6, py: 3 }); b.appendChild(T('-17%', { st: 'ExtraBold', sz: 11, c: 'paper' })); cv.appendChild(b); b.layoutPositioning = 'ABSOLUTE'; b.x = 8; b.y = 8; }
+  const nm = T(name, { st: 'Bold', sz: 14, lh: 125 }); nm.textAutoResize = 'NONE'; nm.textTruncation = 'ENDING'; nm.maxLines = 2; card.appendChild(nm); nm.resize(150, 36); nm.layoutSizingHorizontal = 'FILL';
+  const pr = F('Price Row', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(card, pr, true);
+  const pc = F('Price', 'VERTICAL'); pr.appendChild(pc);
+  if (inStock) { pc.appendChild(T(price, { f: 'Baloo 2', st: 'ExtraBold', sz: 17, c: 'pink-text' })); if (old) { const o = T(old, { st: 'SemiBold', sz: 12, c: 'muted' }); o.textDecoration = 'STRIKETHROUGH'; pc.appendChild(o); } }
+  else { pc.appendChild(T(price, { f: 'Baloo 2', st: 'ExtraBold', sz: 17, c: 'muted' })); pc.appendChild(T('Stoc epuizat', { st: 'ExtraBold', sz: 12, c: 'pink-text' })); }
+  const ab = box('Add', inStock ? 'pink' : 'soft', 36, 18); ab.appendChild(I(ic.plus, inStock ? 'paper' : 'muted', 18)); pr.appendChild(ab);
+}
+
+function buildShop(x, y) {
+  const s = screen('Shop Kids', x, y, false); const c = body(s, 18, false);
+  const cart = iconBtn('cart', 'pink', 'Coș');
+  topBar(c, 'Shop Kids', [cart]);
+  const intro = F('Intro', 'HORIZONTAL', { fill: 'pink-soft', r: 20, px: 14, py: 14, gap: 12, align: 'CENTER' }); add(c, intro, true);
+  const ib = box('i', 'paper', 40, 14); ib.appendChild(I(ic.book, 'pink-text', 20)); intro.appendChild(ib);
+  const it = F('t', 'VERTICAL', { gap: 2 }); add(intro, it, true); it.appendChild(T('Cărți pentru copii', { f: 'Baloo 2', st: 'ExtraBold', sz: 17 })); add(it, T('Selecție din Eldad Shop · livrare prin eldadshop.ro', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+  chips(c, ['Toate', 'Reduceri', 'Povești', 'Biografii']);
+  const g = F('Grid', 'VERTICAL', { gap: 12 }); add(c, g, true);
+  for (let r = 0; r < PRODUCTS.length / 2; r++) { const row = F('Row', 'HORIZONTAL', { gap: 12 }); add(g, row, true); productCard(row, PRODUCTS[r * 2]); productCard(row, PRODUCTS[r * 2 + 1]); }
+  const note = F('Note', 'HORIZONTAL', { fill: 'soft', r: 16, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(c, note, true); note.appendChild(I(ic.lock, 'muted', 16)); add(note, T('„+” deschide produsul pe eldadshop.ro. Plata și livrarea se fac acolo.', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, lh: 140 }), true);
+  btnS(c, 'Vezi tot magazinul');
+  return s;
+}
+
+function buildEventDetail(x, y) {
+  const s = screen('Eveniment · Detaliu', x, y, false); const c = body(s, 18, false);
+  topBar(c, 'Eveniment', [iconBtn('heart', 'pink', 'Salvează')]);
+  const art = box('Event Art', 'yellow-soft', 350, 28, 170); add(c, art, true); art.appendChild(I(ic.star, 'yellowD', 72));
+  const st = F('Status', 'HORIZONTAL', { gap: 8 }); c.appendChild(st);
+  const a = F('Open', 'HORIZONTAL', { fill: 'pink-soft', r: 10, px: 10, py: 4 }); a.appendChild(T('Înscrieri deschise', { st: 'ExtraBold', sz: 12, c: 'pink-text' })); st.appendChild(a);
+  const b = F('Type', 'HORIZONTAL', { fill: 'soft', r: 10, px: 10, py: 4 }); b.appendChild(T('Eveniment copii', { st: 'ExtraBold', sz: 12 })); st.appendChild(b);
+  add(c, T('Zi de bucurie Eldad Kids', { f: 'Baloo 2', st: 'ExtraBold', sz: 30, wrap: true, lh: 105 }), true);
+  add(c, T('O zi cu jocuri, muzică, povești și activități prin care cei mici descoperă credința într-un mod cald și memorabil.', { st: 'SemiBold', sz: 15, c: 'muted', wrap: true, lh: 150 }), true);
+  const facts = F('Facts', 'VERTICAL', { fill: 'paper', r: 22, py: 4 }); add(c, facts, true);
+  [['cal', '24 octombrie 2026 · 11:00'], ['pin', 'Centrul Eldad, Câmpulung Moldovenesc'], ['users', '4–12 ani'], ['star', '18 din 80 de locuri disponibile']].forEach(([k, t], i, arr) => {
+    const r = F('Fact', 'HORIZONTAL', { px: 14, py: 11, gap: 12, align: 'CENTER' }); add(facts, r, true); if (i < arr.length - 1) divider(r);
+    const bx = box('i', 'soft', 34, 11); bx.appendChild(I(ic[k], 'ink', 17)); r.appendChild(bx); add(r, T(t, { st: 'Bold', sz: 14, wrap: true }), true);
+  });
+  // locuri: bară
+  const seats = F('Seats', 'VERTICAL', { gap: 6 }); add(c, seats, true);
+  const sb = figma.createFrame(); sb.name = 'Seats Bar'; sb.resize(350, 8); sb.cornerRadius = 4; sb.fills = [P('soft')]; const sf = figma.createRectangle(); sf.resize(271, 8); sf.cornerRadius = 4; sf.fills = [P('yellow')]; sb.appendChild(sf); seats.appendChild(sb); sb.layoutSizingHorizontal = 'FILL';
+  seats.appendChild(T('62 de copii înscriși · se umple repede', { st: 'Bold', sz: 12, c: 'muted' }));
+  sec(c, 'Ce vor face copiii');
+  const hl = F('Highlights', 'VERTICAL', { gap: 10 }); add(c, hl, true);
+  ['Jocuri și activități de grup', 'Povești biblice explicate pe înțelesul copiilor', 'Muzică și momente interactive'].forEach(h => { const r = F('Highlight', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); add(hl, r, true); const bx = box('ok', 'yellow-soft', 26, 13); bx.appendChild(I(ic.check, 'yellowD', 15)); r.appendChild(bx); add(r, T(h, { st: 'SemiBold', sz: 15, wrap: true }), true); });
+  sec(c, 'Program');
+  const pg = F('Schedule', 'VERTICAL', { fill: 'paper', r: 22, px: 14, py: 6 }); add(c, pg, true);
+  [['11:00', 'Primire & jocuri', 'Intrare, acomodare și activități scurte de grup.'], ['12:00', 'Povestea zilei', 'Moment biblic explicat într-un limbaj potrivit copiilor.'], ['13:00', 'Muzică & activități', 'Cântece, jocuri și atelier creativ.']].forEach(([h, t, d], i, arr) => {
+    const r = F('Slot', 'HORIZONTAL', { py: 10, gap: 12 }); add(pg, r, true); if (i < arr.length - 1) divider(r);
+    const hb = F('Time', 'HORIZONTAL', { fill: 'yellow-soft', r: 10, px: 8, py: 4 }); hb.appendChild(T(h, { st: 'ExtraBold', sz: 12 })); r.appendChild(hb);
+    const tx = F('t', 'VERTICAL', { gap: 2 }); add(r, tx, true); tx.appendChild(T(t, { st: 'ExtraBold', sz: 15 })); add(tx, T(d, { st: 'SemiBold', sz: 13, c: 'muted', wrap: true }), true);
+  });
+  const pn = F('Parent Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 18, px: 14, py: 12, gap: 10 }); add(c, pn, true); pn.appendChild(I(ic.shield, 'cyanD', 20));
+  add(pn, T('Participarea copilului se face prin părinte sau tutore. Detaliile finale despre program și preluare vor fi comunicate înainte de eveniment.', { st: 'SemiBold', sz: 13, wrap: true, lh: 145 }), true);
+  const bar = bottomBar(s); btnP(bar, 'Înscrie copilul');
+  return s;
+}
+
+// ---------- 4. Ecrane noi ----------
+const NEW_X = 480, NEW_Y = 5200; let newIdx = 0;
+function nextPos() { const p = [NEW_X + newIdx * 470, NEW_Y]; newIdx++; return p; }
+
+function onboarding(name, idx, title, sub, bubbles) {
+  const [x, y] = nextPos(); const w = screen(name, x, y); w.paddingLeft = w.paddingRight = 20; w.paddingTop = 58; w.paddingBottom = 34; w.counterAxisAlignItems = 'CENTER'; w.itemSpacing = 18;
+  const top = F('Top', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(w, top, true); top.appendChild(iconBtn('back', 'ink', 'Înapoi')); top.appendChild(T('Explorează fără cont', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  spacer(w); w.appendChild(logo(180));
+  const art = F('Illustration', 'HORIZONTAL', { gap: 14, align: 'CENTER', justify: 'CENTER' }); w.appendChild(art);
+  bubbles.forEach(([t, k, s, rot]) => { const b = box('Bubble ' + k, TONE[t][0], s, s / 3); b.appendChild(I(ic[k], TONE[t][1], s * 0.45)); b.rotation = rot; art.appendChild(b); });
+  const cp = F('Copy', 'VERTICAL', { gap: 8 }); add(w, cp, true);
+  add(cp, T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 30, wrap: true, center: true, lh: 105 }), true);
+  add(cp, T(sub, { st: 'SemiBold', sz: 16, c: 'muted', wrap: true, center: true, lh: 140 }), true);
+  const dots = F('Pager', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); [0, 1, 2].forEach(i => { const r = figma.createRectangle(); r.resize(i === idx ? 24 : 8, 8); r.cornerRadius = 4; r.fills = [P(i === idx ? 'pink' : 'border')]; dots.appendChild(r); }); w.appendChild(dots);
+  spacer(w);
+  const ac = F('Actions', 'VERTICAL', { gap: 12 }); add(w, ac, true);
+  btnP(ac, idx === 2 ? 'Creează cont de părinte' : 'Mai departe'); btnS(ac, 'Am deja cont');
+}
+
+function errorBanner(msg) { const b = F('Error Banner', 'HORIZONTAL', { fill: 'pink-soft', r: 16, px: 14, py: 12, gap: 10, align: 'CENTER' }); b.appendChild(I(ic.alert, 'pink-text', 20)); const t = T(msg, { st: 'Bold', sz: 14, c: 'pink-text', wrap: true }); b.appendChild(t); t.layoutSizingHorizontal = 'FILL'; return b; }
+
+async function loginError() {
+  const src = await figma.getNodeByIdAsync(ID.login); const s = src.clone(); s.name = 'Login · eroare'; const [x, y] = nextPos(); s.x = x; s.y = y;
+  const form = s.findOne(n => n.name === 'Form'); const idx = s.children.indexOf(form);
+  const b = errorBanner('Email sau parolă greșită. Mai încearcă o dată.'); s.insertChild(idx, b); b.layoutSizingHorizontal = 'FILL';
+  const inputs = form.findAll(n => n.type === 'INSTANCE' && n.name === 'Input Field');
+  inputs.forEach(markFieldError); if (inputs[1]) form.insertChild(form.children.indexOf(inputs[1]) + 1, errorText('Verifică parola și încearcă din nou.'));
+}
+async function registerErrors() {
+  const src = await figma.getNodeByIdAsync(ID.register); const s = src.clone(); s.name = 'Register · erori'; const [x, y] = nextPos(); s.x = x; s.y = y;
+  const form = s.findOne(n => n.name === 'Form');
+  const inputs = form.findAll(n => n.type === 'INSTANCE' && n.name === 'Input Field');
+  if (inputs[1]) { inputs[1].setProperties({ [K.iT]: 'maria@exemplu' }); markFieldError(inputs[1]); form.insertChild(form.children.indexOf(inputs[1]) + 1, errorText('Adresa de email nu pare corectă.')); }
+  if (inputs[2]) { inputs[2].setProperties({ [K.iT]: '••••' }); markFieldError(inputs[2]); form.insertChild(form.children.indexOf(inputs[2]) + 1, errorText('Parola are nevoie de cel puțin 8 caractere.')); }
+  const cons = s.findOne(n => n.name === 'Consents'); const first = cons && cons.children[0];
+  if (first) { const bx = first.findOne(n => n.name === 'Box'); bx.children.forEach(ch => ch.remove()); bx.fills = [P('paper')]; bx.strokes = [P('pink-text')]; bx.strokeWeight = 2; bx.strokeAlign = 'INSIDE'; cons.insertChild(1, errorText('Confirmă că ești părinte sau tutore ca să continui.')); }
+}
+function forgotPassword() {
+  const [x, y] = nextPos(); const s = screen('Resetare parolă', x, y); s.paddingLeft = s.paddingRight = 20; s.paddingTop = 58; s.paddingBottom = 34; s.itemSpacing = 24;
+  const tb = F('Top Bar', 'HORIZONTAL', { align: 'CENTER', justify: 'SPACE_BETWEEN' }); add(s, tb, true); tb.appendChild(iconBtn('back', 'ink', 'Înapoi')); tb.appendChild(logo(102)); tb.appendChild(fixedSpace(44, 44));
+  const ib = box('Icon', 'pink-soft', 64, 22); ib.appendChild(I(ic.lock, 'pink-text', 30)); s.appendChild(ib);
+  titleBlock(s, 'Ai uitat parola?', 'Scrie emailul contului de părinte și îți trimitem un link ca să alegi o parolă nouă.');
+  const f = F('Form', 'VERTICAL', { gap: 12 }); add(s, f, true); input(f, 'Email', 'nume@exemplu.ro');
+  spacer(s); btnP(s, 'Trimite linkul');
+  const r = F('Bottom', 'HORIZONTAL', { justify: 'CENTER' }); add(s, r, true); r.appendChild(T('Mi-am amintit · Înapoi la login', { st: 'ExtraBold', sz: 15, c: 'pink-text' }));
+}
+function linkSent() {
+  const [x, y] = nextPos(); const s = screen('Link trimis', x, y); s.paddingLeft = s.paddingRight = 20; s.paddingTop = 58; s.paddingBottom = 34; s.itemSpacing = 20; s.counterAxisAlignItems = 'CENTER';
+  spacer(s); const ib = box('Icon', 'cyan-soft', 96, 48); ib.appendChild(I(ic.mail, 'cyanD', 44)); s.appendChild(ib);
+  titleBlock(s, 'Verifică emailul', 'Ți-am trimis un link la maria@exemplu.ro. Deschide-l de pe acest telefon ca să alegi o parolă nouă.', true);
+  const tip = F('Tip', 'HORIZONTAL', { fill: 'soft', r: 16, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(s, tip, true); tip.appendChild(I(ic.alert, 'muted', 18)); add(tip, T('Nu îl găsești? Verifică și folderul Spam.', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true }), true);
+  spacer(s); const a = F('Actions', 'VERTICAL', { gap: 12 }); add(s, a, true); btnP(a, 'Deschide aplicația de email'); btnS(a, 'Retrimite linkul (0:45)');
+}
+function homeLoading() {
+  const [x, y] = nextPos(); const s = screen('Home · se încarcă', x, y); const c = body(s, 22);
+  const sk = (p, w, h, r = 12, fill) => { const b = figma.createRectangle(); b.name = 'Skeleton'; b.resize(w, h); b.cornerRadius = r; b.fills = [P('soft')]; p.appendChild(b); if (fill) b.layoutSizingHorizontal = 'FILL'; return b; };
+  const top = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true); top.appendChild(logo(96)); const tr = F('r', 'HORIZONTAL', { gap: 10 }); sk(tr, 44, 44, 22); sk(tr, 44, 44, 22); top.appendChild(tr);
+  const g = F('Greeting', 'VERTICAL', { gap: 8 }); add(c, g, true); sk(g, 120, 14, 7); sk(g, 220, 28, 10);
+  sk(c, 350, 52, 18, true); sk(c, 350, 120, 26, true); sk(c, 350, 76, 22, true);
+  const grid = F('Grid', 'VERTICAL', { gap: 12 }); add(c, grid, true);
+  for (let r = 0; r < 2; r++) { const row = F('Row', 'HORIZONTAL', { gap: 12 }); add(grid, row, true); sk(row, 169, 112, 22, true); sk(row, 169, 112, 22, true); }
+  const note = T('Schelet de încărcare: blocurile au efect „shimmer” de 1,2 s.', { st: 'SemiBold', sz: 12, c: 'muted' }); add(c, note);
+  tab(s, 'Acasă');
+}
+function searchScreen() {
+  const [x, y] = nextPos(); const s = screen('Căutare', x, y); const c = body(s, 18);
+  const row = F('Search Row', 'HORIZONTAL', { gap: 12, align: 'CENTER' }); add(c, row, true);
+  const f = F('Search Field', 'HORIZONTAL', { fill: 'paper', r: 18, px: 14, py: 13, gap: 10, align: 'CENTER', stroke: 'pink', sw: 2 }); add(row, f, true);
+  f.appendChild(I(ic.search, 'ink', 20)); add(f, T('Goliat', { st: 'Bold', sz: 15 }), true); const cl = box('Clear', 'soft', 24, 12); cl.appendChild(I(ic.x, 'muted', 14)); f.appendChild(cl);
+  row.appendChild(T('Anulează', { st: 'ExtraBold', sz: 15, c: 'pink-text' }));
+  chips(c, ['Toate', 'Povești', 'Muzică', 'Desene', 'Shop']);
+  sec(c, 'Povești · 1');
+  listRow(c, { title: 'David și uriașul Goliat', meta: 'Curaj · 7–8 min · 6–10 ani', tone: 'violet', icon: 'book' });
+  sec(c, 'Muzică · 0');
+  const em = F('Empty', 'HORIZONTAL', { fill: 'soft', r: 16, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(c, em, true); em.appendChild(I(ic.music, 'muted', 18)); add(em, T('Niciun cântec nu se potrivește cu „Goliat”.', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true }), true);
+  sec(c, 'Căutări recente', 'Șterge');
+  const rc = F('Recent', 'HORIZONTAL', { gap: 8 }); add(c, rc, true); ['Alo, Alo', 'Zacheu', 'Clubul Curajului'].forEach(t => { const x2 = F('Chip', 'HORIZONTAL', { fill: 'paper', r: 18, px: 12, py: 8, gap: 6, align: 'CENTER', stroke: 'border', sw: 1 }); x2.appendChild(I(ic.clock, 'muted', 14)); x2.appendChild(T(t, { st: 'Bold', sz: 13 })); rc.appendChild(x2); });
+  tab(s, 'Acasă');
+}
+function shopError() {
+  const [x, y] = nextPos(); const s = screen('Shop · eroare', x, y); const c = body(s, 20);
+  topBar(c, 'Shop Kids', [iconBtn('cart', 'pink', 'Coș')]); spacer(c);
+  const ib = box('Icon', 'soft', 96, 48); ib.appendChild(I(ic.wifi, 'muted', 44)); c.appendChild(ib); c.counterAxisAlignItems = 'CENTER';
+  titleBlock(c, 'Nu am putut încărca produsele', 'Verifică conexiunea la internet sau deschide magazinul direct în browser.', true);
+  spacer(c); const a = F('Actions', 'VERTICAL', { gap: 12 }); add(c, a, true); btnP(a, 'Reîncearcă'); btnS(a, 'Deschide eldadshop.ro');
+}
+async function logoutDialog() {
+  const src = await figma.getNodeByIdAsync(ID.cont); const s = src.clone(); s.name = 'Cont · Ieși din cont'; const [x, y] = nextPos(); s.x = x; s.y = y;
+  const scrim = figma.createRectangle(); scrim.name = 'Scrim'; s.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.resize(390, 844); scrim.x = 0; scrim.y = 0; scrim.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
+  const d = F('Dialog', 'VERTICAL', { fill: 'paper', r: 28, px: 22, py: 24, gap: 14, align: 'CENTER' }); s.appendChild(d); d.layoutPositioning = 'ABSOLUTE'; d.counterAxisSizingMode = 'FIXED'; d.resize(330, 100); d.primaryAxisSizingMode = 'AUTO';
+  const ib = box('Icon', 'pink-soft', 56, 28); ib.appendChild(I(ic.lock, 'pink-text', 26)); d.appendChild(ib);
+  add(d, T('Ieși din cont?', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, center: true, wrap: true }), true);
+  add(d, T('Favoritele și înscrierile rămân salvate. Poți reveni oricând cu emailul și parola.', { st: 'SemiBold', sz: 14, c: 'muted', center: true, wrap: true, lh: 145 }), true);
+  const a = F('Actions', 'VERTICAL', { gap: 10 }); add(d, a, true);
+  const danger = F('Danger Button', 'HORIZONTAL', { fill: 'pink-soft', r: 26, align: 'CENTER', justify: 'CENTER' }); danger.primaryAxisSizingMode = 'FIXED'; danger.counterAxisSizingMode = 'FIXED'; danger.resize(286, 52); add(a, danger, true); danger.appendChild(T('Ieși din cont', { st: 'ExtraBold', sz: 16, c: 'pink-text' }));
+  btnS(a, 'Anulează');
+  d.x = 30; d.y = (844 - d.height) / 2;
+}
+function favorites() {
+  const [x, y] = nextPos(); const s = screen('Favorite · gol', x, y); const c = body(s, 20);
+  topBar(c, 'Favorite');
+  const seg = F('Segmented', 'HORIZONTAL', { fill: 'soft', r: 16, px: 4, py: 4, gap: 4 }); add(c, seg, true);
+  ['Toate', 'Cântece', 'Povești', 'Desene'].forEach((l, i) => { const t = F('Seg', 'HORIZONTAL', { fill: i ? null : 'paper', r: 12, py: 9, align: 'CENTER', justify: 'CENTER' }); add(seg, t, true); t.appendChild(T(l, { st: i ? 'Bold' : 'ExtraBold', sz: 13, c: i ? 'muted' : 'ink' })); });
+  spacer(c); c.counterAxisAlignItems = 'CENTER';
+  const ib = box('Icon', 'pink-soft', 104, 52); ib.appendChild(I(ic.heart, 'pink', 48)); c.appendChild(ib);
+  titleBlock(c, 'Încă nu ai favorite', 'Atinge ♥ la un cântec, o poveste sau un desen ca să-l găsești rapid aici.', true);
+  const a = F('Actions', 'VERTICAL', { gap: 10 }); add(c, a, true); btnP(a, 'Explorează muzica');
+  spacer(c); tab(s, 'Cont');
+}
+function enrollConfirmed() {
+  const [x, y] = nextPos(); const s = screen('Înscriere confirmată', x, y); s.paddingLeft = s.paddingRight = 20; s.paddingTop = 58; s.paddingBottom = 34; s.itemSpacing = 18; s.counterAxisAlignItems = 'CENTER';
+  spacer(s); s.appendChild(successCircle(80));
+  titleBlock(s, 'Te așteptăm pe 24 octombrie!', 'Am primit înscrierea lui Andrei. Detaliile finale despre program și preluare vor fi comunicate înainte de eveniment.', true);
+  const sum = F('Summary', 'VERTICAL', { fill: 'paper', r: 22, py: 4 }); add(s, sum, true);
+  [['cal', 'Sâmbătă, 24 oct · 11:00'], ['pin', 'Centrul Eldad, Câmpulung Moldovenesc'], ['user', 'Andrei Popescu · 7 ani']].forEach(([k, t], i, arr) => { const r = F('Fact', 'HORIZONTAL', { px: 14, py: 10, gap: 12, align: 'CENTER' }); add(sum, r, true); if (i < arr.length - 1) divider(r); const bx = box('i', 'soft', 32, 10); bx.appendChild(I(ic[k], 'ink', 16)); r.appendChild(bx); add(r, T(t, { st: 'Bold', sz: 14, wrap: true }), true); });
+  const cm = F('Community Hint', 'HORIZONTAL', { fill: 'violet-soft', r: 18, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(s, cm, true); cm.appendChild(I(ic.users, 'violetD', 20)); add(cm, T('Anunțurile despre eveniment apar și în grupul WhatsApp al părinților.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true); cm.appendChild(I(ic.chev, 'violetD', 18));
+  spacer(s); const a = F('Actions', 'VERTICAL', { gap: 12 }); add(s, a, true); btnS(a, 'Adaugă în calendar'); btnP(a, 'Gata');
+}
+function aboutScreen() {
+  const [x, y] = nextPos(); const s = screen('Despre', x, y, false); const c = body(s, 20, false);
+  topBar(c, 'Despre'); c.counterAxisAlignItems = 'CENTER';
+  c.appendChild(logo(220));
+  const tg = F('Tagline', 'HORIZONTAL', { fill: 'pink-soft', r: 14, px: 12, py: 6 }); tg.appendChild(T('Credință · Bucurie · Aventură', { st: 'ExtraBold', sz: 13, c: 'pink-text' })); c.appendChild(tg);
+  add(c, T('Conținut creștin pentru copii și familie, organizat într-o experiență digitală simplă și clară.', { f: 'Baloo 2', st: 'Bold', sz: 22, wrap: true, center: true, lh: 115 }), true);
+  [['Credință pe înțelesul copiilor', 'Povești biblice, muzică și episoade prezentate într-un limbaj simplu, potrivit vârstei.', 'yellow', 'book'], ['Experiență pentru familie', 'Părintele poate înțelege rapid ce urmează să vadă sau să asculte copilul.', 'cyan', 'users'], ['Siguranță înainte de complexitate', 'Fără conturi publice, chat sau mecanici sociale pentru copii. Acțiunile importante rămân în zona adultului.', 'violet', 'shield']].forEach(([t, d, tone, k]) => {
+    const card = F('Pillar', 'HORIZONTAL', { fill: TONE[tone][0], r: 22, px: 16, py: 16, gap: 14 }); add(c, card, true);
+    const bx = box('i', 'paper', 44, 14); bx.appendChild(I(ic[k], TONE[tone][1], 22)); card.appendChild(bx);
+    const tx = F('t', 'VERTICAL', { gap: 4 }); add(card, tx, true); add(tx, T(t, { f: 'Baloo 2', st: 'ExtraBold', sz: 18, wrap: true }), true); add(tx, T(d, { st: 'SemiBold', sz: 13, wrap: true, lh: 145 }), true);
+  });
+  const dk = F('Parents Card', 'VERTICAL', { fill: 'ink', r: 24, px: 20, py: 20, gap: 8 }); add(c, dk, true);
+  dk.appendChild(T('FAMILIA RĂMÂNE ÎN CENTRU', { st: 'ExtraBold', sz: 11, c: 'pink-soft' }));
+  add(dk, T('Copilul explorează. Părintele păstrează controlul.', { f: 'Baloo 2', st: 'ExtraBold', sz: 22, c: 'paper', wrap: true, lh: 110 }), true);
+  sec(c, 'Patru lumi, aceeași identitate.');
+  const g = F('Worlds', 'VERTICAL', { gap: 10 }); add(c, g, true);
+  [[['Muzică', 'cyan', 'music'], ['Povești', 'yellow', 'book']], [['Desene', 'violet', 'tv'], ['Emisiuni', 'pink', 'play']]].forEach(row => { const r = F('Row', 'HORIZONTAL', { gap: 10 }); add(g, r, true); row.forEach(([l, tone, k]) => { const t = F('World', 'HORIZONTAL', { fill: TONE[tone][0], r: 18, px: 14, py: 14, gap: 10, align: 'CENTER' }); add(r, t, true); t.appendChild(I(ic[k], TONE[tone][1], 20, k === 'play')); t.appendChild(T(l, { f: 'Baloo 2', st: 'Bold', sz: 17 })); }); });
+  btnS(c, 'Scrie-ne'); add(c, T('Eldad Kids · versiunea aplicației 1.0', { st: 'SemiBold', sz: 12, c: 'muted', center: true }), true);
+}
+
+// ---------- 5. Aranjare pe canvas ----------
+const ROWS = [
+  ['1 · CONT & COMUNITATE', ['01 Welcome', 'Onboarding 2 · Povești', 'Onboarding 3 · Comunitate', '02 Login', 'Login · eroare', 'Resetare parolă', 'Link trimis', '03 Register', 'Register · erori', '04 Cont creat · CTA Comunitate', '05 Home · CTA după login']],
+  ['2 · EXPLORARE', ['Home', 'Home · se încarcă', 'Căutare', 'Muzică', 'Video', 'Player video', 'Povești', 'Poveste · Detaliu', 'Shop Kids', 'Shop · eroare']],
+  ['3 · CONT, PĂRINȚI & EVENIMENTE', ['Cont', 'Cont · Ieși din cont', 'Favorite · gol', 'Comunitate părinți', 'Evenimente', 'Eveniment · Detaliu', 'Eveniment · Înscriere', 'Înscriere confirmată', 'Contact', 'Despre']],
+];
+function arrange() {
+  const page = figma.currentPage;
+  page.children.filter(n => n.type === 'TEXT' && (/^\d · /.test(n.characters) || n.characters === 'COMPONENTE')).forEach(n => n.remove());
+  const frames = page.children.filter(n => n.type === 'FRAME');
+  const byName = {}; frames.forEach(f => { (byName[f.name] = byName[f.name] || []).push(f); });
+  let y = 0;
+  for (const [label, names] of ROWS) {
+    const lab = T(label, { f: 'Baloo 2', st: 'ExtraBold', sz: 32 }); lab.x = 480; lab.y = y - 90; page.appendChild(lab);
+    let x = 480, maxH = 844;
+    for (const n of names) { const list = byName[n]; if (!list) continue; const f = list.shift(); f.x = x; f.y = y; x += 470; maxH = Math.max(maxH, f.height); }
+    y += maxH + 320;
+  }
+  // componente deasupra
+  const comps = page.children.filter(n => n.type === 'COMPONENT' || n.type === 'COMPONENT_SET');
+  let cx = 480; const cy = -1100;
+  comps.forEach(cn => { cn.x = cx; cn.y = cy; cx += cn.width + 80; });
+  const cl = T('COMPONENTE', { f: 'Baloo 2', st: 'ExtraBold', sz: 32 }); cl.x = 480; cl.y = cy - 90; page.appendChild(cl);
+}
+
+
+// ---------- Corecturi după prima rulare (v2) ----------
+function screensOnPage() { const out = []; for (const n of figma.currentPage.children) { if (n.type === 'SECTION') out.push(...n.children); else out.push(n); } return out; }
+async function loadFontsOf(t) { for (const seg of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(seg.fontName); }
+function frameByName(name) { return screensOnPage().find(n => n.type === 'FRAME' && n.name === name); }
+async function fixAudioBar() {
+  const s = frameByName('Poveste · Detaliu'); if (!s) throw new Error('nu găsesc „Poveste · Detaliu”');
+  const bar = s.findOne(n => n.name === 'Audio Bar'); if (!bar) throw new Error('nu găsesc „Audio Bar”');
+  bar.layoutMode = 'HORIZONTAL'; bar.layoutSizingHorizontal = 'FILL'; bar.counterAxisAlignItems = 'CENTER'; bar.itemSpacing = 12;
+  const t = bar.findOne(n => n.name === 'Text' && n.parent === bar); if (t) t.layoutSizingHorizontal = 'FILL';
+}
+async function fixComponentsLabel() {
+  const l = figma.currentPage.children.find(n => n.type === 'TEXT' && n.characters === 'COMPONENTE'); if (!l) return;
+  const comps = figma.currentPage.children.filter(n => n.type === 'COMPONENT' || n.type === 'COMPONENT_SET');
+  const top = Math.min(...comps.map(c => c.y)); l.y = top - 130;
+}
+async function fixFavoritesCopy() {
+  const s = frameByName('Favorite · gol'); if (!s) return;
+  const t = s.findOne(n => n.type === 'TEXT' && n.characters.indexOf('♥') >= 0); if (!t) return;
+  await loadFontsOf(t); t.characters = 'Atinge inimioara de la un cântec, o poveste sau un desen ca să-l găsești rapid aici.';
+}
+async function fixOnboardingLogos() {
+  for (const name of ['Onboarding 2 · Povești', 'Onboarding 3 · Comunitate']) {
+    const s = frameByName(name); if (!s) continue;
+    const lg = s.findOne(n => n.type === 'INSTANCE' && n.name === 'Brand/Logo'); if (lg) lg.resize(260, Math.round(260 / 2.12));
+  }
+}
+async function fixGreeting() {
+  for (const name of ['Home', '05 Home · CTA după login']) {
+    const s = frameByName(name); if (!s) continue;
+    for (const t of s.findAll(n => n.type === 'TEXT' && (n.characters === 'Salut, Maria! 👋' || n.characters === 'Salut, Maria!' || n.characters === 'Bună dimineața'))) {
+      await loadFontsOf(t);
+      if (t.characters === 'Bună dimineața') t.characters = 'Bună dimineața,';
+      else t.characters = 'Maria 👋';
+    }
+  }
+}
+
+
+// ---------- Coperți reale (v3) ----------
+// Imaginile vin din code.js (ASSETS / ASSET_TITLES), generate de tools/build.py.
+function norm(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+async function applyCovers() {
+  if (typeof ASSETS === 'undefined') throw new Error('lipsesc imaginile – rulează tools/build.py');
+  const exact = {}, prefix = [];
+  for (const [title, a] of Object.entries(ASSET_TITLES)) { if (title.startsWith('shop:')) prefix.push([norm(title.slice(5)), a]); else exact[norm(title)] = a; }
+  const match = container => {
+    for (const t of container.findAll(n => n.type === 'TEXT')) {
+      const c = norm(t.characters); if (exact[c]) return exact[c];
+      for (const [p, a] of prefix) if (c.startsWith(p)) return a;
+    }
+    return null;
+  };
+  const cache = {};
+  const imageFor = key => cache[key] || (cache[key] = figma.createImage(figma.base64Decode(ASSETS[key])));
+  const NAMES = ['Cover', 'Art', 'Thumb', 'Story Art', 'Event Art', 'Cover Art'];
+  let applied = 0;
+  for (const root of screensOnPage().filter(n => n.type === 'FRAME' || n.type === 'COMPONENT')) {
+    for (const tgt of root.findAll(n => n.type === 'FRAME' && NAMES.indexOf(n.name) >= 0)) {
+      const a = match(tgt.parent) || (tgt.parent.parent && tgt.parent.parent.type !== 'SECTION' && tgt.parent.parent.type !== 'PAGE' ? match(tgt.parent.parent) : null); if (!a || !ASSETS[a.key]) continue;
+      const img = imageFor(a.key);
+      const base = a.mode === 'FIT' ? tgt.fills.filter(f => f.type !== 'IMAGE') : [];
+      tgt.fills = base.concat([{ type: 'IMAGE', imageHash: img.hash, scaleMode: a.mode }]);
+      tgt.children.filter(c => c.name === 'icon').forEach(c => { c.visible = false; });
+      applied++;
+    }
+  }
+  if (!applied) throw new Error('nu am găsit nicio copertă de înlocuit');
+  report.push('   ' + applied + ' coperți înlocuite');
+}
+
+async function fixRowLabels() {
+  const page = figma.currentPage;
+  const frames = page.children.filter(n => n.type === 'FRAME' && n.name !== 'Plugin report');
+  const labels = page.children.filter(n => n.type === 'TEXT' && /^\d · /.test(n.characters));
+  for (const l of labels) {
+    // ecranele rândului: încep sub etichetă, în primii ~400 px
+    const row = frames.filter(f => f.y > l.y - 200 && f.y < l.y + 400);
+    if (!row.length) continue;
+    l.y = Math.min(...row.map(f => f.y)) - 170;
+  }
+}
+
+// Rândurile devin secțiuni Figma: numele lor rămân lizibile la orice zoom.
+async function makeSections() {
+  const page = figma.currentPage;
+  const groups = ROWS.map(([label, names]) => [label, n => n.type === 'FRAME' && names.indexOf(n.name) >= 0]);
+  groups.unshift(['Componente', n => n.type === 'COMPONENT' || n.type === 'COMPONENT_SET']);
+  const PAD = 80, TOP = 160;
+  let made = 0;
+  for (const [label, test] of groups) {
+    if (page.children.some(n => n.type === 'SECTION' && n.name === label)) continue; // deja făcut
+    const items = page.children.filter(test); if (!items.length) continue;
+    const minX = Math.min(...items.map(n => n.x)), minY = Math.min(...items.map(n => n.y));
+    const maxX = Math.max(...items.map(n => n.x + n.width)), maxY = Math.max(...items.map(n => n.y + n.height));
+    const sec = figma.createSection(); sec.name = label;
+    sec.x = minX - PAD; sec.y = minY - TOP; sec.resizeWithoutConstraints(maxX - minX + PAD * 2, maxY - minY + TOP + PAD);
+    sec.fills = [{ type: 'SOLID', color: hx('#f3f1ec') }];
+    for (const n of items) { const ax = n.x, ay = n.y; sec.appendChild(n); n.x = ax - sec.x; n.y = ay - sec.y; }
+    made++;
+  }
+  // vechile titluri text nu mai sunt necesare
+  page.children.filter(n => n.type === 'TEXT' && (/^\d · /.test(n.characters) || n.characters === 'COMPONENTE')).forEach(n => n.remove());
+  report.push('   ' + made + ' secțiuni create');
+}
+
+// ---------- Prototip (v4) ----------
+const SHOP_URL = 'https://eldadshop.ro';
+const WHATSAPP_URL = 'https://chat.whatsapp.com/'; // TODO: linkul real de invitație
+const protoMissing = [];
+const protoErrors = [];
+let protoLinks = 0;
+// Tranziții ca într-o aplicație de telefon:
+// - ecranele principale (tab-uri) și ferestrele peste ecran: estompare scurtă;
+// - ecranele deschise din alt ecran: „push” din dreapta. „Înapoi” face automat drumul invers.
+const TAB_ROOTS = ['Home', 'Muzică', 'Desene', 'Video', 'Povești', 'Cont'];
+const OVERLAYS = ['05 Home · CTA după login', 'Cont · Ieși din cont', 'Modul copil · Acasă', 'Modul copil · Pentru părinți', 'Modul copil · Pauză', 'Modul copil · Ascultă', 'Modul copil · Privește', 'Modul copil · Citește'];
+function transitionFor(dest) {
+  if (TAB_ROOTS.indexOf(dest.name) >= 0 || OVERLAYS.indexOf(dest.name) >= 0) return { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.2 };
+  return { type: 'PUSH', direction: 'LEFT', matchLayers: false, easing: { type: 'EASE_IN_AND_OUT' }, duration: 0.3 };
+}
+function navTo(dest) { return { type: 'NODE', destinationId: dest.id, navigation: 'NAVIGATE', transition: transitionFor(dest), preserveScrollPosition: false }; }
+async function react(node, action) { await node.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [action] }]); protoLinks++; }
+// găsește elementul apăsabil după textul lui (urcă până la buton / instanță / card)
+function clickableByText(screen, text, exact = true) {
+  const t = screen.findOne(n => n.type === 'TEXT' && (exact ? n.characters === text : n.characters.indexOf(text) >= 0));
+  if (!t) return null;
+  for (let n = t; n && n !== screen; n = n.parent) {
+    if (n.type === 'INSTANCE' || /Button|CTA|Read|Danger|Chip|Login Link|Forgot|Bottom/.test(n.name)) return n;
+  }
+  return t;
+}
+async function link(screenName, finder, target) {
+  const s = frameByName(screenName); if (!s) { protoMissing.push(screenName); return; }
+  const nodes = typeof finder === 'string' ? [clickableByText(s, finder)] : finder(s);
+  const action = target === 'BACK' ? { type: 'BACK' } : target.startsWith('http') ? { type: 'URL', url: target } : (frameByName(target) ? navTo(frameByName(target)) : null);
+  if (!action) { protoMissing.push('→ ' + target); return; }
+  if (action.type === 'NODE' && action.destinationId === s.id) return; // un ecran nu se leagă de el însuși
+  for (const n of nodes.filter(Boolean)) {
+    try { await react(n, action); }
+    catch (e) { protoErrors.push(screenName + ' / ' + n.name + ' → ' + target + ': ' + String(e && e.message || e).slice(0, 90)); }
+  }
+  if (!nodes.filter(Boolean).length) protoMissing.push(screenName + ': ' + (typeof finder === 'string' ? finder : 'element'));
+}
+const byName = name => s => s.findAll(n => n.name === name);
+
+async function buildPrototype() {
+  // tab bar + mini player: legături în componentele principale → merg în toate ecranele
+  const TAB_DEST = { 'Acasă': 'Home', 'Muzică': 'Muzică', 'Desene': 'Desene', 'Video': 'Video', 'Povești': 'Povești', 'Cont': 'Cont' };
+  for (const v of SET.children) for (const t of v.children) {
+    const label = t.name.replace('Tab ', ''); const d = frameByName(TAB_DEST[label]);
+    if (d) try { await t.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: d.id, navigation: 'NAVIGATE', transition: null, preserveScrollPosition: false }] }]); protoLinks++; } catch (e) { protoErrors.push('Tab ' + label + ': ' + String(e && e.message || e).slice(0, 90)); }
+  }
+  const mus = frameByName('Muzică'); if (mus) try { await react(MP, navTo(mus)); } catch (e) { protoErrors.push('Mini Player: ' + String(e && e.message || e).slice(0, 90)); }
+  // „Înapoi” peste tot
+  for (const s of screensOnPage().filter(n => n.type === 'FRAME')) {
+    const backs = s.findAll(n => n.name === 'Înapoi' || n.name === 'Back' || (n.parent && n.parent.name === 'Top Bar' && n.parent.children[0] === n && n.name === 'Btn'));
+    for (const b of backs) try { await react(b, { type: 'BACK' }); } catch (e) { protoErrors.push(s.name + ' / Înapoi: ' + String(e && e.message || e).slice(0, 90)); }
+  }
+  // Cont & comunitate
+  await link('01 Welcome', 'Creează cont de părinte', '03 Register');
+  await link('01 Welcome', 'Am deja cont', '02 Login');
+  await link('01 Welcome', 'Explorează fără cont', 'Home');
+  await link('01 Welcome', byName('Pager'), 'Onboarding 2 · Povești');
+  await link('Onboarding 2 · Povești', 'Mai departe', 'Onboarding 3 · Comunitate');
+  await link('Onboarding 2 · Povești', 'Am deja cont', '02 Login');
+  await link('Onboarding 2 · Povești', 'Explorează fără cont', 'Home');
+  await link('Onboarding 3 · Comunitate', 'Creează cont de părinte', '03 Register');
+  await link('Onboarding 3 · Comunitate', 'Am deja cont', '02 Login');
+  await link('Onboarding 3 · Comunitate', 'Explorează fără cont', 'Home');
+  await link('02 Login', 'Intră în cont', '05 Home · CTA după login');
+  await link('02 Login', 'Continuă cu Google', '05 Home · CTA după login');
+  await link('02 Login', 'Ai uitat parola?', 'Resetare parolă');
+  await link('02 Login', 'Nu ai cont? Creează unul', '03 Register');
+  await link('Login · eroare', 'Intră în cont', '05 Home · CTA după login');
+  await link('Login · eroare', 'Ai uitat parola?', 'Resetare parolă');
+  await link('Resetare parolă', 'Trimite linkul', 'Link trimis');
+  await link('Resetare parolă', 'Mi-am amintit · Înapoi la login', '02 Login');
+  await link('Link trimis', 'Deschide aplicația de email', '02 Login');
+  await link('03 Register', 'Creează contul', '04 Cont creat · CTA Comunitate');
+  await link('03 Register', 'Ai deja cont? Intră', '02 Login');
+  await link('Register · erori', 'Creează contul', '04 Cont creat · CTA Comunitate');
+  await link('04 Cont creat · CTA Comunitate', 'Intră în grupul WhatsApp', 'Comunitate părinți');
+  await link('04 Cont creat · CTA Comunitate', 'Mai târziu · mergi la aplicație', 'Home');
+  await link('05 Home · CTA după login', 'Intră în grupul WhatsApp', 'Comunitate părinți');
+  await link('05 Home · CTA după login', 'Nu acum', 'Home');
+  await link('05 Home · CTA după login', byName('Scrim'), 'Home');
+  // Explorare
+  for (const h of ['Home']) {
+    await link(h, byName('Search'), 'Căutare');
+    await link(h, byName('Continue Listening'), 'Muzică');
+    await link(h, byName('Community Banner'), 'Comunitate părinți');
+    await link(h, byName('Tile Muzică'), 'Muzică');
+    await link(h, byName('Tile Povești'), 'Povești');
+    await link(h, byName('Tile Video'), 'Video');
+    await link(h, byName('Tile Shop Kids'), 'Shop Kids');
+    await link(h, byName('Song Card'), 'Muzică');
+    await link(h, byName('Story of the Day'), 'Poveste · Detaliu');
+    await link(h, byName('Video Card'), 'Player video');
+    await link(h, byName('Event Row'), 'Eveniment · Detaliu');
+    await link(h, byName('Product Mini'), 'Shop Kids');
+    await link(h, byName('Avatar'), 'Cont');
+  }
+  await link('Căutare', 'Anulează', 'BACK');
+  await link('Căutare', s => s.findAll(n => n.name === 'Row'), 'Poveste · Detaliu');
+  await link('Povești', byName('Caută'), 'Căutare');
+  await link('Povești', byName('Story Row'), 'Poveste · Detaliu');
+  await link('Povești', byName('Continue Reading'), 'Poveste · Detaliu');
+  await link('Povești', 'Citește povestea', 'Poveste · Detaliu');
+  await link('Video', byName('Caută'), 'Căutare');
+  await link('Video', byName('Video Feature'), 'Player video');
+  await link('Video', byName('Video Card'), 'Player video');
+  await link('Video', byName('YouTube Card'), YT_CHANNEL);
+  await link('Player video', byName('YouTube Pill'), YT_CHANNEL);
+  await link('Player video', byName('Story Link'), 'Povești');
+  await link('Muzică', byName('Search'), 'Căutare');
+  await link('Poveste · Detaliu', byName('Story Card'), 'Poveste · Detaliu');
+  await link('Shop Kids', byName('Add'), SHOP_URL);
+  await link('Shop Kids', byName('Coș'), SHOP_URL + '/cos');
+  await link('Shop Kids', 'Vezi tot magazinul', SHOP_URL);
+  await link('Shop · eroare', 'Reîncearcă', 'Shop Kids');
+  await link('Shop · eroare', 'Deschide eldadshop.ro', SHOP_URL);
+  // Cont, părinți, evenimente
+  await link('Cont', byName('Community Banner'), 'Comunitate părinți');
+  await link('Cont', byName('Row Favorite'), 'Favorite · gol');
+  await link('Cont', byName('Row Înscrierile mele'), frameByName('Înscrierile mele') ? 'Înscrierile mele' : 'Evenimente');
+  await link('Cont', byName('Row Shop Kids'), 'Shop Kids');
+  await link('Cont', byName('Row Evenimente & tabere'), 'Evenimente');
+  await link('Cont', byName('Row Despre Eldad Kids'), 'Despre');
+  await link('Cont', byName('Row Contact'), 'Contact');
+  await link('Cont', byName('Row Ieși din cont'), 'Cont · Ieși din cont');
+  await link('Cont · Ieși din cont', byName('Danger Button'), '01 Welcome');
+  await link('Cont · Ieși din cont', 'Anulează', 'Cont');
+  await link('Cont · Ieși din cont', byName('Scrim'), 'Cont');
+  await link('Favorite · gol', 'Explorează muzica', 'Muzică');
+  await link('Comunitate părinți', byName('CTA'), WHATSAPP_URL);
+  await link('Evenimente', s => s.findAll(n => n.type === 'INSTANCE' && n.parent && n.parent.name === 'Event Card'), 'Eveniment · Detaliu');
+  await link('Eveniment · Detaliu', 'Înscrie copilul', 'Eveniment · Înscriere');
+  await link('Eveniment · Înscriere', 'Trimite înscrierea', 'Înscriere confirmată');
+  await link('Înscriere confirmată', 'Gata', 'Evenimente');
+  await link('Înscriere confirmată', byName('Community Hint'), 'Comunitate părinți');
+  await link('Despre', 'Scrie-ne', 'Contact');
+  // Ecranele din Cont
+  if (frameByName('Setări')) {
+    await link('Cont', byName('Row Siguranță & confidențialitate'), 'Siguranță & confidențialitate');
+    await link('Cont', byName('Row Setări'), 'Setări');
+    await link('Cont', byName('Profile'), 'Editare profil');
+    await link('Home', byName('Notificări'), 'Notificări');
+    await link('Siguranță & confidențialitate', byName('Setting Modul copil'), 'Modul copil · Setare');
+    await link('Înscrierile mele', byName('Enrollment Card'), 'Eveniment · Detaliu');
+    await link('Înscrierile mele', 'Vezi alte evenimente', 'Evenimente');
+    await link('Notificări', byName('Notif Eveniment'), 'Eveniment · Detaliu');
+    await link('Notificări', byName('Notif Video'), 'Player video');
+    await link('Notificări', byName('Notif Shop'), 'Shop Kids');
+    await link('Notificări', byName('Notif Comunitate'), 'Comunitate părinți');
+    await link('Notificări', byName('Notif Settings'), 'Setări');
+    await link('Editare profil', 'Salvează modificările', 'BACK');
+  }
+  // Modul copil
+  if (frameByName('Modul copil · Acasă')) {
+    await link('Cont', byName('Row Modul copil'), 'Modul copil · Setare');
+    await link('Modul copil · Setare', 'Pornește modul copil', 'Modul copil · Acasă');
+    await link('Modul copil · Acasă', byName('Parent Lock'), 'Modul copil · Pentru părinți');
+    await link('Modul copil · Acasă', byName('Time Left'), 'Modul copil · Pauză');
+    await link('Modul copil · Pentru părinți', byName('Answer 12'), 'Cont');
+    await link('Modul copil · Pentru părinți', 'Înapoi la modul copil', 'Modul copil · Acasă');
+    await link('Modul copil · Pauză', byName('Parent Extend'), 'Modul copil · Pentru părinți');
+    const KS = ['Modul copil · Acasă', 'Modul copil · Ascultă', 'Modul copil · Privește', 'Modul copil · Citește']; // Video copil: ecran complet, fără bară și timp
+    const KT = { 'Acasă': 'Modul copil · Acasă', 'Ascultă': 'Modul copil · Ascultă', 'Privește': 'Modul copil · Privește', 'Citește': 'Modul copil · Citește' };
+    for (const k of KS) {
+      if (!frameByName(k)) continue;
+      for (const t in KT) await link(k, byName('Kid Tab ' + t), KT[t]);
+      await link(k, byName('Parent Lock'), 'Modul copil · Pentru părinți');
+      await link(k, byName('Time Left'), 'Modul copil · Pauză');
+    }
+    await link('Modul copil · Acasă', byName('Kid Tile Ascultă'), 'Modul copil · Ascultă');
+    await link('Modul copil · Acasă', byName('Kid Tile Privește'), 'Modul copil · Privește');
+    await link('Modul copil · Acasă', byName('Kid Tile Citește'), 'Modul copil · Citește');
+    await link('Modul copil · Acasă', byName('Kid Recent Song'), 'Modul copil · Ascultă');
+    await link('Modul copil · Acasă', byName('Kid Recent Video'), 'Modul copil · Video');
+    await link('Modul copil · Privește', byName('Kid Video Card'), 'Modul copil · Video');
+    await link('Modul copil · Video', byName('Parent Lock'), 'Modul copil · Pentru părinți');
+  }
+  // punctele de start
+  const w = frameByName('01 Welcome'), h = frameByName('Home');
+  const starts = []; if (w) starts.push({ nodeId: w.id, name: 'Eldad Kids · de la început' }); if (h) starts.push({ nodeId: h.id, name: 'Eldad Kids · Acasă' });
+  figma.currentPage.flowStartingPoints = starts;
+  report.push('   ' + protoLinks + ' legături, ' + starts.length + ' puncte de start');
+  if (protoMissing.length) report.push('   negăsite: ' + protoMissing.slice(0, 6).join('; ').slice(0, 160));
+  protoErrors.slice(0, 8).forEach(e => report.push('   ! ' + e));
+  if (protoErrors.length > 8) report.push('   ! … încă ' + (protoErrors.length - 8) + ' erori');
+}
+
+// Barele de jos rămân fixe când pagina lungă se derulează
+async function fixedBars() {
+  let n = 0;
+  for (const s of screensOnPage().filter(f => f.type === 'FRAME' && f.layoutMode === 'VERTICAL')) {
+    s.overflowDirection = 'VERTICAL';
+    if (s.height <= 844 || s.numberOfFixedChildren > 0) continue;
+    const kids = s.children; const fixed = [];
+    for (let i = kids.length - 1; i >= 0; i--) {
+      const k = kids[i];
+      const isBar = k.type === 'INSTANCE' || ['Mini Player Dock', 'Audio Bar', 'Action Bar', 'Kid Tab Bar'].indexOf(k.name) >= 0;
+      if (!isBar) break; fixed.unshift(k);
+    }
+    if (!fixed.length) continue;
+    const total = fixed.reduce((a, k) => a + k.height, 0);
+    const content = s.children.find(k => k.name === 'Content'); if (content) content.paddingBottom = (content.paddingBottom || 0) + total;
+    let y = 844 - total;
+    for (const k of fixed) { const h = k.height; k.layoutPositioning = 'ABSOLUTE'; k.x = 0; k.y = y; k.resize(390, h); y += h; }
+    s.numberOfFixedChildren = fixed.length; n++;
+  }
+  report.push('   ' + n + ' pagini lungi cu bare fixe');
+}
+
+// Spațiu mai mare între secțiuni, ca etichetele să nu stea pe secțiunea de deasupra
+async function spaceSections() {
+  const secs = figma.currentPage.children.filter(n => n.type === 'SECTION').sort((a, b) => a.y - b.y);
+  for (let i = 1; i < secs.length; i++) { const prev = secs[i - 1]; const min = prev.y + prev.height + 320; if (secs[i].y < min) secs[i].y = min; }
+}
+
+// Ecranul „Home” apărea decolorat: găsește și repară opacitatea / straturile care îl acoperă.
+async function repairHomeOpacity() {
+  const found = [];
+  for (const name of ['Home']) {
+    const s = frameByName(name); if (!s) { found.push(name + ': negăsit'); continue; }
+    if (s.opacity < 1) { found.push(name + ' opacitate ' + s.opacity); s.opacity = 1; }
+    for (const n of s.findAll(() => true)) {
+      if ('opacity' in n && n.opacity < 1 && n.name !== 'Cover') { found.push(n.name + ' opacitate ' + Math.round(n.opacity * 100) + '%'); n.opacity = 1; }
+      if (n.name === 'Scrim') { found.push('Scrim șters'); n.remove(); }
+    }
+    for (const k of s.children) if (k.type !== 'INSTANCE' && k.name !== 'Content' && k.name !== 'Mini Player Dock') found.push('strat în plus: ' + k.name + ' (' + k.type + ')');
+    if ('placeholder' in s && s.placeholder) { s.placeholder = false; found.push('placeholder oprit'); }
+    for (const n of s.findAll(n => 'placeholder' in n && n.placeholder)) { n.placeholder = false; found.push('placeholder oprit pe ' + n.name); }
+  }
+  report.push('   ' + (found.length ? found.slice(0, 6).join('; ').slice(0, 160) : 'nicio opacitate găsită pe Home'));
+}
+
+// ---------- Video (v5): conținutul real de pe site (src/data/songs.ts) ----------
+const YT_CHANNEL = 'https://www.youtube.com/@EldadKids';
+const VIDEOS = [
+  ['Samuel', 'Cântec animat', '22 octombrie 2026', 'animat'],
+  ['Daniel în Babilon', 'Cântec animat', '9 octombrie 2026', 'animat'],
+  ['Cu toată inima', 'Videoclip oficial', '13 august 2026', 'echipa'],
+  ['Sunt doar un copil', 'Videoclip oficial', '17 iulie 2026', 'echipa'],
+];
+function shortDate(d) { const p = d.split(' '); return p[0] + ' ' + p[1].slice(0, 3) + ' ' + p[2]; }
+function videoThumb(w, h, r, playSize) {
+  const th = box('Thumb', 'violet-soft', w, r, h);
+  const pl = box('Play', 'paper', playSize, playSize / 2); pl.appendChild(I(ic.play, 'pink', Math.round(playSize * 0.42), true)); th.appendChild(pl);
+  return th;
+}
+function videoCard(parent, v, w = 169, h = 95) {
+  const card = F('Video Card', 'VERTICAL', { gap: 8 }); add(parent, card, true);
+  const th = videoThumb(w, h, 16, 36); add(card, th, true);
+  add(card, T(v[0], { st: 'ExtraBold', sz: 15, lines: 2 }), true);
+  card.appendChild(T(v[1] + ' · ' + shortDate(v[2]), { st: 'SemiBold', sz: 12, c: 'muted' }));
+  return card;
+}
+function buildVideo() {
+  const s = screen('Video', 0, 0, false); const c = body(s, 20, false);
+  header(c, 'Video', 'Cântece animate și clipuri', iconBtn('search', 'ink', 'Caută'));
+  chips(c, ['Toate', 'Cântece animate', 'Cu echipa Eldad Kids']);
+  const fe = F('Video Feature', 'VERTICAL', { fill: 'ink', r: 26 }); add(c, fe, true); fe.clipsContent = true;
+  const th = videoThumb(350, 197, 0, 64); add(fe, th, true);
+  const fi = F('Info', 'VERTICAL', { px: 18, py: 16, gap: 6 }); add(fe, fi, true);
+  const bd = F('Badge', 'HORIZONTAL', { fill: 'yellow', r: 10, px: 8, py: 3 }); bd.appendChild(T('NOU · Cântec animat', { st: 'ExtraBold', sz: 11 })); fi.appendChild(bd);
+  fi.appendChild(T('Samuel', { f: 'Baloo 2', st: 'ExtraBold', sz: 26, c: 'paper' }));
+  add(fi, T('Povestea lui Samuel, cântată și animată pe înțelesul copiilor.', { st: 'SemiBold', sz: 14, c: 'border', wrap: true, lh: 140 }), true);
+  fi.appendChild(T('Publicat pe 22 octombrie 2026', { st: 'Bold', sz: 12, c: 'border' }));
+  for (const [title, kind] of [['Cântece animate', 'animat'], ['Cu echipa Eldad Kids', 'echipa']]) {
+    sec(c, title, String(VIDEOS.filter(v => v[3] === kind).length));
+    const row = F('Videos · ' + kind, 'HORIZONTAL', { gap: 12 }); add(c, row, true);
+    VIDEOS.filter(v => v[3] === kind).forEach(v => videoCard(row, v));
+  }
+  const yt = F('YouTube Card', 'HORIZONTAL', { fill: 'pink-soft', r: 20, px: 14, py: 14, gap: 12, align: 'CENTER' }); add(c, yt, true);
+  const yb = box('i', 'paper', 44, 14); yb.appendChild(I(ic.play, 'pink', 20, true)); yt.appendChild(yb);
+  const yx = F('t', 'VERTICAL', { gap: 2 }); add(yt, yx, true); yx.appendChild(T('Toate videoclipurile pe YouTube', { st: 'ExtraBold', sz: 15 })); add(yx, T('@EldadKids · videoclipurile noi apar pe canal', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+  yt.appendChild(I(ic.ext, 'pink-text', 20));
+  const note = F('Parent Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 18, px: 14, py: 12, gap: 10 }); add(c, note, true);
+  note.appendChild(I(ic.shield, 'cyanD', 20)); add(note, T('Videoclipurile se văd aici, în aplicație. Linkurile marcate cu săgeată deschid YouTube, în afara aplicației.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  mini(s); tab(s, 'Video'); return s;
+}
+function buildPlayer() {
+  const s = screen('Player video', 0, 0, false); const c = body(s, 18, false);
+  topBar(c, 'Video', [iconBtn('heart', 'pink', 'Favorit')]);
+  const pv = F('Video Player', 'VERTICAL', { fill: 'ink', r: 22 }); add(c, pv, true); pv.clipsContent = true;
+  const th = videoThumb(350, 197, 0, 64); add(pv, th, true);
+  th.children[0].children[0].remove(); th.children[0].appendChild(I('<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>', 'pink', 26, true)); // pauză
+  const ctl = F('Controls', 'VERTICAL', { px: 14, py: 12, gap: 10 }); add(pv, ctl, true);
+  const tr = figma.createFrame(); tr.name = 'Progress'; tr.resize(322, 5); tr.cornerRadius = 3; tr.fills = [{ type: 'SOLID', color: hx('#3a3a44') }]; const fl = figma.createRectangle(); fl.resize(110, 5); fl.fills = [P('pink')]; tr.appendChild(fl); ctl.appendChild(tr); tr.layoutSizingHorizontal = 'FILL';
+  const row = F('Buttons', 'HORIZONTAL', { gap: 18, align: 'CENTER' }); add(ctl, row, true);
+  row.appendChild(I(ic.play, 'paper', 18, true)); row.appendChild(I('<polygon points="5 4 15 12 5 20 5 4"/><path d="M19 5v14"/>', 'paper', 18, true));
+  const sp = F('sp', 'HORIZONTAL'); add(row, sp, true);
+  row.appendChild(I('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', 'paper', 18));
+  const tb = F('Title', 'VERTICAL', { gap: 8 }); add(c, tb, true);
+  const tags = F('Tags', 'HORIZONTAL', { gap: 6 }); tb.appendChild(tags);
+  [['Cântec animat', 'yellow-soft'], ['22 oct 2026', 'soft']].forEach(([t, bg]) => { const g = F('Tag', 'HORIZONTAL', { fill: bg, r: 10, px: 8, py: 4 }); g.appendChild(T(t, { st: 'ExtraBold', sz: 12 })); tags.appendChild(g); });
+  tb.appendChild(T('Samuel', { f: 'Baloo 2', st: 'ExtraBold', sz: 30 }));
+  add(tb, T('Cântec animat Eldad Kids despre Samuel, copilul care a învățat să asculte glasul lui Dumnezeu.', { st: 'SemiBold', sz: 15, c: 'muted', wrap: true, lh: 145 }), true);
+  const acts = F('Actions', 'HORIZONTAL', { gap: 10 }); add(c, acts, true);
+  const fav = F('Favorite Pill', 'HORIZONTAL', { fill: 'pink-soft', r: 20, px: 14, py: 10, gap: 8, align: 'CENTER' }); fav.appendChild(I(ic.heart, 'pink', 16)); fav.appendChild(T('Favorit', { st: 'ExtraBold', sz: 14, c: 'pink-text' })); acts.appendChild(fav);
+  const ytp = F('YouTube Pill', 'HORIZONTAL', { fill: 'paper', r: 20, px: 14, py: 10, gap: 8, align: 'CENTER', stroke: 'border' }); ytp.appendChild(T('Pe YouTube', { st: 'ExtraBold', sz: 14 })); ytp.appendChild(I(ic.ext, 'ink', 16)); acts.appendChild(ytp);
+  const sl = F('Story Link', 'HORIZONTAL', { fill: 'paper', r: 18, px: 10, py: 10, gap: 12, align: 'CENTER' }); add(c, sl, true);
+  const cv = box('Cover', 'pink-soft', 56, 14); cv.appendChild(I(ic.book, 'pink', 24)); sl.appendChild(cv);
+  const st = F('t', 'VERTICAL', { gap: 2 }); add(sl, st, true); st.appendChild(T('Citește și povestea', { st: 'Bold', sz: 12, c: 'muted' })); add(st, T('Samuel Îl ascultă pe Dumnezeu', { st: 'ExtraBold', sz: 15, wrap: true }), true);
+  sl.appendChild(I(ic.chev, 'muted', 20));
+  sec(c, 'Urmează');
+  const list = F('Up Next', 'VERTICAL', { gap: 10 }); add(c, list, true);
+  VIDEOS.slice(1).forEach(v => {
+    const r = F('Next Row', 'HORIZONTAL', { fill: 'paper', r: 18, px: 10, py: 10, gap: 12, align: 'CENTER' }); add(list, r, true);
+    r.appendChild(videoThumb(120, 68, 12, 28));
+    const tx = F('Info', 'VERTICAL', { gap: 3 }); add(r, tx, true); add(tx, T(v[0], { st: 'ExtraBold', sz: 15, lines: 2 }), true); tx.appendChild(T(v[1] + ' · ' + shortDate(v[2]), { st: 'SemiBold', sz: 12, c: 'muted' }));
+  });
+  return s;
+}
+async function renameTabToVideo() {
+  await figma.loadFontAsync({ family: 'Nunito', style: 'Bold' }); await figma.loadFontAsync({ family: 'Nunito', style: 'ExtraBold' });
+  let n = 0;
+  for (const v of SET.children) {
+    if (v.name === 'Active=Desene') v.name = 'Active=Video';
+    const t = v.children.find(k => k.name === 'Tab Desene'); if (!t) continue;
+    t.name = 'Tab Video'; const tx = t.findOne(k => k.type === 'TEXT'); if (tx) { await loadFontsOf(tx); tx.characters = 'Video'; } n++;
+  }
+  report.push('   tab redenumit în ' + n + ' variante');
+}
+function placeInSection(ref, node, beside) {
+  const sec = ref.parent; const x = beside ? Math.max(...sec.children.map(k => k.x + k.width)) + 80 : ref.x;
+  sec.appendChild(node); node.x = x; node.y = ref.y;
+  if (sec.type === 'SECTION') { const w = Math.max(sec.width, node.x + node.width + 80), h = Math.max(sec.height, node.y + node.height + 80); sec.resizeWithoutConstraints(w, h); }
+}
+async function buildVideoScreens() {
+  const old = frameByName('Desene'), existing = frameByName('Video');
+  if (existing) { report.push('   ecranul Video există deja'); }
+  else {
+    if (!old) throw new Error('nu găsesc ecranul „Desene”');
+    const v = buildVideo(); placeInSection(old, v, false); old.remove();
+  }
+  if (!frameByName('Player video')) { const ref = frameByName('Video'); const p = buildPlayer(); placeInSection(ref, p, true); }
+}
+async function updateHomeForVideo() {
+  const h = frameByName('Home'); if (!h) throw new Error('nu găsesc Home');
+  for (const t of h.findAll(n => n.type === 'TEXT' && ['Desene', '6 serii pe vârste', 'Desene pentru tine'].indexOf(n.characters) >= 0)) {
+    await loadFontsOf(t); t.characters = t.characters === 'Desene' ? 'Video' : t.characters === '6 serii pe vârste' ? '4 videoclipuri' : 'Video pentru tine';
+  }
+  const tile = h.findOne(n => n.name === 'Tile Desene'); if (tile) tile.name = 'Tile Video';
+  const car = h.findOne(n => n.name === 'Shows Carousel');
+  if (car && !car.findOne(n => n.name === 'Video Card')) { car.children.slice().forEach(k => k.remove()); car.name = 'Videos Carousel'; VIDEOS.slice(0, 3).forEach(v => { const card = videoCard(car, v, 220, 124); card.layoutSizingHorizontal = 'FIXED'; card.resize(220, card.height); }); }
+}
+
+// ---------- Finisări (v6) ----------
+async function fixPlayerPauseIcon() {
+  const p = frameByName('Player video'); if (!p) throw new Error('nu găsesc „Player video”');
+  const row = p.findOne(n => n.name === 'Buttons'); if (!row) throw new Error('nu găsesc butoanele playerului');
+  if (row.findOne(n => n.name === 'icon-pause')) return;
+  const first = row.children[0]; const pause = I('<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>', 'paper', 18, true); pause.name = 'icon-pause';
+  row.insertChild(0, pause); if (first) first.remove();
+}
+async function fixArrowGlyph() {
+  let n = 0;
+  for (const s of screensOnPage().filter(f => f.type === 'FRAME')) for (const t of s.findAll(k => k.type === 'TEXT' && k.characters.indexOf('marcate cu ↗') >= 0)) {
+    await loadFontsOf(t); t.characters = t.characters.replace('marcate cu ↗', 'marcate cu săgeată'); n++;
+  }
+  report.push('   ' + n + ' texte corectate');
+}
+
+// ---------- Modul copil (v7) ----------
+const KID = { setup: 'Modul copil · Setare', home: 'Modul copil · Acasă', gate: 'Modul copil · Pentru părinți', pause: 'Modul copil · Pauză' };
+const icK = {
+  smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+};
+function toggle(on) {
+  const t = F('Toggle', 'HORIZONTAL', { fill: on ? HEX.success : 'border', r: 14, px: 3, py: 3, justify: on ? 'MAX' : 'MIN' });
+  t.primaryAxisSizingMode = 'FIXED'; t.resize(48, 28); const k = figma.createEllipse(); k.resize(22, 22); k.fills = [P('paper')]; t.appendChild(k); return t;
+}
+function radioRow(p, title, sub, on) {
+  const r = F('Option', 'HORIZONTAL', { fill: 'paper', r: 18, px: 14, py: 14, gap: 12, align: 'CENTER', stroke: on ? 'pink' : 'border', sw: on ? 2 : 1.5 }); add(p, r, true);
+  const dot = box('Radio', 'paper', 24, 12); dot.strokes = [P(on ? 'pink' : 'border')]; dot.strokeWeight = 2; dot.strokeAlign = 'INSIDE'; if (on) { const d = figma.createEllipse(); d.resize(12, 12); d.fills = [P('pink')]; dot.appendChild(d); } r.appendChild(dot);
+  const tx = F('t', 'VERTICAL', { gap: 2 }); add(r, tx, true); tx.appendChild(T(title, { st: 'ExtraBold', sz: 15 })); add(tx, T(sub, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+}
+function buildKidSetup() {
+  const s = screen(KID.setup, 0, 0, false); const c = body(s, 18, false);
+  topBar(c, 'Modul copil');
+  const hero = F('Hero', 'HORIZONTAL', { fill: 'yellow-soft', r: 24, px: 16, py: 16, gap: 14, align: 'CENTER' }); add(c, hero, true);
+  const hi = box('Icon', 'paper', 56, 18); hi.appendChild(I(icK.smile, 'yellowD', 30)); hero.appendChild(hi);
+  const ht = F('t', 'VERTICAL', { gap: 4 }); add(hero, ht, true); add(ht, T('Un spațiu doar pentru copil', { f: 'Baloo 2', st: 'ExtraBold', sz: 19, wrap: true }), true);
+  add(ht, T('Copilul vede doar Muzică, Video și Povești. Fără Shop, linkuri externe sau setări.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  sec(c, 'Ce vede copilul');
+  const list = F('Content Toggles', 'VERTICAL', { fill: 'paper', r: 20, py: 4 }); add(c, list, true);
+  [['music', 'Muzică', 'cyan-soft', 'cyanD', true, null], ['play', 'Video', 'violet-soft', 'violetD', true, null], ['book', 'Povești', 'yellow-soft', 'yellowD', true, null], ['bag', 'Shop Kids', 'soft', 'muted', false, 'Mereu ascuns în modul copil'], ['ext', 'Linkuri spre YouTube', 'soft', 'muted', false, 'Copilul nu poate ieși din aplicație']].forEach(([k, l, bg, fg, on, sub], i, arr) => {
+    const r = F('Toggle Row ' + l, 'HORIZONTAL', { px: 14, py: 11, gap: 12, align: 'CENTER' }); add(list, r, true); if (i < arr.length - 1) divider(r);
+    const b = box('i', bg, 36, 12); b.appendChild(I(ic[k], fg, 18, k === 'play')); r.appendChild(b);
+    const tx = F('t', 'VERTICAL', { gap: 1 }); add(r, tx, true); tx.appendChild(T(l, { st: 'ExtraBold', sz: 15 })); if (sub) add(tx, T(sub, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true }), true);
+    r.appendChild(toggle(on));
+  });
+  sec(c, 'Timp de ecran pe zi');
+  const tc = F('Time Chips', 'HORIZONTAL', { gap: 8 }); add(c, tc, true); tc.layoutWrap = 'WRAP'; tc.counterAxisSpacing = 8;
+  ['15 min', '30 min', '45 min', '1 oră', 'Fără limită'].forEach((l, i) => { const on = i === 1; const x = F('Chip', 'HORIZONTAL', { fill: on ? 'pink-soft' : 'paper', r: 18, px: 14, py: 9, stroke: on ? 'pink' : 'border', sw: on ? 2 : 1 }); x.appendChild(T(l, { st: 'ExtraBold', sz: 14, c: on ? 'pink-text' : 'ink' })); tc.appendChild(x); });
+  add(c, T('La final apare un ecran de pauză, blând, nu o oprire bruscă.', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true }), true);
+  sec(c, 'Cum ieși din modul copil');
+  const opts = F('Exit Options', 'VERTICAL', { gap: 10 }); add(c, opts, true);
+  radioRow(opts, 'Întrebare pentru adult', 'Un calcul simplu, ușor pentru părinte, greu pentru cei mici.', true);
+  radioRow(opts, 'Ține apăsat 3 secunde', 'Pe lacătul din colțul ecranului.', false);
+  const bar = bottomBar(s); btnP(bar, 'Pornește modul copil');
+  return s;
+}
+function buildKidHome() {
+  const s = screen(KID.home, 0, 0); s.fills = [P('warm')]; const c = body(s, 18);
+  const top = F('Top', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
+  const time = F('Time Left', 'HORIZONTAL', { fill: 'yellow-soft', r: 20, px: 12, py: 8, gap: 6, align: 'CENTER' }); time.appendChild(I(ic.clock, 'yellowD', 16)); time.appendChild(T('Mai ai 18 minute', { st: 'ExtraBold', sz: 13 })); top.appendChild(time);
+  const lock = F('Parent Lock', 'HORIZONTAL', { fill: 'paper', r: 20, px: 12, py: 8, gap: 6, align: 'CENTER', stroke: 'border' }); lock.appendChild(I(ic.lock, 'muted', 16)); lock.appendChild(T('Părinte', { st: 'Bold', sz: 13, c: 'muted' })); top.appendChild(lock);
+  const g = F('Greeting', 'VERTICAL'); add(c, g, true); g.appendChild(T('Salut! 👋', { f: 'Baloo 2', st: 'ExtraBold', sz: 36 })); g.appendChild(T('Ce facem azi?', { f: 'Baloo 2', st: 'Bold', sz: 22, c: 'muted' }));
+  [['Ascultă', 'Cântece Eldad Kids', 'cyan-soft', 'cyanD', 'music'], ['Privește', 'Cântece animate și clipuri', 'violet-soft', 'violetD', 'play'], ['Citește', 'Povești din Biblie', 'yellow-soft', 'yellowD', 'book']].forEach(([l, sub, bg, fg, k]) => {
+    const t = F('Kid Tile ' + l, 'HORIZONTAL', { fill: bg, r: 28, px: 18, py: 18, gap: 16, align: 'CENTER' }); add(c, t, true);
+    const b = box('Icon', 'paper', 68, 24); b.appendChild(I(ic[k], fg, 34, k === 'play')); t.appendChild(b);
+    const tx = F('t', 'VERTICAL'); add(t, tx, true); tx.appendChild(T(l, { f: 'Baloo 2', st: 'ExtraBold', sz: 28 })); tx.appendChild(T(sub, { st: 'Bold', sz: 14, c: 'muted' }));
+  });
+  sec(c, 'Continuă');
+  const row = F('Recent', 'HORIZONTAL', { gap: 12 }); add(c, row, true);
+  const a = F('Kid Recent Song', 'VERTICAL', { fill: 'paper', r: 22, px: 10, py: 10, gap: 8 }); add(row, a, true); const ac = box('Cover', 'pink-soft', 150, 16, 96); add(a, ac, true); ac.appendChild(I(ic.music, 'pink', 32)); a.appendChild(T('Alo, Alo', { st: 'ExtraBold', sz: 15 }));
+  const v = F('Kid Recent Video', 'VERTICAL', { fill: 'paper', r: 22, px: 10, py: 10, gap: 8 }); add(row, v, true); const vt = box('Thumb', 'violet-soft', 150, 16, 96); add(v, vt, true); const pl = box('Play', 'paper', 32, 16); pl.appendChild(I(ic.play, 'pink', 14, true)); vt.appendChild(pl); v.appendChild(T('Samuel', { st: 'ExtraBold', sz: 15 }));
+  return s;
+}
+function buildKidGate() {
+  const s = screen(KID.gate, 0, 0); s.fills = [P('warm')]; s.paddingLeft = s.paddingRight = 20; s.paddingTop = 58; s.paddingBottom = 34; s.itemSpacing = 18; s.counterAxisAlignItems = 'CENTER';
+  spacer(s);
+  const ib = box('Icon', 'pink-soft', 72, 36); ib.appendChild(I(ic.lock, 'pink-text', 34)); s.appendChild(ib);
+  titleBlock(s, 'Doar pentru părinți', 'Ca să ieși din modul copil, alege răspunsul corect:', true);
+  const q = F('Question', 'HORIZONTAL', { fill: 'paper', r: 24, px: 24, py: 16, justify: 'CENTER' }); add(s, q, true); q.appendChild(T('7 + 5 = ?', { f: 'Baloo 2', st: 'ExtraBold', sz: 40 }));
+  const grid = F('Answers', 'VERTICAL', { gap: 12 }); add(s, grid, true);
+  [['10', '12'], ['13', '15']].forEach(pair => { const r = F('Row', 'HORIZONTAL', { gap: 12 }); add(grid, r, true); pair.forEach(n => { const b = F('Answer ' + n, 'HORIZONTAL', { fill: 'paper', r: 20, py: 18, align: 'CENTER', justify: 'CENTER', stroke: 'border' }); add(r, b, true); b.appendChild(T(n, { f: 'Baloo 2', st: 'ExtraBold', sz: 28 })); }); });
+  add(s, T('sau ține apăsat lacătul 3 secunde', { st: 'SemiBold', sz: 13, c: 'muted', center: true }), true);
+  spacer(s); btnS(s, 'Înapoi la modul copil');
+  return s;
+}
+function buildKidPause() {
+  const s = screen(KID.pause, 0, 0); s.fills = [P('violet-soft')]; s.paddingLeft = s.paddingRight = 24; s.paddingTop = 58; s.paddingBottom = 34; s.itemSpacing = 18; s.counterAxisAlignItems = 'CENTER';
+  spacer(s);
+  const art = F('Art', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); s.appendChild(art);
+  art.appendChild(I(ic.star, 'yellow', 28, true)); const mb = box('Moon', 'paper', 120, 60); mb.appendChild(I(icK.moon, 'violetD', 60)); art.appendChild(mb); art.appendChild(I(ic.star, 'yellow', 22, true));
+  titleBlock(s, 'E timpul pentru o pauză!', 'Azi ai ascultat și te-ai uitat 30 de minute. Ce-ar fi să-i povestești cuiva ce ai învățat?', true);
+  const tip = F('Tip', 'HORIZONTAL', { fill: 'paper', r: 18, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(s, tip, true); tip.appendChild(I(ic.heart, 'pink', 18)); add(tip, T('Ne vedem mâine, cu cântece noi!', { st: 'ExtraBold', sz: 14, wrap: true }), true);
+  spacer(s);
+  const p = F('Parent Extend', 'HORIZONTAL', { fill: 'paper', r: 22, px: 16, py: 14, gap: 8, align: 'CENTER', justify: 'CENTER', stroke: 'border' }); add(s, p, true); p.appendChild(I(ic.lock, 'muted', 16)); p.appendChild(T('Părinte: mai adaugă 10 minute', { st: 'ExtraBold', sz: 14 }));
+  return s;
+}
+async function buildKidScreens() {
+  if (frameByName(KID.home)) { report.push('   ecranele Modului copil există deja'); return; }
+  const secs = figma.currentPage.children.filter(n => n.type === 'SECTION');
+  const bottom = Math.max(...secs.map(n => n.y + n.height));
+  const frames = [buildKidSetup(), buildKidHome(), buildKidGate(), buildKidPause()];
+  const sec = figma.createSection(); sec.name = '4 · MODUL COPIL'; sec.x = 360; sec.y = bottom + 320; sec.fills = [{ type: 'SOLID', color: hx('#f3f1ec') }];
+  let x = 80, h = 0; for (const f of frames) { sec.appendChild(f); f.x = x; f.y = 160; x += 470; h = Math.max(h, f.height); }
+  sec.resizeWithoutConstraints(x + 0, h + 240);
+  report.push('   4 ecrane noi în secțiunea „4 · MODUL COPIL”');
+}
+async function addKidRowToCont() {
+  const c = frameByName('Cont'); if (!c) throw new Error('nu găsesc „Cont”');
+  const menu = c.findOne(n => n.name === 'Menu'); if (!menu) throw new Error('nu găsesc meniul din Cont');
+  if (menu.findOne(n => n.name === 'Row Modul copil')) return;
+  const r = F('Row Modul copil', 'HORIZONTAL', { px: 14, py: 6, gap: 12, align: 'CENTER' }); menu.insertChild(0, r); r.layoutSizingHorizontal = 'FILL'; divider(r);
+  const b = box('i', 'yellow-soft', 34, 11); b.appendChild(I(icK.smile, 'yellowD', 18)); r.appendChild(b);
+  add(r, T('Modul copil', { st: 'Bold', sz: 15 }), true);
+  const nb = F('Badge', 'HORIZONTAL', { fill: 'pink-soft', r: 8, px: 6, py: 2 }); nb.appendChild(T('NOU', { st: 'ExtraBold', sz: 11, c: 'pink-text' })); r.appendChild(nb);
+  r.appendChild(I(ic.chev, 'muted', 18));
+  // Contul devine pagină care se derulează (rândul nou nu mai încape în 844 px); tab bar-ul rămâne fix.
+  const content = c.children.find(k => k.name === 'Content');
+  if (content) { content.layoutSizingVertical = 'HUG'; c.primaryAxisSizingMode = 'AUTO'; }
+}
+
+// ---------- Modul copil · ecranele de conținut (v8) ----------
+const KID2 = { listen: 'Modul copil · Ascultă', watch: 'Modul copil · Privește', read: 'Modul copil · Citește', video: 'Modul copil · Video' };
+const KID_TABS = [['Acasă', 'home', 'pink-soft', 'pink'], ['Ascultă', 'music', 'cyan-soft', 'cyanD'], ['Privește', 'play', 'violet-soft', 'violetD'], ['Citește', 'book', 'yellow-soft', 'yellowD']];
+const homeIcon = '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>';
+function kidTabBar(active) {
+  const bar = F('Kid Tab Bar', 'HORIZONTAL', { fill: 'paper', px: 12, py: 10, justify: 'SPACE_BETWEEN', align: 'CENTER' }); bar.paddingBottom = 28;
+  bar.strokes = [P('border')]; bar.strokeAlign = 'INSIDE'; bar.strokeTopWeight = 1; bar.strokeBottomWeight = 0; bar.strokeLeftWeight = 0; bar.strokeRightWeight = 0;
+  for (const [l, k, bg, fg] of KID_TABS) {
+    const on = l === active; const it = F('Kid Tab ' + l, 'VERTICAL', { gap: 4, align: 'CENTER', px: 12, py: 8, r: 20, fill: on ? bg : null });
+    it.appendChild(I(k === 'home' ? homeIcon : ic[k], on ? fg : 'muted', 30, k === 'play' && on)); it.appendChild(T(l, { st: on ? 'ExtraBold' : 'Bold', sz: 14, c: on ? 'ink' : 'muted' })); bar.appendChild(it);
+  }
+  return bar;
+}
+function kidTop(c, title, sub) {
+  const top = F('Top', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
+  const time = F('Time Left', 'HORIZONTAL', { fill: 'yellow-soft', r: 20, px: 12, py: 8, gap: 6, align: 'CENTER' }); time.appendChild(I(ic.clock, 'yellowD', 16)); time.appendChild(T('Mai ai 18 minute', { st: 'ExtraBold', sz: 13 })); top.appendChild(time);
+  const lock = F('Parent Lock', 'HORIZONTAL', { fill: 'paper', r: 20, px: 12, py: 8, gap: 6, align: 'CENTER', stroke: 'border' }); lock.appendChild(I(ic.lock, 'muted', 16)); lock.appendChild(T('Părinte', { st: 'Bold', sz: 13, c: 'muted' })); top.appendChild(lock);
+  const g = F('Title', 'VERTICAL'); add(c, g, true); g.appendChild(T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 36 })); if (sub) g.appendChild(T(sub, { f: 'Baloo 2', st: 'Bold', sz: 20, c: 'muted' }));
+}
+function kidGrid(c, items, makeCard) {
+  const g = F('Grid', 'VERTICAL', { gap: 14 }); add(c, g, true);
+  for (let i = 0; i < items.length; i += 2) { const row = F('Row', 'HORIZONTAL', { gap: 14 }); add(g, row, true); items.slice(i, i + 2).forEach(it => makeCard(row, it)); }
+}
+const KID_SONGS = [['Laudă', 'yellow'], ['Mare și Sfânt', 'violet'], ['În fiecare zi', 'cyan'], ['Dorința mea', 'pink'], ['Lupta de la Gabaon', 'yellow'], ['Învață de la Iov', 'cyan']];
+function buildKidListen() {
+  const s = screen(KID2.listen, 0, 0, false); const c = body(s, 20, false); kidTop(c, 'Ascultă', 'Cântece Eldad Kids');
+  const np = F('Kid Now Playing', 'VERTICAL', { fill: 'pink', r: 30, px: 18, py: 18, gap: 14, align: 'CENTER' }); add(c, np, true);
+  const cv = box('Cover', 'paper', 170, 26); cv.appendChild(I(ic.music, 'pink', 60)); np.appendChild(cv);
+  np.appendChild(T('Alo, Alo', { f: 'Baloo 2', st: 'ExtraBold', sz: 30, c: 'paper' }));
+  const ctr = F('Controls', 'HORIZONTAL', { gap: 28, align: 'CENTER' }); np.appendChild(ctr);
+  const prev = box('Prev', 'paper', 56, 28); prev.opacity = 0.9; prev.appendChild(I('<polygon points="19 20 9 12 19 4 19 20"/><path d="M5 19V5"/>', 'pink', 24, true)); ctr.appendChild(prev);
+  const pp = box('Play/Pause', 'paper', 84, 42); pp.appendChild(I(icK.pause, 'pink', 36, true)); ctr.appendChild(pp);
+  const nx = box('Next', 'paper', 56, 28); nx.opacity = 0.9; nx.appendChild(I('<polygon points="5 4 15 12 5 20 5 4"/><path d="M19 5v14"/>', 'pink', 24, true)); ctr.appendChild(nx);
+  sec(c, 'Alege un cântec');
+  kidGrid(c, KID_SONGS, (row, [t, tone]) => {
+    const card = F('Kid Song', 'VERTICAL', { fill: 'paper', r: 24, px: 10, py: 10, gap: 8 }); add(row, card, true);
+    const cv2 = box('Cover', TONE[tone][0], 148, 18, 148); add(card, cv2, true); cv2.appendChild(I(ic.music, TONE[tone][1], 44));
+    add(card, T(t, { st: 'ExtraBold', sz: 16, lines: 2 }), true);
+  });
+  s.appendChild(kidTabBar('Ascultă')); s.children[s.children.length - 1].layoutSizingHorizontal = 'FILL';
+  return s;
+}
+function buildKidWatch() {
+  const s = screen(KID2.watch, 0, 0, false); const c = body(s, 20, false); kidTop(c, 'Privește', 'Cântece animate și clipuri');
+  VIDEOS.forEach(v => {
+    const card = F('Kid Video Card', 'VERTICAL', { fill: 'paper', r: 26, px: 10, py: 10, gap: 10 }); add(c, card, true);
+    const th = videoThumb(330, 186, 20, 72); add(card, th, true);
+    const tx = F('t', 'HORIZONTAL', { px: 6, gap: 8, align: 'CENTER' }); add(card, tx, true); add(tx, T(v[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 22, wrap: true }), true);
+    const tag = F('Tag', 'HORIZONTAL', { fill: v[3] === 'animat' ? 'yellow-soft' : 'cyan-soft', r: 10, px: 8, py: 4 }); tag.appendChild(T(v[3] === 'animat' ? 'Animat' : 'Cu echipa', { st: 'ExtraBold', sz: 12 })); tx.appendChild(tag);
+  });
+  s.appendChild(kidTabBar('Privește')); s.children[s.children.length - 1].layoutSizingHorizontal = 'FILL';
+  return s;
+}
+function buildKidRead() {
+  const s = screen(KID2.read, 0, 0, false); const c = body(s, 20, false); kidTop(c, 'Citește', 'Povești din Biblie');
+  kidGrid(c, STORIES, (row, st) => {
+    const card = F('Kid Story', 'VERTICAL', { fill: 'paper', r: 24, px: 10, py: 10, gap: 8 }); add(row, card, true);
+    const cv = box('Cover', TONE[st[4]][0], 148, 18, 120); add(card, cv, true); cv.appendChild(I(ic.book, TONE[st[4]][1], 40));
+    add(card, T(st[0], { st: 'ExtraBold', sz: 16, lines: 3 }), true);
+    const m = F('Meta', 'HORIZONTAL', { gap: 4, align: 'CENTER' }); m.appendChild(I(ic.headph, 'muted', 14)); m.appendChild(T(st[2], { st: 'Bold', sz: 12, c: 'muted' })); card.appendChild(m);
+  });
+  s.appendChild(kidTabBar('Citește')); s.children[s.children.length - 1].layoutSizingHorizontal = 'FILL';
+  return s;
+}
+function buildKidVideo() {
+  const s = screen(KID2.video, 0, 0); s.fills = [P('ink')]; const c = body(s, 18);
+  const top = F('Top', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
+  const back = box('Înapoi', 'paper', 52, 26); back.appendChild(I(ic.back, 'ink', 26)); top.appendChild(back);
+  const lock = F('Parent Lock', 'HORIZONTAL', { fill: 'paper', r: 20, px: 12, py: 8, gap: 6, align: 'CENTER' }); lock.appendChild(I(ic.lock, 'muted', 16)); lock.appendChild(T('Părinte', { st: 'Bold', sz: 13, c: 'muted' })); top.appendChild(lock);
+  const v = F('Kid Player', 'VERTICAL', { gap: 0 }); add(c, v, true);
+  const th = videoThumb(350, 197, 24, 84); add(v, th, true); th.children[0].children[0].remove(); th.children[0].appendChild(I(icK.pause, 'pink', 36, true));
+  add(c, T('Samuel', { f: 'Baloo 2', st: 'ExtraBold', sz: 34, c: 'paper' }), true);
+  const tr = figma.createFrame(); tr.name = 'Progress'; tr.resize(350, 10); tr.cornerRadius = 5; tr.fills = [{ type: 'SOLID', color: hx('#3a3a44') }]; const fl = figma.createRectangle(); fl.resize(120, 10); fl.cornerRadius = 5; fl.fills = [P('pink')]; tr.appendChild(fl); c.appendChild(tr); tr.layoutSizingHorizontal = 'FILL';
+  const ctr = F('Controls', 'HORIZONTAL', { gap: 34, align: 'CENTER', justify: 'CENTER' }); add(c, ctr, true);
+  const pv = box('Prev', '#2a2a33', 64, 32); pv.appendChild(I('<polygon points="19 20 9 12 19 4 19 20"/><path d="M5 19V5"/>', 'paper', 26, true)); ctr.appendChild(pv);
+  const pp = box('Play/Pause', 'pink', 92, 46); pp.appendChild(I(icK.pause, 'paper', 40, true)); ctr.appendChild(pp);
+  const nx = box('Next', '#2a2a33', 64, 32); nx.appendChild(I('<polygon points="5 4 15 12 5 20 5 4"/><path d="M19 5v14"/>', 'paper', 26, true)); ctr.appendChild(nx);
+  spacer(c);
+  const up = F('Up Next', 'HORIZONTAL', { fill: '#2a2a33', r: 22, px: 10, py: 10, gap: 12, align: 'CENTER' }); add(c, up, true);
+  up.appendChild(videoThumb(120, 68, 14, 28)); const ut = F('t', 'VERTICAL', { gap: 2 }); add(up, ut, true); ut.appendChild(T('Urmează', { st: 'Bold', sz: 12, c: 'border' })); ut.appendChild(T('Daniel în Babilon', { st: 'ExtraBold', sz: 17, c: 'paper' }));
+  return s;
+}
+async function buildKidContent() {
+  const ref = frameByName(KID.pause); if (!ref) throw new Error('rulează întâi modul „kid”');
+  let made = 0;
+  for (const [name, fn] of [[KID2.listen, buildKidListen], [KID2.watch, buildKidWatch], [KID2.read, buildKidRead], [KID2.video, buildKidVideo]]) {
+    if (frameByName(name)) continue; const s = fn(); placeInSection(ref, s, true); made++;
+  }
+  // bara de jos și pe ecranul principal al copilului
+  const home = frameByName(KID.home);
+  if (home && !home.findOne(n => n.name === 'Kid Tab Bar')) {
+    const content = home.children.find(k => k.name === 'Content'); if (content) { content.layoutSizingVertical = 'HUG'; home.primaryAxisSizingMode = 'AUTO'; }
+    const b = kidTabBar('Acasă'); home.appendChild(b); b.layoutSizingHorizontal = 'FILL';
+  }
+  report.push('   ' + made + ' ecrane noi pentru copil');
+}
+
+// ---------- Ecranele din Cont (v9) ----------
+const ACC = { safety: 'Siguranță & confidențialitate', enroll: 'Înscrierile mele', notif: 'Notificări', settings: 'Setări', profile: 'Editare profil' };
+const icA = {
+  gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+  trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  wifi: '<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 14 0M2 8.8a15 15 0 0 1 20 0"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+  smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+};
+function iconOf(k) { return icA[k] || ic[k]; }
+function setRow(p, k, label, opts = {}) {
+  // opts: { sub, right: 'on'|'off'|'chev'|'ext'|string, bg, fg, danger, name, last }
+  const r = F(opts.name || 'Setting ' + label, 'HORIZONTAL', { px: 14, py: 11, gap: 12, align: 'CENTER' }); add(p, r, true); if (!opts.last) divider(r);
+  const b = box('i', opts.bg || 'soft', 34, 11); b.appendChild(I(iconOf(k), opts.fg || 'ink', 18)); r.appendChild(b);
+  const tx = F('t', 'VERTICAL', { gap: 1 }); add(r, tx, true); tx.appendChild(T(label, { st: 'Bold', sz: 15, c: opts.danger ? 'pink-text' : 'ink' })); if (opts.sub) add(tx, T(opts.sub, { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, lh: 135 }), true);
+  const rt = opts.right || 'chev';
+  if (rt === 'on' || rt === 'off') r.appendChild(toggle(rt === 'on'));
+  else if (rt === 'chev') r.appendChild(I(ic.chev, 'muted', 18));
+  else if (rt === 'ext') r.appendChild(I(ic.ext, 'muted', 18));
+  else if (rt !== 'none') { const v = F('Value', 'HORIZONTAL', { gap: 4, align: 'CENTER' }); v.appendChild(T(rt, { st: 'SemiBold', sz: 14, c: 'muted' })); v.appendChild(I(ic.chev, 'muted', 16)); r.appendChild(v); }
+  return r;
+}
+function group(c, title, rows) {
+  if (title) sec(c, title);
+  const g = F('Group · ' + (title || 'fără titlu'), 'VERTICAL', { fill: 'paper', r: 20, py: 4 }); add(c, g, true);
+  rows.forEach((row, i) => setRow(g, row[0], row[1], Object.assign({}, row[2] || {}, { last: i === rows.length - 1 })));
+  return g;
+}
+function buildSafety() {
+  const s = screen(ACC.safety, 0, 0, false); const c = body(s, 18, false); topBar(c, 'Siguranță');
+  const hero = F('Hero', 'HORIZONTAL', { fill: 'cyan-soft', r: 24, px: 16, py: 16, gap: 14, align: 'CENTER' }); add(c, hero, true);
+  const hb = box('Icon', 'paper', 52, 18); hb.appendChild(I(ic.shield, 'cyanD', 28)); hero.appendChild(hb);
+  const ht = F('t', 'VERTICAL', { gap: 4 }); add(hero, ht, true); add(ht, T('Siguranța copilului, în mâna ta', { f: 'Baloo 2', st: 'ExtraBold', sz: 19, wrap: true }), true);
+  add(ht, T('Copiii nu au cont, profil public sau chat. Tu alegi ce văd și cât timp.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  group(c, 'Controlul părintelui', [
+    ['smile', 'Modul copil', { sub: 'Ce vede copilul, timp de ecran, ieșire protejată', bg: 'yellow-soft', fg: 'yellowD', name: 'Setting Modul copil' }],
+    ['ext', 'Confirmare la linkuri externe', { sub: 'Întreabă înainte să deschidă YouTube, WhatsApp sau magazinul', right: 'on' }],
+    ['history', 'Istoric pe acest telefon', { sub: 'Pentru „Continuă să asculți” și „Continuă să citești”', right: 'on' }],
+  ]);
+  group(c, 'Datele tale', [
+    ['doc', 'Ce date salvăm', { sub: 'Nume, email, favorite și înscrierile la evenimente' }],
+    ['download', 'Descarcă datele mele'],
+    ['shield', 'Politica de confidențialitate', { right: 'ext' }],
+    ['doc', 'Termeni și condiții', { right: 'ext' }],
+  ]);
+  const note = F('Note', 'HORIZONTAL', { fill: 'soft', r: 16, px: 14, py: 12, gap: 10 }); add(c, note, true); note.appendChild(I(ic.users, 'muted', 18));
+  add(note, T('Pentru copii nu cerem cont. La înscrieri, părintele completează doar numele și vârsta copilului.', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true, lh: 140 }), true);
+  group(c, null, [['trash', 'Șterge contul', { danger: true, bg: 'pink-soft', fg: 'pink-text', sub: 'Favoritele și înscrierile se șterg definitiv', right: 'none', name: 'Setting Șterge contul' }]]);
+  return s;
+}
+function buildEnrollments() {
+  const s = screen(ACC.enroll, 0, 0); const c = body(s, 18); topBar(c, 'Înscrierile mele');
+  const seg = F('Segmented', 'HORIZONTAL', { fill: 'soft', r: 16, px: 4, py: 4, gap: 4 }); add(c, seg, true);
+  ['Viitoare · 1', 'Trecute'].forEach((l, i) => { const t = F('Seg', 'HORIZONTAL', { fill: i ? null : 'paper', r: 12, py: 10, align: 'CENTER', justify: 'CENTER' }); add(seg, t, true); t.appendChild(T(l, { st: i ? 'Bold' : 'ExtraBold', sz: 14, c: i ? 'muted' : 'ink' })); });
+  const card = F('Enrollment Card', 'VERTICAL', { fill: 'paper', r: 22, px: 14, py: 14, gap: 12 }); add(c, card, true);
+  const top = F('Top', 'HORIZONTAL', { gap: 12 }); add(card, top, true);
+  const dt = F('Date', 'VERTICAL', { fill: 'yellow-soft', r: 16, align: 'CENTER', justify: 'CENTER' }); dt.primaryAxisSizingMode = 'FIXED'; dt.counterAxisSizingMode = 'FIXED'; dt.resize(60, 64); dt.appendChild(T('24', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, c: 'yellowD' })); dt.appendChild(T('OCT', { st: 'ExtraBold', sz: 11, c: 'yellowD' })); top.appendChild(dt);
+  const tx = F('Info', 'VERTICAL', { gap: 4 }); add(top, tx, true); add(tx, T('Zi de bucurie Eldad Kids', { f: 'Baloo 2', st: 'ExtraBold', sz: 19, wrap: true }), true); add(tx, T('Sâm. 11:00 · Centrul Eldad, Câmpulung Moldovenesc', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true }), true);
+  const ch = F('Child', 'HORIZONTAL', { fill: 'soft', r: 14, px: 12, py: 10, gap: 10, align: 'CENTER' }); add(card, ch, true); ch.appendChild(I(ic.user, 'ink', 18)); add(ch, T('Andrei Popescu · 7 ani', { st: 'Bold', sz: 14 }), true);
+  const st = F('Status', 'HORIZONTAL', { fill: '#dff3e1', r: 10, px: 8, py: 4, gap: 4, align: 'CENTER' }); st.appendChild(I(ic.check, HEX.success, 12)); st.appendChild(T('Confirmată', { st: 'ExtraBold', sz: 12, c: HEX.success })); ch.appendChild(st);
+  const acts = F('Actions', 'HORIZONTAL', { gap: 10 }); add(card, acts, true);
+  const cal = F('Calendar', 'HORIZONTAL', { fill: 'paper', r: 18, px: 12, py: 9, gap: 6, align: 'CENTER', stroke: 'border' }); cal.appendChild(I(ic.cal, 'ink', 16)); cal.appendChild(T('Adaugă în calendar', { st: 'ExtraBold', sz: 13 })); acts.appendChild(cal);
+  const cn = F('Cancel', 'HORIZONTAL', { r: 18, px: 8, py: 9, align: 'CENTER' }); cn.appendChild(T('Anulează înscrierea', { st: 'ExtraBold', sz: 13, c: 'pink-text' })); acts.appendChild(cn);
+  const info = F('Info Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 18, px: 14, py: 12, gap: 10 }); add(c, info, true); info.appendChild(I(ic.shield, 'cyanD', 20));
+  add(info, T('Detaliile finale despre program și preluare vor fi comunicate înainte de eveniment.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  spacer(c); btnS(c, 'Vezi alte evenimente');
+  tab(s, 'Cont'); return s;
+}
+function buildNotifications() {
+  const s = screen(ACC.notif, 0, 0); const c = body(s, 14);
+  const tb = topBar(c, 'Notificări'); const right = tb.children[2]; right.children.slice().forEach(k => k.remove()); right.appendChild(T('Citite toate', { st: 'ExtraBold', sz: 13, c: 'pink-text' }));
+  const item = (p, k, bg, fg, title, sub, time, unread, name) => {
+    const r = F(name, 'HORIZONTAL', { fill: unread ? 'paper' : null, r: 18, px: 12, py: 12, gap: 12 }); add(p, r, true);
+    const b = box('i', bg, 42, 14); b.appendChild(I(iconOf(k), fg, 20, k === 'play')); r.appendChild(b);
+    const tx = F('t', 'VERTICAL', { gap: 3 }); add(r, tx, true); add(tx, T(title, { st: unread ? 'ExtraBold' : 'Bold', sz: 15, wrap: true, lh: 125 }), true); add(tx, T(sub, { st: 'SemiBold', sz: 13, c: 'muted', wrap: true, lh: 135 }), true); tx.appendChild(T(time, { st: 'Bold', sz: 11, c: 'muted' }));
+    if (unread) { const d = figma.createEllipse(); d.resize(10, 10); d.fills = [P('pink')]; r.appendChild(d); }
+  };
+  add(c, T('Azi', { f: 'Baloo 2', st: 'Bold', sz: 18 }), true);
+  item(c, 'cal', 'yellow-soft', 'yellowD', 'Mai sunt 18 locuri la Zi de bucurie', 'Sâmbătă, 24 octombrie · Câmpulung Moldovenesc', 'acum 2 ore', true, 'Notif Eveniment');
+  item(c, 'play', 'violet-soft', 'violetD', 'Video nou: Samuel', 'Un cântec animat despre Samuel, pe înțelesul copiilor', 'acum 5 ore', true, 'Notif Video');
+  add(c, T('Mai devreme', { f: 'Baloo 2', st: 'Bold', sz: 18 }), true);
+  item(c, 'bag', 'pink-soft', 'pink', 'Reducere în Shop Kids', 'Heidi – Johanna Spyri: 25 lei în loc de 30 lei', 'ieri', false, 'Notif Shop');
+  item(c, 'users', 'violet-soft', 'violetD', 'Comunitatea părinților', 'Alătură-te grupului WhatsApp pentru anunțuri și resurse', 'acum 3 zile', false, 'Notif Comunitate');
+  spacer(c);
+  const set = F('Notif Settings', 'HORIZONTAL', { justify: 'CENTER', py: 8 }); add(c, set, true); set.appendChild(I(icA.gear, 'muted', 16)); set.itemSpacing = 6; set.appendChild(T('Alege ce notificări primești', { st: 'ExtraBold', sz: 14, c: 'muted' }));
+  tab(s, 'Acasă'); return s;
+}
+function buildSettings() {
+  const s = screen(ACC.settings, 0, 0, false); const c = body(s, 18, false); topBar(c, 'Setări');
+  group(c, 'Notificări', [
+    ['cal', 'Evenimente și înscrieri', { right: 'on', bg: 'yellow-soft', fg: 'yellowD' }],
+    ['play', 'Cântece și videoclipuri noi', { right: 'on', bg: 'violet-soft', fg: 'violetD' }],
+    ['bag', 'Reduceri în Shop Kids', { right: 'off', bg: 'pink-soft', fg: 'pink' }],
+    ['users', 'Comunitatea părinților', { right: 'on', bg: 'violet-soft', fg: 'violetD' }],
+  ]);
+  group(c, 'Redare', [
+    ['play', 'Pornește automat următorul', { right: 'on' }],
+    ['wifi', 'Descărcări doar pe Wi-Fi', { right: 'on' }],
+    ['tv', 'Calitate video', { right: 'Automat' }],
+  ]);
+  group(c, 'Aplicație', [
+    ['globe', 'Limba', { right: 'Română' }],
+    ['text', 'Mărimea textului', { right: 'Normal' }],
+    ['info', 'Versiunea aplicației', { right: '1.0', name: 'Setting Versiune' }],
+  ]);
+  return s;
+}
+function buildProfile() {
+  const s = screen(ACC.profile, 0, 0, false); const c = body(s, 18, false); topBar(c, 'Profil');
+  const av = F('Avatar Block', 'VERTICAL', { gap: 8, align: 'CENTER' }); add(c, av, true);
+  const a = box('Avatar', 'cyan-soft', 96, 48); a.appendChild(T('MP', { f: 'Baloo 2', st: 'ExtraBold', sz: 34, c: 'cyanD' })); av.appendChild(a);
+  const cam = box('Camera', 'paper', 34, 17); cam.strokes = [P('border')]; cam.strokeAlign = 'INSIDE'; cam.strokeWeight = 1.5; cam.appendChild(I(icA.camera, 'ink', 16)); a.appendChild(cam); cam.layoutPositioning = 'ABSOLUTE'; cam.x = 64; cam.y = 64;
+  av.appendChild(T('Schimbă poza', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  const f = F('Form', 'VERTICAL', { gap: 10 }); add(c, f, true); input(f, 'Nume', 'Maria Popescu'); input(f, 'Email', 'maria@exemplu.ro'); input(f, 'Telefon (opțional)', '07xx xxx xxx');
+  sec(c, 'Copiii mei');
+  add(c, T('Îi completăm automat la înscrierea la evenimente. Nu creăm conturi pentru copii.', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true, lh: 140 }), true);
+  const kid = F('Child Row', 'HORIZONTAL', { fill: 'paper', r: 18, px: 12, py: 12, gap: 12, align: 'CENTER' }); add(c, kid, true);
+  const kb = box('Avatar', 'yellow-soft', 44, 22); kb.appendChild(T('A', { f: 'Baloo 2', st: 'ExtraBold', sz: 20, c: 'yellowD' })); kid.appendChild(kb);
+  const kt = F('t', 'VERTICAL', { gap: 1 }); add(kid, kt, true); kt.appendChild(T('Andrei', { st: 'ExtraBold', sz: 15 })); kt.appendChild(T('7 ani', { st: 'SemiBold', sz: 12, c: 'muted' })); kid.appendChild(I(ic.chev, 'muted', 18));
+  const addK = F('Add Child', 'HORIZONTAL', { r: 18, px: 12, py: 14, gap: 8, align: 'CENTER', justify: 'CENTER', stroke: 'border', sw: 1.5 }); add(c, addK, true); addK.dashPattern = [6, 4]; addK.appendChild(I(ic.plus, 'pink-text', 18)); addK.appendChild(T('Adaugă un copil', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  const pw = F('Change Password', 'HORIZONTAL', { justify: 'CENTER', py: 6 }); add(c, pw, true); pw.appendChild(T('Schimbă parola', { st: 'ExtraBold', sz: 14 }));
+  const bar = bottomBar(s); btnP(bar, 'Salvează modificările');
+  return s;
+}
+async function buildAccountScreens() {
+  const ref = frameByName('Despre') || frameByName('Contact'); if (!ref) throw new Error('nu găsesc rândul 3 (Despre/Contact)');
+  let made = 0;
+  for (const [name, fn] of [[ACC.safety, buildSafety], [ACC.enroll, buildEnrollments], [ACC.notif, buildNotifications], [ACC.settings, buildSettings], [ACC.profile, buildProfile]]) {
+    if (frameByName(name)) continue; const s = fn(); placeInSection(ref, s, true); made++;
+  }
+  report.push('   ' + made + ' ecrane noi în rândul 3');
+}
+async function addSettingsRowToCont() {
+  const c = frameByName('Cont'); if (!c) throw new Error('nu găsesc „Cont”');
+  const prof = c.findOne(n => n.name === 'Profile'); if (prof && !prof.findOne(n => n.name === 'Edit Hint')) { const ch = I(ic.chev, 'muted', 18); ch.name = 'Edit Hint'; prof.appendChild(ch); }
+  const menu2 = c.findOne(n => n.name === 'Menu 2'); if (!menu2 || menu2.findOne(n => n.name === 'Row Setări')) return;
+  const logout = menu2.findOne(n => n.name === 'Row Ieși din cont'); const idx = logout ? menu2.children.indexOf(logout) : menu2.children.length;
+  const r = F('Row Setări', 'HORIZONTAL', { px: 14, py: 6, gap: 12, align: 'CENTER' }); menu2.insertChild(idx, r); r.layoutSizingHorizontal = 'FILL'; divider(r);
+  const b = box('i', 'soft', 34, 11); b.appendChild(I(icA.gear, 'ink', 18)); r.appendChild(b); add(r, T('Setări', { st: 'Bold', sz: 15 }), true); r.appendChild(I(ic.chev, 'muted', 18));
+}
+
+// ---------- main ----------
+async function main() {
+  const page = figma.root.children.find(p => p.name === PAGE_NAME);
+  if (!page) { figma.closePlugin('Nu găsesc pagina „' + PAGE_NAME + '”. Rulează pluginul în fișierul Eldad Kids App.'); return; }
+  await figma.setCurrentPageAsync(page);
+  [LOGO, BP, BS, IN, SET, SONG, MP] = await Promise.all([ID.logo, ID.bp, ID.bs, ID.input, ID.tabs, ID.song, ID.mini].map(id => figma.getNodeByIdAsync(id)));
+  if (!BP || !IN || !SET || !LOGO) { figma.closePlugin('Lipsesc componentele de bază. Rulează pluginul în fișierul Eldad Kids App.'); return; }
+  for (const k in VAR_IDS) V[k] = await figma.variables.getVariableByIdAsync(VAR_IDS[k]);
+  BORDER = (await figma.variables.getLocalVariablesAsync('COLOR')).find(v => v.name === 'border') || null;
+  for (const [f, s] of [['Nunito', 'Regular'], ['Nunito', 'SemiBold'], ['Nunito', 'Bold'], ['Nunito', 'ExtraBold'], ['Baloo 2', 'Bold'], ['Baloo 2', 'ExtraBold']]) await figma.loadFontAsync({ family: f, style: s });
+  // fonturile instanțelor clonate
+  K.bp = propKey(BP, 'Etichetă'); K.bs = propKey(BS, 'Etichetă'); K.iL = propKey(IN, 'Etichetă'); K.iT = propKey(IN, 'Text'); K.iE = propKey(IN, 'Ochi');
+
+  if (MODE === 'build') {
+    await step('Contrast (buton 19px, tab activ, texte pe roz, cerc succes)', fixContrast);
+    await step('Banner comunitate cu X', homeBannerClose);
+    await step('Povești – pagină completă', () => replace(ID.povesti, buildPovesti));
+    await step('Desene – pagină completă', () => replace(ID.desene, buildDesene));
+    await step('Poveste · Detaliu – text complet', () => replace(ID.story, buildStory));
+    await step('Shop Kids – 8 produse + stoc epuizat', () => replace(ID.shop, buildShop));
+    await step('Eveniment · Detaliu – complet', () => replace(ID.evDetail, buildEventDetail));
+    await step('Onboarding 2', () => onboarding('Onboarding 2 · Povești', 1, 'Povești de citit și de ascultat', 'Povești biblice pe înțelesul copiilor, cu întrebări pentru discuția în familie.', [['yellow', 'book', 84, -8], ['violet', 'heart', 104, 0], ['cyan', 'headph', 84, 8]]));
+    await step('Onboarding 3', () => onboarding('Onboarding 3 · Comunitate', 2, 'O comunitate pentru părinți', 'Resurse pentru acasă, evenimente și tabere, într-un grup WhatsApp doar pentru părinți.', [['pink', 'users', 84, -8], ['violet', 'cal', 104, 0], ['yellow', 'star', 84, 8]]));
+    await step('Login · eroare', loginError);
+    await step('Register · erori', registerErrors);
+    await step('Resetare parolă', forgotPassword);
+    await step('Link trimis', linkSent);
+    await step('Home · se încarcă', homeLoading);
+    await step('Căutare', searchScreen);
+    await step('Shop · eroare', shopError);
+    await step('Cont · Ieși din cont', logoutDialog);
+    await step('Favorite · gol', favorites);
+    await step('Înscriere confirmată', enrollConfirmed);
+    await step('Despre', aboutScreen);
+    await step('Aranjare pe canvas', arrange);
+  } else if (MODE === 'fix') {
+    await step('Bara „Ascultă povestea” (Poveste · Detaliu)', fixAudioBar);
+    await step('Eticheta COMPONENTE mutată mai sus', fixComponentsLabel);
+    await step('Favorite: text fără emoji', fixFavoritesCopy);
+    await step('Onboarding 2–3: logo la aceeași mărime ca Welcome', fixOnboardingLogos);
+    await step('Acasă: salut fără repetiție („Bună dimineața, Maria 👋”)', fixGreeting);
+    await step('Titlurile de rând mutate deasupra numelor de ecran', fixRowLabels);
+  } else if (MODE === 'kid') {
+    await step('Ecranele Modului copil (setare, acasă, părinte, pauză)', buildKidScreens);
+    await step('Cont: rândul „Modul copil”', addKidRowToCont);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'account') {
+    await step('Ecranele din Cont: Siguranță, Înscrieri, Notificări, Setări, Profil', buildAccountScreens);
+    await step('Cont: rândul „Setări” și profilul apăsabil', addSettingsRowToCont);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip (cu ecranele din Cont)', buildPrototype);
+  } else if (MODE === 'kid2') {
+    await step('Player: butonul de jos arată pauză', fixPlayerPauseIcon);
+    await step('Nota Video fără emoji (săgeată)', fixArrowGlyph);
+    await step('Ecranele copilului: Ascultă, Privește, Citește, Video', buildKidContent);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip (Modul copil complet)', buildPrototype);
+  } else if (MODE === 'polish') {
+    await step('Player: butonul de jos arată pauză', fixPlayerPauseIcon);
+    await step('Nota Video fără emoji (săgeată)', fixArrowGlyph);
+  } else if (MODE === 'video') {
+    await step('Tabul „Desene” devine „Video”', renameTabToVideo);
+    await step('Ecranele Video și Player video', buildVideoScreens);
+    await step('Acasă: dala și caruselul Video', updateHomeForVideo);
+    await step('Coperțile reale (inclusiv cele 4 videoclipuri)', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip (cu Video)', buildPrototype);
+  } else if (MODE === 'prototype') {
+    await step('Repar ecranul Acasă (decolorat)', repairHomeOpacity);
+    await step('Spațiu mai mare între secțiuni', spaceSections);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip între ecrane (tranziții push / estompare)', buildPrototype);
+  } else if (MODE === 'sections') {
+    await step('Rânduri transformate în secțiuni Figma', makeSections);
+  } else if (MODE === 'covers') {
+    await step('Coperți reale (cântece, povești, desene, eveniment, Shop)', applyCovers);
+  }
+
+  // raport pe canvas
+  const old = figma.currentPage.findOne(n => n.name === 'Plugin report'); if (old) old.remove();
+  const r = F('Plugin report', 'VERTICAL', { fill: 'paper', r: 20, px: 24, py: 20, gap: 6, stroke: 'border' });
+  r.appendChild(T('Raport Eldad Kids App Builder', { f: 'Baloo 2', st: 'ExtraBold', sz: 22 }));
+  report.forEach(l => r.appendChild(T(l, { st: 'SemiBold', sz: 14, c: l.startsWith('EROARE') ? 'pink-text' : 'ink' })));
+  figma.currentPage.appendChild(r); r.x = -700; r.y = -1100;
+  const fails = report.filter(l => l.startsWith('EROARE')).length;
+  figma.viewport.scrollAndZoomIntoView([r]);
+  figma.closePlugin(fails ? `Gata, cu ${fails} pași eșuați – vezi „Plugin report”.` : (MODE === 'build' ? 'Gata! Toate ecranele au fost construite.' : 'Gata! Modificările au fost aplicate.'));
+}
+
+main().catch(e => figma.closePlugin('Eroare: ' + (e && e.message ? e.message : String(e))));

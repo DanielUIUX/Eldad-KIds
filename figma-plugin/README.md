@@ -1,0 +1,88 @@
+# Eldad Kids – App Builder (plugin Figma local)
+
+Pluginul completează designul aplicației în fișierul Figma **Eldad Kids App**. Rulează local, în Figma, deci nu consumă din limita de apeluri a serverului Figma MCP.
+
+## Instalare (o singură dată)
+1. Deschide **aplicația Figma desktop**. Pluginurile locale nu merg din browser.
+2. Deschide fișierul **Eldad Kids App**.
+3. Meniu → **Plugins → Development → Import plugin from manifest…**
+4. Alege fișierul `figma-plugin/manifest.json` din acest proiect.
+
+## Rulare
+Meniu → **Plugins → Development → Eldad Kids – App Builder**. Rularea durează câteva secunde.
+
+La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin report”**, cu fiecare pas marcat `OK` sau `EROARE`. **Trimite o captură cu raportul și cu ecranele**, ca să pot corecta ce nu arată bine.
+
+> Rulează pluginul **o singură dată**. Ecranele refăcute se înlocuiesc, dar ecranele noi s-ar dubla la a doua rulare. Dacă trebuie rulat din nou, apasă întâi Ctrl/Cmd+Z ca să anulezi rularea anterioară.
+
+## Structură
+- `src/main.js`: codul pluginului. **Aici se fac modificările.**
+- `code.js`: fișier **generat**, care conține imaginile și `src/main.js`. Figma rulează acest fișier.
+- `tools/build.py`: regenerează `code.js`. Ia imaginile din `public/eldad-kids` (coperțile cântecelor, ilustrațiile poveștilor, seriilor și evenimentelor) și copertele cărților din API-ul eldadshop.ro.
+  ```bash
+  python3 -m venv .venv && .venv/bin/pip install pillow resvg-py
+  .venv/bin/python figma-plugin/tools/build.py
+  ```
+
+## Moduri (`const MODE` în `src/main.js`)
+- `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
+- `'account'` (**setarea actuală**): 5 ecrane noi în rândul 3: Siguranță & confidențialitate, Înscrierile mele, Notificări, Setări, Editare profil. Adaugă în Cont rândul „Setări” și face profilul apăsabil, iar clopoțelul de pe Acasă duce la Notificări. Se poate rula din nou fără să dubleze ecranele.
+- `'kid2'`: rulat pe 10.11.2026, toți pașii OK:
+  - ecranele de conținut din Modul copil: Ascultă, Privește, Citește și Video, cu bara de jos pentru copil (Acasă, Ascultă, Privește, Citește);
+  - legăturile de prototip pentru ele;
+  - include și finisările din „polish”.
+
+  Se poate rula din nou fără să dubleze ecranele.
+- `'kid'`: rulat pe 10.11.2026, cu toate legăturile verificate în video: **Modul copil**, o secțiune nouă cu 4 ecrane: setarea pentru părinte, ecranul copilului, poarta „Doar pentru părinți” și pauza de la final. Adaugă rândul „Modul copil” în Cont și legăturile de prototip. Se poate rula din nou fără să dubleze ecranele.
+- `'polish'` (inclus acum și în `'kid2'`): finisări mici, care se pot rula din nou: butonul de jos din Player arată pauză, iar nota de pe ecranul Video nu mai folosește emoji ↗.
+- `'video'`: rulat pe 10.11.2026, 6 pași OK. tabul „Desene” devine **„Video”**, cu conținutul real de pe site (`src/data/songs.ts`):
+  - 2 cântece animate: Samuel și Daniel în Babilon;
+  - 2 videoclipuri cu echipa: Cu toată inima și Sunt doar un copil;
+  - ecranul nou **Player video**;
+  - pe Acasă, caruselul „Video pentru tine”;
+  - coperțile YouTube, plus legăturile de prototip refăcute.
+
+  Se poate rula din nou fără să dubleze ecranele.
+- `'prototype'`: face fișierul un **prototip pe care se poate da click**:
+  - legături între ecrane: tab bar, Mini Player, butoanele „Înapoi”, fluxul de cont, Acasă, Povești, Cont, evenimente și înscriere;
+  - pe paginile lungi, tab bar-ul, mini playerul și barele de jos rămân fixe la derulare;
+  - tranziții ca pe telefon: ecranele deschise din alt ecran intră din dreapta („push”), iar „Înapoi” face drumul invers. Tab-urile, fereastra de după login și dialogul „Ieși din cont” apar cu o estompare scurtă;
+  - două puncte de start: „Eldad Kids · de la început” (Welcome) și „Eldad Kids · Acasă”;
+  - spațiu mai mare între secțiuni.
+
+  Linkurile externe merg la eldadshop.ro, iar butonul WhatsApp de pe pagina Părinți are deocamdată un link provizoriu.
+- `'sections'`: rulat pe 10.11.2026, 4 secțiuni. grupează fiecare rând de ecrane și componentele într-o **secțiune Figma** cu nume (Componente, 1 · Cont & Comunitate, 2 · Explorare, 3 · Cont, Părinți & Evenimente). Numele secțiunilor rămân lizibile la orice zoom. Se poate rula din nou: secțiunile care există deja sunt sărite.
+- `'fix'`: rulat pe 10.11.2026, cu toți pașii OK. Poate fi rulat din nou fără probleme: aplică doar corecturile găsite în analiza video și **se poate rula fără să dubleze ecranele**:
+  - bara „Ascultă povestea” de pe Poveste · Detaliu, care se strânsese și avea textele suprapuse;
+  - eticheta „COMPONENTE”, care se suprapunea cu numele componentei Song Row;
+  - textul de pe Favorite, fără emoji ♥;
+  - logoul de pe Onboarding 2–3, la aceeași mărime ca pe Welcome;
+  - salutul de pe Acasă, fără repetiție: „Bună dimineața, / Maria 👋”;
+  - **nou:** titlurile mari de rând mutate deasupra numelor de ecran, ca să nu se mai suprapună.
+
+- `'covers'`: rulat pe 10.11.2026, 58 de coperți puse. Pune **coperțile reale** și se poate rula oricând:
+  - cele 11 coperți de cântece (YouTube) în Muzică, pe Acasă și în Mini Player;
+  - ilustrațiile poveștilor, seriilor și evenimentului, ca pe site;
+  - copertele celor 8 cărți din Shop, așezate întregi pe fundalul colorat.
+
+  Coperta potrivită se găsește după titlul din card. Iconițele vechi sunt doar ascunse, nu șterse.
+
+Figma citește `code.js` din nou la fiecare rulare, deci nu trebuie să reimporți pluginul.
+
+## Ce face (modul build)
+- **Contrast:** butonul principal are text de 19 px, eticheta tabului activ e `pink-text`, textele de pe cardul roz sunt albe, iar cercul de succes e mai închis.
+- **Bannerul de comunitate** de pe Acasă primește buton de închidere (X).
+- **Pagini complete** (refăcute):
+  - Povești: toate cele 6, „Continuă să citești”, povestea zilei;
+  - Desene: toate cele 6 serii, filtru pe vârste;
+  - Poveste · Detaliu: textul complet, „Ce învățăm”, întrebări, „Alte povești”;
+  - Shop Kids: 8 produse reale, reducere, stoc epuizat;
+  - Eveniment · Detaliu: activități, program cu detalii, nota pentru părinți.
+- **Ecrane noi:**
+  - Onboarding 2 și 3;
+  - Login · eroare, Register · erori;
+  - Resetare parolă, Link trimis;
+  - Home · se încarcă, Căutare, Shop · eroare;
+  - Cont · Ieși din cont, Favorite · gol;
+  - Înscriere confirmată, Despre.
+- **Aranjare pe canvas:** componentele sus, apoi 3 rânduri: Cont & Comunitate, Explorare, Cont/Părinți/Evenimente.
