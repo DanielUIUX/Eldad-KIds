@@ -26,7 +26,15 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'store'` (**setarea actuală**): pagina nouă **🚀 Store Pack**. Ecranele nu se modifică.
+- `'home'` (**setarea actuală**): ecranul **Acasă** refăcut (polish). Păstrează numele elementelor, așa că legăturile de prototip se refac singure.
+  - card nou „Continuă să asculți”: gradient roz, copertă mare, progres cu buton, controale (favorite, înapoi, play, înainte, temporizator);
+  - antet cu logo, clopoțel cu punct de notificare, avatar și salut;
+  - bannerul comunității cu iconiță și săgeată;
+  - 4 dale Explorează cu iconiță, titlu și număr;
+  - carduri noi pentru cântece (cu buton play pe copertă), video, povestea zilei (Citește / Ascultă), eveniment (cu dată mare) și Eldad Shop (preț, preț vechi tăiat).
+
+  După refacere, pune coperțile, fixează barele și refac legăturile de prototip. Se poate rula din nou: înlocuiește ecranul Acasă de fiecare dată.
+- `'store'`: rulat pe 11.11.2026, toți pașii OK: pagina nouă **🚀 Store Pack**. Ecranele nu se modifică.
   - iconița aplicației: 3 variante la 1024 px, cu previzualizări la mărimile reale (iPhone, Android cerc și squircle);
   - ecranul de pornire pentru iOS și pentru Android 12+, plus feature graphic pentru Google Play (1024 × 500);
   - 7 capturi App Store (1320 × 2868) și 7 Google Play (1080 × 1920), cu ecranele reale în telefon și titluri.
