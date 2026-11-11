@@ -2514,7 +2514,7 @@ const icAuth = {
   apple: '<path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8A4.8 4.8 0 0 0 4.1 9.6c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.4-4.1ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/>',
 };
 function authBlobs(s) {
-  const mk = (d, x, y, col) => { const e = figma.createEllipse(); e.name = 'Blob'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]) }]; s.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y; return e; };
+  const mk = (d, x, y, col) => { const e = figma.createEllipse(); e.name = 'Blob'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]) }]; s.insertChild(0, e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y; return e; };
   mk(300, -140, -120, 'pink-soft'); mk(220, 250, 40, 'cyan-soft'); mk(160, 290, 560, 'yellow-soft');
 }
 function socialBtns(p) {
@@ -3015,7 +3015,7 @@ async function replaceAccountScreens() {
 // ---------- Ecrane mici, lotul 3 (polish) ----------
 function confetti(s) {
   [[40, 120, 'pink', 10], [330, 150, 'cyan', 12], [70, 300, 'yellow', 8], [310, 330, 'violet', 10], [180, 90, 'yellow', 7], [350, 260, 'pink', 6]].forEach(([x, y, col, d]) => {
-    const e = figma.createEllipse(); e.name = 'Confetti'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]) }]; s.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y;
+    const e = figma.createEllipse(); e.name = 'Confetti'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]) }]; s.insertChild(0, e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y;
   });
 }
 function evMini(c, child) {
