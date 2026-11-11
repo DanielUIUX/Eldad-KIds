@@ -2355,7 +2355,7 @@ function buildVideo2(x, y) {
   const ac = F('Actions', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); add(fi, ac, true);
   const w = pillBtn('Watch', 'Urmărește', ic.play, 'pink', 'paper', true); ac.appendChild(w);
   const fv = box('Favorite', DARK2, 46, 23); fv.appendChild(I(ic.heart, 'paper', 20)); ac.appendChild(fv);
-  const sp = F('sp', 'HORIZONTAL'); add(ac, sp, true);
+  const sp = F('sp', 'HORIZONTAL'); sp.resize(1, 1); add(ac, sp, true);
   ac.appendChild(T('22 oct 2026', { st: 'Bold', sz: 12, c: 'border' }));
   for (const [title, kind, sub] of [['Cântece animate', 'animat', 'Povești biblice cântate'], ['Cu echipa Eldad Kids', 'echipa', 'Videoclipuri oficiale']]) {
     const h = sec(c, title); h.appendChild(T(sub, { st: 'Bold', sz: 12, c: 'muted' }));
@@ -2385,7 +2385,7 @@ function buildPlayerVideo2(x, y) {
   const tr = figma.createFrame(); tr.name = 'Progress'; tr.resize(350, 4); tr.cornerRadius = 2; tr.fills = [wPaint(0.2)]; const fl = figma.createRectangle(); fl.resize(120, 4); fl.cornerRadius = 2; fl.fills = [P('pink')]; tr.appendChild(fl); ctl.appendChild(tr); tr.layoutSizingHorizontal = 'FILL';
   const row = F('Buttons', 'HORIZONTAL', { gap: 20, align: 'CENTER' }); add(ctl, row, true);
   const pz = I(icM.pause, 'paper', 18, true); pz.name = 'icon-pause'; row.appendChild(pz); row.appendChild(I(icH.next, 'paper', 18, true));
-  const sp = F('sp', 'HORIZONTAL'); add(row, sp, true);
+  const sp = F('sp', 'HORIZONTAL'); sp.resize(1, 1); add(row, sp, true);
   row.appendChild(I('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', 'paper', 18));
   // detalii
   const d = F('Details', 'VERTICAL', { px: 20, gap: 16 }); add(c, d, true);
