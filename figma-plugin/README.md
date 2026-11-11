@@ -26,7 +26,14 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'account'` (**setarea actuală**): 5 ecrane noi în rândul 3: Siguranță & confidențialitate, Înscrierile mele, Notificări, Setări, Editare profil. Adaugă în Cont rândul „Setări” și face profilul apăsabil, iar clopoțelul de pe Acasă duce la Notificări. Se poate rula din nou fără să dubleze ecranele.
+- `'playlists'` (**setarea actuală**): playlisturi pe momente, cu cântecele reale grupate:
+  - Dimineața (4 cântece), În mașină (6), La culcare (3);
+  - ecranul **Playlist · La culcare**, cu temporizatorul de somn într-o fereastră care urcă de jos;
+  - ecranul **Descărcările mele**;
+  - carduri pe Acasă și în Muzică, plus rândul nou din Cont.
+
+  Se poate rula din nou fără să dubleze ecranele.
+- `'account'`: rulat pe 11.11.2026, toți pașii OK: 5 ecrane noi în rândul 3: Siguranță & confidențialitate, Înscrierile mele, Notificări, Setări, Editare profil. Adaugă în Cont rândul „Setări” și face profilul apăsabil, iar clopoțelul de pe Acasă duce la Notificări. Se poate rula din nou fără să dubleze ecranele.
 - `'kid2'`: rulat pe 10.11.2026, toți pașii OK:
   - ecranele de conținut din Modul copil: Ascultă, Privește, Citește și Video, cu bara de jos pentru copil (Acasă, Ascultă, Privește, Citește);
   - legăturile de prototip pentru ele;

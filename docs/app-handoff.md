@@ -210,6 +210,24 @@ Ordinea secțiunilor: bara de sus (logo, clopoțel de notificări cu punct roz, 
   - Aplicație: limbă, mărimea textului, versiune.
 - **Editare profil:** poza, nume, email, telefon (opțional), „Copiii mei” (doar nume și vârstă, pentru completarea automată la înscrieri; fără cont de copil), „Schimbă parola” și butonul fix „Salvează modificările”.
 
+### 5.14c Playlisturi pe momente și descărcări
+- **Playlisturile**, cu cântecele reale din `musicTracks`:
+  - **Dimineața:** Alo, Alo; Laudă; În fiecare zi; Veniți copii de pretutindeni (≈14 min);
+  - **În mașină:** Lupta de la Gabaon; Învață de la Iov; A frânt temeliile morții; Ce minunat e Dumnezeu; Alo, Alo; Laudă (≈22 min);
+  - **La culcare:** Mare și Sfânt; Dorința mea; Azi mă închin (≈11 min).
+
+  Apar pe Acasă („Pentru fiecare moment”) și în Muzică, sub filtre. Componerea lor se poate schimba din date, fără să se schimbe designul.
+- **Ecranul de playlist** (exemplul desenat: La culcare), cu tema de noapte: „Ascultă tot”, amestecare, descărcare, temporizatorul de somn și lista de cântece.
+- **Temporizatorul de somn:**
+  - opțiuni: 10/15/20/30 min, „La finalul cântecului” sau Oprit;
+  - muzica se stinge treptat în ultimele 30 de secunde;
+  - timpul ales se reține pentru playlistul „La culcare”.
+- **Descărcările mele** (din Cont):
+  - spațiul ocupat pe telefon (cântece și video), opțiunea „Descarcă doar pe Wi-Fi” (pornită implicit);
+  - playlisturile descărcate, plus videoclipurile în curs de descărcare, cu progres și anulare;
+  - „Șterge toate descărcările” cere confirmare.
+  - Descărcările se pot asculta și în Modul copil.
+
 ### 5.15 Modul copil
 Principiul vine de pe site: „Copilul explorează. Părintele păstrează controlul.”
 - **Pornire:** Cont → „Modul copil” → ecranul de setare.
