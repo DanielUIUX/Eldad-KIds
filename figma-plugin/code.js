@@ -836,7 +836,7 @@ async function buildPrototype() {
   }
   // Eveniment plin
   if (frameByName('Listă de așteptare')) {
-    await link('Eveniment · Plin', 'Intră pe lista de așteptare', 'Listă de așteptare');
+    await link('Eveniment · Plin', 'Intră pe listă', 'Listă de așteptare');
     await link('Listă de așteptare', 'Gata', frameByName('Înscrierile mele') ? 'Înscrierile mele' : 'Evenimente');
     await link('Listă de așteptare', 'Vezi alte evenimente', 'Evenimente');
   }
@@ -2723,7 +2723,7 @@ function buildEventDetail2(x, y, full) {
   add(pn, T('Participarea copilului se face prin părinte sau tutore. Detaliile finale despre program și preluare vor fi comunicate înainte de eveniment.', { st: 'SemiBold', sz: 13, wrap: true, lh: 145 }), true);
   const bar = bottomBar(s); bar.layoutMode = 'HORIZONTAL'; bar.counterAxisAlignItems = 'CENTER'; bar.itemSpacing = 14;
   const bt = F('Info', 'VERTICAL'); bar.appendChild(bt); bt.appendChild(T(full ? 'Locuri epuizate' : '18 locuri libere', { st: 'ExtraBold', sz: 15, c: full ? 'pink-text' : 'ink' })); bt.appendChild(T(full ? '3 pe lista de așteptare' : 'Sâm., 24 oct · 11:00', { st: 'SemiBold', sz: 12, c: 'muted' }));
-  const bp = btnP(bar, full ? 'Intră pe lista de așteptare' : 'Înscrie copilul'); bp.layoutSizingHorizontal = 'FILL';
+  const bp = btnP(bar, full ? 'Intră pe listă' : 'Înscrie copilul'); bp.layoutSizingHorizontal = 'FILL';
   return s;
 }
 function productCard2(parent, p) {
@@ -3033,7 +3033,7 @@ async function replaceAccountScreens() {
 
 // ---------- Ecrane mici, lotul 3 (polish) ----------
 function confetti(s) {
-  [[40, 120, 'pink', 10], [330, 150, 'cyan', 12], [70, 300, 'yellow', 8], [310, 330, 'violet', 10], [180, 90, 'yellow', 7], [350, 260, 'pink', 6]].forEach(([x, y, col, d]) => {
+  [[16, 96, 'pink', 10], [360, 120, 'cyan', 12], [8, 470, 'yellow', 8], [372, 500, 'violet', 10], [200, 60, 'yellow', 7], [368, 300, 'pink', 6]].forEach(([x, y, col, d]) => {
     const e = figma.createEllipse(); e.name = 'Confetti'; e.resize(d, d); e.fills = [{ type: 'SOLID', color: hx(HEX[col]) }]; s.insertChild(0, e); e.layoutPositioning = 'ABSOLUTE'; e.x = x; e.y = y;
   });
 }
