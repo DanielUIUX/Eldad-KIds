@@ -26,7 +26,10 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'story'` (**setarea actuală**): **Poveste · Detaliu** refăcut (polish).
+- `'video2'` (**setarea actuală**): **Video** și **Player video** refăcute (polish).
+  - Video: cardul mare cu Samuel (NOU, butoanele Urmărește și favorit), două carusele (Cântece animate, Cu echipa Eldad Kids), cardul canalului YouTube, nota pentru părinți;
+  - Player video pe temă închisă: playerul pe toată lățimea, detaliile, Favorit / Pe YouTube / Trimite, legătura spre poveste și „Urmează”.
+- `'story'`: rulat pe 11.11.2026, toți pașii OK: **Poveste · Detaliu** refăcut (polish).
   - ilustrația pe toată lățimea, cu butoanele Înapoi, Mărime text și Favorit deasupra;
   - foaia de lectură care urcă peste ilustrație: etichete, titlu, referință, progresul de citire, textul (primul paragraf mai mare) și „Sfârșit”;
   - „Ce învățăm”, întrebările pentru familie, butonul „Am citit povestea”, alte povești;

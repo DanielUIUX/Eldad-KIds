@@ -14,6 +14,7 @@
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'video2' = Video și Player video refăcute (polish); Player video pe temă închisă.
 //       'story' = Poveste · Detaliu refăcut (polish): ilustrație pe toată lățimea, foaie de lectură, bară de ascultare.
 //       'stories' = Povești refăcut (polish): continuă să citești, povestea zilei, grilă de povești.
 //       'music' = Muzică refăcut + ecranul nou Player (pe tot ecranul), cu legăturile spre el.
@@ -21,7 +22,7 @@
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'story';
+const MODE = 'video2';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -759,6 +760,8 @@ async function buildPrototype() {
   await link('Video', byName('Caută'), 'Căutare');
   await link('Video', byName('Video Feature'), 'Player video');
   await link('Video', byName('Video Card'), 'Player video');
+  await link('Video', byName('Watch'), 'Player video');
+  await link('Player video', byName('Next Row'), 'Player video');
   await link('Video', byName('YouTube Card'), YT_CHANNEL);
   await link('Player video', byName('YouTube Pill'), YT_CHANNEL);
   await link('Player video', byName('Story Link'), 'Povești');
@@ -2161,7 +2164,7 @@ function buildMuzica2(x, y) {
   note.appendChild(I(icP.download, 'cyanD', 18)); add(note, T('Descarcă playlisturile ca să le asculți și fără internet.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
   mini(s); tab(s, 'Muzică'); return s;
 }
-function buildPlayer() {
+function buildAudioPlayer() {
   const s = screen('Player', 0, 0, true); s.fills = [gradPaint('#ffe3ee', HEX.warm)];
   const c = F('Content', 'VERTICAL', { gap: 14, px: 24 }); c.paddingTop = 54; c.paddingBottom = 30; s.appendChild(c); c.layoutSizingHorizontal = 'FILL'; c.layoutSizingVertical = 'FILL';
   const top = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
@@ -2201,7 +2204,7 @@ async function replaceMuzica() {
   const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
   const n = buildMuzica2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
   const oldP = frameByName('Player'); if (oldP) oldP.remove();
-  placeInSection(n, buildPlayer(), true);
+  placeInSection(n, buildAudioPlayer(), true);
   report.push('   Muzică refăcut, Player nou');
 }
 
@@ -2335,6 +2338,85 @@ async function replaceStory() {
   const n = buildStory2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
 }
 
+// ---------- Video v2 + Player video v2 (polish) ----------
+const DARK2 = '#24242c';
+function dTag(t, bg, fg) { const g = F('Tag', 'HORIZONTAL', { fill: bg, r: 10, px: 9, py: 4 }); g.appendChild(T(t, { st: 'ExtraBold', sz: 12, c: fg })); return g; }
+function buildVideo2(x, y) {
+  const s = screen('Video', x, y, false); const c = body(s, 22, false); c.paddingTop = 58;
+  header(c, 'Video', 'Cântece animate și clipuri', iconBtn('search', 'ink', 'Caută'));
+  chips(c, ['Toate', 'Cântece animate', 'Cu echipa Eldad Kids']);
+  const v0 = VIDEOS[0];
+  const fe = F('Video Feature', 'VERTICAL', { fill: 'ink', r: 28 }); add(c, fe, true); fe.clipsContent = true;
+  const th = videoThumb(350, 197, 0, 68); add(fe, th, true);
+  const fi = F('Info', 'VERTICAL', { px: 18, py: 18, gap: 8 }); add(fe, fi, true);
+  const tg = F('Tags', 'HORIZONTAL', { gap: 6 }); fi.appendChild(tg); tg.appendChild(dTag('NOU', 'yellow', 'ink')); tg.appendChild(dTag('Cântec animat', DARK2, 'paper'));
+  fi.appendChild(T(v0[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 30, c: 'paper', lh: 105 }));
+  add(fi, T('Povestea lui Samuel, cântată și animată pe înțelesul copiilor.', { st: 'SemiBold', sz: 14, c: 'border', wrap: true, lh: 145 }), true);
+  const ac = F('Actions', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); add(fi, ac, true);
+  const w = pillBtn('Watch', 'Urmărește', ic.play, 'pink', 'paper', true); ac.appendChild(w);
+  const fv = box('Favorite', DARK2, 46, 23); fv.appendChild(I(ic.heart, 'paper', 20)); ac.appendChild(fv);
+  const sp = F('sp', 'HORIZONTAL'); add(ac, sp, true);
+  ac.appendChild(T('22 oct 2026', { st: 'Bold', sz: 12, c: 'border' }));
+  for (const [title, kind, sub] of [['Cântece animate', 'animat', 'Povești biblice cântate'], ['Cu echipa Eldad Kids', 'echipa', 'Videoclipuri oficiale']]) {
+    const h = sec(c, title); h.appendChild(T(sub, { st: 'Bold', sz: 12, c: 'muted' }));
+    const row = carousel(c, 'Videos · ' + kind);
+    VIDEOS.filter(v => v[3] === kind).forEach(v => { const card = videoCard(row, v, 250, 141); fixedW(card, 250); });
+  }
+  const yt = F('YouTube Card', 'HORIZONTAL', { fill: 'paper', r: 22, px: 14, py: 14, gap: 12, align: 'CENTER', stroke: 'border', sw: 1 }); add(c, yt, true);
+  const yb = box('i', '#ff0033', 48, 14); yb.appendChild(I(ic.play, 'paper', 20, true)); yt.appendChild(yb);
+  const yx = F('t', 'VERTICAL', { gap: 2 }); add(yt, yx, true); yx.appendChild(T('Canalul Eldad Kids', { st: 'ExtraBold', sz: 15 })); add(yx, T('Toate videoclipurile, pe YouTube · se deschide în afara aplicației', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, lh: 135 }), true);
+  yt.appendChild(I(ic.ext, 'ink', 20));
+  const note = F('Parent Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 18, px: 14, py: 12, gap: 10 }); add(c, note, true);
+  note.appendChild(I(ic.shield, 'cyanD', 20)); add(note, T('Videoclipurile rulează aici, în aplicație. Doar linkurile marcate cu săgeată deschid YouTube.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  mini(s); tab(s, 'Video'); return s;
+}
+function buildPlayerVideo2(x, y) {
+  const s = screen('Player video', x, y, false); s.fills = [P('ink')];
+  const c = F('Content', 'VERTICAL', { gap: 18 }); c.paddingTop = 54; c.paddingBottom = 40; s.appendChild(c); c.layoutSizingHorizontal = 'FILL';
+  const top = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER', px: 20 }); add(c, top, true);
+  const back = box('Înapoi', DARK2, 44, 22); back.appendChild(I(ic.back, 'paper', 22)); top.appendChild(back);
+  top.appendChild(T('Video', { f: 'Baloo 2', st: 'ExtraBold', sz: 20, c: 'paper' }));
+  const fav = box('Favorit', DARK2, 44, 22); fav.appendChild(I(ic.heart, 'pink', 20, true)); top.appendChild(fav);
+  // playerul, pe toată lățimea
+  const pv = F('Video Player', 'VERTICAL', {}); add(c, pv, true); pv.clipsContent = true;
+  const th = videoThumb(390, 220, 0, 64); add(pv, th, true);
+  th.children[0].children[0].remove(); th.children[0].appendChild(I(icM.pause, 'pink', 26, true));
+  const ctl = F('Controls', 'VERTICAL', { px: 20, py: 12, gap: 10 }); ctl.fills = [P(DARK2)]; add(pv, ctl, true);
+  const tr = figma.createFrame(); tr.name = 'Progress'; tr.resize(350, 4); tr.cornerRadius = 2; tr.fills = [wPaint(0.2)]; const fl = figma.createRectangle(); fl.resize(120, 4); fl.cornerRadius = 2; fl.fills = [P('pink')]; tr.appendChild(fl); ctl.appendChild(tr); tr.layoutSizingHorizontal = 'FILL';
+  const row = F('Buttons', 'HORIZONTAL', { gap: 20, align: 'CENTER' }); add(ctl, row, true);
+  const pz = I(icM.pause, 'paper', 18, true); pz.name = 'icon-pause'; row.appendChild(pz); row.appendChild(I(icH.next, 'paper', 18, true));
+  const sp = F('sp', 'HORIZONTAL'); add(row, sp, true);
+  row.appendChild(I('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', 'paper', 18));
+  // detalii
+  const d = F('Details', 'VERTICAL', { px: 20, gap: 16 }); add(c, d, true);
+  const tg = F('Tags', 'HORIZONTAL', { gap: 6 }); d.appendChild(tg); tg.appendChild(dTag('Cântec animat', 'yellow', 'ink')); tg.appendChild(dTag('22 oct 2026', DARK2, 'paper'));
+  d.appendChild(T('Samuel', { f: 'Baloo 2', st: 'ExtraBold', sz: 32, c: 'paper', lh: 105 }));
+  add(d, T('Cântec animat Eldad Kids despre Samuel, copilul care a învățat să asculte glasul lui Dumnezeu.', { st: 'SemiBold', sz: 15, c: 'border', wrap: true, lh: 150 }), true);
+  const acts = F('Actions', 'HORIZONTAL', { gap: 10 }); add(d, acts, true);
+  const a1 = F('Favorite Pill', 'HORIZONTAL', { fill: 'pink', r: 22, px: 16, py: 11, gap: 8, align: 'CENTER' }); a1.appendChild(I(ic.heart, 'paper', 16, true)); a1.appendChild(T('Favorit', { st: 'ExtraBold', sz: 14, c: 'paper' })); acts.appendChild(a1);
+  const a2 = F('YouTube Pill', 'HORIZONTAL', { fill: DARK2, r: 22, px: 16, py: 11, gap: 8, align: 'CENTER' }); a2.appendChild(T('Pe YouTube', { st: 'ExtraBold', sz: 14, c: 'paper' })); a2.appendChild(I(ic.ext, 'paper', 16)); acts.appendChild(a2);
+  const a3 = F('Share Pill', 'HORIZONTAL', { fill: DARK2, r: 22, px: 14, py: 11, gap: 8, align: 'CENTER' }); a3.appendChild(I(ic.users, 'paper', 16)); acts.appendChild(a3);
+  const sl = F('Story Link', 'HORIZONTAL', { fill: DARK2, r: 20, px: 10, py: 10, gap: 12, align: 'CENTER' }); add(d, sl, true);
+  const cv = box('Cover', 'pink-soft', 60, 14); cv.appendChild(I(ic.book, 'pink', 24)); sl.appendChild(cv);
+  const st = F('t', 'VERTICAL', { gap: 2 }); add(sl, st, true); st.appendChild(T('CITEȘTE ȘI POVESTEA', { st: 'ExtraBold', sz: 11, c: 'yellow' })); add(st, T('Samuel Îl ascultă pe Dumnezeu', { st: 'ExtraBold', sz: 15, c: 'paper', wrap: true }), true);
+  sl.appendChild(I(ic.chev, 'border', 20));
+  d.appendChild(T('Urmează', { f: 'Baloo 2', st: 'Bold', sz: 21, c: 'paper' }));
+  const list = F('Up Next', 'VERTICAL', { gap: 12 }); add(d, list, true);
+  VIDEOS.slice(1).forEach(v => {
+    const r = F('Next Row', 'HORIZONTAL', { gap: 12, align: 'CENTER' }); add(list, r, true);
+    r.appendChild(videoThumb(132, 74, 14, 28));
+    const tx = F('Info', 'VERTICAL', { gap: 3 }); add(r, tx, true); add(tx, T(v[0], { st: 'ExtraBold', sz: 15, c: 'paper', lines: 2 }), true); tx.appendChild(T(v[1] + ' · ' + shortDate(v[2]), { st: 'SemiBold', sz: 12, c: 'border' }));
+  });
+  return s;
+}
+async function replaceVideoScreens() {
+  for (const [name, build] of [['Video', buildVideo2], ['Player video', buildPlayerVideo2]]) {
+    const old = frameByName(name); if (!old) throw new Error('nu găsesc ' + name);
+    const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
+    const n = build(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
+  }
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2383,6 +2465,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'video2') {
+    await step('Video + Player video refăcute (polish)', replaceVideoScreens);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'story') {
     await step('Poveste · Detaliu refăcut (polish)', replaceStory);
     await step('Secțiuni potrivite după ecrane', fitSections);
