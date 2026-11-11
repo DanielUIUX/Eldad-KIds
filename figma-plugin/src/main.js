@@ -1978,7 +1978,7 @@ function hExplore(c) {
   for (const [name, sub, tone, icon] of [['Muzică', '11 cântece', 'cyan', 'music'], ['Povești', '6 povești din Biblie', 'yellow', 'book'], ['Video', '4 videoclipuri', 'violet', 'play'], ['Shop Kids', 'Cărți pentru copii', 'pink', 'bag']]) {
     const t = F('Tile ' + name, 'VERTICAL', { fill: TONE[tone][0], r: 22, px: 14, py: 14, gap: 2 });
     t.primaryAxisSizingMode = 'FIXED'; t.counterAxisSizingMode = 'FIXED'; t.resize(169, 124); t.clipsContent = true; g.appendChild(t);
-    deco(t, 96, 100, -30, Object.assign(P(tone), { opacity: 0.22 }));
+    deco(t, 96, 100, -30, { type: 'SOLID', color: hx(HEX[tone]), opacity: 0.22 });
     const ib = box('Icon', 'paper', 40, 13); ib.appendChild(I(ic[icon], TONE[tone][1], 20, icon === 'play')); t.appendChild(ib);
     spacer(t);
     t.appendChild(T(name, { f: 'Baloo 2', st: 'ExtraBold', sz: 20, lh: 110 }));
@@ -2080,6 +2080,16 @@ function buildHomeLoading(x, y) {
   note.appendChild(I(ic.music, 'muted', 16)); note.appendChild(T('Pregătim cântecele…', { st: 'Bold', sz: 13, c: 'muted' }));
   tab(s, 'Acasă'); return s;
 }
+// Cercurile decorative de pe dale ieșeau pline: opacitatea se pierdea pe culoarea legată de variabilă.
+async function softenDeco() {
+  let n = 0;
+  for (const s of screensOnPage().filter(k => k.type === 'FRAME')) for (const e of s.findAll(k => k.name === 'Deco' && k.type === 'ELLIPSE')) {
+    const f = e.fills[0]; if (!f || f.type !== 'SOLID') continue;
+    const white = f.color.r > 0.99 && f.color.g > 0.99 && f.color.b > 0.99; if (white) continue;
+    if ((f.opacity == null ? 1 : f.opacity) > 0.5) { e.fills = [{ type: 'SOLID', color: f.color, opacity: 0.22 }]; n++; }
+  }
+  report.push('   ' + n + ' cercuri decorative estompate');
+}
 async function alignHomeVariants() {
   const home = frameByName('Home'); if (!home) throw new Error('nu găsesc Home');
   const out = [];
@@ -2151,7 +2161,8 @@ async function main() {
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
   } else if (MODE === 'home2') {
-    await step('Variantele lui Acasă aliniate', alignHomeVariants);
+    if (!frameByName('Home · se încarcă') || !frameByName('05 Home · CTA după login') || frameByName('05 Home · CTA după login').findOne(n => n.name === 'Continue Listening') == null) await step('Variantele lui Acasă aliniate', alignHomeVariants);
+    await step('Cercurile de pe dale, estompate', softenDeco);
     await step('Coperțile reale', applyCovers);
     await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'home') {
