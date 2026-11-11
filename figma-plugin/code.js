@@ -2046,6 +2046,18 @@ function buildHome2(x, y) {
   hSongs(c); hVideos(c); hStory(c); hEvent(c); hShop(c);
   mini(s); tab(s, 'Acasă'); return s;
 }
+// Secțiunile nu cresc singure: le potrivește înălțimea după ecranele din ele, apoi le distanțează.
+async function fitSections() {
+  let n = 0;
+  for (const sec of figma.currentPage.children.filter(k => k.type === 'SECTION')) {
+    if (!sec.children.length) continue;
+    const bottom = Math.max(...sec.children.map(k => k.y + k.height)) + 120;
+    const right = Math.max(...sec.children.map(k => k.x + k.width)) + 120;
+    if (bottom > sec.height || right > sec.width) { sec.resizeWithoutConstraints(Math.max(sec.width, right), Math.max(sec.height, bottom)); n++; }
+  }
+  await spaceSections();
+  report.push('   ' + n + ' secțiuni mărite');
+}
 async function replaceHome() {
   const old = frameByName('Home'); if (!old) throw new Error('nu găsesc ecranul Home');
   const parent = old.parent, idx = parent.children.indexOf(old), x = old.x, y = old.y;
@@ -2103,6 +2115,7 @@ async function main() {
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
   } else if (MODE === 'home') {
     await step('Acasă refăcut (polish)', replaceHome);
+    await step('Secțiuni potrivite după ecrane', fitSections);
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip', buildPrototype);
