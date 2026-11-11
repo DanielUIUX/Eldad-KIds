@@ -14,11 +14,12 @@
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'music' = Muzică refăcut + ecranul nou Player (pe tot ecranul), cu legăturile spre el.
 //       'home2' = aliniază „Home · se încarcă” și „05 Home · CTA după login” la noul Acasă.
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'home2';
+const MODE = 'music';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -659,6 +660,7 @@ let protoLinks = 0;
 const TAB_ROOTS = ['Home', 'Muzică', 'Desene', 'Video', 'Povești', 'Cont'];
 const OVERLAYS = ['05 Home · CTA după login', 'Cont · Ieși din cont', 'Modul copil · Acasă', 'Modul copil · Pentru părinți', 'Modul copil · Pauză', 'Modul copil · Ascultă', 'Modul copil · Privește', 'Modul copil · Citește', 'Playlist · Temporizator'];
 function transitionFor(dest) {
+  if (dest.name === 'Player') return { type: 'MOVE_IN', direction: 'TOP', matchLayers: false, easing: { type: 'EASE_OUT' }, duration: 0.35 };
   if (TAB_ROOTS.indexOf(dest.name) >= 0 || OVERLAYS.indexOf(dest.name) >= 0) return { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.2 };
   return { type: 'PUSH', direction: 'LEFT', matchLayers: false, easing: { type: 'EASE_IN_AND_OUT' }, duration: 0.3 };
 }
@@ -694,7 +696,7 @@ async function buildPrototype() {
     const label = t.name.replace('Tab ', ''); const d = frameByName(TAB_DEST[label]);
     if (d) try { await t.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: d.id, navigation: 'NAVIGATE', transition: null, preserveScrollPosition: false }] }]); protoLinks++; } catch (e) { protoErrors.push('Tab ' + label + ': ' + String(e && e.message || e).slice(0, 90)); }
   }
-  const mus = frameByName('Muzică'); if (mus) try { await react(MP, navTo(mus)); } catch (e) { protoErrors.push('Mini Player: ' + String(e && e.message || e).slice(0, 90)); }
+  const mus = frameByName('Player') || frameByName('Muzică'); if (mus) try { await react(MP, navTo(mus)); } catch (e) { protoErrors.push('Mini Player: ' + String(e && e.message || e).slice(0, 90)); }
   // „Înapoi” peste tot
   for (const s of screensOnPage().filter(n => n.type === 'FRAME')) {
     const backs = s.findAll(n => n.name === 'Înapoi' || n.name === 'Back' || (n.parent && n.parent.name === 'Top Bar' && n.parent.children[0] === n && n.name === 'Btn'));
@@ -731,13 +733,13 @@ async function buildPrototype() {
   // Explorare
   for (const h of ['Home']) {
     await link(h, byName('Search'), 'Căutare');
-    await link(h, byName('Continue Listening'), 'Muzică');
+    await link(h, byName('Continue Listening'), frameByName('Player') ? 'Player' : 'Muzică');
     await link(h, byName('Community Banner'), 'Comunitate părinți');
     await link(h, byName('Tile Muzică'), 'Muzică');
     await link(h, byName('Tile Povești'), 'Povești');
     await link(h, byName('Tile Video'), 'Video');
     await link(h, byName('Tile Shop Kids'), 'Shop Kids');
-    await link(h, byName('Song Card'), 'Muzică');
+    await link(h, byName('Song Card'), frameByName('Player') ? 'Player' : 'Muzică');
     await link(h, byName('Story of the Day'), 'Poveste · Detaliu');
     await link(h, byName('Video Card'), 'Player video');
     await link(h, byName('Event Row'), 'Eveniment · Detaliu');
@@ -790,9 +792,17 @@ async function buildPrototype() {
     await link('Playlist · La culcare', byName('Sleep Timer'), 'Playlist · Temporizator');
     await link('Playlist · La culcare', byName('Download'), 'Descărcările mele');
     await link('Playlist · La culcare', byName('Download Card'), 'Descărcările mele');
-    await link('Playlist · La culcare', byName('Play All'), 'Muzică');
+    await link('Playlist · La culcare', byName('Play All'), frameByName('Player') ? 'Player' : 'Muzică');
     await link('Playlist · Temporizator', s => s.findAll(n => n.name.indexOf('Timer ') === 0 || n.name === 'Scrim'), 'BACK');
     await link('Cont', byName('Row Descărcările mele'), 'Descărcările mele');
+  }
+  // Player pe tot ecranul
+  if (frameByName('Player')) {
+    await link('Muzică', s => s.findAll(n => n.type === 'INSTANCE' && n.parent && n.parent.name === 'Songs'), 'Player');
+    await link('Muzică', byName('Play All'), 'Player');
+    await link('Muzică', byName('Shuffle'), 'Player');
+    await link('Player', byName('Queue'), 'BACK');
+    await link('Player', byName('Up Next'), 'BACK');
   }
   // Ecranele din Cont
   if (frameByName('Setări')) {
@@ -2112,6 +2122,85 @@ async function alignHomeVariants() {
   report.push('   ' + (out.join(' · ') || 'nimic de aliniat'));
 }
 
+// ---------- Muzică v2 + Player pe tot ecranul (polish) ----------
+const ALL_SONGS = [
+  ['Alo, Alo', 'Eldad Kids · 2:52', 'Eldad Kids'], ['Laudă', 'Laudă · 3:00', 'Eldad Kids'], ['Mare și Sfânt', 'Închinare · 3:46', 'Închinare'],
+  ['În fiecare zi', 'Eldad Kids · 4:46', 'Eldad Kids'], ['Dorința mea', 'Închinare · 3:50', 'Închinare'], ['Lupta de la Gabaon', 'Povești biblice · 4:14', 'Povești biblice'],
+  ['Învață de la Iov', 'Povești biblice · 3:53', 'Povești biblice'], ['Veniți copii de pretutindeni', 'Eldad Kids · 3:15', 'Eldad Kids'],
+  ['A frânt temeliile morții', 'Eldad & Eldad Kids · 3:52', 'Eldad Kids'], ['Ce minunat e Dumnezeu', 'Live · 4:30', 'Închinare'], ['Azi mă închin', 'Colind · 3:52', 'Închinare'],
+];
+const icM = {
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  down: '<path d="m6 9 6 6 6-6"/>', more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', eq: '<path d="M4 20v-6M10 20V8M16 20v-9M22 20V4"/>',
+};
+function pillBtn(name, label, icon, bg, fg, solid) {
+  const b = F(name, 'HORIZONTAL', { fill: bg, r: 24, px: 18, py: 13, gap: 8, align: 'CENTER', justify: 'CENTER', stroke: bg === 'paper' ? 'border' : null, sw: 1.5 });
+  b.appendChild(I(icon, fg, 18, solid)); b.appendChild(T(label, { st: 'ExtraBold', sz: 15, c: fg })); return b;
+}
+function buildMuzica2(x, y) {
+  const s = screen('Muzică', x, y, false); const c = body(s, 20, false); c.paddingTop = 58;
+  header(c, 'Muzică', '11 cântece Eldad Kids', (() => { const b = iconBtn('search', 'ink', 'Search'); return b; })());
+  chips(c, ['Toate', 'Eldad Kids', 'Închinare', 'Povești biblice', 'Colinde']);
+  const acts = F('Listen Actions', 'HORIZONTAL', { gap: 10 }); add(c, acts, true);
+  const pa = pillBtn('Play All', 'Ascultă tot', ic.play, 'pink', 'paper', true); grow(acts, pa); pa.layoutSizingVertical = 'HUG';
+  const sh = pillBtn('Shuffle', 'Amestecă', icP.shuffle, 'paper', 'ink'); grow(acts, sh); sh.layoutSizingVertical = 'HUG';
+  add(c, sectionTitle('Pentru fiecare moment'), true); add(c, playlistsRow('Music Playlists'), true);
+  const hd = sec(c, 'Toate cântecele'); hd.appendChild(T('11 · 40 min', { st: 'Bold', sz: 13, c: 'muted' }));
+  const list = F('Songs', 'VERTICAL', { gap: 6 }); add(c, list, true);
+  ALL_SONGS.forEach(([t, m], i) => {
+    const r = songRowInst(list, t, m);
+    if (i === 0) { r.fills = [P('pink-soft')]; r.name = 'Song Row · se redă'; }
+  });
+  const note = F('Note', 'HORIZONTAL', { fill: 'cyan-soft', r: 16, px: 14, py: 12, gap: 10, align: 'CENTER' }); add(c, note, true);
+  note.appendChild(I(icP.download, 'cyanD', 18)); add(note, T('Descarcă playlisturile ca să le asculți și fără internet.', { st: 'SemiBold', sz: 13, wrap: true, lh: 140 }), true);
+  mini(s); tab(s, 'Muzică'); return s;
+}
+function buildPlayer() {
+  const s = screen('Player', 0, 0, true); s.fills = [gradPaint('#ffe3ee', HEX.warm)];
+  const c = F('Content', 'VERTICAL', { gap: 18, px: 24 }); c.paddingTop = 58; c.paddingBottom = 34; s.appendChild(c); c.layoutSizingHorizontal = 'FILL'; c.layoutSizingVertical = 'FILL';
+  const top = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
+  const dn = iconBtn('back', 'ink', 'Înapoi'); dn.children.forEach(k => k.remove()); dn.appendChild(I(icM.down, 'ink', 22)); top.appendChild(dn);
+  const ctx = F('Context', 'VERTICAL', { align: 'CENTER' }); top.appendChild(ctx);
+  ctx.appendChild(T('SE REDĂ DIN', { st: 'ExtraBold', sz: 11, c: 'pink-text' })); ctx.appendChild(T('Toate cântecele', { st: 'ExtraBold', sz: 15 }));
+  const mo = iconBtn('back', 'ink', 'More'); mo.children.forEach(k => k.remove()); mo.appendChild(I(icM.more, 'ink', 22)); top.appendChild(mo);
+  const np = F('Now Playing', 'VERTICAL', { gap: 20, align: 'CENTER' }); add(c, np, true);
+  const cov = box('Cover', 'pink-soft', 280, 32); cov.appendChild(I(ic.music, 'pink', 88)); np.appendChild(cov);
+  const tr = F('Title Row', 'HORIZONTAL', { gap: 12, align: 'CENTER' }); add(np, tr, true);
+  const ti = F('Titles', 'VERTICAL', { gap: 2 }); add(tr, ti, true);
+  ti.appendChild(T('Alo, Alo', { f: 'Baloo 2', st: 'ExtraBold', sz: 30, lh: 105 })); ti.appendChild(T('Eldad Kids', { st: 'Bold', sz: 16, c: 'muted' }));
+  const hb = box('Favorite', 'pink-soft', 48, 24); hb.appendChild(I(ic.heart, 'pink', 22, true)); tr.appendChild(hb);
+  const pr = F('Progress', 'VERTICAL', { gap: 8 }); add(c, pr, true);
+  const bar = figma.createFrame(); bar.name = 'Bar'; bar.resize(342, 16); bar.fills = []; bar.clipsContent = false; pr.appendChild(bar);
+  const t1 = figma.createRectangle(); t1.resize(342, 6); t1.y = 5; t1.cornerRadius = 3; t1.fills = [P('border')]; bar.appendChild(t1);
+  const t2 = figma.createRectangle(); t2.resize(136, 6); t2.y = 5; t2.cornerRadius = 3; t2.fills = [P('pink')]; bar.appendChild(t2);
+  const kn = figma.createEllipse(); kn.resize(16, 16); kn.x = 128; kn.fills = [P('pink')]; kn.strokes = [P('paper')]; kn.strokeWeight = 3; bar.appendChild(kn);
+  const tm = F('Times', 'HORIZONTAL', { justify: 'SPACE_BETWEEN' }); add(pr, tm, true); tm.appendChild(T('1:09', { st: 'Bold', sz: 13, c: 'muted' })); tm.appendChild(T('-1:43', { st: 'Bold', sz: 13, c: 'muted' }));
+  const ct = F('Controls', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, ct, true);
+  const g = (svg, n, col, solid) => { const b = box(n, null, 48, 24); b.appendChild(I(svg, col || 'ink', 24, solid)); return b; };
+  ct.appendChild(g(icP.shuffle, 'Shuffle', 'pink')); ct.appendChild(g(icH.prev, 'Prev', 'ink', true));
+  const pl = box('Pause', 'pink', 80, 40); pl.appendChild(I(icM.pause, 'paper', 30, true)); ct.appendChild(pl);
+  ct.appendChild(g(icH.next, 'Next', 'ink', true)); ct.appendChild(g(icM.repeat, 'Repeat', 'muted'));
+  spacer(c);
+  const tools = F('Tools', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, tools, true);
+  const tool = (svg, label, n) => { const b = F(n, 'VERTICAL', { gap: 4, align: 'CENTER' }); b.appendChild(I(svg, 'ink', 22)); b.appendChild(T(label, { st: 'Bold', sz: 12, c: 'muted' })); tools.appendChild(b); };
+  tool(icP.timer, 'Temporizator', 'Timer'); tool(icP.download, 'Descarcă', 'Download'); tool(ic.users, 'Trimite', 'Share'); tool(icM.list, 'Lista', 'Queue');
+  const nx = F('Up Next', 'HORIZONTAL', { fill: 'paper', r: 20, px: 12, py: 10, gap: 12, align: 'CENTER' }); add(c, nx, true);
+  const nc = box('Cover', 'yellow-soft', 44, 12); nc.appendChild(I(ic.music, 'yellowD', 20)); nx.appendChild(nc);
+  const nt = F('Info', 'VERTICAL', { gap: 1 }); add(nx, nt, true); nt.appendChild(T('URMEAZĂ', { st: 'ExtraBold', sz: 11, c: 'muted' })); nt.appendChild(T('Laudă', { st: 'ExtraBold', sz: 15 }));
+  nx.appendChild(I(icM.list, 'muted', 20));
+  return s;
+}
+async function replaceMuzica() {
+  const old = frameByName('Muzică'); if (!old) throw new Error('nu găsesc Muzică');
+  const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
+  const n = buildMuzica2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
+  const oldP = frameByName('Player'); if (oldP) oldP.remove();
+  placeInSection(n, buildPlayer(), true);
+  report.push('   Muzică refăcut, Player nou');
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2160,6 +2249,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'music') {
+    await step('Muzică refăcut + Player nou', replaceMuzica);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip (cu Player)', buildPrototype);
   } else if (MODE === 'home2') {
     if (!frameByName('Home · se încarcă') || !frameByName('05 Home · CTA după login') || frameByName('05 Home · CTA după login').findOne(n => n.name === 'Continue Listening') == null) await step('Variantele lui Acasă aliniate', alignHomeVariants);
     await step('Cercurile de pe dale, estompate', softenDeco);
