@@ -14,13 +14,14 @@
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'story' = Poveste · Detaliu refăcut (polish): ilustrație pe toată lățimea, foaie de lectură, bară de ascultare.
 //       'stories' = Povești refăcut (polish): continuă să citești, povestea zilei, grilă de povești.
 //       'music' = Muzică refăcut + ecranul nou Player (pe tot ecranul), cu legăturile spre el.
 //       'home2' = aliniază „Home · se încarcă” și „05 Home · CTA după login” la noul Acasă.
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'stories';
+const MODE = 'story';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -867,7 +868,7 @@ async function fixedBars() {
     const kids = s.children; const fixed = [];
     for (let i = kids.length - 1; i >= 0; i--) {
       const k = kids[i];
-      const isBar = k.type === 'INSTANCE' || ['Mini Player Dock', 'Audio Bar', 'Action Bar', 'Kid Tab Bar'].indexOf(k.name) >= 0;
+      const isBar = k.type === 'INSTANCE' || ['Mini Player Dock', 'Audio Bar', 'Audio Dock', 'Action Bar', 'Kid Tab Bar'].indexOf(k.name) >= 0;
       if (!isBar) break; fixed.unshift(k);
     }
     if (!fixed.length) continue;
@@ -2259,6 +2260,81 @@ async function replacePovesti() {
   const n = buildPovesti2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
 }
 
+// ---------- Poveste · Detaliu v2 (polish) ----------
+const STORY_PARAS = [
+  'Cu mult timp în urmă, poporul Israel era pregătit de luptă împotriva filistenilor. Cele două armate stăteau pe dealuri opuse, iar între ele era o vale. În fiecare zi, din tabăra filistenilor ieșea un războinic uriaș pe nume Goliat.',
+  'Goliat era foarte înalt, purta o armură grea și îi provoca pe israeliți să trimită un singur om care să lupte cu el. Când îl auzeau, soldații se temeau și nimeni nu voia să înainteze.',
+  'Într-o zi, David a venit în tabără ca să le aducă mâncare fraților săi mai mari. David nu era soldat. Era un tânăr păstor care avea grijă de oile tatălui său. Când l-a auzit pe Goliat batjocorind poporul lui Dumnezeu, David s-a întrebat de ce toți se temeau atât de tare.',
+  'David și-a amintit cum Dumnezeu îl ajutase să-și apere turma atunci când veniseră animale sălbatice. El știa că nu era cel mai puternic dintre oameni, dar avea încredere în Dumnezeu.',
+  'Regele Saul i-a oferit armura lui, însă era prea grea pentru David. Așa că David a mers spre vale cu ceea ce știa să folosească: praștia lui și câteva pietre netede.',
+  'Goliat a râs când l-a văzut. Dar David i-a spus că nu vine bazându-se pe sabie sau suliță, ci în Numele Domnului. A pus o piatră în praștie, a rotit-o și a aruncat-o. Piatra l-a lovit pe Goliat, iar uriașul a căzut.',
+  'În acea zi, toți au văzut că Dumnezeu poate lucra și prin cineva pe care ceilalți îl consideră prea mic sau prea slab. David nu a câștigat pentru că era cel mai mare, ci pentru că a ales să se încreadă în Dumnezeu.',
+];
+function roundBtn(name, svg, col, solid) { const b = box(name, 'paper', 44, 22); b.appendChild(I(svg, col, 22, solid)); return b; }
+function buildStory2(x, y) {
+  const st = STORIES[0];
+  const s = screen('Poveste · Detaliu', x, y, false); s.itemSpacing = -32;
+  // ilustrația pe toată lățimea, cu butoanele deasupra
+  const hero = figma.createFrame(); hero.name = 'Hero'; hero.resize(390, 320); hero.fills = [P('violet-soft')]; hero.clipsContent = true; s.appendChild(hero); hero.layoutSizingHorizontal = 'FILL';
+  const art = box('Story Art', 'violet-soft', 390, 0, 320); art.appendChild(I(ic.book, 'violetD', 88)); hero.appendChild(art); art.x = 0; art.y = 0;
+  const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); hero.appendChild(tb); tb.primaryAxisSizingMode = 'FIXED'; tb.resize(350, 44); tb.x = 20; tb.y = 54;
+  tb.appendChild(roundBtn('Înapoi', ic.back, 'ink'));
+  const rt = F('Right', 'HORIZONTAL', { gap: 8 }); tb.appendChild(rt); rt.appendChild(roundBtn('Mărime text', ic.text, 'ink')); rt.appendChild(roundBtn('Favorit', ic.heart, 'pink', true));
+  // foaia cu textul
+  const c = F('Content', 'VERTICAL', { fill: 'warm', px: 20, gap: 18 }); c.paddingTop = 26; c.paddingBottom = 40; c.topLeftRadius = c.topRightRadius = 32;
+  s.appendChild(c); c.layoutSizingHorizontal = 'FILL';
+  const handle = figma.createRectangle(); handle.name = 'Handle'; handle.resize(40, 5); handle.cornerRadius = 3; handle.fills = [P('border')];
+  const hw = F('Handle Row', 'HORIZONTAL', { justify: 'CENTER' }); add(c, hw, true); hw.appendChild(handle);
+  const tags = F('Tags', 'HORIZONTAL', { gap: 6 }); add(c, tags, true);
+  [[st[1], 'violet-soft', 'violetD'], [st[2], 'soft', 'ink'], [st[3], 'soft', 'ink']].forEach(([t, bg, fg]) => { const g = F('Tag', 'HORIZONTAL', { fill: bg, r: 10, px: 10, py: 5 }); g.appendChild(T(t, { st: 'ExtraBold', sz: 12, c: fg })); tags.appendChild(g); });
+  const tt = F('Title', 'VERTICAL', { gap: 6 }); add(c, tt, true);
+  add(tt, T(st[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 32, wrap: true, lh: 102 }), true);
+  const ref = F('Reference', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); tt.appendChild(ref); ref.appendChild(I(ic.book, 'pink-text', 16)); ref.appendChild(T(st[5], { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  const rp = F('Reading Progress', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); add(c, rp, true);
+  const bar = figma.createFrame(); bar.name = 'Bar'; bar.resize(200, 6); bar.cornerRadius = 3; bar.fills = [P('soft')]; const bf = figma.createRectangle(); bf.resize(30, 6); bf.cornerRadius = 3; bf.fills = [P('violet')]; bar.appendChild(bf); rp.appendChild(bar); bar.layoutSizingHorizontal = 'FILL';
+  rp.appendChild(T('Ai citit 15% · mai sunt 6 min', { st: 'Bold', sz: 12, c: 'muted' }));
+  const txt = F('Story Text', 'VERTICAL', { gap: 16 }); add(c, txt, true);
+  STORY_PARAS.forEach((p, i) => add(txt, T(p, i === 0 ? { st: 'SemiBold', sz: 18, wrap: true, lh: 155 } : { sz: 17, wrap: true, lh: 160 }), true));
+  const end = F('The End', 'HORIZONTAL', { gap: 10, align: 'CENTER', justify: 'CENTER' }); add(c, end, true);
+  end.appendChild(I(ic.star, 'yellow', 14, true)); end.appendChild(T('Sfârșit', { f: 'Baloo 2', st: 'ExtraBold', sz: 18, c: 'muted' })); end.appendChild(I(ic.star, 'yellow', 14, true));
+  const mor = F('Moral', 'HORIZONTAL', { fill: 'yellow-soft', r: 24, px: 16, py: 16, gap: 12 }); add(c, mor, true);
+  const mb = box('Icon', 'paper', 40, 13); mb.appendChild(I(ic.star, 'yellowD', 20, true)); mor.appendChild(mb);
+  const mt = F('Text', 'VERTICAL', { gap: 4 }); add(mor, mt, true);
+  mt.appendChild(T('Ce învățăm', { st: 'ExtraBold', sz: 15 }));
+  add(mt, T('Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.', { st: 'SemiBold', sz: 15, wrap: true, lh: 150 }), true);
+  const qh = sec(c, 'Hai să vorbim'); qh.appendChild(T('pentru familie', { st: 'Bold', sz: 13, c: 'muted' }));
+  const qs = F('Discussion', 'VERTICAL', { gap: 8 }); add(c, qs, true);
+  ['De ce se temeau soldații de Goliat?', 'În ce și-a pus David încrederea?', 'Ce lucru pare foarte mare sau greu pentru tine și ai putea să-I ceri lui Dumnezeu curaj?'].forEach((q, i) => {
+    const r = F('Question', 'HORIZONTAL', { fill: 'paper', r: 18, px: 14, py: 14, gap: 12 }); add(qs, r, true);
+    const n = box('Nr', 'violetD', 28, 14); n.appendChild(T(String(i + 1), { st: 'ExtraBold', sz: 13, c: 'paper' })); r.appendChild(n);
+    add(r, T(q, { st: 'Bold', sz: 15, wrap: true, lh: 140 }), true);
+  });
+  const done = pillBtn('Mark Read', 'Am citit povestea', ic.check, 'paper', 'ink'); add(c, done, true);
+  sec(c, 'Alte povești', 'Toate');
+  const car = carousel(c, 'More Stories');
+  STORIES.slice(1, 4).forEach(o => {
+    const card = F('Story Card', 'VERTICAL', { gap: 8 }); car.appendChild(card); card.counterAxisSizingMode = 'FIXED'; card.resize(156, 10); card.primaryAxisSizingMode = 'AUTO';
+    const cv = box('Cover', TONE[o[4]][0], 156, 20, 116); cv.appendChild(I(ic.book, TONE[o[4]][1], 36)); card.appendChild(cv);
+    add(card, T(o[0], { st: 'ExtraBold', sz: 14, lines: 2, lh: 125 }), true); card.appendChild(T(o[1] + ' · ' + o[2], { st: 'SemiBold', sz: 12, c: 'muted' }));
+  });
+  // bara de ascultare
+  const ab = F('Audio Bar', 'HORIZONTAL', { fill: 'ink', r: 24, px: 10, py: 10, gap: 12, align: 'CENTER' });
+  const dock = F('Audio Dock', 'VERTICAL', { px: 16 }); dock.paddingTop = 8; dock.paddingBottom = 30; dock.fills = [P('warm')]; s.appendChild(dock); dock.layoutSizingHorizontal = 'FILL';
+  add(dock, ab, true);
+  const lb = box('Listen', 'pink', 48, 24); lb.appendChild(I(ic.play, 'paper', 20, true)); ab.appendChild(lb);
+  const at = F('Text', 'VERTICAL', { gap: 4 }); add(ab, at, true);
+  at.appendChild(T('Ascultă povestea', { st: 'ExtraBold', sz: 15, c: 'paper' }));
+  const ap = figma.createFrame(); ap.name = 'Bar'; ap.resize(150, 4); ap.cornerRadius = 2; ap.fills = [wPaint(0.25)]; const af = figma.createRectangle(); af.resize(0.01, 4); af.fills = [P('pink')]; ap.appendChild(af); at.appendChild(ap); ap.layoutSizingHorizontal = 'FILL';
+  at.appendChild(wText('Citită cu voce · 7 min', { st: 'SemiBold', sz: 12 }, 0.75));
+  const q = F('Q', 'HORIZONTAL', { r: 14, px: 10, py: 7 }); q.fills = [wPaint(0.15)]; q.appendChild(wText('3 întrebări', { st: 'ExtraBold', sz: 12 })); ab.appendChild(q);
+  return s;
+}
+async function replaceStory() {
+  const old = frameByName('Poveste · Detaliu'); if (!old) throw new Error('nu găsesc Poveste · Detaliu');
+  const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
+  const n = buildStory2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -2307,6 +2383,12 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'story') {
+    await step('Poveste · Detaliu refăcut (polish)', replaceStory);
+    await step('Secțiuni potrivite după ecrane', fitSections);
+    await step('Coperțile reale', applyCovers);
+    await step('Bare de jos fixe la derulare', fixedBars);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'stories') {
     await step('Povești refăcut (polish)', replacePovesti);
     await step('Secțiuni potrivite după ecrane', fitSections);

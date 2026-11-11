@@ -26,7 +26,12 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'stories'` (**setarea actuală**): **Povești** refăcut (polish).
+- `'story'` (**setarea actuală**): **Poveste · Detaliu** refăcut (polish).
+  - ilustrația pe toată lățimea, cu butoanele Înapoi, Mărime text și Favorit deasupra;
+  - foaia de lectură care urcă peste ilustrație: etichete, titlu, referință, progresul de citire, textul (primul paragraf mai mare) și „Sfârșit”;
+  - „Ce învățăm”, întrebările pentru familie, butonul „Am citit povestea”, alte povești;
+  - bara „Ascultă povestea”, închisă la culoare și fixă jos.
+- `'stories'`: rulat pe 11.11.2026, toți pașii OK: **Povești** refăcut (polish).
   - „Continuă să citești” cu copertă, progres și buton;
   - povestea zilei pe un card violet în gradient, cu ilustrația, referința biblică și butoanele Citește / Ascultă;
   - toate cele 6 povești într-o grilă de 2 coloane, cu ilustrația, tema, durata și vârsta;
