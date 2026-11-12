@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'a11y' = mărește țintele de atingere la 44 px și reface verificarea finală.
 //       'rename' = numele părintelui devine Daniel Bran și cântecul care se redă devine „Ce minunat e Dumnezeu”, în tot fișierul.
 //       'audit' = verificare finală: contrast WCAG, ținte de atingere, diacritice, texte vechi. Nu modifică ecranele.
 //       'waitlist' = eveniment plin: Eveniment · Plin și Listă de așteptare.
@@ -36,7 +37,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'rename';
+const MODE = 'a11y';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -3261,7 +3262,7 @@ function auBg(node) {
 function auDimmed(node, root) { for (let n = node; n && n !== root.parent; n = n.parent) { if ('opacity' in n && n.opacity < 0.9) return true; if (n.visible === false) return true; } return false; }
 async function runAudit() {
   const items = { contrast: [], touch: [], diac: [], words: [] };
-  const screens = screensOnPage().filter(n => n.type === 'FRAME');
+  const screens = screensOnPage().filter(n => n.type === 'FRAME' && n.name !== 'Audit report' && n.name !== 'Plugin report');
   for (const s of screens) {
     for (const t of s.findAll(n => n.type === 'TEXT')) {
       if (auDimmed(t, s)) continue;
@@ -3338,6 +3339,38 @@ async function renameEverywhere() {
   report.push('   ' + names + ' texte cu numele schimbate · ' + songs + ' texte cu cântecul care se redă · ' + rows + ' rând marcat în Muzică');
 }
 
+// ---------- Ținte de atingere de minim 44 px (fără să schimbe aspectul) ----------
+async function enlargeTargets() {
+  let n = 0;
+  const screens = screensOnPage().filter(k => k.type === 'FRAME' && k.name !== 'Audit report' && k.name !== 'Plugin report');
+  for (const s of screens) {
+    for (const node of s.findAll(k => 'reactions' in k && k.reactions && k.reactions.length)) {
+      if (node.width >= 44 && node.height >= 44) continue;
+      try {
+        if (node.type === 'TEXT') {
+          const par = node.parent; if (!par || !('layoutMode' in par) || par.layoutMode === 'NONE') continue;
+          const idx = par.children.indexOf(node); const fill = node.layoutSizingHorizontal === 'FILL';
+          const w = F('Link · ' + node.characters.slice(0, 30), 'HORIZONTAL', { align: 'CENTER', justify: 'CENTER' });
+          par.insertChild(idx, w); w.appendChild(node); if (fill) { w.layoutSizingHorizontal = 'FILL'; node.layoutSizingHorizontal = 'FILL'; }
+          const padV = Math.max(0, Math.ceil((44 - node.height) / 2)); const padH = Math.max(0, Math.ceil((44 - node.width) / 2));
+          w.paddingTop = w.paddingBottom = padV; w.paddingLeft = w.paddingRight = padH;
+          await w.setReactionsAsync(node.reactions); await node.setReactionsAsync([]); n++;
+        } else if (node.type === 'FRAME' && node.layoutMode !== 'NONE') {
+          const hasFill = Array.isArray(node.fills) && node.fills.some(f => f.visible !== false);
+          if (hasFill && node.name === 'Add') { node.resize(Math.max(44, node.width), Math.max(44, node.height)); node.cornerRadius = node.height / 2; n++; continue; }
+          const dv = Math.max(0, Math.ceil((44 - node.height) / 2)), dh = Math.max(0, Math.ceil((44 - node.width) / 2));
+          if (hasFill) { // butoane cu fundal: crește înălțimea, păstrează forma
+            if (node.primaryAxisSizingMode === 'FIXED' || node.counterAxisSizingMode === 'FIXED') node.resize(Math.max(44, node.width), Math.max(44, node.height));
+            else { node.paddingTop += dv; node.paddingBottom += dv; node.paddingLeft += dh; node.paddingRight += dh; }
+          } else { node.paddingTop += dv; node.paddingBottom += dv; node.paddingLeft += dh; node.paddingRight += dh; }
+          n++;
+        }
+      } catch (e) { }
+    }
+  }
+  report.push('   ' + n + ' ținte de atingere mărite la 44 px');
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -3386,6 +3419,9 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'a11y') {
+    await step('Ținte de atingere de minim 44 px', enlargeTargets);
+    await step('Verificare finală (nu modifică nimic)', runAudit);
   } else if (MODE === 'rename') {
     await step('Daniel Bran și „Ce minunat e Dumnezeu” în tot fișierul', renameEverywhere);
     await step('Coperțile reale (pentru noul cântec)', applyCovers);

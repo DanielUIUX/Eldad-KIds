@@ -23,10 +23,12 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
   python3 -m venv .venv && .venv/bin/pip install pillow resvg-py
   .venv/bin/python figma-plugin/tools/build.py
   ```
+- `tools/mock.js`: test rapid fără Figma, ca să prinzi erorile de cod înainte de rulare: `node figma-plugin/tools/mock.js figma-plugin/code.js "buildHome2(0,0);"`
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'rename'` (**setarea actuală**): în tot fișierul (App Screens, Design System, Store Pack), părintele devine **Daniel Bran** (inițiale DB, daniel@exemplu.ro, copilul Andrei Bran), iar cântecul care se redă devine **Ce minunat e Dumnezeu** (4:30): cardul de pe Acasă, mini playerul, Playerul, Modul copil și rândul marcat din Muzică. Pune apoi coperta potrivită. Codul pluginului folosește deja noile valori, deci și refacerile viitoare le păstrează.
+- `'a11y'` (**setarea actuală**): mărește la minim 44 × 44 px elementele apăsabile mai mici (linkuri text, butoanele „+” din Shop, lista din Player etc.), fără să schimbe aspectul, apoi reface verificarea finală.
+- `'rename'`: rulat pe 11.11.2026, toți pașii OK: în tot fișierul (App Screens, Design System, Store Pack), părintele devine **Daniel Bran** (inițiale DB, daniel@exemplu.ro, copilul Andrei Bran), iar cântecul care se redă devine **Ce minunat e Dumnezeu** (4:30): cardul de pe Acasă, mini playerul, Playerul, Modul copil și rândul marcat din Muzică. Pune apoi coperta potrivită. Codul pluginului folosește deja noile valori, deci și refacerile viitoare le păstrează.
 - `'audit'`: verificare finală: verificare finală, **nu modifică ecranele**. Pune pe canvas cardul „Audit report” cu:
   - textele sub contrastul WCAG AA (4,5:1, sau 3:1 pentru text mare), calculat față de fundalul real din spatele fiecărui text;
   - elementele apăsabile mai mici de 44 × 44 px;
