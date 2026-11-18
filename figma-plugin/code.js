@@ -17,6 +17,7 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'viewport' = ecranele trec la 390 × 867 (telefoane 20:9, ex. Xiaomi 13T Pro): barele de jos stau la margine; reface cartea.
 //       'book' = Mod carte: povestea pagină cu pagină, cu swipe și săgeți, plus butonul „Citește ca o carte”.
 //       'a11y' = mărește țintele de atingere la 44 px și reface verificarea finală.
 //       'rename' = numele părintelui devine Daniel Bran și cântecul care se redă devine „Ce minunat e Dumnezeu”, în tot fișierul.
@@ -38,8 +39,10 @@ const ASSET_TITLES = {"Alo, Alo": {"key": "music/n0HTj8DL9X8", "mode": "FILL"}, 
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'book';
+const MODE = 'viewport';
 const PAGE_NAME = '📱 App Screens';
+// Înălțimea ecranului: 867 = proporția 20:9 (Android, ex. Xiaomi 13T Pro) la 390 px lățime. Inițial 844 (iPhone).
+const VH = 867;
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
   povesti: '5:13', desene: '8:319', story: '8:408', shop: '8:445', evDetail: '9:409',
@@ -118,7 +121,7 @@ function grow(p, c) { p.appendChild(c); c.layoutSizingHorizontal = 'FILL'; c.lay
 function box(name, bg, w, r, h) { const f = F(name, 'HORIZONTAL', { fill: bg, r, align: 'CENTER', justify: 'CENTER' }); f.primaryAxisSizingMode = 'FIXED'; f.counterAxisSizingMode = 'FIXED'; f.resize(w, h || w); return f; }
 function spacer(p) { const s = F('Spacer', 'VERTICAL'); return grow(p, s); }
 function screen(name, x, y, fixed = true) {
-  const s = AL('VERTICAL'); s.name = name; s.counterAxisSizingMode = 'FIXED'; s.primaryAxisSizingMode = 'FIXED'; s.resize(390, 844);
+  const s = AL('VERTICAL'); s.name = name; s.counterAxisSizingMode = 'FIXED'; s.primaryAxisSizingMode = 'FIXED'; s.resize(390, VH);
   if (fixed) s.clipsContent = true; else s.primaryAxisSizingMode = 'AUTO';
   s.fills = [P('warm')]; s.x = x; s.y = y; s.setPluginData('fixed', fixed ? '1' : '0'); return s;
 }
@@ -486,7 +489,7 @@ function shopError() {
 }
 async function logoutDialog() {
   const src = await figma.getNodeByIdAsync(ID.cont); const s = src.clone(); s.name = 'Cont · Ieși din cont'; const [x, y] = nextPos(); s.x = x; s.y = y;
-  const scrim = figma.createRectangle(); scrim.name = 'Scrim'; s.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.resize(390, 844); scrim.x = 0; scrim.y = 0; scrim.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
+  const scrim = figma.createRectangle(); scrim.name = 'Scrim'; s.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.resize(390, VH); scrim.x = 0; scrim.y = 0; scrim.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
   const d = F('Dialog', 'VERTICAL', { fill: 'paper', r: 28, px: 22, py: 24, gap: 14, align: 'CENTER' }); s.appendChild(d); d.layoutPositioning = 'ABSOLUTE'; d.counterAxisSizingMode = 'FIXED'; d.resize(330, 100); d.primaryAxisSizingMode = 'AUTO';
   const ib = box('Icon', 'pink-soft', 56, 28); ib.appendChild(I(ic.lock, 'pink-text', 26)); d.appendChild(ib);
   add(d, T('Ieși din cont?', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, center: true, wrap: true }), true);
@@ -494,7 +497,7 @@ async function logoutDialog() {
   const a = F('Actions', 'VERTICAL', { gap: 10 }); add(d, a, true);
   const danger = F('Danger Button', 'HORIZONTAL', { fill: 'pink-soft', r: 26, align: 'CENTER', justify: 'CENTER' }); danger.primaryAxisSizingMode = 'FIXED'; danger.counterAxisSizingMode = 'FIXED'; danger.resize(286, 52); add(a, danger, true); danger.appendChild(T('Ieși din cont', { st: 'ExtraBold', sz: 16, c: 'pink-text' }));
   btnS(a, 'Anulează');
-  d.x = 30; d.y = (844 - d.height) / 2;
+  d.x = 30; d.y = (VH - d.height) / 2;
 }
 function favorites() {
   const [x, y] = nextPos(); const s = screen('Favorite · gol', x, y); const c = body(s, 20);
@@ -910,7 +913,7 @@ async function fixedBars() {
   let n = 0;
   for (const s of screensOnPage().filter(f => f.type === 'FRAME' && f.layoutMode === 'VERTICAL')) {
     s.overflowDirection = 'VERTICAL';
-    if (s.height <= 844 || s.numberOfFixedChildren > 0) continue;
+    if (s.height <= VH || s.numberOfFixedChildren > 0) continue;
     const kids = s.children; const fixed = [];
     for (let i = kids.length - 1; i >= 0; i--) {
       const k = kids[i];
@@ -920,7 +923,7 @@ async function fixedBars() {
     if (!fixed.length) continue;
     const total = fixed.reduce((a, k) => a + k.height, 0);
     const content = s.children.find(k => k.name === 'Content'); if (content) content.paddingBottom = (content.paddingBottom || 0) + total;
-    let y = 844 - total;
+    let y = VH - total;
     for (const k of fixed) { const h = k.height; k.layoutPositioning = 'ABSOLUTE'; k.x = 0; k.y = y; k.resize(390, h); y += h; }
     s.numberOfFixedChildren = fixed.length; n++;
   }
@@ -1490,8 +1493,8 @@ function buildPlaylist() {
 }
 async function buildTimerSheet() {
   const src = frameByName(PL.list); if (!src) throw new Error('lipsește ecranul playlistului');
-  const s = src.clone(); s.name = PL.timer; s.primaryAxisSizingMode = 'FIXED'; s.resize(390, 844); s.clipsContent = true; s.numberOfFixedChildren = 0;
-  const scrim = figma.createRectangle(); scrim.name = 'Scrim'; s.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.resize(390, 844); scrim.x = 0; scrim.y = 0; scrim.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
+  const s = src.clone(); s.name = PL.timer; s.primaryAxisSizingMode = 'FIXED'; s.resize(390, VH); s.clipsContent = true; s.numberOfFixedChildren = 0;
+  const scrim = figma.createRectangle(); scrim.name = 'Scrim'; s.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.resize(390, VH); scrim.x = 0; scrim.y = 0; scrim.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
   const sh = F('Bottom Sheet · Temporizator', 'VERTICAL', { fill: 'paper', px: 20, gap: 14 }); sh.paddingTop = 12; sh.paddingBottom = 34; sh.topLeftRadius = sh.topRightRadius = 32;
   s.appendChild(sh); sh.layoutPositioning = 'ABSOLUTE'; sh.counterAxisSizingMode = 'FIXED'; sh.resize(390, 100); sh.primaryAxisSizingMode = 'AUTO';
   const hd = figma.createRectangle(); hd.name = 'Handle'; hd.resize(44, 5); hd.cornerRadius = 3; hd.fills = [P('border')]; sh.appendChild(hd); sh.counterAxisAlignItems = 'CENTER';
@@ -1503,7 +1506,7 @@ async function buildTimerSheet() {
     const r = F('Timer ' + l, 'HORIZONTAL', { fill: on ? 'violet-soft' : 'paper', r: 16, px: 16, py: 13, gap: 10, align: 'CENTER', stroke: on ? 'violet' : 'border', sw: on ? 2 : 1 }); add(opts, r, true);
     add(r, T(l, { st: on ? 'ExtraBold' : 'Bold', sz: 15 }), true); if (on) r.appendChild(I(ic.check, 'violetD', 18));
   });
-  sh.x = 0; sh.y = 844 - sh.height;
+  sh.x = 0; sh.y = VH - sh.height;
   return s;
 }
 function buildDownloads() {
@@ -2165,7 +2168,7 @@ async function alignHomeVariants() {
       const geo = keep.map(k => [k, k.x, k.y]);
       const n = home.clone(); n.name = '05 Home · CTA după login';
       const p = oldC.parent, i = p.children.indexOf(oldC); p.insertChild(i, n); n.x = oldC.x; n.y = oldC.y;
-      n.primaryAxisSizingMode = 'FIXED'; n.resize(390, 844); n.clipsContent = true; n.numberOfFixedChildren = 0;
+      n.primaryAxisSizingMode = 'FIXED'; n.resize(390, VH); n.clipsContent = true; n.numberOfFixedChildren = 0;
       for (const [k, x, y] of geo) { n.appendChild(k); if (n.layoutMode !== 'NONE') k.layoutPositioning = 'ABSOLUTE'; k.x = x; k.y = y; }
       oldC.remove(); out.push('CTA pe noul Acasă (' + keep.length + ' straturi mutate)');
     }
@@ -3137,8 +3140,8 @@ function buildAccountCreated2(x, y) {
 }
 function buildLogout2(x, y) {
   const src = frameByName('Cont'); if (!src) throw new Error('nu găsesc Cont');
-  const s = src.clone(); s.name = 'Cont · Ieși din cont'; s.primaryAxisSizingMode = 'FIXED'; s.resize(390, 844); s.clipsContent = true; s.numberOfFixedChildren = 0;
-  const scrim = figma.createRectangle(); scrim.name = 'Scrim'; s.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.resize(390, 844); scrim.x = 0; scrim.y = 0; scrim.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
+  const s = src.clone(); s.name = 'Cont · Ieși din cont'; s.primaryAxisSizingMode = 'FIXED'; s.resize(390, VH); s.clipsContent = true; s.numberOfFixedChildren = 0;
+  const scrim = figma.createRectangle(); scrim.name = 'Scrim'; s.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.resize(390, VH); scrim.x = 0; scrim.y = 0; scrim.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.55 }];
   const d = F('Dialog', 'VERTICAL', { fill: 'paper', px: 22, gap: 14, align: 'CENTER' }); d.paddingTop = 12; d.paddingBottom = 34; d.topLeftRadius = d.topRightRadius = 32;
   s.appendChild(d); d.layoutPositioning = 'ABSOLUTE'; d.counterAxisSizingMode = 'FIXED'; d.resize(390, 100); d.primaryAxisSizingMode = 'AUTO';
   const hd = figma.createRectangle(); hd.name = 'Handle'; hd.resize(44, 5); hd.cornerRadius = 3; hd.fills = [P('border')]; d.appendChild(hd);
@@ -3148,7 +3151,7 @@ function buildLogout2(x, y) {
   const a = F('Actions', 'VERTICAL', { gap: 10 }); add(d, a, true);
   const danger = F('Danger Button', 'HORIZONTAL', { fill: 'pink-text', r: 26, align: 'CENTER', justify: 'CENTER' }); add(a, danger, true); danger.counterAxisSizingMode = 'FIXED'; danger.resize(346, 52); danger.layoutSizingHorizontal = 'FILL'; danger.appendChild(T('Ieși din cont', { st: 'ExtraBold', sz: 17, c: 'paper' }));
   btnS(a, 'Anulează');
-  d.x = 0; d.y = 844 - d.height;
+  d.x = 0; d.y = VH - d.height;
   return s;
 }
 async function replaceSmall3() {
@@ -3440,7 +3443,7 @@ function bookShell(name, i) {
   tb.appendChild(roundBtn('Mărime text', ic.text, 'ink'));
   // teancul de pagini + pagina
   const stack = F('Book', 'VERTICAL', {}); grow(s, stack); stack.layoutMode = 'NONE'; stack.clipsContent = false;
-  const W = 362, H = 640;
+  const W = 362, H = 640 + (VH - 844);
   [[8, 8, '#e2d9c6'], [4, 4, '#ece5d6']].forEach(([dx, dy, col], k) => { const r = figma.createRectangle(); r.name = 'Page Edge ' + k; r.resize(W - 8, H - 4); r.cornerRadius = 22; r.fills = [P(col)]; stack.appendChild(r); r.x = dx + 4; r.y = dy; });
   const page = F('Page', 'VERTICAL', { fill: 'paper', r: 22, px: 24, gap: 18 }); page.paddingTop = 26; page.paddingBottom = 26; stack.appendChild(page); page.primaryAxisSizingMode = 'FIXED'; page.counterAxisSizingMode = 'FIXED'; page.resize(W - 8, H - 8); page.x = 0; page.y = 0; page.clipsContent = true;
   // cotorul cărții, în stânga
@@ -3617,6 +3620,28 @@ async function linkPageTurns() {
   report.push('   ' + n + ' legături pentru animația paginii');
 }
 
+// ---------- Ecranele la proporția telefonului (20:9) ----------
+async function migrateViewport() {
+  const d = VH - 844; let n = 0, bars = 0;
+  if (!d) { report.push('   înălțimea e deja ' + VH); return; }
+  for (const s of screensOnPage().filter(k => k.type === 'FRAME' && k.name !== 'Audit report' && k.name !== 'Plugin report')) {
+    if (s.getPluginData('vh') === String(VH)) continue;
+    const fixedScreen = s.primaryAxisSizingMode === 'FIXED' && Math.abs(s.height - 844) < 1;
+    const kids = s.children;
+    const nf = s.numberOfFixedChildren || 0;
+    kids.forEach((k, i) => {
+      const abs = ('layoutPositioning' in k && k.layoutPositioning === 'ABSOLUTE') || s.layoutMode === 'NONE';
+      const isFixed = i >= kids.length - nf;
+      if (!abs && !isFixed) return;
+      if (Math.abs(k.height - 844) < 1 && Math.abs(k.y) < 1) { k.resize(k.width, VH); return; } // fundal întunecat pe tot ecranul
+      if (Math.abs(k.y + k.height - 844) < 2) { k.y += d; bars++; } // bare și ferestre lipite de marginea de jos
+    });
+    if (fixedScreen) s.resize(s.width, VH);
+    s.setPluginData('vh', String(VH)); n++;
+  }
+  report.push('   ' + n + ' ecrane trecute la ' + VH + ' px · ' + bars + ' bare/ferestre mutate jos');
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -3665,6 +3690,13 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'viewport') {
+    await step('Ecranele la 390 × ' + VH + ' (20:9)', migrateViewport);
+    await step('Cartea refăcută la noua înălțime', buildBookMode);
+    await step('Coperțile reale', applyCovers);
+    await step('Ilustrația pe toate paginile', bookArtSync);
+    await step('Animația de dat pagina', buildPageTurns);
+    await step('Legături de prototip', buildPrototype);
   } else if (MODE === 'book') {
     await step('Mod carte: copertă, 7 pagini, final', buildBookMode);
     await step('Coperțile reale', applyCovers);

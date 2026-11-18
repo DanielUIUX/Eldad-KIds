@@ -90,6 +90,8 @@ Designul aplicației e plat: nu folosește umbre, separarea vine din culoare. Do
 
 ## 3. Layout
 
+> **Înălțimea ecranului în Figma: 390 × 867** (de la 18.11.2026; înainte 390 × 844). E proporția 20:9 a telefoanelor Android moderne, iar prototipul a fost testat pe un Xiaomi 13T Pro. În aplicația reală layout-ul e fluid: barele de jos se ancorează la marginea de jos (safe area), nu la o înălțime fixă.
+
 - Marginea laterală este `space-xl` (20 px) pe toate ecranele. Lățimea utilă la 390 px este 350 px.
 - Fiecare ecran e o coloană verticală. Paginile lungi se derulează, iar **tab bar-ul și mini playerul rămân fixe** jos.
 - Grilele sunt pe 2 coloane, cu 12 px între ele (dalele Explorează, produsele din Shop).

@@ -27,7 +27,8 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'book'` (**setarea actuală**): **Poveste · Detaliu este acum cartea** („David și uriașul Goliat”), în secțiunea „5 · POVESTE · DETALIU (MOD CARTE)”. Vechea pagină cu text derulat e scoasă, iar toate cardurile de povești deschid direct cartea.
+- `'viewport'` (**setarea actuală**): ecranele trec de la 390 × 844 (iPhone) la **390 × 867**, proporția 20:9 a telefoanelor Android moderne (ex. Xiaomi 13T Pro). Pe aceste telefoane, în prototip, tab bar-ul și barele de jos stau acum lipite de marginea ecranului, fără conținut vizibil sub ele. Mută barele fixe, ferestrele de jos și fundalurile întunecate, apoi reface cartea și animația. Constanta `VH` din `src/main.js` controlează înălțimea pentru toate ecranele noi.
+- `'book'`: Poveste · Detaliu ca o carte: **Poveste · Detaliu este acum cartea** („David și uriașul Goliat”), în secțiunea „5 · POVESTE · DETALIU (MOD CARTE)”. Vechea pagină cu text derulat e scoasă, iar toate cardurile de povești deschid direct cartea.
   - sus, comutatorul **Citește | Ascultă**: Ascultă duce la ecranul nou **Poveste · Ascultă** (ilustrație, textul care se citește acum, cu propoziția evidențiată, progres, -10 / pauză / +10), iar Citește te întoarce la carte;
   - 9 ecrane: copertă, 7 pagini (câte un paragraf mare pe pagină, cu ilustrație pe paginile impare și literă mare la început) și final (Sfârșit, Ce învățăm, întrebări);
   - aspect de carte: teanc de pagini în spate, cotor în stânga, colțul paginii ridicat jos în dreapta, numărul paginii;
