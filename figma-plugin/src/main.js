@@ -14,6 +14,7 @@
 //       'kid2' = ecranele de conținut din Modul copil + finisările „polish”.
 //       'account' = ecranele din Cont: Siguranță, Înscrierile mele, Notificări, Setări, Editare profil.
 //       'playlists' = playlisturi pe momente, temporizator de somn, descărcări.
+//       'book' = Mod carte: povestea pagină cu pagină, cu swipe și săgeți, plus butonul „Citește ca o carte”.
 //       'a11y' = mărește țintele de atingere la 44 px și reface verificarea finală.
 //       'rename' = numele părintelui devine Daniel Bran și cântecul care se redă devine „Ce minunat e Dumnezeu”, în tot fișierul.
 //       'audit' = verificare finală: contrast WCAG, ținte de atingere, diacritice, texte vechi. Nu modifică ecranele.
@@ -34,7 +35,7 @@
 //       'home' = ecranul Acasă refăcut (polish): card „Continuă să asculți”, dale, carusele, povestea zilei.
 //       'store' = pagina 🚀 Store Pack: iconița, ecranul de pornire, feature graphic, capturi App Store și Google Play.
 //       'system' = pagina 🎨 Design System: variabile, stiluri de text, fundații, componente cu stări.
-const MODE = 'a11y';
+const MODE = 'book';
 const PAGE_NAME = '📱 App Screens';
 const ID = {
   logo: '13:226', bp: '6:14', bs: '6:16', input: '6:18', tabs: '6:160', song: '3:2', mini: '14:269',
@@ -892,6 +893,7 @@ async function buildPrototype() {
   // punctele de start
   const w = frameByName('01 Welcome'), h = frameByName('Home');
   const starts = []; if (w) starts.push({ nodeId: w.id, name: 'Eldad Kids · de la început' }); if (h) starts.push({ nodeId: h.id, name: 'Eldad Kids · Acasă' });
+  if (frameByName('Carte · Copertă')) await linkBookMode();
   figma.currentPage.flowStartingPoints = starts;
   report.push('   ' + protoLinks + ' legături, ' + starts.length + ' puncte de start');
   if (protoMissing.length) report.push('   negăsite: ' + protoMissing.slice(0, 6).join('; ').slice(0, 160));
@@ -2331,6 +2333,7 @@ function buildStory2(x, y) {
   const tt = F('Title', 'VERTICAL', { gap: 6 }); add(c, tt, true);
   add(tt, T(st[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 32, wrap: true, lh: 102 }), true);
   const ref = F('Reference', 'HORIZONTAL', { gap: 6, align: 'CENTER' }); tt.appendChild(ref); ref.appendChild(I(ic.book, 'pink-text', 16)); ref.appendChild(T(st[5], { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+  add(c, pillBtn('Book Mode', 'Citește ca o carte', ic.book, 'violet-soft', 'violetD'), false);
   const rp = F('Reading Progress', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); add(c, rp, true);
   const bar = figma.createFrame(); bar.name = 'Bar'; bar.resize(200, 6); bar.cornerRadius = 3; bar.fills = [P('soft')]; const bf = figma.createRectangle(); bf.resize(30, 6); bf.cornerRadius = 3; bf.fills = [P('violet')]; bar.appendChild(bf); rp.appendChild(bar); bar.layoutSizingHorizontal = 'FILL';
   rp.appendChild(T('Ai citit 15% · mai sunt 6 min', { st: 'Bold', sz: 12, c: 'muted' }));
@@ -3368,6 +3371,131 @@ async function enlargeTargets() {
   report.push('   ' + n + ' ținte de atingere mărite la 44 px');
 }
 
+// ---------- Mod carte: povestea pagină cu pagină (swipe ca într-o carte) ----------
+const BOOK_SEC = '5 · MOD CARTE';
+const BOOK_PAGES = STORY_PARAS.length; // 7 pagini de text
+function bookName(i) { return i === 0 ? 'Carte · Copertă' : i > BOOK_PAGES ? 'Carte · Final' : 'Carte · Pagina ' + i; }
+function pageCurl(page, w, h) {
+  // colțul paginii „ridicat”, jos în dreapta
+  const sh = figma.createRectangle(); sh.name = 'Curl Shadow'; sh.resize(56, 56); sh.rotation = 45; sh.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.08 }]; page.appendChild(sh); sh.layoutPositioning = 'ABSOLUTE'; sh.x = w - 6; sh.y = h - 46;
+  const c = figma.createRectangle(); c.name = 'Curl'; c.resize(48, 48); c.rotation = 45; c.fills = [{ type: 'GRADIENT_LINEAR', gradientTransform: [[1, 0, 0], [0, 1, 0]], gradientStops: [{ position: 0, color: Object.assign(hx('#ece5d6'), { a: 1 }) }, { position: 1, color: Object.assign(hx('#ffffff'), { a: 1 }) }] }];
+  page.appendChild(c); c.layoutPositioning = 'ABSOLUTE'; c.x = w - 2; c.y = h - 36;
+}
+function bookShell(name, i) {
+  const st = STORIES[0];
+  const s = screen(name, 0, 0, true); s.fills = [P('#efe7d6')]; s.paddingTop = 54; s.paddingBottom = 30; s.paddingLeft = s.paddingRight = 14; s.itemSpacing = 14; s.clipsContent = true;
+  // bara de sus
+  const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER', px: 6 }); add(s, tb, true);
+  tb.appendChild(roundBtn('Înapoi', ic.x, 'ink'));
+  const tt = F('Book Title', 'VERTICAL', { align: 'CENTER' }); tb.appendChild(tt); tt.appendChild(T('MOD CARTE', { st: 'ExtraBold', sz: 10, c: 'muted' })); tt.appendChild(T(st[0], { st: 'ExtraBold', sz: 14 }));
+  const rt = F('Right', 'HORIZONTAL', { gap: 8 }); tb.appendChild(rt); rt.appendChild(roundBtn('Mărime text', ic.text, 'ink')); rt.appendChild(roundBtn('Ascultă', ic.headph, 'pink'));
+  // teancul de pagini + pagina
+  const stack = F('Book', 'VERTICAL', {}); grow(s, stack); stack.layoutMode = 'NONE'; stack.clipsContent = false;
+  const W = 362, H = 640;
+  [[8, 8, '#e2d9c6'], [4, 4, '#ece5d6']].forEach(([dx, dy, col], k) => { const r = figma.createRectangle(); r.name = 'Page Edge ' + k; r.resize(W - 8, H - 4); r.cornerRadius = 22; r.fills = [P(col)]; stack.appendChild(r); r.x = dx + 4; r.y = dy; });
+  const page = F('Page', 'VERTICAL', { fill: 'paper', r: 22, px: 24, gap: 18 }); page.paddingTop = 26; page.paddingBottom = 26; stack.appendChild(page); page.primaryAxisSizingMode = 'FIXED'; page.counterAxisSizingMode = 'FIXED'; page.resize(W - 8, H - 8); page.x = 0; page.y = 0; page.clipsContent = true;
+  // cotorul cărții, în stânga
+  const spine = figma.createRectangle(); spine.name = 'Spine'; spine.resize(18, H - 8); spine.fills = [{ type: 'GRADIENT_LINEAR', gradientTransform: [[1, 0, 0], [0, 1, 0]], gradientStops: [{ position: 0, color: { r: 0.09, g: 0.09, b: 0.11, a: 0.1 } }, { position: 1, color: { r: 0.09, g: 0.09, b: 0.11, a: 0 } }] }]; page.appendChild(spine); spine.layoutPositioning = 'ABSOLUTE'; spine.x = 0; spine.y = 0;
+  pageCurl(page, W - 8, H - 8);
+  // jos: navigare
+  const nav = F('Page Nav', 'HORIZONTAL', { gap: 12, align: 'CENTER', px: 6 }); add(s, nav, true);
+  const prev = roundBtn('Prev Page', ic.back, i === 0 ? 'border' : 'ink'); nav.appendChild(prev);
+  const mid = F('Progress', 'VERTICAL', { gap: 6, align: 'CENTER' }); add(nav, mid, true);
+  const total = BOOK_PAGES + 2;
+  mid.appendChild(T(i === 0 ? 'Copertă' : i > BOOK_PAGES ? 'Sfârșit' : 'Pagina ' + i + ' din ' + BOOK_PAGES, { st: 'ExtraBold', sz: 13 }));
+  const dots = F('Dots', 'HORIZONTAL', { gap: 5, align: 'CENTER' }); mid.appendChild(dots);
+  for (let k = 0; k < total; k++) { const d = figma.createRectangle(); d.resize(k === i ? 18 : 6, 6); d.cornerRadius = 3; d.fills = [P(k === i ? 'pink' : k < i ? 'pink-soft' : '#d9cfbb')]; dots.appendChild(d); }
+  const next = box('Next Page', i > BOOK_PAGES ? 'soft' : 'pink', 44, 22); next.appendChild(I(ic.chev, i > BOOK_PAGES ? 'muted' : 'paper', 22)); nav.appendChild(next);
+  return { s, page };
+}
+function buildBookPage(i) {
+  const st = STORIES[0];
+  const { s, page } = bookShell(bookName(i), i);
+  if (i === 0) {
+    page.counterAxisAlignItems = 'CENTER'; page.paddingTop = 34;
+    const art = box('Story Art', 'violet-soft', 290, 22, 300); art.appendChild(I(ic.book, 'violetD', 80)); page.appendChild(art);
+    const tg = F('Tags', 'HORIZONTAL', { gap: 6, justify: 'CENTER' }); page.appendChild(tg); [st[1], st[2], st[3]].forEach(t => tg.appendChild(dTag(t, 'soft', 'ink')));
+    add(page, T(st[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 34, wrap: true, center: true, lh: 100 }), true);
+    page.appendChild(T(st[5], { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
+    spacer(page);
+    const hint = F('Swipe Hint', 'HORIZONTAL', { fill: 'yellow-soft', r: 18, px: 14, py: 10, gap: 8, align: 'CENTER' }); page.appendChild(hint);
+    hint.appendChild(I('<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v2"/><path d="M17 10a2 2 0 0 1 4 0v4a8 8 0 0 1-8 8h-1a8 8 0 0 1-6.5-3.3L3 15.5a2 2 0 0 1 3-2.6L9 15"/>', 'yellowD', 18));
+    hint.appendChild(T('Glisează spre stânga ca să dai pagina', { st: 'Bold', sz: 13 }));
+  } else if (i > BOOK_PAGES) {
+    page.counterAxisAlignItems = 'CENTER';
+    const end = F('The End', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); page.appendChild(end); end.appendChild(I(ic.star, 'yellow', 22, true)); end.appendChild(T('Sfârșit', { f: 'Baloo 2', st: 'ExtraBold', sz: 36 })); end.appendChild(I(ic.star, 'yellow', 22, true));
+    const mor = F('Moral', 'VERTICAL', { fill: 'yellow-soft', r: 22, px: 16, py: 16, gap: 6 }); add(page, mor, true);
+    mor.appendChild(T('Ce învățăm', { st: 'ExtraBold', sz: 16 }));
+    add(mor, T('Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.', { st: 'SemiBold', sz: 16, wrap: true, lh: 150 }), true);
+    const q = F('Discussion', 'VERTICAL', { gap: 8 }); add(page, q, true); q.appendChild(T('Hai să vorbim', { st: 'ExtraBold', sz: 16 }));
+    ['De ce se temeau soldații de Goliat?', 'În ce și-a pus David încrederea?'].forEach((t, k) => { const r = F('Question', 'HORIZONTAL', { gap: 10, align: 'CENTER' }); add(q, r, true); const n = box('Nr', 'violetD', 26, 13); n.appendChild(T(String(k + 1), { st: 'ExtraBold', sz: 12, c: 'paper' })); r.appendChild(n); add(r, T(t, { st: 'Bold', sz: 15, wrap: true }), true); });
+    spacer(page);
+    const a = F('Actions', 'VERTICAL', { gap: 10 }); add(page, a, true);
+    const b1 = pillBtn('Read Again', 'Citește din nou', ic.book, 'paper', 'ink'); add(a, b1, true);
+    const b2 = pillBtn('Mark Read', 'Am citit povestea', ic.check, 'pink', 'paper'); add(a, b2, true);
+  } else {
+    const p = STORY_PARAS[i - 1];
+    if (i % 2 === 1) { const art = box('Story Art', 'violet-soft', 306, 18, 150); art.appendChild(I(ic.book, 'violetD', 44)); add(page, art, true); }
+    if (i === 1) {
+      const row = F('Drop Cap', 'HORIZONTAL', { gap: 8 }); add(page, row, true);
+      const cap = box('Cap', 'pink-soft', 60, 14, 64); cap.appendChild(T(p[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 44, c: 'pink-text' })); row.appendChild(cap);
+      add(row, T(p.slice(1).split(' ').slice(0, 7).join(' '), { st: 'SemiBold', sz: 21, wrap: true, lh: 150 }), true);
+      add(page, T(p.slice(1).split(' ').slice(7).join(' '), { st: 'Regular', sz: 21, wrap: true, lh: 160 }), true);
+    } else add(page, T(p, { st: 'Regular', sz: 21, wrap: true, lh: 160 }), true);
+    spacer(page);
+    const pn = F('Page Number', 'HORIZONTAL', { justify: 'CENTER' }); add(page, pn, true); pn.appendChild(T('— ' + i + ' —', { f: 'Baloo 2', st: 'Bold', sz: 15, c: 'muted' }));
+  }
+  return s;
+}
+async function buildBookMode() {
+  const out = [];
+  // secțiunea nouă, sub celelalte (sau cea existentă)
+  let sec = figma.currentPage.children.find(n => n.type === 'SECTION' && n.name === BOOK_SEC);
+  if (sec) for (const k of sec.children.slice()) k.remove();
+  else { const secs = figma.currentPage.children.filter(n => n.type === 'SECTION'); const bottom = Math.max(...secs.map(n => n.y + n.height)); sec = figma.createSection(); sec.name = BOOK_SEC; sec.x = 360; sec.y = bottom + 320; sec.fills = [{ type: 'SOLID', color: hx('#f3f1ec') }]; }
+  let x = 80, h = 0;
+  for (let i = 0; i <= BOOK_PAGES + 1; i++) { const f = buildBookPage(i); sec.appendChild(f); f.x = x; f.y = 160; x += 470; h = Math.max(h, f.height); out.push(f.name); }
+  sec.resizeWithoutConstraints(x, h + 240);
+  // intrarea din Poveste · Detaliu: „Citește ca o carte”
+  const det = frameByName('Poveste · Detaliu');
+  if (det && !det.findOne(n => n.name === 'Book Mode')) {
+    const rp = det.findOne(n => n.name === 'Reading Progress');
+    if (rp) { const b = pillBtn('Book Mode', 'Citește ca o carte', ic.book, 'violet-soft', 'violetD'); const p = rp.parent; p.insertChild(p.children.indexOf(rp), b); out.push('butonul din detaliu'); }
+  }
+  report.push('   ' + (BOOK_PAGES + 2) + ' pagini în „' + BOOK_SEC + '” + ' + (out.indexOf('butonul din detaliu') >= 0 ? 'butonul „Citește ca o carte”' : 'butonul exista deja'));
+}
+async function linkBookMode() {
+  // ilustrația de pe copertă se repetă pe paginile cu imagine
+  const cv = frameByName(bookName(0)); const src = cv && cv.findOne(k => k.name === 'Story Art');
+  if (src && Array.isArray(src.fills) && src.fills.some(f => f.type === 'IMAGE')) for (let i = 1; i <= BOOK_PAGES; i++) { const pg = frameByName(bookName(i)); const a = pg && pg.findOne(k => k.name === 'Story Art'); if (a) { a.fills = src.fills; a.children.filter(c => c.name === 'icon').forEach(c => { c.visible = false; }); } }
+  const turn = (dir) => ({ type: 'PUSH', direction: dir, matchLayers: false, easing: { type: 'EASE_IN_AND_OUT' }, duration: 0.45 });
+  let n = 0;
+  for (let i = 0; i <= BOOK_PAGES + 1; i++) {
+    const s = frameByName(bookName(i)); if (!s) continue;
+    const nx = frameByName(bookName(i + 1)), pv = frameByName(bookName(i - 1));
+    const nb = s.findOne(k => k.name === 'Next Page'), pb = s.findOne(k => k.name === 'Prev Page'), page = s.findOne(k => k.name === 'Page');
+    try {
+      if (nx && nb) { await nb.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: nx.id, navigation: 'NAVIGATE', transition: turn('LEFT'), preserveScrollPosition: false }] }]); n++; }
+      if (pv && pb) { await pb.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: pv.id, navigation: 'NAVIGATE', transition: turn('RIGHT'), preserveScrollPosition: false }] }]); n++; }
+      if (nx && page) { await page.setReactionsAsync([{ trigger: { type: 'ON_DRAG' }, actions: [{ type: 'NODE', destinationId: nx.id, navigation: 'NAVIGATE', transition: turn('LEFT'), preserveScrollPosition: false }] }]); n++; }
+      const close = s.findOne(k => k.name === 'Înapoi'); const det = frameByName('Poveste · Detaliu');
+      if (close && det) { await close.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: det.id, navigation: 'NAVIGATE', transition: { type: 'MOVE_OUT', direction: 'BOTTOM', matchLayers: false, easing: { type: 'EASE_IN' }, duration: 0.3 }, preserveScrollPosition: false }] }]); n++; }
+      const again = s.findOne(k => k.name === 'Read Again'); const cover = frameByName(bookName(0));
+      if (again && cover) { await again.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: cover.id, navigation: 'NAVIGATE', transition: turn('RIGHT'), preserveScrollPosition: false }] }]); n++; }
+      const done = s.findOne(k => k.name === 'Mark Read'); const pov = frameByName('Povești');
+      if (done && pov) { await done.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [navTo(pov)] }]); n++; }
+    } catch (e) { protoErrors.push(s.name + ': ' + String(e && e.message || e).slice(0, 80)); }
+  }
+  // intrările: din detaliu și din Modul copil · Citește
+  const cover = frameByName(bookName(0));
+  if (cover) {
+    const up = { type: 'NODE', destinationId: cover.id, navigation: 'NAVIGATE', transition: { type: 'MOVE_IN', direction: 'TOP', matchLayers: false, easing: { type: 'EASE_OUT' }, duration: 0.35 }, preserveScrollPosition: false };
+    const det = frameByName('Poveste · Detaliu'); const bm = det && det.findOne(k => k.name === 'Book Mode'); if (bm) { await bm.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [up] }]); n++; }
+    const kr = frameByName('Modul copil · Citește'); if (kr) for (const c of kr.findAll(k => k.name === 'Kid Story').slice(0, 1)) { await c.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [up] }]); n++; }
+  }
+  report.push('   ' + n + ' legături în modul carte (swipe și săgeți)');
+}
+
 // ---------- main ----------
 async function main() {
   const page = figma.root.children.find(p => p.name === PAGE_NAME);
@@ -3416,6 +3544,10 @@ async function main() {
     await step('Coperțile reale', applyCovers);
     await step('Bare de jos fixe la derulare', fixedBars);
     await step('Legături de prototip (cu Modul copil)', buildPrototype);
+  } else if (MODE === 'book') {
+    await step('Mod carte: copertă, 7 pagini, final', buildBookMode);
+    await step('Coperțile reale', applyCovers);
+    await step('Legături de prototip (cu modul carte)', buildPrototype);
   } else if (MODE === 'a11y') {
     await step('Ținte de atingere de minim 44 px', enlargeTargets);
     await step('Verificare finală (nu modifică nimic)', runAudit);

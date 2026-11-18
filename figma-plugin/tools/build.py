@@ -9,6 +9,7 @@ import base64
 import io
 import json
 import pathlib
+import urllib.parse
 import urllib.request
 
 import resvg_py
@@ -104,7 +105,7 @@ def main():
         if not p.get("images"):
             continue
         name = p["name"].replace("&#8211;", "–").replace("- ", "– ").strip()
-        url = p["images"][0]["thumbnail"]
+        url = urllib.parse.quote(p["images"][0]["thumbnail"], safe=":/?&=%")
         data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "eldad-kids-figma-plugin-build"}), timeout=30).read()
         im = Image.open(io.BytesIO(data))
         im.thumbnail((300, 400))

@@ -27,7 +27,12 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'a11y'` (**setarea actuală**): mărește la minim 44 × 44 px elementele apăsabile mai mici (linkuri text, butoanele „+” din Shop, lista din Player etc.), fără să schimbe aspectul, apoi reface verificarea finală.
+- `'book'` (**setarea actuală**): **Mod carte** pentru „David și uriașul Goliat”, în secțiunea nouă „5 · MOD CARTE”.
+  - 9 ecrane: copertă, 7 pagini (câte un paragraf mare pe pagină, cu ilustrație pe paginile impare și literă mare la început) și final (Sfârșit, Ce învățăm, întrebări);
+  - aspect de carte: teanc de pagini în spate, cotor în stânga, colțul paginii ridicat jos în dreapta, numărul paginii;
+  - jos: înapoi / înainte și punctele de progres; X închide cartea;
+  - în prototip: **swipe pe pagină** sau săgeata dau pagina (tranziție push), săgeata înapoi întoarce pagina; „Citește ca o carte” din Poveste · Detaliu și prima poveste din Modul copil · Citește deschid cartea.
+- `'a11y'`: mărește țintele de atingere la 44 px și reface verificarea finală: mărește la minim 44 × 44 px elementele apăsabile mai mici (linkuri text, butoanele „+” din Shop, lista din Player etc.), fără să schimbe aspectul, apoi reface verificarea finală.
 - `'rename'`: rulat pe 11.11.2026, toți pașii OK: în tot fișierul (App Screens, Design System, Store Pack), părintele devine **Daniel Bran** (inițiale DB, daniel@exemplu.ro, copilul Andrei Bran), iar cântecul care se redă devine **Ce minunat e Dumnezeu** (4:30): cardul de pe Acasă, mini playerul, Playerul, Modul copil și rândul marcat din Muzică. Pune apoi coperta potrivită. Codul pluginului folosește deja noile valori, deci și refacerile viitoare le păstrează.
 - `'audit'`: verificare finală: verificare finală, **nu modifică ecranele**. Pune pe canvas cardul „Audit report” cu:
   - textele sub contrastul WCAG AA (4,5:1, sau 3:1 pentru text mare), calculat față de fundalul real din spatele fiecărui text;
