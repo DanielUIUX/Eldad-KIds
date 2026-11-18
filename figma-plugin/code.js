@@ -3382,6 +3382,11 @@ const BOOK_SEC_OLD = '5 · MOD CARTE';
 const LISTEN = 'Poveste · Ascultă';
 const BOOK_PAGES = STORY_PARAS.length; // 7 pagini de text
 function bookName(i) { return i === 0 ? 'Poveste · Detaliu' : i > BOOK_PAGES ? 'Carte · Final' : 'Carte · Pagina ' + i; }
+function exitBook() {
+  // ieșire explicită (nu „Înapoi”: istoricul conține cadrele animației, care avansează singure)
+  const dest = frameByName('Povești') || frameByName('Home');
+  return { type: 'NODE', destinationId: dest.id, navigation: 'NAVIGATE', transition: { type: 'MOVE_OUT', direction: 'BOTTOM', matchLayers: false, easing: { type: 'EASE_IN' }, duration: 0.3 }, preserveScrollPosition: false };
+}
 function modeSwitch(active) {
   const sw = F('Mode Switch', 'HORIZONTAL', { fill: '#e2d9c6', r: 22, px: 4, py: 4, gap: 2, align: 'CENTER' });
   [['read', 'Citește', ic.book], ['listen', 'Ascultă', ic.headph]].forEach(([k, l, svg]) => {
@@ -3525,7 +3530,7 @@ async function linkBookMode() {
       if (pv && pb) { await safeReact(s.name, pb, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: pv.id, navigation: 'NAVIGATE', transition: turn('RIGHT'), preserveScrollPosition: false }] }]); n++; }
       if (nx && page) { await safeReact(s.name, page, [{ trigger: { type: 'ON_DRAG' }, actions: [{ type: 'NODE', destinationId: nx.id, navigation: 'NAVIGATE', transition: turn('LEFT'), preserveScrollPosition: false }] }]); n++; }
       const close = s.findOne(k => k.name === 'Înapoi');
-      if (close) { await safeReact(s.name, close, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'BACK' }] }]); n++; }
+      if (close && await safeReact(s.name, close, [{ trigger: { type: 'ON_CLICK' }, actions: [exitBook()] }])) n++;
       const toListen = s.findOne(k => k.name === 'Mode Ascultă'); const lsn = frameByName(LISTEN);
       if (toListen && lsn) { await safeReact(s.name, toListen, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: lsn.id, navigation: 'NAVIGATE', transition: { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.25 }, preserveScrollPosition: false }] }]); n++; }
       const again = s.findOne(k => k.name === 'Read Again'); const cover = frameByName(bookName(0));
@@ -3541,9 +3546,9 @@ async function linkBookMode() {
     const lsn = frameByName(LISTEN);
     if (lsn) {
       const toRead = lsn.findOne(k => k.name === 'Mode Citește'); if (toRead && await safeReact(lsn.name, toRead, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: cover.id, navigation: 'NAVIGATE', transition: { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.25 }, preserveScrollPosition: false }] }])) n++;
-      const cl = lsn.findOne(k => k.name === 'Înapoi'); if (cl && await safeReact(lsn.name, cl, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'BACK' }] }])) n++;
+      const cl = lsn.findOne(k => k.name === 'Înapoi'); if (cl && await safeReact(lsn.name, cl, [{ trigger: { type: 'ON_CLICK' }, actions: [exitBook()] }])) n++;
     }
-    const kr = frameByName('Modul copil · Citește'); if (kr) for (const c of kr.findAll(k => k.name === 'Kid Story').slice(0, 1)) { await c.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [up] }]); n++; }
+    const kr = frameByName('Modul copil · Citește'); if (kr) for (const c of kr.findAll(k => k.name === 'Kid Story').slice(0, 1)) { try { await c.setReactionsAsync([]); } catch (e) { } }
   }
   report.push('   ' + n + ' legături în modul carte (swipe și săgeți)');
 }
@@ -3601,8 +3606,9 @@ async function linkPageTurns() {
     if (!A || !B || !t0 || !t1 || !t2) continue;
     // swipe pe pagină sau săgeata → începe întoarcerea
     const nb = A.findOne(k => k.name === 'Next Page'), page = A.findOne(k => k.name === 'Page');
-    if (nb && await safeReact(A.name, nb, [{ trigger: { type: 'ON_CLICK' }, actions: [instant(t0)] }])) n++;
-    if (page && await safeReact(A.name, page, [{ trigger: { type: 'ON_DRAG' }, actions: [instant(t0)] }])) n++;
+    if (nb && await safeReact(A.name, nb, [{ trigger: { type: 'ON_CLICK' }, actions: [smart(t0, 'EASE_OUT', 0.05)] }])) n++;
+    if (page && await safeReact(A.name, page, [{ trigger: { type: 'ON_DRAG' }, actions: [smart(t0, 'EASE_OUT', 0.05)] }])) n++;
+    for (const t of [t0, t1, t2]) { const x = t.findOne(k => k.name === 'Înapoi'); if (x && await safeReact(t.name, x, [{ trigger: { type: 'ON_CLICK' }, actions: [exitBook()] }])) n++; }
     // cadrele se succed singure: ridicare (ease-in), apoi pagina cade spre cotor (ease-out)
     if (await safeReact(t0.name, t0, [{ trigger: { type: 'AFTER_TIMEOUT', timeout: 0.01 }, actions: [smart(t1, 'EASE_IN', 0.28)] }])) n++;
     if (await safeReact(t1.name, t1, [{ trigger: { type: 'AFTER_TIMEOUT', timeout: 0.01 }, actions: [smart(t2, 'EASE_OUT', 0.24)] }])) n++;
