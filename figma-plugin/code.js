@@ -897,6 +897,7 @@ async function buildPrototype() {
   const w = frameByName('01 Welcome'), h = frameByName('Home');
   const starts = []; if (w) starts.push({ nodeId: w.id, name: 'Eldad Kids · de la început' }); if (h) starts.push({ nodeId: h.id, name: 'Eldad Kids · Acasă' });
   if (frameByName('Carte · Copertă')) await linkBookMode();
+  if (frameByName(turnName(0, 0))) await linkPageTurns();
   figma.currentPage.flowStartingPoints = starts;
   report.push('   ' + protoLinks + ' legături, ' + starts.length + ' puncte de start');
   if (protoMissing.length) report.push('   negăsite: ' + protoMissing.slice(0, 6).join('; ').slice(0, 160));
@@ -3470,10 +3471,11 @@ async function buildBookMode() {
   report.push('   ' + (BOOK_PAGES + 2) + ' pagini în „' + BOOK_SEC + '” + ' + (out.indexOf('butonul din detaliu') >= 0 ? 'butonul „Citește ca o carte”' : 'butonul exista deja'));
 }
 async function safeReact(where, node, reactions) { try { await node.setReactionsAsync(reactions); } catch (e) { protoErrors.push(where + ' / ' + node.name + ': ' + String(e && e.message || e).slice(0, 70)); return false; } return true; }
-async function linkBookMode() {
-  // ilustrația de pe copertă se repetă pe paginile cu imagine
+async function bookArtSync() {
   const cv = frameByName(bookName(0)); const src = cv && cv.findOne(k => k.name === 'Story Art');
   if (src && Array.isArray(src.fills) && src.fills.some(f => f.type === 'IMAGE')) for (let i = 1; i <= BOOK_PAGES; i++) { const pg = frameByName(bookName(i)); const a = pg && pg.findOne(k => k.name === 'Story Art'); if (a) { a.fills = src.fills; a.children.filter(c => c.name === 'icon').forEach(c => { c.visible = false; }); } }
+}
+async function linkBookMode() {
   const turn = (dir) => ({ type: 'PUSH', direction: dir, matchLayers: false, easing: { type: 'EASE_IN_AND_OUT' }, duration: 0.45 });
   let n = 0;
   for (let i = 0; i <= BOOK_PAGES + 1; i++) {
@@ -3499,6 +3501,69 @@ async function linkBookMode() {
     const kr = frameByName('Modul copil · Citește'); if (kr) for (const c of kr.findAll(k => k.name === 'Kid Story').slice(0, 1)) { await c.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [up] }]); n++; }
   }
   report.push('   ' + n + ' legături în modul carte (swipe și săgeți)');
+}
+
+// ---------- Animația de dat pagina (ca la o carte reală) ----------
+// Figma nu are „page curl”, așa că îl construim din cadre intermediare cu Smart Animate:
+// pagina curentă devine o imagine care se îngustează spre cotor (perspectivă), se ridică puțin,
+// se întunecă, iar dedesubt apare pagina următoare. Cadrele se leagă singure (After delay).
+const TURN_SEC = '5b · MOD CARTE · ANIMAȚIE';
+function turnName(i, k) { return 'Carte · întoarcere ' + i + '.' + k; }
+async function buildPageTurns() {
+  let sec = figma.currentPage.children.find(n => n.type === 'SECTION' && n.name === TURN_SEC);
+  if (sec) for (const k of sec.children.slice()) k.remove();
+  else { const b = figma.currentPage.children.find(n => n.type === 'SECTION' && n.name === BOOK_SEC); if (!b) throw new Error('rulează întâi modul carte'); sec = figma.createSection(); sec.name = TURN_SEC; sec.x = b.x; sec.y = b.y + b.height + 320; sec.fills = [{ type: 'SOLID', color: hx('#f3f1ec') }]; }
+  let made = 0, x = 80, row = 0, h = 0;
+  for (let i = 0; i <= BOOK_PAGES; i++) {
+    const A = frameByName(bookName(i)), B = frameByName(bookName(i + 1)); if (!A || !B) continue;
+    const pa = A.findOne(k => k.name === 'Page'), pb = B.findOne(k => k.name === 'Page'); if (!pa || !pb) continue;
+    const bytes = await pa.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 2 } });
+    const img = figma.createImage(bytes);
+    const W = pa.width, H = pa.height, R = 22;
+    // [lățime, ridicare, umbrire, umbra marginii]
+    const states = [[W, 0, 0, 0], [W * 0.46, 10, 0.28, 0.35], [2, 0, 0.55, 0]];
+    states.forEach(([w, lift, shade, edge], k) => {
+      const T = A.clone(); T.name = turnName(i, k); T.setPluginData('turn', '1');
+      const book = T.findOne(n => n.name === 'Book'); const old = book.findOne(n => n.name === 'Page');
+      const under = pb.clone(); book.insertChild(book.children.indexOf(old), under); under.x = old.x; under.y = old.y; old.remove();
+      under.findAll(n => 'reactions' in n).forEach(n => { try { n.reactions = []; } catch (e) { } });
+      // umbra aruncată de pagina care se ridică, pe pagina de dedesubt
+      const es = figma.createRectangle(); es.name = 'Turn Edge'; es.resize(28, H); book.appendChild(es); es.x = under.x + w; es.y = under.y; es.opacity = edge;
+      es.fills = [{ type: 'GRADIENT_LINEAR', gradientTransform: [[1, 0, 0], [0, 1, 0]], gradientStops: [{ position: 0, color: { r: 0.09, g: 0.09, b: 0.11, a: 0.6 } }, { position: 1, color: { r: 0.09, g: 0.09, b: 0.11, a: 0 } }] }];
+      // pagina care se întoarce: imaginea paginii, întinsă pe lățimea curentă (perspectivă)
+      const tp = figma.createRectangle(); tp.name = 'Turning Page'; book.appendChild(tp); tp.resize(Math.max(1, w), H + lift * 2); tp.x = under.x; tp.y = under.y - lift; tp.cornerRadius = R;
+      tp.fills = [{ type: 'IMAGE', imageHash: img.hash, scaleMode: 'CROP', imageTransform: [[1, 0, 0], [0, 1, 0]] }];
+      // umbrirea pe fața paginii, mai închisă spre cotor
+      const sh = figma.createRectangle(); sh.name = 'Turn Shade'; book.appendChild(sh); sh.resize(Math.max(1, w), H + lift * 2); sh.x = tp.x; sh.y = tp.y; sh.cornerRadius = R; sh.opacity = shade;
+      sh.fills = [{ type: 'GRADIENT_LINEAR', gradientTransform: [[1, 0, 0], [0, 1, 0]], gradientStops: [{ position: 0, color: { r: 0.09, g: 0.09, b: 0.11, a: 0.7 } }, { position: 1, color: { r: 0.09, g: 0.09, b: 0.11, a: 0.1 } }] }];
+      // reflexul de pe muchia care se îndoaie
+      const gl = figma.createRectangle(); gl.name = 'Turn Gloss'; book.appendChild(gl); gl.resize(10, H + lift * 2); gl.x = tp.x + Math.max(1, w) - 10; gl.y = tp.y; gl.opacity = shade > 0 && w > 4 ? 0.8 : 0;
+      gl.fills = [{ type: 'GRADIENT_LINEAR', gradientTransform: [[1, 0, 0], [0, 1, 0]], gradientStops: [{ position: 0, color: { r: 1, g: 1, b: 1, a: 0 } }, { position: 1, color: { r: 1, g: 1, b: 1, a: 0.9 } }] }];
+      sec.appendChild(T); T.x = x + k * 440; T.y = 160 + row * 1000; h = Math.max(h, T.y + T.height); made++;
+    });
+    row++;
+  }
+  sec.resizeWithoutConstraints(x + 3 * 440 + 80, h + 160);
+  report.push('   ' + made + ' cadre pentru animația paginii (' + (made / 3) + ' întoarceri)');
+}
+async function linkPageTurns() {
+  let n = 0;
+  const instant = (dest) => ({ type: 'NODE', destinationId: dest.id, navigation: 'NAVIGATE', transition: null, preserveScrollPosition: false });
+  const smart = (dest, ease, d) => ({ type: 'NODE', destinationId: dest.id, navigation: 'NAVIGATE', transition: { type: 'SMART_ANIMATE', easing: { type: ease }, duration: d }, preserveScrollPosition: false });
+  for (let i = 0; i <= BOOK_PAGES; i++) {
+    const A = frameByName(bookName(i)), B = frameByName(bookName(i + 1));
+    const t0 = frameByName(turnName(i, 0)), t1 = frameByName(turnName(i, 1)), t2 = frameByName(turnName(i, 2));
+    if (!A || !B || !t0 || !t1 || !t2) continue;
+    // swipe pe pagină sau săgeata → începe întoarcerea
+    const nb = A.findOne(k => k.name === 'Next Page'), page = A.findOne(k => k.name === 'Page');
+    if (nb && await safeReact(A.name, nb, [{ trigger: { type: 'ON_CLICK' }, actions: [instant(t0)] }])) n++;
+    if (page && await safeReact(A.name, page, [{ trigger: { type: 'ON_DRAG' }, actions: [instant(t0)] }])) n++;
+    // cadrele se succed singure: ridicare (ease-in), apoi pagina cade spre cotor (ease-out)
+    if (await safeReact(t0.name, t0, [{ trigger: { type: 'AFTER_TIMEOUT', timeout: 0.01 }, actions: [smart(t1, 'EASE_IN', 0.28)] }])) n++;
+    if (await safeReact(t1.name, t1, [{ trigger: { type: 'AFTER_TIMEOUT', timeout: 0.01 }, actions: [smart(t2, 'EASE_OUT', 0.24)] }])) n++;
+    if (await safeReact(t2.name, t2, [{ trigger: { type: 'AFTER_TIMEOUT', timeout: 0.01 }, actions: [instant(B)] }])) n++;
+  }
+  report.push('   ' + n + ' legături pentru animația paginii');
 }
 
 // ---------- main ----------
@@ -3552,7 +3617,9 @@ async function main() {
   } else if (MODE === 'book') {
     await step('Mod carte: copertă, 7 pagini, final', buildBookMode);
     await step('Coperțile reale', applyCovers);
-    await step('Legături de prototip (cu modul carte)', buildPrototype);
+    await step('Ilustrația pe toate paginile', bookArtSync);
+    await step('Animația de dat pagina (cadre Smart Animate)', buildPageTurns);
+    await step('Legături de prototip (cu modul carte și animația)', buildPrototype);
   } else if (MODE === 'a11y') {
     await step('Ținte de atingere de minim 44 px', enlargeTargets);
     await step('Verificare finală (nu modifică nimic)', runAudit);
