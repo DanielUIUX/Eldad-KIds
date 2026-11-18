@@ -893,7 +893,7 @@ async function buildPrototype() {
   // punctele de start
   const w = frameByName('01 Welcome'), h = frameByName('Home');
   const starts = []; if (w) starts.push({ nodeId: w.id, name: 'Eldad Kids · de la început' }); if (h) starts.push({ nodeId: h.id, name: 'Eldad Kids · Acasă' });
-  if (frameByName('Carte · Copertă')) await linkBookMode();
+  if (frameByName(bookName(1))) await linkBookMode();
   if (frameByName(turnName(0, 0))) await linkPageTurns();
   figma.currentPage.flowStartingPoints = starts;
   report.push('   ' + protoLinks + ' legături, ' + starts.length + ' puncte de start');
@@ -2376,6 +2376,7 @@ function buildStory2(x, y) {
 }
 async function replaceStory() {
   const old = frameByName('Poveste · Detaliu'); if (!old) throw new Error('nu găsesc Poveste · Detaliu');
+  if (old.findOne(n => n.name === 'Book')) { report.push('   Poveste · Detaliu e acum cartea (modul „book”), nu o refac'); return; }
   const p = old.parent, i = p.children.indexOf(old), x = old.x, y = old.y;
   const n = buildStory2(x, y); p.insertChild(i, n); n.x = x; n.y = y; old.remove();
 }
@@ -3373,9 +3374,48 @@ async function enlargeTargets() {
 }
 
 // ---------- Mod carte: povestea pagină cu pagină (swipe ca într-o carte) ----------
-const BOOK_SEC = '5 · MOD CARTE';
+const BOOK_SEC = '5 · POVESTE · DETALIU (MOD CARTE)';
+const BOOK_SEC_OLD = '5 · MOD CARTE';
+const LISTEN = 'Poveste · Ascultă';
 const BOOK_PAGES = STORY_PARAS.length; // 7 pagini de text
-function bookName(i) { return i === 0 ? 'Carte · Copertă' : i > BOOK_PAGES ? 'Carte · Final' : 'Carte · Pagina ' + i; }
+function bookName(i) { return i === 0 ? 'Poveste · Detaliu' : i > BOOK_PAGES ? 'Carte · Final' : 'Carte · Pagina ' + i; }
+function modeSwitch(active) {
+  const sw = F('Mode Switch', 'HORIZONTAL', { fill: '#e2d9c6', r: 22, px: 4, py: 4, gap: 2, align: 'CENTER' });
+  [['read', 'Citește', ic.book], ['listen', 'Ascultă', ic.headph]].forEach(([k, l, svg]) => {
+    const on = k === active; const it = F('Mode ' + l, 'HORIZONTAL', { fill: on ? 'paper' : null, r: 18, px: 14, py: 9, gap: 6, align: 'CENTER' });
+    it.appendChild(I(svg, on ? (k === 'listen' ? 'pink' : 'violetD') : 'muted', 16)); it.appendChild(T(l, { st: on ? 'ExtraBold' : 'Bold', sz: 14, c: on ? 'ink' : 'muted' })); sw.appendChild(it);
+  });
+  return sw;
+}
+function buildStoryListen() {
+  const st = STORIES[0];
+  const s = screen(LISTEN, 0, 0, true); s.fills = [P('#efe7d6')]; s.paddingTop = 54; s.paddingBottom = 30; s.paddingLeft = s.paddingRight = 20; s.itemSpacing = 18; s.clipsContent = true; s.counterAxisAlignItems = 'CENTER';
+  const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(s, tb, true);
+  tb.appendChild(roundBtn('Înapoi', ic.x, 'ink')); tb.appendChild(modeSwitch('listen')); tb.appendChild(roundBtn('Viteză', ic.clock, 'ink'));
+  const art = box('Story Art', 'violet-soft', 300, 30, 280); art.appendChild(I(ic.book, 'violetD', 80)); s.appendChild(art);
+  const tt = F('Titles', 'VERTICAL', { gap: 4, align: 'CENTER' }); add(s, tt, true);
+  add(tt, T(st[0], { f: 'Baloo 2', st: 'ExtraBold', sz: 28, wrap: true, center: true, lh: 105 }), true);
+  tt.appendChild(T('Citită cu voce · ' + st[2] + ' · ' + st[5], { st: 'Bold', sz: 13, c: 'muted' }));
+  // textul care se citește acum, cu propoziția evidențiată
+  const now = F('Now Reading', 'VERTICAL', { fill: 'paper', r: 22, px: 16, py: 14, gap: 6 }); add(s, now, true);
+  now.appendChild(T('PAGINA 2 DIN 7 · URMĂREȘTE TEXTUL', { st: 'ExtraBold', sz: 10, c: 'muted' }));
+  const line = F('Line', 'VERTICAL', { gap: 2 }); add(now, line, true);
+  const hi = F('Highlight', 'HORIZONTAL', { fill: 'pink-soft', r: 8, px: 6, py: 2 }); add(line, hi, true); add(hi, T('Goliat era foarte înalt, purta o armură grea', { st: 'ExtraBold', sz: 16, wrap: true, lh: 140 }), true);
+  add(line, T('și îi provoca pe israeliți să trimită un singur om care să lupte cu el.', { st: 'Regular', sz: 16, c: 'muted', wrap: true, lh: 140 }), true);
+  const pr = F('Progress', 'VERTICAL', { gap: 6 }); add(s, pr, true);
+  const bar = figma.createFrame(); bar.name = 'Bar'; bar.resize(350, 14); bar.fills = []; pr.appendChild(bar); bar.layoutSizingHorizontal = 'FILL';
+  const t1 = figma.createRectangle(); t1.resize(350, 6); t1.y = 4; t1.cornerRadius = 3; t1.fills = [P('#d9cfbb')]; bar.appendChild(t1);
+  const t2 = figma.createRectangle(); t2.resize(112, 6); t2.y = 4; t2.cornerRadius = 3; t2.fills = [P('pink')]; bar.appendChild(t2);
+  const kn = figma.createEllipse(); kn.resize(14, 14); kn.x = 105; kn.fills = [P('pink')]; kn.strokes = [P('paper')]; kn.strokeWeight = 3; bar.appendChild(kn);
+  const tm = F('Times', 'HORIZONTAL', { justify: 'SPACE_BETWEEN' }); add(pr, tm, true); tm.appendChild(T('2:15', { st: 'Bold', sz: 12, c: 'muted' })); tm.appendChild(T('-4:45', { st: 'Bold', sz: 12, c: 'muted' }));
+  const ct = F('Controls', 'HORIZONTAL', { gap: 28, align: 'CENTER', justify: 'CENTER' }); add(s, ct, true);
+  const skip = (lbl, name) => { const b = box(name, 'paper', 52, 26); b.appendChild(T(lbl, { st: 'ExtraBold', sz: 13 })); return b; };
+  ct.appendChild(skip('-10', 'Back 10')); const pp = box('Pause', 'pink', 80, 40); pp.appendChild(I(icM.pause, 'paper', 30, true)); ct.appendChild(pp); ct.appendChild(skip('+10', 'Forward 10'));
+  spacer(s);
+  const tip = F('Tip', 'HORIZONTAL', { fill: 'yellow-soft', r: 16, px: 14, py: 10, gap: 8, align: 'CENTER' }); add(s, tip, true);
+  tip.appendChild(I(ic.book, 'yellowD', 16)); add(tip, T('Treci pe „Citește” ca să continui de la aceeași pagină.', { st: 'SemiBold', sz: 12, wrap: true }), true);
+  return s;
+}
 function pageCurl(page, w, h) {
   // colțul paginii „ridicat”, jos în dreapta
   const sh = figma.createRectangle(); sh.name = 'Curl Shadow'; sh.resize(56, 56); sh.rotation = 45; sh.fills = [{ type: 'SOLID', color: hx(HEX.ink), opacity: 0.08 }]; page.appendChild(sh); sh.layoutPositioning = 'ABSOLUTE'; sh.x = w - 6; sh.y = h - 46;
@@ -3388,8 +3428,8 @@ function bookShell(name, i) {
   // bara de sus
   const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER', px: 6 }); add(s, tb, true);
   tb.appendChild(roundBtn('Înapoi', ic.x, 'ink'));
-  const tt = F('Book Title', 'VERTICAL', { align: 'CENTER' }); tb.appendChild(tt); tt.appendChild(T('MOD CARTE', { st: 'ExtraBold', sz: 10, c: 'muted' })); tt.appendChild(T(st[0], { st: 'ExtraBold', sz: 14 }));
-  const rt = F('Right', 'HORIZONTAL', { gap: 8 }); tb.appendChild(rt); rt.appendChild(roundBtn('Mărime text', ic.text, 'ink')); rt.appendChild(roundBtn('Ascultă', ic.headph, 'pink'));
+  tb.appendChild(modeSwitch('read'));
+  tb.appendChild(roundBtn('Mărime text', ic.text, 'ink'));
   // teancul de pagini + pagina
   const stack = F('Book', 'VERTICAL', {}); grow(s, stack); stack.layoutMode = 'NONE'; stack.clipsContent = false;
   const W = 362, H = 640;
@@ -3453,24 +3493,23 @@ function buildBookPage(i) {
 async function buildBookMode() {
   const out = [];
   // secțiunea nouă, sub celelalte (sau cea existentă)
-  let sec = figma.currentPage.children.find(n => n.type === 'SECTION' && n.name === BOOK_SEC);
-  if (sec) for (const k of sec.children.slice()) k.remove();
+  // vechea pagină „Poveste · Detaliu” (text derulat) e înlocuită de carte
+  let removedOld = false;
+  for (const f of screensOnPage().filter(k => k.type === 'FRAME' && k.name === 'Poveste · Detaliu' && !k.findOne(n => n.name === 'Book'))) { f.remove(); removedOld = true; }
+  let sec = figma.currentPage.children.find(n => n.type === 'SECTION' && (n.name === BOOK_SEC || n.name === BOOK_SEC_OLD));
+  if (sec) { sec.name = BOOK_SEC; for (const k of sec.children.slice()) k.remove(); }
   else { const secs = figma.currentPage.children.filter(n => n.type === 'SECTION'); const bottom = Math.max(...secs.map(n => n.y + n.height)); sec = figma.createSection(); sec.name = BOOK_SEC; sec.x = 360; sec.y = bottom + 320; sec.fills = [{ type: 'SOLID', color: hx('#f3f1ec') }]; }
   let x = 80, h = 0;
   for (let i = 0; i <= BOOK_PAGES + 1; i++) { const f = buildBookPage(i); sec.appendChild(f); f.x = x; f.y = 160; x += 470; h = Math.max(h, f.height); out.push(f.name); }
   sec.resizeWithoutConstraints(x, h + 240);
-  // intrarea din Poveste · Detaliu: „Citește ca o carte”
-  const det = frameByName('Poveste · Detaliu');
-  if (det && !det.findOne(n => n.name === 'Book Mode')) {
-    const rp = det.findOne(n => n.name === 'Reading Progress');
-    if (rp) { const b = pillBtn('Book Mode', 'Citește ca o carte', ic.book, 'violet-soft', 'violetD'); const p = rp.parent; p.insertChild(p.children.indexOf(rp), b); out.push('butonul din detaliu'); }
-  }
-  report.push('   ' + (BOOK_PAGES + 2) + ' pagini în „' + BOOK_SEC + '” + ' + (out.indexOf('butonul din detaliu') >= 0 ? 'butonul „Citește ca o carte”' : 'butonul exista deja'));
+  // ecranul „Ascultă” al poveștii, lângă carte
+  const ls = buildStoryListen(); sec.appendChild(ls); ls.x = x; ls.y = 160; x += 470; sec.resizeWithoutConstraints(x, h + 240);
+  report.push('   ' + (BOOK_PAGES + 2) + ' pagini + ecranul Ascultă în „' + BOOK_SEC + '”' + (removedOld ? ' · pagina veche cu text derulat a fost scoasă' : ''));
 }
 async function safeReact(where, node, reactions) { try { await node.setReactionsAsync(reactions); } catch (e) { protoErrors.push(where + ' / ' + node.name + ': ' + String(e && e.message || e).slice(0, 70)); return false; } return true; }
 async function bookArtSync() {
   const cv = frameByName(bookName(0)); const src = cv && cv.findOne(k => k.name === 'Story Art');
-  if (src && Array.isArray(src.fills) && src.fills.some(f => f.type === 'IMAGE')) for (let i = 1; i <= BOOK_PAGES; i++) { const pg = frameByName(bookName(i)); const a = pg && pg.findOne(k => k.name === 'Story Art'); if (a) { a.fills = src.fills; a.children.filter(c => c.name === 'icon').forEach(c => { c.visible = false; }); } }
+  if (src && Array.isArray(src.fills) && src.fills.some(f => f.type === 'IMAGE')) for (let i = 1; i <= BOOK_PAGES + 1; i++) { const pg = i > BOOK_PAGES ? frameByName(LISTEN) : frameByName(bookName(i)); const a = pg && pg.findOne(k => k.name === 'Story Art'); if (a) { a.fills = src.fills; a.children.filter(c => c.name === 'icon').forEach(c => { c.visible = false; }); } }
 }
 async function linkBookMode() {
   const turn = (dir) => ({ type: 'PUSH', direction: dir, matchLayers: false, easing: { type: 'EASE_IN_AND_OUT' }, duration: 0.45 });
@@ -3482,8 +3521,10 @@ async function linkBookMode() {
       if (nx && nb) { await safeReact(s.name, nb, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: nx.id, navigation: 'NAVIGATE', transition: turn('LEFT'), preserveScrollPosition: false }] }]); n++; }
       if (pv && pb) { await safeReact(s.name, pb, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: pv.id, navigation: 'NAVIGATE', transition: turn('RIGHT'), preserveScrollPosition: false }] }]); n++; }
       if (nx && page) { await safeReact(s.name, page, [{ trigger: { type: 'ON_DRAG' }, actions: [{ type: 'NODE', destinationId: nx.id, navigation: 'NAVIGATE', transition: turn('LEFT'), preserveScrollPosition: false }] }]); n++; }
-      const close = s.findOne(k => k.name === 'Înapoi'); const det = frameByName('Poveste · Detaliu');
-      if (close && det) { await safeReact(s.name, close, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: det.id, navigation: 'NAVIGATE', transition: { type: 'MOVE_OUT', direction: 'BOTTOM', matchLayers: false, easing: { type: 'EASE_IN' }, duration: 0.3 }, preserveScrollPosition: false }] }]); n++; }
+      const close = s.findOne(k => k.name === 'Înapoi');
+      if (close) { await safeReact(s.name, close, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'BACK' }] }]); n++; }
+      const toListen = s.findOne(k => k.name === 'Mode Ascultă'); const lsn = frameByName(LISTEN);
+      if (toListen && lsn) { await safeReact(s.name, toListen, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: lsn.id, navigation: 'NAVIGATE', transition: { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.25 }, preserveScrollPosition: false }] }]); n++; }
       const again = s.findOne(k => k.name === 'Read Again'); const cover = frameByName(bookName(0));
       if (again && cover) { await safeReact(s.name, again, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: cover.id, navigation: 'NAVIGATE', transition: turn('RIGHT'), preserveScrollPosition: false }] }]); n++; }
       const done = s.findOne(k => k.name === 'Mark Read'); const pov = frameByName('Povești');
@@ -3494,7 +3535,11 @@ async function linkBookMode() {
   const cover = frameByName(bookName(0));
   if (cover) {
     const up = { type: 'NODE', destinationId: cover.id, navigation: 'NAVIGATE', transition: { type: 'MOVE_IN', direction: 'TOP', matchLayers: false, easing: { type: 'EASE_OUT' }, duration: 0.35 }, preserveScrollPosition: false };
-    const det = frameByName('Poveste · Detaliu'); const bm = det && det.findOne(k => k.name === 'Book Mode'); if (bm) { await bm.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [up] }]); n++; }
+    const lsn = frameByName(LISTEN);
+    if (lsn) {
+      const toRead = lsn.findOne(k => k.name === 'Mode Citește'); if (toRead && await safeReact(lsn.name, toRead, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: cover.id, navigation: 'NAVIGATE', transition: { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.25 }, preserveScrollPosition: false }] }])) n++;
+      const cl = lsn.findOne(k => k.name === 'Înapoi'); if (cl && await safeReact(lsn.name, cl, [{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'BACK' }] }])) n++;
+    }
     const kr = frameByName('Modul copil · Citește'); if (kr) for (const c of kr.findAll(k => k.name === 'Kid Story').slice(0, 1)) { await c.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [up] }]); n++; }
   }
   report.push('   ' + n + ' legături în modul carte (swipe și săgeți)');
