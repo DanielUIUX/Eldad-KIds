@@ -62,7 +62,7 @@ export function StoryOfDay() {
             style={({ pressed }) => [styles.btn, { backgroundColor: colors.violetSoft }, pressed && styles.pressed]}
           >
             <Headphones size={18} color={colors.violetDark} />
-            <Text style={[styles.btnText, { color: colors.violetDark }]}>Ascultă · {listenMinutes(s.duration)}</Text>
+            <Text style={[styles.btnText, { color: colors.violetDark }]}>Ascultă · {listenMinutes(s)}</Text>
           </Pressable>
         </View>
       </Pressable>

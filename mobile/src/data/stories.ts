@@ -12,6 +12,8 @@ export type StoryAudio = {
   /** Fișierul audio (adresă URL din CMS). */
   src: number | string;
   voice: "ai" | "human";
+  /** Cât durează înregistrarea, în secunde (pentru „Ascultă · 2 min”). */
+  seconds?: number;
   /** Numele celui care citește, pentru vocile reale („Citită de …”). */
   narrator?: string;
   /** Secunda la care începe fiecare propoziție, pentru textul evidențiat. Opțional. */
@@ -51,6 +53,7 @@ export const stories: Story[] = [
     audio: {
       src: require("../../../public/eldad-kids/povesti/audio/david-si-goliat.m4a"),
       voice: "ai",
+      seconds: 129,
       sentenceStarts: [
         0.06, 6.13, 12.19, 19.97, 30.63, 37.15, 43.67, 45.55, 50.83, 60.39, 68.15, 75.07, 81.31, 90.39, 93.35, 101.37,
         106.79, 111.85, 122.31,
@@ -87,6 +90,7 @@ export const stories: Story[] = [
     audio: {
       src: require("../../../public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei.m4a"),
       voice: "ai",
+      seconds: 98,
       sentenceStarts: [
         0.06, 2.81, 11.07, 14.01, 19.87, 26.11, 35.95, 41.09, 48.91, 54.51, 58.33, 62.67, 69.21, 75.27, 81.47, 84.23,
         89.65,
@@ -217,10 +221,14 @@ export function getStory(slug: string) {
   return stories.find((s) => s.slug === slug);
 }
 
-/** „7–8 min” → „7 min”, pentru butonul „Ascultă · 7 min”. */
-export function listenMinutes(duration: string) {
-  const m = duration.match(/\d+/);
-  return m ? `${m[0]} min` : duration;
+/**
+ * Pentru butonul „Ascultă · 2 min”: durata reală a înregistrării, dacă povestea are una;
+ * altfel estimarea din timpul de citit („7–8 min” → „7 min”).
+ */
+export function listenMinutes(story: Story) {
+  if (story.audio?.seconds) return `${Math.max(1, Math.round(story.audio.seconds / 60))} min`;
+  const m = story.duration.match(/\d+/);
+  return m ? `${m[0]} min` : story.duration;
 }
 
 /** Aceeași poveste toată ziua, alta mâine. */
