@@ -157,7 +157,9 @@ export const stories: Story[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "pink",
-    image: require("../../../public/eldad-kids/povesti/coperti/samuel-aude-glasul-lui-dumnezeu.svg"),
+    image: require("../../../public/eldad-kids/povesti/ilustratii/samuel-aude-glasul-lui-dumnezeu.jpg"),
+    // Pe prima pagină păstrăm mijlocul imaginii: Samuel întreg, cu lampa lângă el.
+    imageFocus: "center",
     audio: {
       src: require("../../../public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu.m4a"),
       voice: "ai",
@@ -192,7 +194,7 @@ export const stories: Story[] = [
     duration: "6–7 min",
     age: "5–9 ani",
     tone: "yellow",
-    image: require("../../../public/eldad-kids/povesti/coperti/isus-hraneste-cinci-mii-de-oameni.svg"),
+    image: require("../../../public/eldad-kids/povesti/ilustratii/isus-hraneste-cinci-mii-de-oameni.jpg"),
     audio: {
       src: require("../../../public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni.m4a"),
       voice: "ai",
@@ -224,7 +226,7 @@ export const stories: Story[] = [
     duration: "6 min",
     age: "5–9 ani",
     tone: "violet",
-    image: require("../../../public/eldad-kids/povesti/coperti/zacheu-se-schimba.svg"),
+    image: require("../../../public/eldad-kids/povesti/ilustratii/zacheu-se-schimba.jpg"),
     audio: {
       src: require("../../../public/eldad-kids/povesti/audio/zacheu-se-schimba.m4a"),
       voice: "ai",
