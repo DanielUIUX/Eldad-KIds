@@ -1,9 +1,10 @@
 // Partea de sus a ecranului Acasă: logo, clopoțel, avatar, salut și căutare (Figma: hHeader, hSearch).
 import { router } from "expo-router";
 import { Bell, Search, User } from "lucide-react-native";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Logo } from "@/components/ui";
+import { useUnreadCount } from "@/data/notifications";
 import { firstName, initials, useSession } from "@/context/session";
 import { colors, sizes, spacing, typography } from "@/theme";
 
@@ -16,6 +17,7 @@ function greetingFor(hour: number) {
 export function HomeHeader() {
   const { mode, parent } = useSession();
   const isParent = mode === "parent" && !!parent;
+  const unread = useUnreadCount();
 
   return (
     <View style={styles.wrap}>
@@ -23,13 +25,13 @@ export function HomeHeader() {
         <Logo width={104} />
         <View style={styles.actions}>
           <Pressable
-            onPress={() => Alert.alert("Notificări", "Ecranul de notificări vine într-un pas următor.")}
+            onPress={() => router.push("/notificari")}
             accessibilityRole="button"
-            accessibilityLabel="Notificări, 1 nouă"
+            accessibilityLabel={unread ? `Notificări, ${unread} ${unread === 1 ? "nouă" : "noi"}` : "Notificări"}
             style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.soft }]}
           >
             <Bell size={22} color={colors.ink} />
-            <View style={styles.dot} />
+            {unread > 0 && <View style={styles.dot} />}
           </Pressable>
           <Pressable
             onPress={() => router.navigate("/cont")}
@@ -57,7 +59,7 @@ export function HomeHeader() {
       )}
 
       <Pressable
-        onPress={() => Alert.alert("Căutare", "Ecranul de căutare vine într-un pas următor.")}
+        onPress={() => router.push("/cautare")}
         accessibilityRole="search"
         accessibilityLabel="Caută cântece, povești, video"
         style={styles.search}

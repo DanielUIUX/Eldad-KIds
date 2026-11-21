@@ -6,7 +6,7 @@ import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { ArrowUpRight, Play, Search, ShieldCheck } from "lucide-react-native";
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Chip } from "@/components/ui";
@@ -37,7 +37,7 @@ export default function VideoScreen() {
             <Text style={styles.title}>Video</Text>
           </View>
           <Pressable
-            onPress={() => Alert.alert("Căutare", "Ecranul de căutare vine într-un pas următor.")}
+            onPress={() => router.push({ pathname: "/cautare", params: { kind: "video" } })}
             accessibilityRole="button"
             accessibilityLabel="Caută"
             style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.soft }]}
@@ -46,7 +46,12 @@ export default function VideoScreen() {
           </Pressable>
         </View>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chips}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.bleed}
+          contentContainerStyle={styles.chips}
+        >
           {FILTERS.map((f) => (
             <Chip key={f.label} label={f.label} active={f === filter} onPress={() => setFilter(f)} />
           ))}
@@ -124,8 +129,12 @@ export default function VideoScreen() {
             <Play size={20} color={colors.pink} fill={colors.pink} style={{ marginLeft: 2 }} />
           </View>
           <View style={styles.flex}>
-            <Text style={[typography.buttonSmall, { fontSize: 15, color: colors.ink }]}>Toate videoclipurile pe YouTube</Text>
-            <Text style={[typography.caption, { color: colors.muted }]}>@EldadKids · videoclipurile noi apar pe canal</Text>
+            <Text style={[typography.buttonSmall, { fontSize: 15, color: colors.ink }]}>
+              Toate videoclipurile pe YouTube
+            </Text>
+            <Text style={[typography.caption, { color: colors.muted }]}>
+              @EldadKids · videoclipurile noi apar pe canal
+            </Text>
           </View>
           <ArrowUpRight size={20} color={colors.pinkText} />
         </Pressable>
@@ -161,8 +170,20 @@ const styles = StyleSheet.create({
   chips: { gap: spacing.sm, paddingHorizontal: spacing.xl, paddingVertical: 5 },
   pressed: { transform: [{ scale: 0.97 }] },
   feature: { borderRadius: 26, overflow: "hidden", backgroundColor: colors.ink },
-  featureThumb: { aspectRatio: 16 / 9, alignItems: "center", justifyContent: "center", backgroundColor: colors.violetSoft },
-  bigPlay: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center" },
+  featureThumb: {
+    aspectRatio: 16 / 9,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.violetSoft,
+  },
+  bigPlay: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: colors.paper,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   featureInfo: { paddingHorizontal: 18, paddingVertical: 16, gap: 6, alignItems: "flex-start" },
   newBadge: { borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: colors.yellow },
   newBadgeText: { ...typography.buttonSmall, fontSize: 11, lineHeight: 14, color: colors.ink },
@@ -179,9 +200,37 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: colors.violetSoft,
   },
-  play: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center" },
+  play: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.paper,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   cardTitle: { ...typography.buttonSmall, fontSize: 15, lineHeight: 20, color: colors.ink },
-  yt: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 20, backgroundColor: colors.pinkSoft },
-  ytIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center" },
-  note: { flexDirection: "row", gap: 10, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 18, backgroundColor: colors.cyanSoft },
+  yt: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    padding: 14,
+    borderRadius: 20,
+    backgroundColor: colors.pinkSoft,
+  },
+  ytIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: colors.paper,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  note: {
+    flexDirection: "row",
+    gap: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    borderRadius: 18,
+    backgroundColor: colors.cyanSoft,
+  },
 });

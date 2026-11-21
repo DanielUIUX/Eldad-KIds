@@ -1,8 +1,9 @@
 // Muzică (Figma 59:9386): titlu, filtre, „Ascultă tot” / „Amestecă”,
 // lista completă de cântece și nota despre descărcări.
+import { router } from "expo-router";
 import { CloudDownload, Play, Search, Shuffle } from "lucide-react-native";
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Chip, SongRow } from "@/components/ui";
@@ -21,7 +22,10 @@ export default function Music() {
   const [category, setCategory] = useState("Toate");
   // „Eldad Kids” include și „Eldad & Eldad Kids”.
   const visible = music.tracks.filter(
-    (t) => category === "Toate" || t.category === category || (category === "Eldad Kids" && t.category.includes("Eldad Kids")),
+    (t) =>
+      category === "Toate" ||
+      t.category === category ||
+      (category === "Eldad Kids" && t.category.includes("Eldad Kids")),
   );
   const source = category === "Toate" ? "Toate cântecele" : category;
   const total = visible.reduce((sum, t) => sum + t.durationSeconds, 0);
@@ -35,7 +39,7 @@ export default function Music() {
             <Text style={styles.title}>Muzică</Text>
           </View>
           <Pressable
-            onPress={() => Alert.alert("Căutare", "Ecranul de căutare vine într-un pas următor.")}
+            onPress={() => router.push({ pathname: "/cautare", params: { kind: "song" } })}
             accessibilityRole="button"
             accessibilityLabel="Caută"
             style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.soft }]}
@@ -44,7 +48,12 @@ export default function Music() {
           </Pressable>
         </View>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chips}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.bleed}
+          contentContainerStyle={styles.chips}
+        >
           {CATEGORIES.map((c) => (
             <Chip key={c} label={c} active={c === category} onPress={() => setCategory(c)} />
           ))}
@@ -57,7 +66,12 @@ export default function Music() {
             style={({ pressed }) => [styles.action, styles.playAll, pressed && styles.pressed]}
           >
             <Play size={18} color={colors.white} fill={colors.white} />
-            <Text style={[styles.actionText, { color: colors.white }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+            <Text
+              style={[styles.actionText, { color: colors.white }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+            >
               Ascultă tot
             </Text>
           </Pressable>
@@ -67,15 +81,21 @@ export default function Music() {
             style={({ pressed }) => [styles.action, styles.shuffle, pressed && styles.pressed]}
           >
             <Shuffle size={18} color={colors.ink} />
-            <Text style={[styles.actionText, { color: colors.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+            <Text
+              style={[styles.actionText, { color: colors.ink }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+            >
               Amestecă
             </Text>
           </Pressable>
         </View>
 
-
         <View style={styles.sectionRow}>
-          <Text style={[typography.h2, { color: colors.ink }]}>{category === "Toate" ? "Toate cântecele" : category}</Text>
+          <Text style={[typography.h2, { color: colors.ink }]}>
+            {category === "Toate" ? "Toate cântecele" : category}
+          </Text>
           <Text style={[typography.label, { color: colors.muted }]}>
             {visible.length} · {totalMinutes(total)}
           </Text>

@@ -5,7 +5,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { BookOpen, ChevronRight, Headphones, Search, ShieldCheck } from "lucide-react-native";
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Chip } from "@/components/ui";
@@ -37,7 +37,7 @@ export default function Stories() {
             <Text style={styles.title}>Povești</Text>
           </View>
           <Pressable
-            onPress={() => Alert.alert("Căutare", "Ecranul de căutare vine într-un pas următor.")}
+            onPress={() => router.push({ pathname: "/cautare", params: { kind: "story" } })}
             accessibilityRole="button"
             accessibilityLabel="Caută"
             style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.soft }]}
