@@ -1,7 +1,7 @@
 // Muzică (Figma 59:9386): titlu, filtre, „Ascultă tot” / „Amestecă”,
 // lista completă de cântece și nota despre descărcări.
 import { router } from "expo-router";
-import { CloudDownload, Play, Search, Shuffle } from "lucide-react-native";
+import { Download, Play, Search, Shuffle } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -123,8 +123,8 @@ export default function Music() {
         </View>
 
         <View style={styles.note}>
-          <CloudDownload size={22} color={colors.cyanDark} />
-          <Text style={[typography.body, { color: colors.ink, flex: 1 }]}>
+          <Download size={18} color={colors.cyanDark} />
+          <Text style={styles.noteText}>
             Descarcă playlisturile ca să le asculți și fără internet.
           </Text>
         </View>
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.warm },
   content: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing["2xl"], gap: 20 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  title: { ...typography.display, fontSize: 34, lineHeight: 40, color: colors.ink },
+  title: { ...typography.display, fontSize: 30, lineHeight: 36, color: colors.ink },
   iconBtn: {
     width: 44,
     height: 44,
@@ -155,7 +155,8 @@ const styles = StyleSheet.create({
   action: {
     flex: 1,
     minHeight: 46,
-    borderRadius: 23,
+    paddingHorizontal: 18,
+    borderRadius: 24,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -164,16 +165,18 @@ const styles = StyleSheet.create({
   playAll: { backgroundColor: colors.pink },
   shuffle: { backgroundColor: colors.paper, borderWidth: 1.5, borderColor: colors.border },
   // Pe Android, cu text mărit din setări, eticheta se strânge puțin în loc să piardă un cuvânt.
-  actionText: { ...typography.buttonSmall, flexShrink: 1 },
+  actionText: { ...typography.buttonSmall, fontSize: 15, lineHeight: 20, flexShrink: 1 },
   pressed: { transform: [{ scale: 0.97 }] },
   sectionRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   list: { gap: spacing.xs },
   note: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.md,
-    padding: spacing.lg,
+    gap: 10,
+    paddingHorizontal: 14,
+    paddingVertical: spacing.md,
     borderRadius: radius.md,
     backgroundColor: colors.cyanSoft,
   },
+  noteText: { ...typography.body, fontSize: 13, lineHeight: 18, color: colors.ink, flex: 1 },
 });

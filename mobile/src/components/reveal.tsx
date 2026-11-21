@@ -159,18 +159,18 @@ export function VideoSkeleton() {
   return (
     <>
       <Chips />
-      <View style={{ borderRadius: 26, overflow: "hidden", backgroundColor: colors.paper }}>
+      <View style={{ borderRadius: 28, overflow: "hidden", backgroundColor: colors.paper }}>
         <Thumb radius={0} />
-        <View style={{ padding: 16, gap: 10 }}>
+        <View style={{ padding: 18, gap: 10 }}>
           <Skeleton width={110} height={22} radius={11} />
           <Skeleton width="80%" height={26} radius={9} />
           <Skeleton width="95%" height={14} radius={7} />
         </View>
       </View>
       <SectionTitle />
-      <View style={{ flexDirection: "row", gap: 12 }}>
+      <View style={{ flexDirection: "row", gap: 12, overflow: "hidden" }}>
         {[0, 1].map((i) => (
-          <View key={i} style={{ flex: 1, gap: 8 }}>
+          <View key={i} style={{ width: 250, gap: 8 }}>
             <Thumb radius={16} />
             <Skeleton width="85%" height={14} radius={7} />
             <Skeleton width="50%" height={12} radius={6} />

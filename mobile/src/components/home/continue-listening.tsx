@@ -88,7 +88,7 @@ export function ContinueListening() {
       <LinearGradient colors={[colors.pink, colors.pinkText]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
         {/* Cercurile albe, transparente, din fundal */}
         <View style={[styles.deco, { width: 200, height: 200, top: -80, right: -70, opacity: 0.1 }]} />
-        <View style={[styles.deco, { width: 110, height: 110, bottom: -40, left: -40, opacity: 0.07 }]} />
+        <View style={[styles.deco, { width: 110, height: 110, top: 170, left: -40, opacity: 0.07 }]} />
 
         <View style={styles.head}>
           <View style={styles.pill}>
@@ -113,7 +113,9 @@ export function ContinueListening() {
           <View style={styles.cover}>
             {track.cover ? (
               <Image transition={250} source={track.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
-            ) : null}
+            ) : (
+              <Music size={34} color={colors.pink} />
+            )}
           </View>
           <View style={styles.info}>
             <Text style={styles.title} numberOfLines={2}>
@@ -295,6 +297,8 @@ const styles = StyleSheet.create({
     height: 88,
     borderRadius: 20,
     overflow: "hidden",
+    alignItems: "center",
+    justifyContent: "center",
     backgroundColor: colors.pinkSoft,
     borderWidth: 2,
     borderColor: "rgba(255,255,255,0.35)",
@@ -313,7 +317,7 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: colors.white,
   },
-  times: { flexDirection: "row", justifyContent: "space-between", marginTop: 2 },
+  times: { flexDirection: "row", justifyContent: "space-between", marginTop: 3 },
   time: { ...typography.caption, fontFamily: typography.label.fontFamily, color: W70 },
   controls: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   ghost: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },

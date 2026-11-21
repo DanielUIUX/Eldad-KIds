@@ -1,6 +1,7 @@
 // Cont (Figma 65:11732): „Contul meu”, profilul, bannerul comunității, Modul copil,
 // „Activitatea mea”, „Eldad Kids”, „Ajutor și setări”, Ieși din cont și versiunea.
 // Fără cont: o invitație să-și facă unul, plus ce merge și fără cont.
+import { LinearGradient } from "expo-linear-gradient";
 import { router, type Href } from "expo-router";
 import {
   CalendarDays,
@@ -8,14 +9,16 @@ import {
   Download,
   Heart,
   Info,
+  Lock,
   LogOut,
   Mail,
   Palette,
   Pencil,
   Settings,
-  ShieldCheck,
+  Shield,
   ShoppingBag,
   Smile,
+  Star,
   Users,
   Wrench,
 } from "lucide-react-native";
@@ -67,20 +70,16 @@ export default function Account() {
                 <Pencil size={12} color={colors.ink} />
               </View>
             </View>
-            <View style={styles.flex}>
-              <Text style={[typography.cardTitle, { color: colors.ink }]} numberOfLines={1}>
+            <View style={styles.info}>
+              <Text style={styles.name} numberOfLines={1}>
                 {parent.name}
               </Text>
-              <Text style={[typography.caption, { color: colors.muted }]} numberOfLines={1}>
+              <Text style={styles.email} numberOfLines={1}>
                 {parent.email}
               </Text>
               <View style={styles.badge}>
-                <ShieldCheck size={12} color={colors.pinkText} />
-                <Text
-                  style={[typography.caption, { fontFamily: typography.button.fontFamily, color: colors.pinkText }]}
-                >
-                  Cont de părinte
-                </Text>
+                <Shield size={11} color={colors.pinkText} />
+                <Text style={styles.badgeText}>Cont de părinte</Text>
               </View>
             </View>
             <ChevronRight size={20} color={colors.muted} />
@@ -104,19 +103,24 @@ export default function Account() {
             accessibilityLabel="Comunitatea părinților. Comunitate WhatsApp: sfaturi, evenimente, tabere"
             style={({ pressed }) => [styles.community, pressed && { transform: [{ scale: 0.98 }] }]}
           >
-            <View style={styles.communityDeco} />
-            <View style={styles.communityIcon}>
-              <Users size={24} color={colors.white} />
-            </View>
-            <View style={styles.flex}>
-              <Text style={[typography.buttonSmall, { fontSize: 15, color: colors.ink }]}>Comunitatea părinților</Text>
-              <Text style={[typography.caption, { color: colors.muted }]}>
-                Comunitate WhatsApp: sfaturi, evenimente, tabere
-              </Text>
-            </View>
-            <View style={styles.communityGo}>
-              <Text style={[typography.buttonSmall, { fontSize: 14, color: colors.violetDark }]}>Intră</Text>
-            </View>
+            <LinearGradient
+              colors={[colors.violet, colors.violetDark]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.communityInner}
+            >
+              <View style={styles.communityDeco} />
+              <View style={styles.communityIcon}>
+                <Users size={24} color={colors.white} />
+              </View>
+              <View style={styles.flex}>
+                <Text style={styles.communityTitle}>Comunitatea părinților</Text>
+                <Text style={styles.communitySub}>Comunitate WhatsApp: sfaturi, evenimente, tabere</Text>
+              </View>
+              <View style={styles.communityGo}>
+                <Text style={styles.communityGoText}>Intră</Text>
+              </View>
+            </LinearGradient>
           </Pressable>
         )}
 
@@ -127,22 +131,20 @@ export default function Account() {
           style={({ pressed }) => [styles.kid, pressed && { transform: [{ scale: 0.98 }] }]}
         >
           <View style={styles.kidIcon}>
-            <Smile size={24} color={colors.yellowDark} />
+            <Smile size={22} color={colors.yellowDark} />
           </View>
           <View style={styles.flex}>
             <View style={styles.kidTitle}>
               <Text style={[typography.buttonSmall, { fontSize: 15, color: colors.ink }]}>Modul copil</Text>
               <View style={styles.newBadge}>
-                <Text style={[typography.caption, { fontFamily: typography.button.fontFamily, color: colors.ink }]}>
-                  NOU
-                </Text>
+                <Text style={styles.newBadgeText}>NOU</Text>
               </View>
             </View>
-            <Text style={[typography.caption, { color: colors.ink }]}>
+            <Text style={[typography.caption, { color: colors.muted }]}>
               Un spațiu sigur doar pentru copii, cu timp de ecran
             </Text>
           </View>
-          <ChevronRight size={20} color={colors.yellowDark} />
+          <ChevronRight size={18} color={colors.ink} />
         </Pressable>
 
         {isParent && (
@@ -182,10 +184,10 @@ export default function Account() {
             onPress={go("/shop")}
           />
           <SettingRow
-            Icon={CalendarDays}
+            Icon={Star}
             label="Evenimente & tabere"
-            bg={colors.yellowSoft}
-            fg={colors.yellowDark}
+            bg={colors.violetSoft}
+            fg={colors.violetDark}
             onPress={go("/evenimente")}
             last
           />
@@ -193,13 +195,7 @@ export default function Account() {
 
         <SettingsGroup title="Ajutor și setări">
           <SettingRow Icon={Settings} label="Setări" onPress={go("/cont/setari")} />
-          <SettingRow
-            Icon={ShieldCheck}
-            label="Siguranță & confidențialitate"
-            bg={colors.cyanSoft}
-            fg={colors.cyanDark}
-            onPress={go("/cont/siguranta")}
-          />
+          <SettingRow Icon={Lock} label="Siguranță & confidențialitate" onPress={go("/cont/siguranta")} />
           <SettingRow Icon={Info} label="Despre Eldad Kids" onPress={go("/despre")} />
           <SettingRow Icon={Mail} label="Contact" onPress={go("/contact")} last />
         </SettingsGroup>
@@ -233,10 +229,11 @@ export default function Account() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.warm },
-  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing["2xl"], gap: 14 },
+  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing["2xl"], gap: 18 },
   flex: { flex: 1, gap: 2 },
+  info: { flex: 1, gap: 3, alignItems: "flex-start" },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  title: { ...typography.display, fontSize: 34, lineHeight: 42, color: colors.ink },
+  title: { ...typography.display, fontSize: 30, lineHeight: 36, color: colors.ink },
   iconBtn: {
     width: 44,
     height: 44,
@@ -251,7 +248,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 14,
-    padding: 16,
+    padding: 14,
     borderRadius: 24,
     backgroundColor: colors.paper,
   },
@@ -259,11 +256,13 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: colors.cyanSoft,
+    backgroundColor: colors.violetSoft,
     alignItems: "center",
     justifyContent: "center",
   },
-  avatarText: { ...typography.display, fontSize: 26, lineHeight: 32, color: colors.cyanDark },
+  avatarText: { ...typography.display, fontSize: 24, lineHeight: 30, color: colors.violetDark },
+  name: { ...typography.cardTitle, fontSize: 21, lineHeight: 23, color: colors.ink },
+  email: { ...typography.caption, fontSize: 13, lineHeight: 18, color: colors.muted },
   avatarEdit: {
     position: "absolute",
     right: -2,
@@ -281,23 +280,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    alignSelf: "flex-start",
-    marginTop: 4,
-    borderRadius: 10,
+    borderRadius: 8,
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 3,
     backgroundColor: colors.pinkSoft,
   },
+  badgeText: { ...typography.buttonSmall, fontSize: 11, lineHeight: 15, color: colors.pinkText },
   guest: { gap: 12, padding: 16, borderRadius: 24, backgroundColor: colors.paper },
-  community: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    padding: 16,
-    borderRadius: 24,
-    overflow: "hidden",
-    backgroundColor: colors.violetSoft,
-  },
+  community: { borderRadius: 24, overflow: "hidden", backgroundColor: colors.violetDark },
+  communityInner: { flexDirection: "row", alignItems: "center", gap: 12, padding: 16 },
   communityDeco: {
     position: "absolute",
     width: 140,
@@ -305,18 +296,21 @@ const styles = StyleSheet.create({
     borderRadius: 70,
     top: -60,
     right: -40,
-    backgroundColor: colors.violet,
-    opacity: 0.15,
+    backgroundColor: colors.white,
+    opacity: 0.1,
   },
   communityIcon: {
     width: 48,
     height: 48,
     borderRadius: 16,
-    backgroundColor: colors.violetDark,
+    backgroundColor: "rgba(255, 255, 255, 0.2)",
     alignItems: "center",
     justifyContent: "center",
   },
-  communityGo: { borderRadius: 17, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: colors.paper },
+  communityTitle: { ...typography.buttonSmall, color: colors.white },
+  communitySub: { ...typography.caption, color: colors.white, opacity: 0.9 },
+  communityGo: { borderRadius: 18, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: colors.paper },
+  communityGoText: { ...typography.buttonSmall, fontSize: 13, lineHeight: 18, color: colors.violetDark },
   kid: {
     flexDirection: "row",
     alignItems: "center",
@@ -326,23 +320,25 @@ const styles = StyleSheet.create({
     backgroundColor: colors.yellowSoft,
   },
   kidIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     backgroundColor: colors.paper,
     alignItems: "center",
     justifyContent: "center",
   },
-  kidTitle: { flexDirection: "row", alignItems: "center", gap: 8 },
-  newBadge: { borderRadius: 8, paddingHorizontal: 6, paddingVertical: 1, backgroundColor: colors.yellow },
+  kidTitle: { flexDirection: "row", alignItems: "center", gap: 6 },
+  newBadge: { borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: colors.pink },
+  newBadgeText: { ...typography.buttonSmall, fontSize: 11, lineHeight: 15, color: colors.white },
   logout: {
     minHeight: 48,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    borderRadius: 24,
-    marginTop: 4,
+    paddingVertical: 14,
+    borderRadius: 22,
+    backgroundColor: colors.paper,
   },
   version: { ...typography.caption, color: colors.muted, textAlign: "center" },
 });

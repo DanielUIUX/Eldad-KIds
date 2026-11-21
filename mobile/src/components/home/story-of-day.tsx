@@ -43,7 +43,7 @@ export function StoryOfDay() {
         </View>
 
         <Text style={styles.title}>{s.title}</Text>
-        <Text style={[typography.body, { color: colors.muted }]} numberOfLines={2}>
+        <Text style={styles.summary} numberOfLines={2}>
           {s.summary}
         </Text>
 
@@ -95,6 +95,7 @@ const styles = StyleSheet.create({
   badge: { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
   badgeText: { ...typography.buttonSmall, fontSize: 12, lineHeight: 16 },
   title: { ...typography.h1, fontSize: 23, lineHeight: 26, color: colors.ink },
+  summary: { ...typography.body, fontSize: 14, lineHeight: 20, color: colors.muted },
   actions: { flexDirection: "row", gap: 10, flexWrap: "wrap" },
   btn: {
     flexDirection: "row",

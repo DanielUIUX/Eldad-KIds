@@ -3,14 +3,15 @@
 // „Pe YouTube ↗”, povestea biblică legată și lista „Urmează”.
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
-import { ArrowUpRight, ChevronRight, Heart, Play, WifiOff } from "lucide-react-native";
+import { StatusBar } from "expo-status-bar";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Heart, Play, WifiOff } from "lucide-react-native";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import YoutubePlayer from "react-native-youtube-iframe";
 
 import { openExternal } from "@/utils/external";
-import { Button, TopBar } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { useKidAccess, useKidMode } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
@@ -18,6 +19,9 @@ import { getStory } from "@/data/stories";
 import { getVideo, shortDate, videos, youtubeUrl } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
 import { retryConnection, useOnline } from "@/utils/connection";
+
+// Ecranul e închis la culoare (fundal „ink”); cardurile de pe el au nuanța asta din Figma.
+const DARK = "#24242C";
 
 export default function VideoPlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -34,7 +38,7 @@ export default function VideoPlayerScreen() {
 
   if (!video) {
     return (
-      <SafeAreaView style={[styles.screen, styles.missing]}>
+      <SafeAreaView style={styles.missing}>
         <Text style={[typography.h2, { color: colors.ink }]}>Nu am găsit videoclipul.</Text>
         <Button label="Înapoi la Video" onPress={() => router.replace("/video")} />
       </SafeAreaView>
@@ -43,25 +47,35 @@ export default function VideoPlayerScreen() {
 
   const story = video.storySlug && can("stories") ? getStory(video.storySlug) : undefined;
   const next = videos.filter((v) => v.youtubeId !== video.youtubeId);
-  const playerWidth = width - spacing.xl * 2;
+  const playerWidth = width; // pe toată lățimea ecranului
   const playerHeight = Math.round((playerWidth * 9) / 16);
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
-      <TopBar
-        title="Video"
-        right={
-          <Pressable
-            onPress={() => toggleFavorite()}
-            accessibilityRole="button"
-            accessibilityLabel="Adaugă la favorite"
-            accessibilityState={{ selected: favorite }}
-            style={styles.fav}
-          >
-            <Heart size={22} color={colors.pink} fill={favorite ? colors.pink : "transparent"} />
-          </Pressable>
-        }
-      />
+      <StatusBar style="light" />
+      {/* Bara de sus, pe fundal închis */}
+      <View style={styles.topBar}>
+        <Pressable
+          onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
+          accessibilityRole="button"
+          accessibilityLabel="Înapoi"
+          style={({ pressed }) => [styles.roundBtn, pressed && styles.dimmed]}
+        >
+          <ChevronLeft size={22} color={colors.paper} />
+        </Pressable>
+        <Text style={styles.topTitle} numberOfLines={1}>
+          Video
+        </Text>
+        <Pressable
+          onPress={() => toggleFavorite()}
+          accessibilityRole="button"
+          accessibilityLabel="Adaugă la favorite"
+          accessibilityState={{ selected: favorite }}
+          style={({ pressed }) => [styles.roundBtn, pressed && styles.dimmed]}
+        >
+          <Heart size={20} color={colors.pink} fill={favorite ? colors.pink : "transparent"} />
+        </Pressable>
+      </View>
 
       <ScrollView contentContainerStyle={styles.content}>
         {/* Playerul */}
@@ -115,89 +129,90 @@ export default function VideoPlayerScreen() {
           )}
         </View>
 
-        {/* Titlu și descriere */}
-        <View style={styles.titleBlock}>
+        <View style={styles.details}>
           <View style={styles.tags}>
-            <View style={[styles.tag, { backgroundColor: colors.yellowSoft }]}>
-              <Text style={styles.tagText}>{video.kind}</Text>
+            <View style={[styles.tag, { backgroundColor: colors.yellow }]}>
+              <Text style={[styles.tagText, { color: colors.ink }]}>{video.kind}</Text>
             </View>
-            <View style={[styles.tag, { backgroundColor: colors.soft }]}>
-              <Text style={styles.tagText}>{shortDate(video.published)}</Text>
+            <View style={[styles.tag, { backgroundColor: DARK }]}>
+              <Text style={[styles.tagText, { color: colors.paper }]}>{shortDate(video.published)}</Text>
             </View>
           </View>
           <Text style={styles.title}>{video.title}</Text>
-          <Text style={[typography.body, { fontSize: 15, lineHeight: 22, color: colors.muted }]}>{video.description}</Text>
-        </View>
+          <Text style={[typography.body, { fontSize: 15, lineHeight: 22, color: colors.border }]}>{video.description}</Text>
 
-        <View style={styles.actions}>
-          <Pressable
-            onPress={() => toggleFavorite()}
-            accessibilityRole="button"
-            accessibilityState={{ selected: favorite }}
-            style={[styles.pill, { backgroundColor: colors.pinkSoft }]}
-          >
-            <Heart size={16} color={colors.pink} fill={favorite ? colors.pink : "transparent"} />
-            <Text style={[styles.pillText, { color: colors.pinkText }]}>{favorite ? "La favorite" : "Favorit"}</Text>
-          </Pressable>
-          {!kid && (
-          <Pressable
-            onPress={() => openExternal(youtubeUrl(video.youtubeId))}
-            accessibilityRole="link"
-            accessibilityLabel="Pe YouTube. Se deschide în afara aplicației"
-            style={[styles.pill, styles.pillOutline]}
-          >
-            <Text style={[styles.pillText, { color: colors.ink }]}>Pe YouTube</Text>
-            <ArrowUpRight size={16} color={colors.ink} />
-          </Pressable>
-          )}
-        </View>
-
-        {/* Povestea biblică cu același subiect */}
-        {story && (
-          <Pressable
-            onPress={() => router.push({ pathname: "/poveste/[slug]", params: { slug: story.slug } })}
-            accessibilityRole="button"
-            accessibilityLabel={`Citește și povestea ${story.title}`}
-            style={styles.storyLink}
-          >
-            <View style={styles.storyCover}>
-              <Image transition={250} source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
-            </View>
-            <View style={styles.flex}>
-              <Text style={[typography.label, { fontSize: 12, color: colors.muted }]}>Citește și povestea</Text>
-              <Text style={[typography.buttonSmall, { fontSize: 15, color: colors.ink }]}>{story.title}</Text>
-            </View>
-            <ChevronRight size={20} color={colors.muted} />
-          </Pressable>
-        )}
-
-        {/* Urmează */}
-        <Text style={[typography.h2, { color: colors.ink }]}>Urmează</Text>
-        <View style={styles.list}>
-          {next.map((v) => (
+          <View style={styles.actions}>
             <Pressable
-              key={v.youtubeId}
-              onPress={() => router.replace({ pathname: "/video/[id]", params: { id: v.youtubeId } })}
+              onPress={() => toggleFavorite()}
               accessibilityRole="button"
-              accessibilityLabel={`${v.title}, ${v.kind}`}
-              style={({ pressed }) => [styles.nextRow, pressed && { backgroundColor: colors.soft }]}
+              accessibilityState={{ selected: favorite }}
+              hitSlop={{ top: 2, bottom: 2 }}
+              style={[styles.pill, { backgroundColor: colors.pink }]}
             >
-              <View style={styles.nextThumb}>
-                <Image transition={250} source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
-                <View style={styles.smallPlay}>
-                  <Play size={12} color={colors.pink} fill={colors.pink} style={{ marginLeft: 1 }} />
-                </View>
-              </View>
-              <View style={styles.flex}>
-                <Text style={[typography.buttonSmall, { fontSize: 15, color: colors.ink }]} numberOfLines={2}>
-                  {v.title}
-                </Text>
-                <Text style={[typography.caption, { color: colors.muted }]}>
-                  {v.kind} · {shortDate(v.published)}
-                </Text>
-              </View>
+              <Heart size={16} color={colors.paper} fill={favorite ? colors.paper : "transparent"} />
+              <Text style={styles.pillText}>{favorite ? "La favorite" : "Favorit"}</Text>
             </Pressable>
-          ))}
+            {!kid && (
+              <Pressable
+                onPress={() => openExternal(youtubeUrl(video.youtubeId))}
+                accessibilityRole="link"
+                accessibilityLabel="Pe YouTube. Se deschide în afara aplicației"
+                hitSlop={{ top: 2, bottom: 2 }}
+                style={[styles.pill, { backgroundColor: DARK }]}
+              >
+                <Text style={styles.pillText}>Pe YouTube</Text>
+                <ArrowUpRight size={16} color={colors.paper} />
+              </Pressable>
+            )}
+          </View>
+
+          {/* Povestea biblică cu același subiect */}
+          {story && (
+            <Pressable
+              onPress={() => router.push({ pathname: "/poveste/[slug]", params: { slug: story.slug } })}
+              accessibilityRole="button"
+              accessibilityLabel={`Citește și povestea ${story.title}`}
+              style={({ pressed }) => [styles.storyLink, pressed && styles.dimmed]}
+            >
+              <View style={styles.storyCover}>
+                <Image transition={250} source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+              </View>
+              <View style={styles.storyText}>
+                <Text style={styles.storyEyebrow}>CITEȘTE ȘI POVESTEA</Text>
+                <Text style={[typography.buttonSmall, { fontSize: 15, lineHeight: 20, color: colors.paper }]}>{story.title}</Text>
+              </View>
+              <ChevronRight size={20} color={colors.border} />
+            </Pressable>
+          )}
+
+          {/* Urmează */}
+          <Text style={[typography.h2, { color: colors.paper }]}>Urmează</Text>
+          <View style={styles.list}>
+            {next.map((v) => (
+              <Pressable
+                key={v.youtubeId}
+                onPress={() => router.replace({ pathname: "/video/[id]", params: { id: v.youtubeId } })}
+                accessibilityRole="button"
+                accessibilityLabel={`${v.title}, ${v.kind}`}
+                style={({ pressed }) => [styles.nextRow, pressed && styles.dimmed]}
+              >
+                <View style={styles.nextThumb}>
+                  <Image transition={250} source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+                  <View style={styles.smallPlay}>
+                    <Play size={12} color={colors.pink} fill={colors.pink} style={{ marginLeft: 1 }} />
+                  </View>
+                </View>
+                <View style={styles.flex}>
+                  <Text style={[typography.buttonSmall, { fontSize: 15, lineHeight: 20, color: colors.paper }]} numberOfLines={2}>
+                    {v.title}
+                  </Text>
+                  <Text style={[typography.caption, { color: colors.border }]}>
+                    {v.kind} · {shortDate(v.published)}
+                  </Text>
+                </View>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -205,32 +220,43 @@ export default function VideoPlayerScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.warm },
-  missing: { alignItems: "center", justifyContent: "center", gap: 16, padding: 24 },
+  screen: { flex: 1, backgroundColor: colors.ink },
+  missing: { flex: 1, backgroundColor: colors.warm, alignItems: "center", justifyContent: "center", gap: 16, padding: 24 },
   flex: { flex: 1, gap: 3 },
-  fav: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center" },
-  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing["2xl"], gap: 18 },
-  player: { borderRadius: 22, overflow: "hidden", backgroundColor: colors.ink },
+  dimmed: { opacity: 0.7 },
+  topBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.xs,
+    paddingBottom: 18,
+  },
+  roundBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: DARK, alignItems: "center", justifyContent: "center" },
+  topTitle: { ...typography.display, fontSize: 20, lineHeight: 26, color: colors.paper },
+  content: { paddingBottom: 40, gap: 18 },
+  player: { overflow: "hidden", backgroundColor: colors.ink },
   loading: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center" },
   playerFallback: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12, padding: 16 },
   dim: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(23,23,29,0.6)" },
-  titleBlock: { gap: 8 },
+  details: { paddingHorizontal: spacing.xl, gap: 16 },
   tags: { flexDirection: "row", gap: 6 },
-  tag: { borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4 },
-  tagText: { ...typography.buttonSmall, fontSize: 12, lineHeight: 16, color: colors.ink },
-  title: { ...typography.display, fontSize: 30, lineHeight: 34, color: colors.ink },
+  tag: { borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4 },
+  tagText: { ...typography.buttonSmall, fontSize: 12, lineHeight: 16 },
+  title: { ...typography.display, fontSize: 32, lineHeight: 34, color: colors.paper },
   actions: { flexDirection: "row", gap: 10 },
-  pill: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingHorizontal: 14, borderRadius: 22 },
-  pillOutline: { backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.border },
-  pillText: { ...typography.buttonSmall, fontSize: 14 },
-  storyLink: { flexDirection: "row", alignItems: "center", gap: 12, padding: 10, borderRadius: 18, backgroundColor: colors.paper },
-  storyCover: { width: 56, height: 56, borderRadius: 14, overflow: "hidden", backgroundColor: colors.pinkSoft },
-  list: { gap: 10 },
-  nextRow: { flexDirection: "row", alignItems: "center", gap: 12, padding: 10, borderRadius: 18, backgroundColor: colors.paper },
+  pill: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 11, borderRadius: 22 },
+  pillText: { ...typography.buttonSmall, fontSize: 14, lineHeight: 19, color: colors.paper },
+  storyLink: { flexDirection: "row", alignItems: "center", gap: 12, padding: 10, borderRadius: 20, backgroundColor: DARK },
+  storyCover: { width: 60, height: 60, borderRadius: 14, overflow: "hidden", backgroundColor: colors.pinkSoft },
+  storyText: { flex: 1, gap: 2 },
+  storyEyebrow: { ...typography.buttonSmall, fontSize: 11, lineHeight: 15, color: colors.yellow },
+  list: { gap: 12 },
+  nextRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   nextThumb: {
-    width: 120,
-    height: 68,
-    borderRadius: 12,
+    width: 132,
+    height: 74,
+    borderRadius: 14,
     overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",

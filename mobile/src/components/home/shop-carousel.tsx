@@ -54,7 +54,7 @@ export function ShopCarousel() {
                     {p.image ? (
                       <Image source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
                     ) : (
-                      <BookOpen size={32} color={colors.pinkText} />
+                      <BookOpen size={32} color={colors.pink} />
                     )}
                   </View>
                   <Text style={styles.name} numberOfLines={2}>
@@ -86,6 +86,6 @@ const styles = StyleSheet.create({
   name: { ...typography.buttonSmall, fontSize: 13, lineHeight: 17, color: colors.ink },
   price: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
   priceNow: { ...typography.buttonSmall, fontSize: 14, color: colors.pinkText },
-  priceOld: { ...typography.caption, color: colors.muted, textDecorationLine: "line-through" },
+  priceOld: { ...typography.caption, fontFamily: typography.label.fontFamily, color: colors.muted, textDecorationLine: "line-through" },
   error: { gap: spacing.md, backgroundColor: colors.paper, borderRadius: 20, padding: spacing.lg },
 });

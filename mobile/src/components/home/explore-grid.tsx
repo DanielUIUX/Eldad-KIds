@@ -30,6 +30,8 @@ export function ExploreGrid() {
       <View style={styles.grid}>
         {tiles.map(({ name, sub, tone, Icon, href }) => {
           const t = tones[tone];
+          // Figma (TONE): iconița e roz aprins pe dala roz și nuanța închisă pe celelalte.
+          const iconColor = tone === "pink" ? t.main : t.dark;
           return (
             <Pressable
               key={name}
@@ -40,7 +42,7 @@ export function ExploreGrid() {
             >
               <View style={[styles.deco, { backgroundColor: t.main }]} />
               <View style={styles.icon}>
-                <Icon size={20} color={tone === "violet" ? t.main : t.dark} fill={Icon === Play ? t.main : "transparent"} />
+                <Icon size={20} color={iconColor} fill={Icon === Play ? iconColor : "transparent"} />
               </View>
               <View style={styles.flex} />
               <Text style={styles.name}>{name}</Text>
@@ -66,9 +68,9 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   pressed: { transform: [{ scale: 0.97 }] },
-  deco: { position: "absolute", width: 96, height: 96, borderRadius: 48, top: -30, right: -30, opacity: 0.22 },
+  deco: { position: "absolute", width: 96, height: 96, borderRadius: 48, top: -30, right: -27, opacity: 0.22 },
   icon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center" },
   flex: { flex: 1, minHeight: 12 },
-  name: { ...typography.h1, fontSize: 20, lineHeight: 23, color: colors.ink },
+  name: { ...typography.h1, fontSize: 20, lineHeight: 22, color: colors.ink },
   sub: { ...typography.caption, fontFamily: typography.label.fontFamily, color: colors.muted },
 });

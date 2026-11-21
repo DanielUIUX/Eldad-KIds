@@ -14,7 +14,8 @@ import { useReading } from "@/context/reading";
 import { getStory, stories, storyOfToday } from "@/data/stories";
 import { colors, spacing, tones, typography } from "@/theme";
 
-const W90 = "rgba(255,255,255,0.92)";
+const W90 = "rgba(255,255,255,0.9)";
+const W92 = "rgba(255,255,255,0.92)";
 const CATEGORIES = ["Toate", ...Array.from(new Set(stories.map((s) => s.category)))];
 
 function openStory(slug: string, mode?: "listen") {
@@ -126,7 +127,7 @@ export default function Stories() {
           </Pressable>
           <Text style={styles.featuredKicker}>POVESTEA ZILEI · {today.bibleReference.toUpperCase()}</Text>
           <Text style={styles.featuredTitle}>{today.title}</Text>
-          <Text style={[typography.body, { color: W90, fontSize: 14 }]}>{today.summary}</Text>
+          <Text style={[typography.body, { color: W92, fontSize: 14, lineHeight: 20 }]}>{today.summary}</Text>
           <View style={styles.tags}>
             {[today.category, today.duration, today.age].map((t) => (
               <View key={t} style={styles.tag}>
@@ -159,7 +160,7 @@ export default function Stories() {
           <Text style={[typography.h2, { color: colors.ink }]}>
             {category === "Toate" ? "Toate poveștile" : category}
           </Text>
-          <Text style={[typography.label, { color: colors.muted }]}>{visible.length}</Text>
+          <Text style={styles.count}>{visible.length}</Text>
         </View>
         <View style={styles.grid}>
           {visible.map((s) => {
@@ -203,7 +204,7 @@ export default function Stories() {
           <View style={styles.noteIcon}>
             <ShieldCheck size={20} color={colors.yellowDark} />
           </View>
-          <View style={styles.flex}>
+          <View style={styles.noteText}>
             <Text style={[typography.buttonSmall, { color: colors.ink, fontSize: 15 }]}>Pentru părinți</Text>
             <Text style={[typography.body, { color: colors.ink, fontSize: 13, lineHeight: 18 }]}>
               Fiecare poveste are referința biblică, „Ce învățăm” și întrebări pentru discuția în familie.
@@ -221,7 +222,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing["2xl"], gap: 22 },
   flex: { flex: 1, gap: 4 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  title: { ...typography.display, fontSize: 34, lineHeight: 40, color: colors.ink },
+  title: { ...typography.display, fontSize: 30, lineHeight: 36, color: colors.ink },
   iconBtn: {
     width: 44,
     height: 44,
@@ -246,25 +247,25 @@ const styles = StyleSheet.create({
     backgroundColor: colors.paper,
   },
   continueCover: { width: 72, height: 72, borderRadius: 16, overflow: "hidden" },
-  kicker: { ...typography.buttonSmall, fontSize: 11, lineHeight: 14, letterSpacing: 0.4 },
+  kicker: { ...typography.buttonSmall, fontSize: 11, lineHeight: 14 },
   continueTitle: { ...typography.buttonSmall, color: colors.ink },
   progressRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   progressTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.soft, overflow: "hidden" },
   progressFill: { height: 6, borderRadius: 3 },
   go: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  featured: { borderRadius: 28, padding: 16, gap: 12, overflow: "hidden", marginTop: -10 },
+  featured: { borderRadius: 28, padding: 16, gap: 12, overflow: "hidden" },
   deco: {
     position: "absolute",
     width: 220,
     height: 220,
     borderRadius: 110,
     top: -90,
-    right: -60,
+    right: -70,
     backgroundColor: colors.white,
     opacity: 0.1,
   },
   featuredArt: { height: 160, borderRadius: 22, overflow: "hidden", backgroundColor: colors.paper },
-  featuredKicker: { ...typography.buttonSmall, fontSize: 11, lineHeight: 14, color: W90, letterSpacing: 0.4 },
+  featuredKicker: { ...typography.buttonSmall, fontSize: 11, lineHeight: 14, color: W90 },
   featuredTitle: { ...typography.h1, fontSize: 26, lineHeight: 28, color: colors.white },
   tags: { flexDirection: "row", gap: 6, flexWrap: "wrap" },
   tag: { borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4, backgroundColor: "rgba(255,255,255,0.2)" },
@@ -291,8 +292,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   btnText: { ...typography.buttonSmall, fontSize: 15 },
+  count: { ...typography.buttonSmall, fontSize: 14, lineHeight: 19, color: colors.muted },
   sectionRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 16, marginTop: -8 },
+  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 16 },
   card: { width: "48.3%", gap: 8 },
   cover: { height: 132, borderRadius: 20, overflow: "hidden" },
   doneBadge: {
@@ -310,6 +312,7 @@ const styles = StyleSheet.create({
   cardTitle: { ...typography.buttonSmall, fontSize: 15, lineHeight: 19, color: colors.ink },
   meta: { flexDirection: "row", alignItems: "center", gap: 5 },
   note: { flexDirection: "row", gap: 12, padding: 14, borderRadius: 22, backgroundColor: colors.yellowSoft },
+  noteText: { flex: 1, gap: 3 },
   noteIcon: {
     width: 40,
     height: 40,

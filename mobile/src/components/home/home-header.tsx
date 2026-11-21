@@ -88,7 +88,8 @@ export function HomeHeader() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 18 },
+  // 22 = spațiul dintre blocurile ecranului (Figma: body(s, 22)).
+  wrap: { gap: 22 },
   top: {
     flexDirection: "row",
     alignItems: "center",
@@ -107,11 +108,13 @@ const styles = StyleSheet.create({
   },
   dot: {
     position: "absolute",
-    top: 8,
-    right: 9,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+    // Figma: punct de 10 la x 28, y 8, cu contur alb de 2 în afară → 14 cu tot cu contur.
+    // Pozițiile pornesc din interiorul conturului de 1,5 al butonului.
+    top: 4.5,
+    right: 2.5,
+    width: 14,
+    height: 14,
+    borderRadius: 7,
     backgroundColor: colors.pink,
     borderWidth: 2,
     borderColor: colors.paper,

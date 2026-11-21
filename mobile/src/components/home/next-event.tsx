@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  day: { ...typography.h1, fontSize: 26, lineHeight: 28, color: colors.yellowDark },
+  day: { ...typography.h1, fontSize: 26, lineHeight: 26, color: colors.yellowDark },
   month: { ...typography.buttonSmall, fontSize: 12, lineHeight: 15, color: colors.yellowDark },
   info: { flex: 1, gap: 4, alignItems: "flex-start" },
   title: { ...typography.buttonSmall, color: colors.ink },

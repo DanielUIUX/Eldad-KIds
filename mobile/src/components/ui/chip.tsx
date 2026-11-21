@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 
-import { colors, sizes, spacing, typography } from "@/theme";
+import { colors, sizes, typography } from "@/theme";
 
 type Props = {
   label: string;
@@ -31,7 +31,7 @@ export function Chip({ label, active, onPress }: Props) {
 const styles = StyleSheet.create({
   chip: {
     minHeight: sizes.chip,
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: 14,
     borderRadius: sizes.chip / 2,
     alignItems: "center",
     justifyContent: "center",
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   active: { backgroundColor: colors.ink },
   inactive: {
     backgroundColor: colors.paper,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: colors.border,
   },
 });

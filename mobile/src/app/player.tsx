@@ -34,6 +34,9 @@ import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
 import { colors, tones, typography } from "@/theme";
 
+// Începutul degradeului din Figma (un roz mai deschis decât pink-soft), pe diagonală spre warm.
+const PLAYER_TOP = "#FFE3EE";
+
 const soon = (what: string) => () => Alert.alert(what, "Funcția aceasta vine într-un pas următor.");
 
 export default function PlayerScreen() {
@@ -62,7 +65,12 @@ export default function PlayerScreen() {
   };
 
   return (
-    <LinearGradient colors={[colors.pinkSoft, colors.warm]} locations={[0, 0.85]} style={styles.screen}>
+    <LinearGradient
+      colors={[PLAYER_TOP, colors.warm]}
+      start={{ x: 0.146, y: 0.146 }}
+      end={{ x: 0.854, y: 0.854 }}
+      style={styles.screen}
+    >
       <SafeAreaView style={styles.safe}>
         {/* Bara de sus: închide, „Se redă din”, mai multe */}
         <View style={styles.top}>
@@ -86,7 +94,7 @@ export default function PlayerScreen() {
             {track.cover ? (
               <Image source={track.cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
             ) : (
-              <Music size={72} color={t.dark} />
+              <Music size={80} color={track.tone === "pink" ? colors.pink : t.dark} />
             )}
           </View>
           <View style={styles.titleRow}>
@@ -115,7 +123,7 @@ export default function PlayerScreen() {
         {/* Comenzi */}
         <View style={styles.controls}>
           <Control label={music.shuffle ? "Oprește amestecarea" : "Amestecă"} selected={music.shuffle} onPress={music.toggleShuffle}>
-            <Shuffle size={24} color={music.shuffle ? colors.pink : colors.ink} />
+            <Shuffle size={24} color={music.shuffle ? colors.pink : colors.muted} />
           </Control>
           <Control label="Cântecul anterior" onPress={music.previous}>
             <SkipBack size={24} color={colors.ink} fill={colors.ink} />
@@ -143,7 +151,7 @@ export default function PlayerScreen() {
             {music.repeat === "one" ? (
               <Repeat1 size={24} color={colors.pink} />
             ) : (
-              <Repeat size={24} color={music.repeat === "all" ? colors.pink : colors.ink} />
+              <Repeat size={24} color={music.repeat === "all" ? colors.pink : colors.muted} />
             )}
           </Control>
         </View>
@@ -195,7 +203,9 @@ export default function PlayerScreen() {
             <View style={[styles.upCover, { backgroundColor: tones[music.upNext.tone].soft }]}>
               {music.upNext.cover ? (
                 <Image transition={250} source={music.upNext.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
-              ) : null}
+              ) : (
+                <Music size={20} color={tones[music.upNext.tone].dark} />
+              )}
             </View>
             <View style={styles.upInfo}>
               <Text style={styles.upLabel}>{music.shuffle ? "URMEAZĂ · ALEATORIU" : "URMEAZĂ"}</Text>
@@ -314,26 +324,28 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     backgroundColor: colors.paper,
+    borderWidth: 1.5,
+    borderColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
   context: { flex: 1, alignItems: "center", paddingHorizontal: 8 },
-  contextLabel: { ...typography.buttonSmall, fontSize: 11, lineHeight: 15, color: colors.pinkText, letterSpacing: 0.5 },
+  contextLabel: { ...typography.buttonSmall, fontSize: 11, lineHeight: 15, color: colors.pinkText },
   contextName: { ...typography.buttonSmall, fontSize: 15, lineHeight: 20, color: colors.ink },
-  now: { gap: 16, marginTop: 4 },
+  now: { gap: 16 },
   cover: {
     width: 250,
     height: 250,
     alignSelf: "center",
-    borderRadius: 28,
+    borderRadius: 30,
     overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
   },
   titleRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   titles: { flex: 1, gap: 2 },
-  title: { ...typography.h1, fontSize: 24, lineHeight: 27, color: colors.ink },
-  meta: { ...typography.body, fontSize: 16, color: colors.muted },
+  title: { ...typography.h1, fontSize: 28, lineHeight: 30, color: colors.ink },
+  meta: { ...typography.label, fontSize: 16, lineHeight: 22, color: colors.muted },
   fav: {
     width: 48,
     height: 48,
@@ -355,20 +367,19 @@ const styles = StyleSheet.create({
   spacer: { flex: 1, minHeight: 8 },
   tools: { flexDirection: "row", justifyContent: "space-between" },
   tool: { alignItems: "center", gap: 4, minWidth: 44, minHeight: 44 },
-  toolLabel: { ...typography.caption, fontFamily: typography.label.fontFamily, color: colors.ink },
+  toolLabel: { ...typography.caption, fontFamily: typography.label.fontFamily, color: colors.muted },
   upNext: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    padding: 10,
-    paddingLeft: 12,
-    paddingRight: 14,
-    borderRadius: 18,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 20,
     backgroundColor: colors.paper,
     marginBottom: 8,
   },
-  upCover: { width: 44, height: 44, borderRadius: 12, overflow: "hidden" },
-  upInfo: { flex: 1 },
-  upLabel: { ...typography.buttonSmall, fontSize: 11, lineHeight: 15, color: colors.muted, letterSpacing: 0.5 },
+  upCover: { width: 44, height: 44, borderRadius: 12, overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  upInfo: { flex: 1, gap: 1 },
+  upLabel: { ...typography.buttonSmall, fontSize: 11, lineHeight: 15, color: colors.muted },
   upTitle: { ...typography.buttonSmall, fontSize: 15, lineHeight: 20, color: colors.ink },
 });

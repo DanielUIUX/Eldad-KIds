@@ -35,7 +35,7 @@ export function NewSongs() {
                 {t.cover ? (
                   <Image source={t.cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
                 ) : (
-                  <Music size={36} color={tones[t.tone].dark} />
+                  <Music size={36} color={t.tone === "pink" ? tones.pink.main : tones[t.tone].dark} />
                 )}
                 <View style={[styles.play, isCurrent && { backgroundColor: colors.pink }]}>
                   {playing ? (
