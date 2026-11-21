@@ -1,11 +1,14 @@
 // Setări (Figma: buildSettings): notificări pe categorii, redare, aplicație.
 // Reducerile din Shop sunt oprite implicit (specificația 5.14b).
-// Deocamdată setările țin cât e deschisă aplicația; după conturi, se vor salva.
-import { Alert } from "react-native";
+// Setările se păstrează pe telefon; după conturi, se vor salva în cont.
+import { useState } from "react";
+import { Linking, Platform, View } from "react-native";
 import { CalendarDays, Globe, Info, Play, ShoppingBag, Tv, Type, Users, Wifi } from "lucide-react-native";
 
 import { SettingRow, SettingsGroup } from "@/components/settings";
+import { Sheet, SheetChoice, SheetNote } from "@/components/sheet";
 import { SubScreen } from "@/components/sub-screen";
+import { Button } from "@/components/ui";
 import { colors } from "@/theme";
 import { usePersisted } from "@/utils/storage";
 
@@ -19,7 +22,17 @@ export default function SettingsScreen() {
     wifiOnly: true,
   });
   const set = (k: keyof typeof s) => (on: boolean) => setS((v) => ({ ...v, [k]: on }));
-  const soon = (what: string) => () => Alert.alert(what, "Opțiunea aceasta vine într-un pas următor.");
+  const [sheet, setSheet] = useState<"video" | "language" | "text" | null>(null);
+  const closeSheet = () => setSheet(null);
+
+  // Mărimea textului urmează setarea telefonului; de aici deschidem direct setările de afișaj.
+  function openPhoneTextSettings() {
+    if (Platform.OS === "android") {
+      Linking.sendIntent("android.settings.DISPLAY_SETTINGS").catch(() => Linking.openSettings());
+    } else {
+      Linking.openSettings();
+    }
+  }
 
   return (
     <SubScreen title="Setări">
@@ -66,14 +79,38 @@ export default function SettingsScreen() {
           label="Descărcări doar pe Wi-Fi"
           right={{ toggle: s.wifiOnly, onChange: set("wifiOnly") }}
         />
-        <SettingRow Icon={Tv} label="Calitate video" right="Automat" onPress={soon("Calitate video")} last />
+        <SettingRow Icon={Tv} label="Calitate video" right="Automat" onPress={() => setSheet("video")} last />
       </SettingsGroup>
 
       <SettingsGroup title="Aplicație">
-        <SettingRow Icon={Globe} label="Limba" right="Română" onPress={soon("Limba")} />
-        <SettingRow Icon={Type} label="Mărimea textului" right="Ca în telefon" onPress={soon("Mărimea textului")} />
+        <SettingRow Icon={Globe} label="Limba" right="Română" onPress={() => setSheet("language")} />
+        <SettingRow Icon={Type} label="Mărimea textului" right="Ca în telefon" onPress={() => setSheet("text")} />
         <SettingRow Icon={Info} label="Versiunea aplicației" right="1.0" last />
       </SettingsGroup>
+
+      <Sheet visible={sheet === "video"} onClose={closeSheet} title="Calitate video">
+        <SheetChoice label="Automat" sub="Se potrivește cu viteza internetului" selected onPress={closeSheet} />
+        <SheetNote>
+          Videoclipurile vin de pe YouTube, care alege singur calitatea cea mai bună pentru conexiunea ta. Din
+          rotița playerului video poți schimba calitatea pentru un singur clip.
+        </SheetNote>
+      </Sheet>
+
+      <Sheet visible={sheet === "language"} onClose={closeSheet} title="Limba">
+        <SheetChoice label="Română" selected onPress={closeSheet} />
+        <SheetNote>Deocamdată aplicația e doar în limba română.</SheetNote>
+      </Sheet>
+
+      <Sheet visible={sheet === "text"} onClose={closeSheet} title="Mărimea textului">
+        <SheetChoice label="Ca în telefon" selected onPress={closeSheet} />
+        <SheetNote>
+          Aplicația folosește mărimea textului aleasă în setările telefonului, ca toate celelalte aplicații. Dacă vrei
+          litere mai mari sau mai mici, schimbă-le acolo.
+        </SheetNote>
+        <View style={{ paddingHorizontal: 12, paddingTop: 12 }}>
+          <Button label="Deschide setările telefonului" variant="secondary" onPress={openPhoneTextSettings} />
+        </View>
+      </Sheet>
     </SubScreen>
   );
 }

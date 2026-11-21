@@ -18,6 +18,7 @@ import {
   Shuffle,
   SkipBack,
   SkipForward,
+  Square,
   Timer,
 } from "lucide-react-native";
 import { useEffect, useState } from "react";
@@ -26,6 +27,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ProgressSlider } from "@/components/progress-slider";
 import { QueueSheet } from "@/components/queue-sheet";
+import { Sheet, SheetAction } from "@/components/sheet";
 import { SleepSheet, sleepLabel } from "@/components/sleep-sheet";
 import { useKidAccess } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
@@ -40,6 +42,7 @@ export default function PlayerScreen() {
   const [favorite, toggleFavorite] = useFavorite("song", music.current?.id);
   const [queueOpen, setQueueOpen] = useState(false);
   const [sleepOpen, setSleepOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const { kid } = useKidAccess();
 
   // Dacă playerul a fost oprit (X din mini player), ecranul nu mai are ce arăta.
@@ -50,6 +53,13 @@ export default function PlayerScreen() {
   if (!track) return null;
   const t = tones[track.tone];
   const close = () => (router.canGoBack() ? router.back() : router.replace("/muzica"));
+  const share = () =>
+    Share.share({ message: `Ascultă „${track.title}” de la Eldad Kids: https://www.youtube.com/@EldadKids` });
+  /** Din „Mai multe”: închide foaia, apoi face acțiunea (după ce foaia a coborât). */
+  const fromMore = (action: () => void) => () => {
+    setMoreOpen(false);
+    setTimeout(action, 280);
+  };
 
   return (
     <LinearGradient colors={[colors.pinkSoft, colors.warm]} locations={[0, 0.85]} style={styles.screen}>
@@ -65,7 +75,7 @@ export default function PlayerScreen() {
               {music.source}
             </Text>
           </View>
-          <RoundButton label="Mai multe" onPress={soon("Mai multe opțiuni")}>
+          <RoundButton label="Mai multe opțiuni" onPress={() => setMoreOpen(true)}>
             <Ellipsis size={22} color={colors.ink} />
           </RoundButton>
         </View>
@@ -164,9 +174,7 @@ export default function PlayerScreen() {
           {!kid && (
           <Tool
             label="Trimite"
-            onPress={() =>
-              Share.share({ message: `Ascultă „${track.title}” de la Eldad Kids: https://www.youtube.com/@EldadKids` })
-            }
+            onPress={share}
           >
             <Share2 size={22} color={colors.ink} />
           </Tool>
@@ -200,6 +208,41 @@ export default function PlayerScreen() {
       </SafeAreaView>
       <QueueSheet visible={queueOpen} onClose={() => setQueueOpen(false)} />
       <SleepSheet visible={sleepOpen} onClose={() => setSleepOpen(false)} />
+
+      {/* „Mai multe opțiuni” (⋯ din colțul de sus) */}
+      <Sheet visible={moreOpen} onClose={() => setMoreOpen(false)} title={track.title} sub={track.category}>
+        <SheetAction
+          Icon={Heart}
+          label={favorite ? "Scoate de la favorite" : "Adaugă la favorite"}
+          active={favorite}
+          onPress={() => toggleFavorite()}
+        />
+        <SheetAction Icon={List} label="Lista de redare" onPress={fromMore(() => setQueueOpen(true))} />
+        <SheetAction
+          Icon={Timer}
+          label={sleepLabel(music.sleep, music.sleepMinutesLeft) ?? "Temporizator"}
+          onPress={fromMore(() => setSleepOpen(true))}
+        />
+        <SheetAction
+          Icon={Music}
+          label="Toate cântecele"
+          onPress={() => {
+            setMoreOpen(false);
+            close();
+            router.navigate("/muzica");
+          }}
+        />
+        {!kid && <SheetAction Icon={Share2} label="Trimite cântecul" onPress={fromMore(share)} />}
+        <SheetAction
+          Icon={Square}
+          label="Oprește muzica"
+          danger
+          onPress={() => {
+            setMoreOpen(false);
+            music.stop();
+          }}
+        />
+      </Sheet>
     </LinearGradient>
   );
 }

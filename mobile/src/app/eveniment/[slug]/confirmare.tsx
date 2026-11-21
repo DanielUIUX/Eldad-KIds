@@ -3,12 +3,13 @@
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { CalendarDays, Check, MapPin, User, Users } from "lucide-react-native";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { eventTone } from "@/components/events";
 import { Button } from "@/components/ui";
 import { eventWhen, getEvent } from "@/data/events";
+import { addEventToCalendar } from "@/utils/calendar";
 import { colors, typography } from "@/theme";
 
 const CONFETTI = [
@@ -89,7 +90,7 @@ export default function EnrollConfirmed() {
           <Button
             label="Adaugă în calendar"
             variant="secondary"
-            onPress={() => Alert.alert("Calendar", "Adăugarea în calendar vine într-un pas următor.")}
+            onPress={() => addEventToCalendar(e)}
           />
         </View>
       </ScrollView>

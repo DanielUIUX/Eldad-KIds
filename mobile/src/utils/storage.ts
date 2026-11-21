@@ -67,3 +67,8 @@ export function persistStore<T>(key: string, store: { get: () => T; set: (v: T) 
   if (loaded) attach();
   else onLoaded.push(attach);
 }
+
+/** Tot ce e salvat pe telefon, ca text citibil (pentru „Descarcă datele mele”). */
+export function exportSaved() {
+  return JSON.stringify(Object.fromEntries(cache), null, 2);
+}

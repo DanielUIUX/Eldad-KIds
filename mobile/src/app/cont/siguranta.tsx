@@ -2,7 +2,7 @@
 // nota despre copii și „Șterge contul” (cu confirmare).
 import { router } from "expo-router";
 import { ArrowUpRight, Download, FileText, History, ShieldCheck, Smile, Trash2, Users } from "lucide-react-native";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { Alert, Share, StyleSheet, Text, View } from "react-native";
 
 import { SettingRow, SettingsGroup } from "@/components/settings";
 import { SubScreen } from "@/components/sub-screen";
@@ -10,7 +10,7 @@ import { useEnrollments } from "@/context/enrollments";
 import { useFavorites } from "@/context/favorites";
 import { useSession } from "@/context/session";
 import { colors, typography } from "@/theme";
-import { usePersisted } from "@/utils/storage";
+import { exportSaved, usePersisted } from "@/utils/storage";
 
 export default function SafetyScreen() {
   const { mode, signOut } = useSession();
@@ -18,7 +18,9 @@ export default function SafetyScreen() {
   const enrollments = useEnrollments();
   const [confirmLinks, setConfirmLinks] = usePersisted("safety.confirmLinks", true);
   const [history, setHistory] = usePersisted("safety.history", true);
-  const soon = (what: string) => () => Alert.alert(what, "Vine într-un pas următor.");
+  // Documentele legale vor fi pe site; până atunci, rezumatul e în „Ce date salvăm”.
+  const soon = (what: string) => () =>
+    Alert.alert(what, "Documentul complet va fi publicat pe site. Până atunci, vezi „Ce date salvăm”.");
 
   function deleteAccount() {
     Alert.alert("Ștergi contul?", "Favoritele și înscrierile se șterg definitiv. Acțiunea nu poate fi anulată.", [
@@ -83,9 +85,14 @@ export default function SafetyScreen() {
           Icon={FileText}
           label="Ce date salvăm"
           sub="Nume, email, favorite și înscrierile la evenimente"
-          onPress={soon("Ce date salvăm")}
+          onPress={() => router.push("/cont/date")}
         />
-        <SettingRow Icon={Download} label="Descarcă datele mele" onPress={soon("Descarcă datele mele")} />
+        <SettingRow
+          Icon={Download}
+          label="Descarcă datele mele"
+          sub="Tot ce e salvat pe telefon, ca text"
+          onPress={() => Share.share({ title: "Datele mele Eldad Kids", message: exportSaved() })}
+        />
         <SettingRow
           Icon={ShieldCheck}
           label="Politica de confidențialitate"

@@ -13,6 +13,7 @@ import { SubScreen } from "@/components/sub-screen";
 import { Button } from "@/components/ui";
 import { useEnrollments } from "@/context/enrollments";
 import { eventMeta, getEvent } from "@/data/events";
+import { addEventToCalendar } from "@/utils/calendar";
 import { colors, typography } from "@/theme";
 
 export default function EnrollmentsScreen() {
@@ -96,7 +97,7 @@ export default function EnrollmentsScreen() {
               </View>
               <View style={styles.actions}>
                 <Pressable
-                  onPress={() => Alert.alert("Calendar", "Adăugarea în calendar vine într-un pas următor.")}
+                  onPress={() => addEventToCalendar(e)}
                   accessibilityRole="button"
                   style={styles.calendar}
                 >
