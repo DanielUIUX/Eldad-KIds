@@ -38,7 +38,7 @@ export default function EventDetail() {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }} bounces={false}>
         <View style={[styles.hero, { backgroundColor: t.soft }]}>
-          <Image source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image transition={250} source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
           <View style={[styles.heroBar, { top: insets.top + 8 }]}>
             <Pressable onPress={back} accessibilityRole="button" accessibilityLabel="Înapoi" style={styles.round}>
               <ChevronLeft size={24} color={colors.ink} />

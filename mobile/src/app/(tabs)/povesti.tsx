@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Reveal, StoriesSkeleton } from "@/components/reveal";
 import { Chip } from "@/components/ui";
 import { useReading } from "@/context/reading";
 import { getStory, stories, storyOfToday } from "@/data/stories";
@@ -46,6 +47,8 @@ export default function Stories() {
           </Pressable>
         </View>
 
+        <Reveal id="povesti" skeleton={<StoriesSkeleton />} gap={22}>
+
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -66,7 +69,7 @@ export default function Stories() {
             style={({ pressed }) => [styles.continue, pressed && styles.pressed]}
           >
             <View style={[styles.continueCover, { backgroundColor: tones[reading.tone].soft }]}>
-              <Image source={reading.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image transition={250} source={reading.image} style={StyleSheet.absoluteFill} contentFit="cover" />
             </View>
             <View style={styles.flex}>
               <Text style={[styles.kicker, { color: tones[reading.tone].dark }]}>CONTINUĂ SĂ CITEȘTI</Text>
@@ -111,7 +114,7 @@ export default function Stories() {
             accessibilityLabel={`Povestea zilei: ${today.title}`}
           >
             <View style={styles.featuredArt}>
-              <Image source={today.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image transition={250} source={today.image} style={StyleSheet.absoluteFill} contentFit="cover" />
             </View>
           </Pressable>
           <Text style={styles.featuredKicker}>POVESTEA ZILEI · {today.bibleReference.toUpperCase()}</Text>
@@ -164,7 +167,7 @@ export default function Stories() {
                 style={({ pressed }) => [styles.card, pressed && styles.pressed]}
               >
                 <View style={[styles.cover, { backgroundColor: t.soft }]}>
-                  <Image source={s.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+                  <Image transition={250} source={s.image} style={StyleSheet.absoluteFill} contentFit="cover" />
                   {done && (
                     <View style={styles.doneBadge}>
                       <Text style={styles.doneText}>✓ Citită</Text>
@@ -200,6 +203,7 @@ export default function Stories() {
             </Text>
           </View>
         </View>
+        </Reveal>
       </ScrollView>
     </SafeAreaView>
   );

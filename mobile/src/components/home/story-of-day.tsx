@@ -26,7 +26,7 @@ export function StoryOfDay() {
         style={styles.card}
       >
         <View style={[styles.art, { backgroundColor: t.soft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Image source={s.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image transition={250} source={s.image} style={StyleSheet.absoluteFill} contentFit="cover" />
         </View>
 
         <View style={styles.badges}>

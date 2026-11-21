@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Carousel } from "@/components/home/carousel";
 import { SectionHeader } from "@/components/home/section-header";
-import { Button } from "@/components/ui";
+import { Button, Skeleton } from "@/components/ui";
 import { ELDADSHOP_URL, shortProductName, useKidsProducts } from "@/data/shop";
 import { colors, spacing, typography } from "@/theme";
 
@@ -18,7 +18,11 @@ export function ShopCarousel() {
     <View style={styles.wrap}>
       <SectionHeader title="Din Eldad Shop" link="Vezi tot" onLink={() => router.push("/shop")} />
 
-      {status === "error" ? (
+      {status === "offline" ? (
+        <View style={styles.error}>
+          <Text style={[typography.body, { color: colors.ink }]}>Cărțile din magazin apar când revii online.</Text>
+        </View>
+      ) : status === "error" ? (
         // Cazul limită din specificație: magazinul nu răspunde.
         <View style={styles.error}>
           <Text style={[typography.body, { color: colors.ink }]}>Nu am putut încărca produsele.</Text>
@@ -31,7 +35,13 @@ export function ShopCarousel() {
       ) : (
         <Carousel itemWidth={144}>
           {status === "loading"
-            ? [0, 1, 2].map((i) => <View key={i} style={[styles.card, styles.skeleton]} />)
+            ? [0, 1, 2].map((i) => (
+                <View key={i} style={styles.card}>
+                  <Skeleton height={150} radius={14} />
+                  <Skeleton width="85%" height={13} radius={7} />
+                  <Skeleton width="55%" height={13} radius={7} />
+                </View>
+              ))
             : products.map((p) => (
                 <Pressable
                   key={p.id}
@@ -42,7 +52,7 @@ export function ShopCarousel() {
                 >
                   <View style={styles.cover}>
                     {p.image ? (
-                      <Image source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+                      <Image source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
                     ) : (
                       <BookOpen size={32} color={colors.pinkText} />
                     )}
@@ -65,7 +75,6 @@ export function ShopCarousel() {
 const styles = StyleSheet.create({
   wrap: { gap: spacing.md },
   card: { width: 144, backgroundColor: colors.paper, borderRadius: 20, padding: 10, gap: 6 },
-  skeleton: { height: 230, backgroundColor: colors.soft },
   cover: {
     height: 150,
     borderRadius: 14,

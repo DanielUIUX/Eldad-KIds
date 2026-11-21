@@ -40,7 +40,7 @@ export function ContinueListening() {
         <View style={styles.track}>
           <View style={styles.cover}>
             {track.cover ? (
-              <Image source={track.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image transition={250} source={track.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
             ) : null}
           </View>
           <View style={styles.info}>

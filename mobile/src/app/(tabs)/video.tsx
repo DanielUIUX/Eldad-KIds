@@ -9,10 +9,13 @@ import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Reveal, VideoSkeleton } from "@/components/reveal";
+import { NoInternet } from "@/components/offline";
 import { Chip } from "@/components/ui";
 import { useKidAccess } from "@/context/kid-mode";
 import { shortDate, Video, videos, YOUTUBE_CHANNEL } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
+import { useOnline } from "@/utils/connection";
 
 const FILTERS = [
   { label: "Toate", group: null },
@@ -28,6 +31,7 @@ export default function VideoScreen() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>(FILTERS[0]);
   const featured = videos[0]; // cel mai nou
   const { kid } = useKidAccess();
+  const online = useOnline();
   const sections = FILTERS.slice(1).filter((f) => !filter.group || f.group === filter.group);
 
   return (
@@ -48,6 +52,11 @@ export default function VideoScreen() {
           </Pressable>
         </View>
 
+        {/* Fără internet videoclipurile nu pot rula: arătăm ce merge și fără internet. */}
+        {!online ? (
+          <NoInternet what="Videoclipurile au" />
+        ) : (
+        <Reveal id="video" skeleton={<VideoSkeleton />} gap={20}>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -67,7 +76,7 @@ export default function VideoScreen() {
           style={({ pressed }) => [styles.feature, pressed && styles.pressed]}
         >
           <View style={styles.featureThumb}>
-            <Image source={featured.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+            <Image source={featured.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
             <View style={styles.bigPlay}>
               <Play size={27} color={colors.pink} fill={colors.pink} style={{ marginLeft: 4 }} />
             </View>
@@ -102,7 +111,7 @@ export default function VideoScreen() {
                     style={({ pressed }) => [styles.card, pressed && styles.pressed]}
                   >
                     <View style={styles.thumb}>
-                      <Image source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+                      <Image source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
                       <View style={styles.play}>
                         <Play size={15} color={colors.pink} fill={colors.pink} style={{ marginLeft: 2 }} />
                       </View>
@@ -149,6 +158,8 @@ export default function VideoScreen() {
             Videoclipurile se văd aici, în aplicație. Linkurile marcate cu săgeată deschid YouTube, în afara aplicației.
           </Text>
         </View>
+        </Reveal>
+        )}
       </ScrollView>
     </SafeAreaView>
   );

@@ -31,7 +31,7 @@ export function MiniPlayer({ title, details, tone = "pink", cover, playing, onPr
     >
       <View style={[styles.cover, { backgroundColor: t.soft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {cover ? (
-          <Image source={cover} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image transition={250} source={cover} style={StyleSheet.absoluteFill} contentFit="cover" />
         ) : (
           <Music size={20} color={t.dark} />
         )}

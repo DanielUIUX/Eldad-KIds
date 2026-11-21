@@ -5,10 +5,11 @@ import { LinearGradient } from "expo-linear-gradient";
 import * as WebBrowser from "expo-web-browser";
 import { ArrowUpRight, BookOpen, Lock, ShoppingCart } from "lucide-react-native";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button, Chip, TopBar } from "@/components/ui";
+import { NoInternet } from "@/components/offline";
+import { Button, Chip, Skeleton, TopBar } from "@/components/ui";
 import { ELDADSHOP_URL, ShopProduct, useKidsProducts } from "@/data/shop";
 import { colors, spacing, typography } from "@/theme";
 
@@ -98,12 +99,34 @@ export default function ShopScreen() {
           ))}
         </ScrollView>
 
+        {/* Cât se încarcă: scheletul recomandării și al grilei, în locul cărților. */}
         {status === "loading" && (
-          <View style={styles.center}>
-            <ActivityIndicator color={colors.pink} />
-            <Text style={[typography.body, { color: colors.muted }]}>Încărcăm cărțile…</Text>
+          <View style={{ gap: 18 }} accessibilityLabel="Încărcăm cărțile">
+            <View style={styles.featured}>
+              <Skeleton width={110} height={150} radius={16} />
+              <View style={{ flex: 1, gap: 10, paddingTop: 4 }}>
+                <Skeleton width={96} height={20} radius={10} />
+                <Skeleton width="90%" height={22} radius={8} />
+                <Skeleton width="60%" height={14} radius={7} />
+                <View style={{ flex: 1 }} />
+                <Skeleton width={80} height={18} radius={8} />
+              </View>
+            </View>
+            <View style={styles.grid}>
+              {[0, 1, 2, 3].map((i) => (
+                <View key={i} style={styles.card}>
+                  <View style={{ aspectRatio: 149 / 180 }}>
+                    <Skeleton height="100%" radius={16} />
+                  </View>
+                  <Skeleton width="85%" height={13} radius={7} />
+                  <Skeleton width="50%" height={13} radius={7} />
+                </View>
+              ))}
+            </View>
           </View>
         )}
+
+        {status === "offline" && <NoInternet what="Magazinul are" />}
 
         {status === "error" && (
           <View style={styles.error}>
@@ -161,7 +184,7 @@ function Featured({ p }: { p: ShopProduct }) {
       style={({ pressed }) => [styles.featured, pressed && styles.pressed]}
     >
       <View style={styles.featuredCover}>
-        {p.image ? <Image source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
+        {p.image ? <Image transition={250} source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
       </View>
       <View style={{ flex: 1, gap: 6 }}>
         <View style={styles.recTag}>
@@ -200,7 +223,7 @@ function ProductCard({ p }: { p: ShopProduct }) {
     >
       <View style={[styles.cover, !p.inStock && { opacity: 0.55 }]}>
         {p.image ? (
-          <Image source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+          <Image source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
         ) : null}
       </View>
       {(off || !p.inStock) && (

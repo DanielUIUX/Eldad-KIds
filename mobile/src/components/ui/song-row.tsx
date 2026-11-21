@@ -39,7 +39,7 @@ export function SongRow({ title, details, tone = "pink", cover, current, playing
     >
       <View style={[styles.cover, { backgroundColor: t.soft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {cover ? (
-          <Image source={cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+          <Image source={cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
         ) : (
           <Music size={24} color={t.main} />
         )}

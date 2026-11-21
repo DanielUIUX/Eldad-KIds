@@ -24,7 +24,7 @@ export function VideoCarousel() {
             style={({ pressed }) => [styles.card, pressed && { transform: [{ scale: 0.97 }] }]}
           >
             <View style={styles.thumb}>
-              <Image source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+              <Image source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
               <View style={styles.play}>
                 <Play size={15} color={colors.pink} fill={colors.pink} style={{ marginLeft: 2 }} />
               </View>

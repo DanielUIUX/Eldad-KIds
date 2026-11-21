@@ -79,7 +79,7 @@ export default function EnrollmentsScreen() {
                   </Text>
                 </View>
                 <View style={styles.thumb}>
-                  <Image source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+                  <Image transition={250} source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
                 </View>
               </Pressable>
               <View style={styles.child}>

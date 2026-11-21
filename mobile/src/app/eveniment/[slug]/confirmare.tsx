@@ -54,7 +54,7 @@ export default function EnrollConfirmed() {
         <View style={styles.ticket}>
           <View style={[styles.ticketHead, { backgroundColor: t.soft }]}>
             <View style={styles.ticketArt}>
-              <Image source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image transition={250} source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[typography.buttonSmall, { color: colors.ink }]}>{e.title}</Text>

@@ -4,7 +4,7 @@
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { ArrowUpRight, ChevronRight, Heart, Play } from "lucide-react-native";
+import { ArrowUpRight, ChevronRight, Heart, Play, WifiOff } from "lucide-react-native";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -17,6 +17,7 @@ import { useFavorite } from "@/context/favorites";
 import { getStory } from "@/data/stories";
 import { getVideo, shortDate, videos, youtubeUrl } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
+import { retryConnection, useOnline } from "@/utils/connection";
 
 export default function VideoPlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -29,6 +30,7 @@ export default function VideoPlayerScreen() {
   // Modul copil: fără linkuri spre YouTube; când expiră timpul, playerul se oprește.
   const { kid, can } = useKidAccess();
   const { timeUp } = useKidMode();
+  const online = useOnline();
 
   if (!video) {
     return (
@@ -65,10 +67,21 @@ export default function VideoPlayerScreen() {
         {/* Playerul */}
         <View style={[styles.player, { height: playerHeight }]}>
           {kid && timeUp ? (
-            <Image source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+            <Image transition={250} source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+          ) : !online ? (
+            // Fără internet: imaginea videoclipului și „Reîncearcă”; playerul pornește singur când revine.
+            <View style={styles.playerFallback}>
+              <Image transition={250} source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <View style={styles.dim} />
+              <WifiOff size={28} color={colors.white} />
+              <Text style={[typography.label, { color: colors.white, textAlign: "center" }]}>
+                Ai nevoie de internet ca să vezi videoclipul.
+              </Text>
+              <Button label="Reîncearcă" variant="secondary" onPress={() => retryConnection()} />
+            </View>
           ) : failed ? (
             <View style={styles.playerFallback}>
-              <Image source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image transition={250} source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
               <View style={styles.dim} />
               <Text style={[typography.label, { color: colors.white, textAlign: "center" }]}>
                 {kid ? "Videoclipul nu poate rula acum. Alege altul." : "Videoclipul nu poate rula aici. Îl poți vedea pe YouTube."}
@@ -94,7 +107,7 @@ export default function VideoPlayerScreen() {
               />
               {!ready && (
                 <View style={styles.loading} pointerEvents="none">
-                  <Image source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+                  <Image transition={250} source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
                   <ActivityIndicator color={colors.white} size="large" />
                 </View>
               )}
@@ -148,7 +161,7 @@ export default function VideoPlayerScreen() {
             style={styles.storyLink}
           >
             <View style={styles.storyCover}>
-              <Image source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image transition={250} source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
             </View>
             <View style={styles.flex}>
               <Text style={[typography.label, { fontSize: 12, color: colors.muted }]}>Citește și povestea</Text>
@@ -170,7 +183,7 @@ export default function VideoPlayerScreen() {
               style={({ pressed }) => [styles.nextRow, pressed && { backgroundColor: colors.soft }]}
             >
               <View style={styles.nextThumb}>
-                <Image source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+                <Image transition={250} source={v.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
                 <View style={styles.smallPlay}>
                   <Play size={12} color={colors.pink} fill={colors.pink} style={{ marginLeft: 1 }} />
                 </View>

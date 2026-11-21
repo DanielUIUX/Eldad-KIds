@@ -33,7 +33,7 @@ export function NewSongs() {
             >
               <View style={[styles.cover, { backgroundColor: tones[t.tone].soft }]}>
                 {t.cover ? (
-                  <Image source={t.cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+                  <Image source={t.cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
                 ) : (
                   <Music size={36} color={tones[t.tone].dark} />
                 )}

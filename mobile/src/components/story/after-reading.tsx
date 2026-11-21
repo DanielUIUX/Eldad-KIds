@@ -25,7 +25,7 @@ export function AfterReading({ story, onReadAgain, onDone }: Props) {
       {/* Cartea închisă, mică, cu stele: „ai terminat!” */}
       <Animated.View entering={FadeIn.duration(400)} style={styles.head}>
         <View style={[styles.miniBook, { backgroundColor: tone.dark }]}>
-          <Image source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image transition={250} source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
           <View style={styles.miniSpine} />
         </View>
         <View style={styles.starsRow}>

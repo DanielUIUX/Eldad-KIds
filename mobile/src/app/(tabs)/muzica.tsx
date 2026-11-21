@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Reveal, MusicSkeleton } from "@/components/reveal";
 import { Chip, SongRow } from "@/components/ui";
 import { useMusicPlayer } from "@/context/music-player";
 import { colors, radius, spacing, typography } from "@/theme";
@@ -47,6 +48,8 @@ export default function Music() {
             <Search size={22} color={colors.ink} />
           </Pressable>
         </View>
+
+        <Reveal id="muzica" skeleton={<MusicSkeleton />} gap={20}>
 
         <ScrollView
           horizontal
@@ -124,6 +127,7 @@ export default function Music() {
             Descarcă playlisturile ca să le asculți și fără internet.
           </Text>
         </View>
+        </Reveal>
       </ScrollView>
     </SafeAreaView>
   );

@@ -2,6 +2,8 @@
 // (la fel ca pe site, în src/lib/eldadshop.ts). Nu trimitem date acolo: comanda se face pe site.
 import { useEffect, useState } from "react";
 
+import { useOnline } from "@/utils/connection";
+
 export const ELDADSHOP_URL = "https://eldadshop.ro";
 /** 77 = categoria „Cărți pentru copii”. */
 const KIDS_CATEGORY = 77;
@@ -64,14 +66,19 @@ export async function fetchKidsProducts(limit = 12): Promise<ShopProduct[]> {
   return ((await response.json()) as StoreProduct[]).map(toProduct);
 }
 
-/** Produsele pentru ecrane. `status`: se încarcă, gata sau eroare (fără internet, site căzut). */
+/**
+ * Produsele pentru ecrane. `status`: se încarcă, gata, fără internet sau eroare (site căzut).
+ * Când revine internetul, se încarcă din nou singure.
+ */
 export function useKidsProducts(limit = 12) {
+  const online = useOnline();
   const [state, setState] = useState<{ status: "loading" | "ready" | "error"; products: ShopProduct[] }>({
     status: "loading",
     products: [],
   });
 
   useEffect(() => {
+    if (!online) return;
     let alive = true;
     fetchKidsProducts(limit)
       .then((products) => alive && setState({ status: "ready", products }))
@@ -79,9 +86,11 @@ export function useKidsProducts(limit = 12) {
     return () => {
       alive = false;
     };
-  }, [limit]);
+  }, [limit, online]);
 
-  return state;
+  const status: "loading" | "ready" | "offline" | "error" =
+    !online && state.status !== "ready" ? "offline" : state.status;
+  return { status, products: state.products };
 }
 
 /** „Heidi – Johanna Spyri” → „Heidi” (ca în Figma). */

@@ -54,7 +54,7 @@ export function QueueSheet({ visible, onClose }: { visible: boolean; onClose: ()
                   <Text style={styles.index}>{String(index + 1).padStart(2, "0")}</Text>
                   <View style={[styles.cover, { backgroundColor: tones[t.tone].soft }]}>
                     {t.cover ? (
-                      <Image source={t.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
+                      <Image transition={250} source={t.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
                     ) : (
                       <Music size={20} color={tones[t.tone].dark} />
                     )}

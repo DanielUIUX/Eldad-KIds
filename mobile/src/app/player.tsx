@@ -72,7 +72,7 @@ export default function PlayerScreen() {
         <View style={styles.now}>
           <View style={[styles.cover, { backgroundColor: t.soft }]}>
             {track.cover ? (
-              <Image source={track.cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
+              <Image source={track.cover} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
             ) : (
               <Music size={72} color={t.dark} />
             )}
@@ -172,7 +172,7 @@ export default function PlayerScreen() {
           >
             <View style={[styles.upCover, { backgroundColor: tones[music.upNext.tone].soft }]}>
               {music.upNext.cover ? (
-                <Image source={music.upNext.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
+                <Image transition={250} source={music.upNext.cover} style={StyleSheet.absoluteFill} contentFit="cover" />
               ) : null}
             </View>
             <View style={styles.upInfo}>

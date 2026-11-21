@@ -53,7 +53,7 @@ export function EventMini({ e }: { e: AppEvent }) {
   return (
     <View style={[styles.mini, { backgroundColor: t.soft }]}>
       <View style={styles.miniArt}>
-        <Image source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Image transition={250} source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[typography.buttonSmall, { fontSize: 16, color: colors.ink }]}>{e.title}</Text>

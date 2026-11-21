@@ -213,7 +213,7 @@ function ResultRow({ r, onPress }: { r: SearchResult; onPress: () => void }) {
     >
       <View style={[styles.cover, r.kind === "video" && styles.coverWide, { backgroundColor: t.soft }]}>
         {r.image ? (
-          <Image source={r.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image transition={250} source={r.image} style={StyleSheet.absoluteFill} contentFit="cover" />
         ) : (
           <Icon size={24} color={t.dark} />
         )}

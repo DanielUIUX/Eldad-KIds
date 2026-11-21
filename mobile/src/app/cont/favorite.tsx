@@ -149,7 +149,7 @@ function Row({
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.soft }]}
     >
       <View style={[styles.thumb, video && styles.thumbWide, { backgroundColor: bg }]}>
-        <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Image transition={250} source={image} style={StyleSheet.absoluteFill} contentFit="cover" />
         {video && (
           <View style={styles.play}>
             <Play size={12} color={colors.pink} fill={colors.pink} style={{ marginLeft: 1 }} />

@@ -53,7 +53,7 @@ export function Listen({ story, startParagraph, rate, onParagraphChange, onSwitc
   return (
     <View style={styles.wrap}>
       <View style={styles.art}>
-        <Image source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Image transition={250} source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
       </View>
 
       <View style={styles.titles}>

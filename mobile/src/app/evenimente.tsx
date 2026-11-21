@@ -87,7 +87,7 @@ function Featured({ e }: { e: AppEvent }) {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={[styles.art, { backgroundColor: t.soft }]}>
-        <Image source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Image transition={250} source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
         <DatePill e={e} />
       </View>
       <View style={styles.info}>
@@ -141,7 +141,7 @@ function Row({ e }: { e: AppEvent }) {
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <View style={[styles.rowArt, { backgroundColor: t.soft }]}>
-        <Image source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Image transition={250} source={e.image} style={StyleSheet.absoluteFill} contentFit="cover" />
       </View>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={[typography.buttonSmall, { fontSize: 11, lineHeight: 14, color: t.dark }]}>

@@ -7,3 +7,4 @@ export { SongRow } from "./song-row";
 export { TabBar, TABS, type TabKey } from "./tab-bar";
 export { TextField } from "./text-field";
 export { TopBar } from "./top-bar";
+export { Skeleton } from "./skeleton";
