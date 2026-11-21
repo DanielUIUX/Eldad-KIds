@@ -1,7 +1,7 @@
 // Ecran de lucru: arată pe telefon culorile, fonturile, spațierile și razele
 // din src/theme, ca să le comparăm cu Figma. Nu face parte din aplicația finală.
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { colors, radius, sizes, spacing, typography } from "@/theme";
 
@@ -40,25 +40,21 @@ const textStyles: { name: keyof typeof typography; sample: string }[] = [
 ];
 
 export default function DesignSystem() {
+  // Spațiu jos pentru butoanele telefonului (înapoi, acasă), ca ultimul element să nu stea sub ele.
+  const insets = useSafeAreaInsets();
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 28 }]}>
         <Text style={[typography.display, { color: colors.pink }]}>Design System</Text>
-        <Text style={[typography.body, { color: colors.muted }]}>
-          Compară cu pagina „🎨 Design System” din Figma.
-        </Text>
+        <Text style={[typography.body, { color: colors.muted }]}>Compară cu pagina „🎨 Design System” din Figma.</Text>
 
         {/* Culori */}
         <Text style={styles.section}>Culori</Text>
         <View style={styles.grid}>
           {swatches.map((s) => (
             <View key={s.name} style={[styles.swatch, { backgroundColor: s.color }]}>
-              <Text style={[typography.label, { color: s.dark ? colors.white : colors.ink }]}>
-                {s.name}
-              </Text>
-              <Text style={[typography.caption, { color: s.dark ? colors.white : colors.muted }]}>
-                {s.color}
-              </Text>
+              <Text style={[typography.label, { color: s.dark ? colors.white : colors.ink }]}>{s.name}</Text>
+              <Text style={[typography.caption, { color: s.dark ? colors.white : colors.muted }]}>{s.color}</Text>
             </View>
           ))}
         </View>

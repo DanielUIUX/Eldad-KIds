@@ -17,7 +17,7 @@ export function NextEvent() {
     <View style={styles.wrap}>
       <SectionHeader title="Evenimente" link="Toate" onLink={() => router.push("/evenimente")} />
       <Pressable
-        onPress={() => router.push("/evenimente")}
+        onPress={() => router.push({ pathname: "/eveniment/[slug]", params: { slug: e.slug } })}
         accessibilityRole="button"
         accessibilityLabel={`${e.title}, ${e.dateLabel}, ${eventMeta(e)}`}
         style={({ pressed }) => [styles.row, pressed && { transform: [{ scale: 0.98 }] }]}

@@ -1,9 +1,9 @@
-// Favoritele: cântece, povești și videoclipuri marcate cu ♥.
+// Favoritele: cântece, povești, videoclipuri și evenimente marcate cu ♥.
 // Fiecare favorit are o cheie: „song:3”, „story:david-si-goliat”, „video:0OsPfCCujFs”.
 // Deocamdată se țin cât e deschisă aplicația; după conturi, se vor salva în cont.
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-export type FavoriteKind = "song" | "story" | "video";
+export type FavoriteKind = "song" | "story" | "video" | "event";
 
 type Favorites = {
   keys: string[];

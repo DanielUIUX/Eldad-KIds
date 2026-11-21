@@ -46,7 +46,12 @@ export default function Stories() {
           </Pressable>
         </View>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chips}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.bleed}
+          contentContainerStyle={styles.chips}
+        >
           {CATEGORIES.map((c) => (
             <Chip key={c} label={c} active={c === category} onPress={() => setCategory(c)} />
           ))}
@@ -93,9 +98,18 @@ export default function Stories() {
 
         {/* Povestea zilei */}
         <Text style={[typography.h2, { color: colors.ink }]}>Povestea zilei</Text>
-        <LinearGradient colors={[colors.violet, colors.violetDark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.featured}>
+        <LinearGradient
+          colors={[colors.violet, colors.violetDark]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.featured}
+        >
           <View style={styles.deco} />
-          <Pressable onPress={() => openStory(today.slug)} accessibilityRole="button" accessibilityLabel={`Povestea zilei: ${today.title}`}>
+          <Pressable
+            onPress={() => openStory(today.slug)}
+            accessibilityRole="button"
+            accessibilityLabel={`Povestea zilei: ${today.title}`}
+          >
             <View style={styles.featuredArt}>
               <Image source={today.image} style={StyleSheet.absoluteFill} contentFit="cover" />
             </View>
@@ -132,7 +146,9 @@ export default function Stories() {
 
         {/* Toate poveștile */}
         <View style={styles.sectionRow}>
-          <Text style={[typography.h2, { color: colors.ink }]}>{category === "Toate" ? "Toate poveștile" : category}</Text>
+          <Text style={[typography.h2, { color: colors.ink }]}>
+            {category === "Toate" ? "Toate poveștile" : category}
+          </Text>
           <Text style={[typography.label, { color: colors.muted }]}>{visible.length}</Text>
         </View>
         <View style={styles.grid}>
@@ -265,8 +281,8 @@ const styles = StyleSheet.create({
   },
   btnText: { ...typography.buttonSmall, fontSize: 15 },
   sectionRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12, rowGap: 16, marginTop: -8 },
-  card: { width: "48%", flexGrow: 1, gap: 8 },
+  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 16, marginTop: -8 },
+  card: { width: "48.3%", gap: 8 },
   cover: { height: 132, borderRadius: 20, overflow: "hidden" },
   doneBadge: {
     position: "absolute",
@@ -283,5 +299,12 @@ const styles = StyleSheet.create({
   cardTitle: { ...typography.buttonSmall, fontSize: 15, lineHeight: 19, color: colors.ink },
   meta: { flexDirection: "row", alignItems: "center", gap: 5 },
   note: { flexDirection: "row", gap: 12, padding: 14, borderRadius: 22, backgroundColor: colors.yellowSoft },
-  noteIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center" },
+  noteIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 13,
+    backgroundColor: colors.paper,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

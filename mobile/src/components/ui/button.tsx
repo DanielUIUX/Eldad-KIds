@@ -43,9 +43,12 @@ export function Button({ label, onPress, variant = "primary", loading, disabled,
           <Text
             style={[
               primary ? typography.button : typography.buttonSmall,
-              { color: light ? colors.ink : colors.white },
+              { color: light ? colors.ink : colors.white, flexShrink: 1 },
             ]}
             numberOfLines={1}
+            // Pe unele telefoane (text mărit din setări) eticheta se strânge puțin în loc să piardă un cuvânt.
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
           >
             {label}
           </Text>

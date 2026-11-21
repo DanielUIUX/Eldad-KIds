@@ -10,11 +10,12 @@ import { SubScreen } from "@/components/sub-screen";
 import { Button, SongRow } from "@/components/ui";
 import { useFavorites } from "@/context/favorites";
 import { useMusicPlayer } from "@/context/music-player";
+import { getEvent } from "@/data/events";
 import { getStory } from "@/data/stories";
 import { getVideo, shortDate } from "@/data/videos";
 import { colors, tones, typography } from "@/theme";
 
-type Filter = "all" | "song" | "story" | "video";
+type Filter = "all" | "song" | "story" | "video" | "event";
 
 export default function FavoritesScreen() {
   const { keys, toggle } = useFavorites();
@@ -85,6 +86,20 @@ export default function FavoritesScreen() {
                   title={s.title}
                   meta={`Poveste · ${s.duration}`}
                   onPress={() => router.push({ pathname: "/poveste/[slug]", params: { slug: s.slug } })}
+                />
+              );
+            }
+            if (kind === "event") {
+              const ev = getEvent(id);
+              if (!ev) return null;
+              return (
+                <Row
+                  key={key}
+                  image={ev.image}
+                  bg={colors.yellowSoft}
+                  title={ev.title}
+                  meta={`Eveniment · ${ev.dateLabel} · ${ev.city}`}
+                  onPress={() => router.push({ pathname: "/eveniment/[slug]", params: { slug: ev.slug } })}
                 />
               );
             }
