@@ -1,15 +1,15 @@
 // 03 Register (Figma 65:12329). Validează câmpurile ca în specificație (secțiunea 7),
 // apoi te duce la „Cont creat”. Nu creează încă un cont real.
 import { router } from "expo-router";
-import { Info } from "lucide-react-native";
+import { Check } from "lucide-react-native";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { SocialButtons } from "@/components/auth-parts";
-import { Button, CheckboxRow, Logo, TextField, TopBar } from "@/components/ui";
+import { AuthHead, AuthTopBar, SocialButtons } from "@/components/auth-parts";
+import { Button, CheckboxRow, TextField } from "@/components/ui";
 import { useSession } from "@/context/session";
-import { colors, spacing, typography } from "@/theme";
+import { colors, typography } from "@/theme";
 
 export default function Register() {
   const { signIn } = useSession();
@@ -22,6 +22,8 @@ export default function Register() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // Bifa de sub parolă se face verde când parola respectă regula.
+  const passwordOk = password.length >= 8 && /\d/.test(password);
   const errors = {
     name: !name.trim() ? "Completează numele." : undefined,
     email: !email.trim()
@@ -49,17 +51,13 @@ export default function Register() {
   return (
     <SafeAreaView style={styles.screen}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <TopBar center={<Logo width={92} />} />
+        <AuthTopBar />
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <View style={styles.head}>
-            <Text style={[typography.display, { color: colors.ink }]}>Cont de părinte</Text>
-            <Text style={[typography.body, { color: colors.muted }]}>
-              Durează un minut. Îți salvăm favoritele, descărcările și înscrierile.
-            </Text>
-          </View>
+          <AuthHead title="Cont de părinte" sub="Durează un minut. Îți salvăm favoritele, descărcările și înscrierile." />
 
           <SocialButtons />
 
+          <View style={styles.form}>
           <TextField
             label="Nume"
             placeholder="Numele tău"
@@ -83,7 +81,7 @@ export default function Register() {
           <View style={styles.passwordBlock}>
             <TextField
               label="Parolă"
-              placeholder="Alege o parolă"
+              placeholder="Minimum 8 caractere"
               value={password}
               onChangeText={setPassword}
               autoComplete="new-password"
@@ -93,13 +91,15 @@ export default function Register() {
             />
             {!show(errors.password) && (
               <View style={styles.hint}>
-                <Info size={14} color={colors.muted} />
-                <Text style={[typography.caption, { color: colors.muted }]}>Cel puțin 8 caractere, cu o cifră</Text>
+                <Check size={14} color={passwordOk ? colors.success : colors.muted} strokeWidth={3} />
+                <Text style={styles.hintText}>Cel puțin 8 caractere, cu o cifră</Text>
               </View>
             )}
           </View>
+          </View>
 
-          <View>
+          {/* Acordurile, pe un card alb (Figma: „Consents”) */}
+          <View style={styles.consents}>
             <CheckboxRow
               label="Confirm că sunt părinte sau tutore"
               checked={isParent}
@@ -114,14 +114,14 @@ export default function Register() {
             />
             <CheckboxRow label="Vreau noutăți despre evenimente (opțional)" checked={news} onChange={setNews} />
             {show(errors.consent) && (
-              <Text style={[typography.caption, { color: colors.pinkText }]}>{errors.consent}</Text>
+              <Text style={[typography.label, { fontSize: 12, color: colors.pinkText }]}>{errors.consent}</Text>
             )}
           </View>
 
           <Button label="Creează contul" onPress={submit} loading={loading} />
 
           <Pressable onPress={() => router.replace("/login")} accessibilityRole="link" style={styles.switch}>
-            <Text style={[typography.label, { color: colors.pinkText }]}>Ai deja cont? Intră</Text>
+            <Text style={styles.link}>Ai deja cont? Intră</Text>
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -132,9 +132,13 @@ export default function Register() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.warm },
   flex: { flex: 1 },
-  content: { paddingHorizontal: spacing.xl, paddingBottom: spacing["2xl"], gap: spacing.lg },
-  head: { gap: spacing.sm, marginTop: spacing.sm },
-  passwordBlock: { gap: spacing.xs },
-  hint: { flexDirection: "row", alignItems: "center", gap: spacing.xs },
+  // Figma (buildRegister2): margini 20, 20 între blocuri, 14 între câmpuri.
+  content: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 34, gap: 20 },
+  form: { gap: 14 },
+  passwordBlock: { gap: 8 },
+  hint: { flexDirection: "row", alignItems: "center", gap: 6 },
+  hintText: { ...typography.label, fontSize: 12, lineHeight: 16, color: colors.muted },
+  consents: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, backgroundColor: colors.paper },
+  link: { ...typography.buttonSmall, fontSize: 14, lineHeight: 19, color: colors.pinkText },
   switch: { alignItems: "center", minHeight: 44, justifyContent: "center" },
 });

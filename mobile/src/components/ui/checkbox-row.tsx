@@ -50,5 +50,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   boxOn: { backgroundColor: colors.pink, borderColor: colors.pink },
-  label: { flex: 1, color: colors.ink },
+  // Figma (checkRow): Nunito SemiBold 14.
+  label: { flex: 1, color: colors.ink, fontSize: 14, lineHeight: 20 },
 });

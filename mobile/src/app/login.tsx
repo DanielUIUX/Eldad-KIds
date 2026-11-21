@@ -1,13 +1,13 @@
 // 02 Login (Figma 65:12271). Deocamdată nu verifică un cont real: doar te duce în aplicație.
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { SafetyNote, SocialButtons } from "@/components/auth-parts";
-import { Button, CheckboxRow, Logo, TextField, TopBar } from "@/components/ui";
+import { AuthHead, AuthTopBar, SafetyNote, SocialButtons } from "@/components/auth-parts";
+import { Button, CheckboxRow, TextField } from "@/components/ui";
 import { useSession } from "@/context/session";
-import { colors, spacing, typography } from "@/theme";
+import { colors, typography } from "@/theme";
 
 export default function Login() {
   const { signIn, askCommunity } = useSession();
@@ -45,17 +45,16 @@ export default function Login() {
   return (
     <SafeAreaView style={styles.screen}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <TopBar center={<Logo width={92} />} />
+        <AuthTopBar />
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <View style={styles.head}>
-            <Text style={[typography.display, { color: colors.ink }]}>Bine ai revenit!</Text>
-            <Text style={[typography.body, { color: colors.muted }]}>
-              Intră în contul de părinte ca să-ți vezi favoritele, descărcările și înscrierile.
-            </Text>
-          </View>
+          <AuthHead
+            title="Bine ai revenit!"
+            sub="Intră în contul de părinte ca să-ți vezi favoritele, descărcările și înscrierile."
+          />
 
           <SocialButtons />
 
+          <View style={styles.form}>
           <TextField
             label="Email"
             placeholder="nume@exemplu.ro"
@@ -69,7 +68,7 @@ export default function Login() {
           />
           <TextField
             label="Parolă"
-            placeholder="Parola ta"
+            placeholder="••••••••"
             value={password}
             onChangeText={setPassword}
             autoComplete="current-password"
@@ -83,18 +82,19 @@ export default function Login() {
               <CheckboxRow label="Ține-mă minte" checked={remember} onChange={setRemember} />
             </View>
             <Pressable
-              onPress={() => Alert.alert("Resetare parolă", "Ecranul de resetare a parolei vine la pasul 5.")}
+              onPress={() => router.push({ pathname: "/resetare-parola", params: { email: email.trim() } })}
               accessibilityRole="link"
               hitSlop={10}
             >
-              <Text style={[typography.label, { color: colors.pinkText }]}>Ai uitat parola?</Text>
+              <Text style={styles.link}>Ai uitat parola?</Text>
             </Pressable>
+          </View>
           </View>
 
           <Button label="Intră în cont" onPress={submit} loading={loading} />
 
           <Pressable onPress={() => router.replace("/register")} accessibilityRole="link" style={styles.switch}>
-            <Text style={[typography.label, { color: colors.pinkText }]}>Nu ai cont? Creează unul</Text>
+            <Text style={styles.link}>Nu ai cont? Creează unul</Text>
           </Pressable>
 
           <SafetyNote text="Contul e doar pentru părinți. Copiii folosesc aplicația din Modul copil." />
@@ -107,8 +107,10 @@ export default function Login() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.warm },
   flex: { flex: 1 },
-  content: { paddingHorizontal: spacing.xl, paddingBottom: spacing["2xl"], gap: spacing.lg },
-  head: { gap: spacing.sm, marginTop: spacing.sm },
-  row: { flexDirection: "row", alignItems: "center", gap: spacing.md },
+  // Figma (buildLogin2): margini 20, 20 între blocuri, 14 între câmpuri.
+  content: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 34, gap: 20 },
+  form: { gap: 14 },
+  row: { flexDirection: "row", alignItems: "center", gap: 12 },
+  link: { ...typography.buttonSmall, fontSize: 14, lineHeight: 19, color: colors.pinkText },
   switch: { alignItems: "center", minHeight: 44, justifyContent: "center" },
 });
