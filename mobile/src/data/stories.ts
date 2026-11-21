@@ -123,7 +123,7 @@ export const stories: Story[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "cyan",
-    image: require("../../../public/eldad-kids/povesti/coperti/isus-potoleste-furtuna.svg"),
+    image: require("../../../public/eldad-kids/povesti/ilustratii/isus-potoleste-furtuna.jpg"),
     audio: {
       src: require("../../../public/eldad-kids/povesti/audio/isus-potoleste-furtuna.m4a"),
       voice: "ai",
