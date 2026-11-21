@@ -1,7 +1,9 @@
 import { Redirect } from "expo-router";
 
-// Deocamdată aplicația pornește pe ecranul cu componente.
-// Când facem ecranul Welcome, acesta va deveni prima pagină.
+import { useSession } from "@/context/session";
+
+// Punctul de pornire: cine n-a ales încă un mod vede Welcome, ceilalți intră pe Acasă.
 export default function Index() {
-  return <Redirect href="/components" />;
+  const { mode } = useSession();
+  return <Redirect href={mode ? "/acasa" : "/welcome"} />;
 }

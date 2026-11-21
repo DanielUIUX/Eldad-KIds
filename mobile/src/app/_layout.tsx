@@ -4,6 +4,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
 import { MusicPlayerProvider } from "@/context/music-player";
+import { SessionProvider } from "@/context/session";
 import { colors, fontFiles } from "@/theme";
 
 // Ținem ecranul de pornire (splash) vizibil până se încarcă fonturile,
@@ -24,13 +25,20 @@ export default function RootLayout() {
   }
 
   return (
-    <MusicPlayerProvider>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.warm },
-        }}
-      />
-    </MusicPlayerProvider>
+    <SessionProvider>
+      <MusicPlayerProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.warm },
+          }}
+        >
+          {/* Din aceste ecrane nu te întorci cu gestul „înapoi”: sunt puncte de plecare. */}
+          <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="cont-creat" options={{ gestureEnabled: false }} />
+        </Stack>
+      </MusicPlayerProvider>
+    </SessionProvider>
   );
 }
