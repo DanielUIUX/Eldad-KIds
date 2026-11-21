@@ -122,6 +122,14 @@ export const stories: Story[] = [
     age: "4–8 ani",
     tone: "cyan",
     image: require("../../../public/eldad-kids/povesti/coperti/isus-potoleste-furtuna.svg"),
+    audio: {
+      src: require("../../../public/eldad-kids/povesti/audio/isus-potoleste-furtuna.m4a"),
+      voice: "ai",
+      seconds: 88,
+      sentenceStarts: [
+        0.12, 8.39, 12.45, 15.85, 20.57, 25.83, 31.71, 37.79, 42.59, 48.41, 54.51, 56.93, 64.63, 68.45, 73.21, 82.69,
+      ],
+    },
     bibleReference: "Marcu 4:35–41",
     summary: "Ucenicii s-au speriat când o furtună puternică a lovit barca, dar au descoperit că Isus era cu ei chiar în mijlocul fricii.",
     moral: "Când ne este teamă, putem veni la Isus. Prezența Lui ne amintește că nu suntem singuri.",
