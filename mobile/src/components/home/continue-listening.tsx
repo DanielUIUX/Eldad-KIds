@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useMusicPlayer } from "@/context/music-player";
+import { useFavorite } from "@/context/favorites";
 import { formatTime } from "@/data/music";
 import { colors, typography } from "@/theme";
 
@@ -14,7 +15,7 @@ const W70 = "rgba(255,255,255,0.9)";
 
 export function ContinueListening() {
   const music = useMusicPlayer();
-  const [favorite, setFavorite] = useState(false);
+  const [favorite, toggleFavorite] = useFavorite("song", music.current?.id);
   const [barWidth, setBarWidth] = useState(0);
   const track = music.current;
   if (!track) return null;
@@ -72,7 +73,7 @@ export function ContinueListening() {
         </View>
 
         <View style={styles.controls}>
-          <Ghost label={favorite ? "Scoate de la favorite" : "Adaugă la favorite"} onPress={() => setFavorite((f) => !f)}>
+          <Ghost label={favorite ? "Scoate de la favorite" : "Adaugă la favorite"} onPress={() => toggleFavorite()}>
             <Heart size={22} color={colors.white} fill={favorite ? colors.white : "transparent"} />
           </Ghost>
           <Ghost label="Cântecul anterior" onPress={music.previous}>

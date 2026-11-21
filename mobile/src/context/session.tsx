@@ -3,7 +3,9 @@
 // Când conectăm autentificarea (Google, email), doar acest fișier se schimbă.
 import { createContext, useContext, useMemo, useState } from "react";
 
-type Parent = { name: string; email: string };
+type Parent = { name: string; email: string; phone?: string };
+/** Doar nume și vârstă, pentru completarea automată la înscrieri. Copiii nu au cont. */
+export type Child = { name: string; age: number };
 
 type Session = {
   /** null = n-a ales încă (vede Welcome). */
@@ -15,6 +17,9 @@ type Session = {
   /** Bannerul comunității de pe Acasă, odată închis, nu mai apare (rămâne în Cont). */
   communityBannerClosed: boolean;
   closeCommunityBanner: () => void;
+  children: Child[];
+  updateParent: (p: Parent) => void;
+  setChildren: (c: Child[]) => void;
 };
 
 const SessionContext = createContext<Session | null>(null);
@@ -23,6 +28,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<Session["mode"]>(null);
   const [parent, setParent] = useState<Parent | null>(null);
   const [communityBannerClosed, setCommunityBannerClosed] = useState(false);
+  const [kids, setKids] = useState<Child[]>([]);
 
   const value = useMemo<Session>(
     () => ({
@@ -38,12 +44,16 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       },
       signOut: () => {
         setParent(null);
+        setKids([]);
         setMode(null);
       },
       communityBannerClosed,
       closeCommunityBanner: () => setCommunityBannerClosed(true),
+      children: kids,
+      updateParent: (p) => setParent(p),
+      setChildren: setKids,
     }),
-    [mode, parent, communityBannerClosed],
+    [mode, parent, communityBannerClosed, kids],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
@@ -58,4 +68,14 @@ export function useSession() {
 /** „Daniel Bran” → „Daniel”. */
 export function firstName(name: string) {
   return name.trim().split(/\s+/)[0] || name;
+}
+
+/** „Daniel Bran” → „DB” (pentru avatar). */
+export function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
 }

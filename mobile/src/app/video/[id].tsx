@@ -12,6 +12,7 @@ import YoutubePlayer from "react-native-youtube-iframe";
 
 import { Button, TopBar } from "@/components/ui";
 import { useMusicPlayer } from "@/context/music-player";
+import { useFavorite } from "@/context/favorites";
 import { getStory } from "@/data/stories";
 import { getVideo, shortDate, videos, youtubeUrl } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
@@ -21,7 +22,7 @@ export default function VideoPlayerScreen() {
   const video = getVideo(id);
   const music = useMusicPlayer();
   const { width } = useWindowDimensions();
-  const [favorite, setFavorite] = useState(false);
+  const [favorite, toggleFavorite] = useFavorite("video", video?.youtubeId);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -45,7 +46,7 @@ export default function VideoPlayerScreen() {
         title="Video"
         right={
           <Pressable
-            onPress={() => setFavorite((f) => !f)}
+            onPress={() => toggleFavorite()}
             accessibilityRole="button"
             accessibilityLabel="Adaugă la favorite"
             accessibilityState={{ selected: favorite }}
@@ -109,7 +110,7 @@ export default function VideoPlayerScreen() {
 
         <View style={styles.actions}>
           <Pressable
-            onPress={() => setFavorite((f) => !f)}
+            onPress={() => toggleFavorite()}
             accessibilityRole="button"
             accessibilityState={{ selected: favorite }}
             style={[styles.pill, { backgroundColor: colors.pinkSoft }]}

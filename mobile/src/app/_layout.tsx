@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
+import { FavoritesProvider } from "@/context/favorites";
 import { MusicPlayerProvider } from "@/context/music-player";
 import { ReadingProvider } from "@/context/reading";
 import { SessionProvider } from "@/context/session";
@@ -33,24 +34,26 @@ export default function RootLayout() {
       <SessionProvider>
         <MusicPlayerProvider>
           <ReadingProvider>
-            <Stack
-              screenOptions={{
-                headerShown: false,
-                contentStyle: { backgroundColor: colors.warm },
-              }}
-            >
-              {/* Din aceste ecrane nu te întorci cu gestul „înapoi”: sunt puncte de plecare. */}
-              <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
-              <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
-              <Stack.Screen name="cont-creat" options={{ gestureEnabled: false }} />
-              {/* Cartea urcă de jos, ca un ecran separat de restul aplicației. */}
-              <Stack.Screen name="poveste/[slug]" options={{ animation: "slide_from_bottom" }} />
-              {/* Playerul mare urcă de jos, ca în prototipul Figma, și se închide trăgând în jos. */}
-              <Stack.Screen
-                name="player"
-                options={{ animation: "slide_from_bottom", gestureEnabled: true, gestureDirection: "vertical" }}
-              />
-            </Stack>
+            <FavoritesProvider>
+              <Stack
+                screenOptions={{
+                  headerShown: false,
+                  contentStyle: { backgroundColor: colors.warm },
+                }}
+              >
+                {/* Din aceste ecrane nu te întorci cu gestul „înapoi”: sunt puncte de plecare. */}
+                <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
+                <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+                <Stack.Screen name="cont-creat" options={{ gestureEnabled: false }} />
+                {/* Cartea urcă de jos, ca un ecran separat de restul aplicației. */}
+                <Stack.Screen name="poveste/[slug]" options={{ animation: "slide_from_bottom" }} />
+                {/* Playerul mare urcă de jos, ca în prototipul Figma, și se închide trăgând în jos. */}
+                <Stack.Screen
+                  name="player"
+                  options={{ animation: "slide_from_bottom", gestureEnabled: true, gestureDirection: "vertical" }}
+                />
+              </Stack>
+            </FavoritesProvider>
           </ReadingProvider>
         </MusicPlayerProvider>
       </SessionProvider>

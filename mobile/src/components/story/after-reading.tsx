@@ -1,11 +1,12 @@
 // După ce s-a închis cartea: „Ce învățăm”, întrebările „Hai să vorbim” și butoanele.
 // Apare separat de carte, cu o mică animație de intrare.
 import { Image } from "expo-image";
-import { BookOpen, Check, Star } from "lucide-react-native";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { BookOpen, Check, Heart, Star } from "lucide-react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown, FadeIn } from "react-native-reanimated";
 
 import { Button } from "@/components/ui";
+import { useFavorite } from "@/context/favorites";
 import type { Story } from "@/data/stories";
 import { colors, tones, typography } from "@/theme";
 
@@ -17,6 +18,7 @@ type Props = {
 
 export function AfterReading({ story, onReadAgain, onDone }: Props) {
   const tone = tones[story.tone];
+  const [favorite, toggleFavorite] = useFavorite("story", story.slug);
 
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -35,6 +37,17 @@ export function AfterReading({ story, onReadAgain, onDone }: Props) {
         <Text style={[typography.body, { color: colors.muted, textAlign: "center" }]}>
           {story.title} · {story.bibleReference}
         </Text>
+        <Pressable
+          onPress={toggleFavorite}
+          accessibilityRole="button"
+          accessibilityState={{ selected: favorite }}
+          style={({ pressed }) => [styles.fav, pressed && { transform: [{ scale: 0.96 }] }]}
+        >
+          <Heart size={16} color={colors.pink} fill={favorite ? colors.pink : "transparent"} />
+          <Text style={[typography.buttonSmall, { fontSize: 14, color: colors.pinkText }]}>
+            {favorite ? "La favorite" : "Adaugă la favorite"}
+          </Text>
+        </Pressable>
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(150).duration(400)} style={styles.moral}>
@@ -93,6 +106,15 @@ const styles = StyleSheet.create({
   miniSpine: { position: "absolute", left: 0, top: 0, bottom: 0, width: 8, backgroundColor: "rgba(0,0,0,0.25)" },
   starsRow: { flexDirection: "row", alignItems: "flex-end", gap: 6 },
   title: { ...typography.display, fontSize: 28, lineHeight: 32, color: colors.ink, textAlign: "center" },
+  fav: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    minHeight: 40,
+    paddingHorizontal: 14,
+    borderRadius: 20,
+    backgroundColor: colors.pinkSoft,
+  },
   moral: { gap: 6, borderRadius: 22, padding: 16, backgroundColor: colors.yellowSoft },
   questions: { gap: 10 },
   qHead: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" },

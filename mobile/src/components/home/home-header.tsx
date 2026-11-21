@@ -4,22 +4,13 @@ import { Bell, Search, User } from "lucide-react-native";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Logo } from "@/components/ui";
-import { firstName, useSession } from "@/context/session";
+import { firstName, initials, useSession } from "@/context/session";
 import { colors, sizes, spacing, typography } from "@/theme";
 
 function greetingFor(hour: number) {
   if (hour < 12) return "Bună dimineața,";
   if (hour < 18) return "Bună ziua,";
   return "Bună seara,";
-}
-
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");
 }
 
 export function HomeHeader() {

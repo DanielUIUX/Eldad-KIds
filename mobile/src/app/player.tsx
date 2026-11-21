@@ -27,6 +27,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ProgressSlider } from "@/components/progress-slider";
 import { QueueSheet } from "@/components/queue-sheet";
 import { useMusicPlayer } from "@/context/music-player";
+import { useFavorite } from "@/context/favorites";
 import { colors, tones, typography } from "@/theme";
 
 const soon = (what: string) => () => Alert.alert(what, "Funcția aceasta vine într-un pas următor.");
@@ -34,7 +35,7 @@ const soon = (what: string) => () => Alert.alert(what, "Funcția aceasta vine î
 export default function PlayerScreen() {
   const music = useMusicPlayer();
   const track = music.current;
-  const [favorite, setFavorite] = useState(false);
+  const [favorite, toggleFavorite] = useFavorite("song", music.current?.id);
   const [queueOpen, setQueueOpen] = useState(false);
 
   // Dacă playerul a fost oprit (X din mini player), ecranul nu mai are ce arăta.
@@ -84,7 +85,7 @@ export default function PlayerScreen() {
               </Text>
             </View>
             <Pressable
-              onPress={() => setFavorite((f) => !f)}
+              onPress={() => toggleFavorite()}
               accessibilityRole="button"
               accessibilityLabel="Adaugă la favorite"
               accessibilityState={{ selected: favorite }}
