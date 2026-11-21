@@ -10,6 +10,7 @@ import { Reveal, MusicSkeleton } from "@/components/reveal";
 import { Chip, SongRow } from "@/components/ui";
 import { useMusicPlayer } from "@/context/music-player";
 import { colors, radius, spacing, typography } from "@/theme";
+import { roomy } from "@/utils/text";
 
 const CATEGORIES = ["Toate", "Eldad Kids", "Închinare", "Povești biblice", "Live", "Colind"];
 
@@ -75,7 +76,7 @@ export default function Music() {
               adjustsFontSizeToFit
               minimumFontScale={0.8}
             >
-              Ascultă tot
+              {roomy("Ascultă tot")}
             </Text>
           </Pressable>
           <Pressable
@@ -90,7 +91,7 @@ export default function Music() {
               adjustsFontSizeToFit
               minimumFontScale={0.8}
             >
-              Amestecă
+              {roomy("Amestecă")}
             </Text>
           </Pressable>
         </View>

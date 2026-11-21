@@ -11,6 +11,7 @@ import { DatePill, eventTone, StatusPill } from "@/components/events";
 import { Chip, TopBar } from "@/components/ui";
 import { AppEvent, capacityOf, EVENT_FILTERS, eventWhen, upcomingEvents } from "@/data/events";
 import { colors, spacing, typography } from "@/theme";
+import { roomy } from "@/utils/text";
 
 const openEvent = (e: AppEvent) => router.push({ pathname: "/eveniment/[slug]", params: { slug: e.slug } });
 
@@ -121,7 +122,7 @@ function Featured({ e }: { e: AppEvent }) {
                 adjustsFontSizeToFit
                 minimumFontScale={0.8}
               >
-                Înscrie copilul
+                {roomy("Înscrie copilul")}
               </Text>
             </View>
           )}

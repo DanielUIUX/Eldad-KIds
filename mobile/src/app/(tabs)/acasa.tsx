@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Reveal, HomeSkeleton } from "@/components/reveal";
+import { CommunitySheet } from "@/components/community-sheet";
 import { CommunityBanner } from "@/components/home/community-banner";
 import { ContinueListening } from "@/components/home/continue-listening";
 import { ExploreGrid } from "@/components/home/explore-grid";
@@ -54,6 +55,8 @@ export default function Home() {
         )}
         </Reveal>
       </ScrollView>
+      {/* După conectare: invitația în comunitate (nu în modul copil). */}
+      {!kid && mode === "parent" && <CommunitySheet />}
     </SafeAreaView>
   );
 }

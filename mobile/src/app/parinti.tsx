@@ -9,8 +9,10 @@ import { Alert, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, View }
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { TopBar } from "@/components/ui";
+import { useSession } from "@/context/session";
 import { openExternal } from "@/utils/external";
 import { colors, spacing, typography } from "@/theme";
+import { roomy } from "@/utils/text";
 
 /** Linkul de invitație în comunitate (încă nefurnizat). Când îl avem, îl punem aici. */
 const WHATSAPP_INVITE = "";
@@ -46,6 +48,7 @@ const FAQ = [
 ];
 
 export default function ParentsScreen() {
+  const { markCommunityJoined } = useSession();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState<number | null>(0);
 
@@ -55,6 +58,8 @@ export default function ParentsScreen() {
       return;
     }
     openExternal(WHATSAPP_INVITE, { app: true });
+    // De acum nu mai apare invitația „Bine ai revenit!” după conectare.
+    markCommunityJoined();
   }
 
   return (
@@ -158,7 +163,7 @@ export default function ParentsScreen() {
             adjustsFontSizeToFit
             minimumFontScale={0.8}
           >
-            Intră în comunitate
+            {roomy("Intră în comunitate")}
           </Text>
         </Pressable>
         <Text style={[typography.caption, { color: colors.muted, textAlign: "center" }]}>

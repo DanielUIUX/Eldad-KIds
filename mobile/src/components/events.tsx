@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { AppEvent, eventMeta } from "@/data/events";
 import { colors, typography } from "@/theme";
+import { roomy } from "@/utils/text";
 
 /** Culoarea evenimentului, după tip. */
 export function eventTone(e: AppEvent) {
@@ -41,7 +42,7 @@ export function StatusPill({ e }: { e: AppEvent }) {
   return (
     <View style={[styles.pill, { backgroundColor: look.bg }]}>
       <Text style={[styles.pillText, { color: look.fg }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-        {look.label}
+        {roomy(look.label)}
       </Text>
     </View>
   );

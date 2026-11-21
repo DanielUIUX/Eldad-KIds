@@ -10,7 +10,7 @@ import { useSession } from "@/context/session";
 import { colors, spacing, typography } from "@/theme";
 
 export default function Login() {
-  const { signIn } = useSession();
+  const { signIn, askCommunity } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
@@ -35,6 +35,8 @@ export default function Login() {
     setTimeout(() => {
       setLoading(false);
       signIn({ name: "Părinte", email: email.trim() });
+      // Pe Acasă apare „Bine ai revenit!”, dacă părintele nu e încă în comunitate.
+      askCommunity();
       if (router.canDismiss()) router.dismissAll();
       router.replace("/acasa");
     }, 700);

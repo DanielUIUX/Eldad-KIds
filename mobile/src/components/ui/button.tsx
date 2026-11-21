@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors, radius, sizes, spacing, typography } from "@/theme";
+import { roomy } from "@/utils/text";
 
 type Props = {
   label: string;
@@ -40,17 +41,22 @@ export function Button({ label, onPress, variant = "primary", loading, disabled,
       ) : (
         <View style={styles.content}>
           {icon}
+          {/*
+            Pe unele telefoane Android textul e desenat puțin mai lat decât a fost măsurat, iar
+            ultimul cuvânt dispărea („Am deja” în loc de „Am deja cont”). De aceea eticheta fără
+            iconiță ocupă toată lățimea butonului, iar cea cu iconiță are un mic spațiu de rezervă.
+          */}
           <Text
             style={[
               primary ? typography.button : typography.buttonSmall,
-              { color: light ? colors.ink : colors.white, flexShrink: 1 },
+              { color: light ? colors.ink : colors.white, textAlign: "center" },
+              icon ? styles.labelBesideIcon : styles.labelAlone,
             ]}
             numberOfLines={1}
-            // Pe unele telefoane (text mărit din setări) eticheta se strânge puțin în loc să piardă un cuvânt.
             adjustsFontSizeToFit
-            minimumFontScale={0.8}
+            minimumFontScale={0.75}
           >
-            {label}
+            {icon ? roomy(label) : label}
           </Text>
         </View>
       )}
@@ -70,8 +76,12 @@ const styles = StyleSheet.create({
   content: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: spacing.sm,
+    alignSelf: "stretch",
   },
+  labelAlone: { flex: 1 },
+  labelBesideIcon: { flexShrink: 1 },
   primary: { backgroundColor: colors.pink },
   primaryPressed: { backgroundColor: colors.pinkText },
   secondary: {
