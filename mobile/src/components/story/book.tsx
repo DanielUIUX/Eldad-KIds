@@ -596,7 +596,7 @@ function TextPage({ story, index, fontSize }: { story: Story; index: number; fon
   const text = story.paragraphs[index - 1];
   const art = (
     <View style={styles.pageArt}>
-      <Image source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
+      <Image source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={story.imageFocus ?? "top"} />
     </View>
   );
   const body = {

@@ -27,6 +27,8 @@ export type Story = {
   tone: Tone;
   /** Ilustrația: `require(...)` acum, o adresă URL când vom avea CMS. */
   image: number | string;
+  /** Ce parte din ilustrație rămâne pe prima pagină a cărții (4:3): sus (implicit) sau mijlocul. */
+  imageFocus?: "top" | "center";
   bibleReference: string;
   summary: string;
   moral: string;
@@ -79,7 +81,9 @@ export const stories: Story[] = [
     duration: "7 min",
     age: "6–10 ani",
     tone: "yellow",
-    image: require("../../../public/eldad-kids/povesti/coperti/daniel-in-groapa-cu-lei.svg"),
+    image: require("../../../public/eldad-kids/povesti/ilustratii/daniel-in-groapa-cu-lei.jpg"),
+    // Leii sunt în partea de jos a imaginii: pe prima pagină păstrăm mijlocul, nu partea de sus.
+    imageFocus: "center",
     bibleReference: "Daniel 6",
     summary: "Daniel a continuat să se roage lui Dumnezeu chiar atunci când o lege nedreaptă încerca să-l oprească.",
     moral: "Putem rămâne credincioși lui Dumnezeu chiar și atunci când este greu, iar El rămâne cu noi în încercări.",
