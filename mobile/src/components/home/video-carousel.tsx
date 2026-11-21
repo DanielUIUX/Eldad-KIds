@@ -1,14 +1,13 @@
 // „Video pentru tine” (Figma: hVideos): miniaturi 240 × 135 cu buton play.
-// Deocamdată videoclipul se deschide pe YouTube; playerul din aplicație vine odată cu ecranul Video.
+// Videoclipul se deschide în playerul din aplicație.
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
 import { Play } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Carousel } from "@/components/home/carousel";
 import { SectionHeader } from "@/components/home/section-header";
-import { shortDate, videos, youtubeUrl } from "@/data/videos";
+import { shortDate, videos } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
 
 export function VideoCarousel() {
@@ -19,9 +18,9 @@ export function VideoCarousel() {
         {videos.slice(0, 3).map((v) => (
           <Pressable
             key={v.youtubeId}
-            onPress={() => WebBrowser.openBrowserAsync(youtubeUrl(v.youtubeId))}
-            accessibilityRole="link"
-            accessibilityLabel={`${v.title}, ${v.kind}. Se deschide pe YouTube`}
+            onPress={() => router.push({ pathname: "/video/[id]", params: { id: v.youtubeId } })}
+            accessibilityRole="button"
+            accessibilityLabel={`${v.title}, ${v.kind}`}
             style={({ pressed }) => [styles.card, pressed && { transform: [{ scale: 0.97 }] }]}
           >
             <View style={styles.thumb}>

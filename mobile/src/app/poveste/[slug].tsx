@@ -7,6 +7,7 @@ import { useCallback, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AfterReading } from "@/components/story/after-reading";
 import { Book } from "@/components/story/book";
 import { Listen } from "@/components/story/listen";
 import { BOOK, Mode, ModeSwitch, RoundButton } from "@/components/story/shared";
@@ -32,6 +33,10 @@ export default function StoryScreen() {
   const [mode, setMode] = useState<Mode>(startMode === "listen" ? "listen" : "read");
   const [fontIdx, setFontIdx] = useState(1);
   const [rateIdx, setRateIdx] = useState(1);
+  // Cartea s-a închis (s-a întors și pagina „Sfârșit”): arătăm întrebările și butoanele.
+  const [finished, setFinished] = useState(false);
+  // Crește la „Citește din nou”, ca să pornească o carte nouă, de la copertă.
+  const [round, setRound] = useState(0);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace("/povesti"));
 
@@ -62,11 +67,17 @@ export default function StoryScreen() {
         </RoundButton>
         <ModeSwitch mode={mode} onChange={setMode} />
         {mode === "read" ? (
-          <RoundButton label={`Mărimea textului: ${FONT_SIZES[fontIdx]}`} onPress={() => setFontIdx((i) => (i + 1) % FONT_SIZES.length)}>
+          <RoundButton
+            label={`Mărimea textului: ${FONT_SIZES[fontIdx]}`}
+            onPress={() => setFontIdx((i) => (i + 1) % FONT_SIZES.length)}
+          >
             <ALargeSmall size={22} color={colors.ink} />
           </RoundButton>
         ) : (
-          <RoundButton label={`Viteza vocii: ${RATES[rateIdx]}×`} onPress={() => setRateIdx((i) => (i + 1) % RATES.length)}>
+          <RoundButton
+            label={`Viteza vocii: ${RATES[rateIdx]}×`}
+            onPress={() => setRateIdx((i) => (i + 1) % RATES.length)}
+          >
             {rateIdx === 1 ? (
               <Gauge size={22} color={colors.ink} />
             ) : (
@@ -76,18 +87,28 @@ export default function StoryScreen() {
         )}
       </View>
 
-      {mode === "read" ? (
-        <Book
-          // Cheia face cartea să se redeschidă la pagina corectă după „Ascultă”.
-          key={`book-${story.slug}`}
+      {mode === "read" && finished ? (
+        <AfterReading
           story={story}
-          initialPage={page}
-          fontSize={FONT_SIZES[fontIdx]}
-          onPageChange={onPageChange}
-          onFinish={() => {
+          onDone={() => {
             markRead(story.slug);
             close();
           }}
+          onReadAgain={() => {
+            onPageChange(0);
+            setFinished(false);
+            setRound((r) => r + 1);
+          }}
+        />
+      ) : mode === "read" ? (
+        <Book
+          // Cheia face cartea să se redeschidă la pagina corectă după „Ascultă” sau „Citește din nou”.
+          key={`book-${story.slug}-${round}`}
+          story={story}
+          initialPage={Math.min(page, total - 1)}
+          fontSize={FONT_SIZES[fontIdx]}
+          onPageChange={onPageChange}
+          onClosed={() => setFinished(true)}
         />
       ) : (
         <Listen
@@ -109,5 +130,11 @@ export default function StoryScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: BOOK.bg, gap: 14 },
   missing: { alignItems: "center", justifyContent: "center", gap: 16, padding: 24 },
-  top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, paddingTop: 8 },
+  top: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    paddingTop: 8,
+  },
 });

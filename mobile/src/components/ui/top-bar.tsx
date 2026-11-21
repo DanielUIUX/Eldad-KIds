@@ -10,10 +10,12 @@ type Props = {
   /** Ce stă în centru în locul titlului, ex. logoul. */
   center?: React.ReactNode;
   onBack?: () => void;
+  /** Buton opțional în dreapta (ex. Favorit). */
+  right?: React.ReactNode;
 };
 
 /** Bara de sus cu buton Înapoi, pentru ecranele deschise peste taburi. */
-export function TopBar({ title, center, onBack }: Props) {
+export function TopBar({ title, center, onBack, right }: Props) {
   return (
     <View style={styles.bar}>
       <Pressable
@@ -27,8 +29,8 @@ export function TopBar({ title, center, onBack }: Props) {
       <View style={styles.center}>
         {center ?? (title ? <Text style={[typography.h2, { color: colors.ink }]} numberOfLines={1}>{title}</Text> : null)}
       </View>
-      {/* Spațiu egal cu butonul, ca centrul să fie chiar la mijloc. */}
-      <View style={styles.spacer} />
+      {/* În dreapta: butonul dat sau un spațiu egal cu „Înapoi”, ca centrul să fie chiar la mijloc. */}
+      {right ?? <View style={styles.spacer} />}
     </View>
   );
 }

@@ -1,5 +1,5 @@
 // Poveștile biblice: aceleași ca pe site (src/data/stories.ts din rădăcina repo-ului),
-// generate din fișierul site-ului. Ilustrațiile sunt SVG-urile din public/eldad-kids/povesti.
+// generate din fișierul site-ului. Ilustrațiile de copertă sunt în public/eldad-kids/povesti/coperti.
 // Mai târziu, poveștile vor veni dintr-un CMS.
 import type { Tone } from "@/theme";
 
@@ -42,7 +42,7 @@ export const stories: Story[] = [
     duration: "7–8 min",
     age: "6–10 ani",
     tone: "violet",
-    image: require("../../../public/eldad-kids/povesti/v1/lumina-din-fereastra.svg"),
+    image: require("../../../public/eldad-kids/povesti/coperti/david-si-goliat.svg"),
     bibleReference: "1 Samuel 17",
     summary: "David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.",
     moral: "Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.",
@@ -68,7 +68,7 @@ export const stories: Story[] = [
     duration: "7 min",
     age: "6–10 ani",
     tone: "yellow",
-    image: require("../../../public/eldad-kids/povesti/v1/painea-impartita.svg"),
+    image: require("../../../public/eldad-kids/povesti/coperti/daniel-in-groapa-cu-lei.svg"),
     bibleReference: "Daniel 6",
     summary: "Daniel a continuat să se roage lui Dumnezeu chiar atunci când o lege nedreaptă încerca să-l oprească.",
     moral: "Putem rămâne credincioși lui Dumnezeu chiar și atunci când este greu, iar El rămâne cu noi în încercări.",
@@ -94,7 +94,7 @@ export const stories: Story[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "cyan",
-    image: require("../../../public/eldad-kids/povesti/v1/cand-ploaia-nu-se-oprea.svg"),
+    image: require("../../../public/eldad-kids/povesti/coperti/isus-potoleste-furtuna.svg"),
     bibleReference: "Marcu 4:35–41",
     summary: "Ucenicii s-au speriat când o furtună puternică a lovit barca, dar au descoperit că Isus era cu ei chiar în mijlocul fricii.",
     moral: "Când ne este teamă, putem veni la Isus. Prezența Lui ne amintește că nu suntem singuri.",
@@ -119,7 +119,7 @@ export const stories: Story[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "pink",
-    image: require("../../../public/eldad-kids/povesti/v1/curajul-adevarului.svg"),
+    image: require("../../../public/eldad-kids/povesti/coperti/samuel-aude-glasul-lui-dumnezeu.svg"),
     bibleReference: "1 Samuel 3:1–10",
     summary: "Samuel era încă un copil atunci când Dumnezeu l-a chemat, iar el a învățat să răspundă cu o inimă gata să asculte.",
     moral: "Dumnezeu poate lucra și prin copii. O inimă care ascultă este pregătită să învețe și să răspundă.",
@@ -144,7 +144,7 @@ export const stories: Story[] = [
     duration: "6–7 min",
     age: "5–9 ani",
     tone: "yellow",
-    image: require("../../../public/eldad-kids/povesti/v1/painea-impartita.svg"),
+    image: require("../../../public/eldad-kids/povesti/coperti/isus-hraneste-cinci-mii-de-oameni.svg"),
     bibleReference: "Ioan 6:1–13",
     summary: "Un băiat a oferit puținul pe care îl avea, iar Isus l-a folosit pentru a hrăni o mulțime întreagă.",
     moral: "Putem pune în mâna lui Dumnezeu ceea ce avem, chiar dacă ni se pare puțin. El poate folosi generozitatea noastră în moduri la care nu ne așteptăm.",
@@ -169,7 +169,7 @@ export const stories: Story[] = [
     duration: "6 min",
     age: "5–9 ani",
     tone: "violet",
-    image: require("../../../public/eldad-kids/povesti/v1/lumina-din-fereastra.svg"),
+    image: require("../../../public/eldad-kids/povesti/coperti/zacheu-se-schimba.svg"),
     bibleReference: "Luca 19:1–10",
     summary: "Zacheu voia doar să-L vadă pe Isus, dar întâlnirea cu El i-a schimbat felul de a trăi și de a-i trata pe ceilalți.",
     moral: "Întâlnirea cu Isus ne cheamă la schimbare adevărată, iar atunci când am greșit putem alege să reparăm răul făcut.",

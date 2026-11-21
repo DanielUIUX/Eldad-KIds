@@ -18,6 +18,7 @@ uniform float xc;        // axa îndoiturii
 uniform float R;         // raza îndoiturii
 uniform float angle;     // înclinarea axei (fila se ridică din colțul de unde e prinsă)
 uniform float3 backColor;
+uniform float bleed;     // cât se vede conținutul prin spatele filei (hârtie 0.07, carton 0)
 
 const float PI = 3.14159265;
 
@@ -38,7 +39,7 @@ half4 front(float2 p, float light) {
 half4 backSide(float2 p, float light) {
   // Spatele filei: hârtie, prin care textul se vede foarte slab.
   half4 c = page.eval(p);
-  half3 paper = mix(half3(backColor), c.rgb, 0.07);
+  half3 paper = mix(half3(backColor), c.rgb, bleed);
   return half4(paper * light * c.a, c.a);
 }
 
@@ -77,7 +78,13 @@ half4 main(float2 pos) {
 `)!;
 
 /** Culoarea spatelui filei (hârtie ușor mai caldă). */
-const BACK = [0.957, 0.933, 0.886];
+const PAPER_BACK = [0.957, 0.933, 0.886];
+
+/** „#C9F4F7” → [r, g, b] între 0 și 1, pentru efectul grafic. */
+export function hexToRgb(hex: string): number[] {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
 
 type Props = {
   image: SkImage;
@@ -87,19 +94,27 @@ type Props = {
   turn: SharedValue<number>;
   /** Înclinarea: pozitivă = prinsă de jos, negativă = de sus (radiani, mică). */
   tilt: SharedValue<number>;
+  /**
+   * 0 = hârtie (se îndoaie moale); 1 = carton (coperta): se curbează doar puțin,
+   * iar colțul rămâne aproape drept.
+   */
+  stiffness?: number;
+  /** Culoarea spatelui (pentru copertă: forzațul colorat). */
+  backColor?: number[];
 };
 
-export function PageCurl({ image, width, height, turn, tilt }: Props) {
+export function PageCurl({ image, width, height, turn, tilt, stiffness = 0, backColor = PAPER_BACK }: Props) {
   const uniforms = useDerivedValue(() => {
     const t = Math.min(1, Math.max(0, turn.value));
     // Hârtia e mai „moale” (rază mai mare) la mijlocul mișcării.
-    const R = width * (0.1 + 0.12 * Math.sin(Math.PI * t));
-    // Înclinarea se îndreaptă pe măsură ce fila trece prin carte.
-    const angle = tilt.value * (1 - t * 0.7);
+    // Cartonul are o rază de îndoire mult mai mare (abia se curbează).
+    const R = width * (0.1 + 0.22 * stiffness + (0.12 + 0.1 * stiffness) * Math.sin(Math.PI * t));
+    // Înclinarea se îndreaptă pe măsură ce fila trece prin carte; la carton e mult mai mică.
+    const angle = tilt.value * (1 - t * 0.7) * (1 - 0.65 * stiffness);
     // Axa pornește puțin dincolo de margine (din cauza înclinării) și iese complet prin stânga.
     const reach = Math.abs(Math.tan(angle)) * height * 0.5;
     const xc = width + reach + (-R - reach - 2 - width - reach) * t;
-    return { size: [width, height], xc, R, angle, backColor: BACK };
+    return { size: [width, height], xc, R, angle, backColor, bleed: 0.07 * (1 - stiffness) };
   });
 
   return (
