@@ -24,11 +24,11 @@ type Props = {
   onStart: () => void;
 };
 
-/** Ce scrie sub titlu, după cine citește. */
+/** Ce scrie sub titlu, după cine citește. La vocea înregistrată AI nu scriem nimic. */
 function voiceLabel(story: Story) {
   if (!story.audio) return "Citită de vocea telefonului";
   if (story.audio.voice === "human") return `Citită de ${story.audio.narrator ?? "un narator"}`;
-  return "Citită cu voce AI";
+  return null;
 }
 
 export function Listen({ story, startParagraph, rate, onParagraphChange, onSwitchToRead, onStart }: Props) {
@@ -59,7 +59,7 @@ export function Listen({ story, startParagraph, rate, onParagraphChange, onSwitc
       <View style={styles.titles}>
         <Text style={styles.title}>{story.title}</Text>
         <Text style={[typography.label, { color: colors.muted, textAlign: "center" }]}>
-          {voiceLabel(story)} · {story.duration} · {story.bibleReference}
+          {[voiceLabel(story), story.duration, story.bibleReference].filter(Boolean).join(" · ")}
         </Text>
       </View>
 
