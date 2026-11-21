@@ -60,8 +60,10 @@ export const stories: Story[] = [
       ],
     },
     bibleReference: "1 Samuel 17",
-    summary: "David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.",
-    moral: "Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.",
+    summary:
+      "David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.",
+    moral:
+      "Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.",
     paragraphs: [
       "Cu mult timp în urmă, poporul Israel era pregătit de luptă împotriva filistenilor. Cele două armate stăteau pe dealuri opuse, iar între ele era o vale. În fiecare zi, din tabăra filistenilor ieșea un războinic uriaș pe nume Goliat.",
       "Goliat era foarte înalt, purta o armură grea și îi provoca pe israeliți să trimită un singur om care să lupte cu el. Când îl auzeau, soldații se temeau și nimeni nu voia să înainteze.",
@@ -131,7 +133,8 @@ export const stories: Story[] = [
       ],
     },
     bibleReference: "Marcu 4:35–41",
-    summary: "Ucenicii s-au speriat când o furtună puternică a lovit barca, dar au descoperit că Isus era cu ei chiar în mijlocul fricii.",
+    summary:
+      "Ucenicii s-au speriat când o furtună puternică a lovit barca, dar au descoperit că Isus era cu ei chiar în mijlocul fricii.",
     moral: "Când ne este teamă, putem veni la Isus. Prezența Lui ne amintește că nu suntem singuri.",
     paragraphs: [
       "Într-o seară, după ce vorbise multor oameni, Isus le-a spus ucenicilor să treacă împreună pe cealaltă parte a lacului. S-au urcat într-o barcă și au pornit la drum.",
@@ -155,8 +158,18 @@ export const stories: Story[] = [
     age: "4–8 ani",
     tone: "pink",
     image: require("../../../public/eldad-kids/povesti/coperti/samuel-aude-glasul-lui-dumnezeu.svg"),
+    audio: {
+      src: require("../../../public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu.m4a"),
+      voice: "ai",
+      seconds: 84,
+      sentenceStarts: [
+        0.1, 6.41, 12.91, 16.61, 17.83, 20.01, 25.95, 31.15, 34.81, 41.35, 51.95, 56.21, 58.53, 59.77, 65.99, 71.33,
+        77.79,
+      ],
+    },
     bibleReference: "1 Samuel 3:1–10",
-    summary: "Samuel era încă un copil atunci când Dumnezeu l-a chemat, iar el a învățat să răspundă cu o inimă gata să asculte.",
+    summary:
+      "Samuel era încă un copil atunci când Dumnezeu l-a chemat, iar el a învățat să răspundă cu o inimă gata să asculte.",
     moral: "Dumnezeu poate lucra și prin copii. O inimă care ascultă este pregătită să învețe și să răspundă.",
     paragraphs: [
       "Samuel era încă un copil și slujea la Casa Domnului împreună cu preotul Eli. Într-o noapte, după ce se culcase, Samuel a auzit pe cineva chemându-l pe nume.",
@@ -180,9 +193,16 @@ export const stories: Story[] = [
     age: "5–9 ani",
     tone: "yellow",
     image: require("../../../public/eldad-kids/povesti/coperti/isus-hraneste-cinci-mii-de-oameni.svg"),
+    audio: {
+      src: require("../../../public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni.m4a"),
+      voice: "ai",
+      seconds: 82,
+      sentenceStarts: [0.1, 9.17, 13.69, 22.91, 26.53, 34.51, 40.73, 44.83, 53.17, 55.83, 65.83, 75.19],
+    },
     bibleReference: "Ioan 6:1–13",
     summary: "Un băiat a oferit puținul pe care îl avea, iar Isus l-a folosit pentru a hrăni o mulțime întreagă.",
-    moral: "Putem pune în mâna lui Dumnezeu ceea ce avem, chiar dacă ni se pare puțin. El poate folosi generozitatea noastră în moduri la care nu ne așteptăm.",
+    moral:
+      "Putem pune în mâna lui Dumnezeu ceea ce avem, chiar dacă ni se pare puțin. El poate folosi generozitatea noastră în moduri la care nu ne așteptăm.",
     paragraphs: [
       "O mulțime mare de oameni Îl urmase pe Isus pentru a-L asculta și pentru a vedea minunile pe care le făcea. După multe ore, oamenilor li s-a făcut foame.",
       "Ucenicii s-au uitat la mulțime și au spus că ar fi nevoie de foarte multă mâncare pentru ca toți să primească ceva. Părea o problemă fără soluție.",
@@ -205,9 +225,17 @@ export const stories: Story[] = [
     age: "5–9 ani",
     tone: "violet",
     image: require("../../../public/eldad-kids/povesti/coperti/zacheu-se-schimba.svg"),
+    audio: {
+      src: require("../../../public/eldad-kids/povesti/audio/zacheu-se-schimba.m4a"),
+      voice: "ai",
+      seconds: 92,
+      sentenceStarts: [0.04, 5.35, 16.97, 20.69, 28.85, 32.91, 43.89, 48.31, 53.19, 61.97, 67.51, 79.63, 85.51, 89.09],
+    },
     bibleReference: "Luca 19:1–10",
-    summary: "Zacheu voia doar să-L vadă pe Isus, dar întâlnirea cu El i-a schimbat felul de a trăi și de a-i trata pe ceilalți.",
-    moral: "Întâlnirea cu Isus ne cheamă la schimbare adevărată, iar atunci când am greșit putem alege să reparăm răul făcut.",
+    summary:
+      "Zacheu voia doar să-L vadă pe Isus, dar întâlnirea cu El i-a schimbat felul de a trăi și de a-i trata pe ceilalți.",
+    moral:
+      "Întâlnirea cu Isus ne cheamă la schimbare adevărată, iar atunci când am greșit putem alege să reparăm răul făcut.",
     paragraphs: [
       "Zacheu locuia în Ierihon și era mai-marele vameșilor. Avea mulți bani, dar oamenii nu îl plăceau, pentru că vameșii erau cunoscuți pentru faptul că uneori luau mai mult decât trebuia.",
       "Într-o zi, Isus a venit în cetate. Zacheu voia foarte mult să-L vadă, dar era scund, iar mulțimea îi bloca vederea.",
