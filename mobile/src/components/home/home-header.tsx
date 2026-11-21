@@ -1,0 +1,128 @@
+// Partea de sus a ecranului Acasă: logo, clopoțel, avatar, salut și căutare (Figma: hHeader, hSearch).
+import { router } from "expo-router";
+import { Bell, Search, User } from "lucide-react-native";
+import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+
+import { Logo } from "@/components/ui";
+import { firstName, useSession } from "@/context/session";
+import { colors, sizes, spacing, typography } from "@/theme";
+
+function greetingFor(hour: number) {
+  if (hour < 12) return "Bună dimineața,";
+  if (hour < 18) return "Bună ziua,";
+  return "Bună seara,";
+}
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+}
+
+export function HomeHeader() {
+  const { mode, parent } = useSession();
+  const isParent = mode === "parent" && !!parent;
+
+  return (
+    <View style={styles.wrap}>
+      <View style={styles.top}>
+        <Logo width={104} />
+        <View style={styles.actions}>
+          <Pressable
+            onPress={() => Alert.alert("Notificări", "Ecranul de notificări vine într-un pas următor.")}
+            accessibilityRole="button"
+            accessibilityLabel="Notificări, 1 nouă"
+            style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.soft }]}
+          >
+            <Bell size={22} color={colors.ink} />
+            <View style={styles.dot} />
+          </Pressable>
+          <Pressable
+            onPress={() => router.navigate("/cont")}
+            accessibilityRole="button"
+            accessibilityLabel="Contul meu"
+            style={styles.avatar}
+          >
+            {isParent ? (
+              <Text style={styles.avatarText}>{initials(parent.name)}</Text>
+            ) : (
+              <User size={22} color={colors.violetDark} />
+            )}
+          </Pressable>
+        </View>
+      </View>
+
+      {/* Cine explorează fără cont nu vede salutul personalizat (specificația 5.5). */}
+      {isParent ? (
+        <View>
+          <Text style={[typography.body, styles.hello]}>{greetingFor(new Date().getHours())}</Text>
+          <Text style={styles.name}>{firstName(parent.name)} 👋</Text>
+        </View>
+      ) : (
+        <Text style={styles.name}>Salut! 👋</Text>
+      )}
+
+      <Pressable
+        onPress={() => Alert.alert("Căutare", "Ecranul de căutare vine într-un pas următor.")}
+        accessibilityRole="search"
+        accessibilityLabel="Caută cântece, povești, video"
+        style={styles.search}
+      >
+        <Search size={20} color={colors.muted} />
+        <Text style={[typography.body, { color: colors.muted }]}>Caută cântece, povești, video…</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: 18 },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  actions: { flexDirection: "row", alignItems: "center", gap: 10 },
+  iconBtn: {
+    width: sizes.touchMin,
+    height: sizes.touchMin,
+    borderRadius: 22,
+    backgroundColor: colors.paper,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  dot: {
+    position: "absolute",
+    top: 8,
+    right: 9,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: colors.pink,
+    borderWidth: 2,
+    borderColor: colors.paper,
+  },
+  avatar: {
+    width: sizes.touchMin,
+    height: sizes.touchMin,
+    borderRadius: 22,
+    backgroundColor: colors.violetSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  avatarText: { ...typography.buttonSmall, fontSize: 15, color: colors.violetDark },
+  hello: { fontFamily: typography.label.fontFamily, color: colors.muted },
+  name: { ...typography.display, fontSize: 32, lineHeight: 36, color: colors.ink },
+  search: {
+    height: 52,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    paddingHorizontal: spacing.lg,
+    borderRadius: 18,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.paper,
+  },
+});

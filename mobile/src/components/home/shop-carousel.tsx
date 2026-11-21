@@ -1,0 +1,82 @@
+// „Din Eldad Shop” (Figma: hShop). Produsele vin live din eldadshop.ro.
+import { Image } from "expo-image";
+import { router } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
+import { BookOpen } from "lucide-react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import { Carousel } from "@/components/home/carousel";
+import { SectionHeader } from "@/components/home/section-header";
+import { Button } from "@/components/ui";
+import { ELDADSHOP_URL, shortProductName, useKidsProducts } from "@/data/shop";
+import { colors, spacing, typography } from "@/theme";
+
+export function ShopCarousel() {
+  const { status, products } = useKidsProducts(8);
+
+  return (
+    <View style={styles.wrap}>
+      <SectionHeader title="Din Eldad Shop" link="Vezi tot" onLink={() => router.push("/shop")} />
+
+      {status === "error" ? (
+        // Cazul limită din specificație: magazinul nu răspunde.
+        <View style={styles.error}>
+          <Text style={[typography.body, { color: colors.ink }]}>Nu am putut încărca produsele.</Text>
+          <Button
+            label="Deschide eldadshop.ro"
+            variant="secondary"
+            onPress={() => WebBrowser.openBrowserAsync(ELDADSHOP_URL)}
+          />
+        </View>
+      ) : (
+        <Carousel itemWidth={144}>
+          {status === "loading"
+            ? [0, 1, 2].map((i) => <View key={i} style={[styles.card, styles.skeleton]} />)
+            : products.map((p) => (
+                <Pressable
+                  key={p.id}
+                  onPress={() => WebBrowser.openBrowserAsync(p.url)}
+                  accessibilityRole="link"
+                  accessibilityLabel={`${p.name}, ${p.price}. Se deschide pe eldadshop.ro`}
+                  style={({ pressed }) => [styles.card, pressed && { transform: [{ scale: 0.97 }] }]}
+                >
+                  <View style={styles.cover}>
+                    {p.image ? (
+                      <Image source={p.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+                    ) : (
+                      <BookOpen size={32} color={colors.pinkText} />
+                    )}
+                  </View>
+                  <Text style={styles.name} numberOfLines={2}>
+                    {shortProductName(p.name)}
+                  </Text>
+                  <View style={styles.price}>
+                    <Text style={styles.priceNow}>{p.price}</Text>
+                    {p.regularPrice ? <Text style={styles.priceOld}>{p.regularPrice}</Text> : null}
+                  </View>
+                </Pressable>
+              ))}
+        </Carousel>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: spacing.md },
+  card: { width: 144, backgroundColor: colors.paper, borderRadius: 20, padding: 10, gap: 6 },
+  skeleton: { height: 230, backgroundColor: colors.soft },
+  cover: {
+    height: 150,
+    borderRadius: 14,
+    overflow: "hidden",
+    backgroundColor: colors.pinkSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  name: { ...typography.buttonSmall, fontSize: 13, lineHeight: 17, color: colors.ink },
+  price: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
+  priceNow: { ...typography.buttonSmall, fontSize: 14, color: colors.pinkText },
+  priceOld: { ...typography.caption, color: colors.muted, textDecorationLine: "line-through" },
+  error: { gap: spacing.md, backgroundColor: colors.paper, borderRadius: 20, padding: spacing.lg },
+});

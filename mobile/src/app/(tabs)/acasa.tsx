@@ -1,35 +1,50 @@
-// Acasă (Figma 55:7363). Deocamdată: salut + scurtături spre celelalte ecrane.
-import { router } from "expo-router";
-import { CalendarDays, Mail, ShoppingBag, Users } from "lucide-react-native";
-import { StyleSheet, Text, View } from "react-native";
+// Acasă (Figma „Home”, 55:7363; construit în pluginul figma-plugin de buildHome2).
+// Ordinea secțiunilor e cea din specificația 5.5.
+import { ScrollView, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { MenuRow } from "@/components/menu-row";
-import { PlaceholderNote, Screen } from "@/components/screen";
-import { firstName, useSession } from "@/context/session";
-import { colors, spacing, typography } from "@/theme";
+import { CommunityBanner } from "@/components/home/community-banner";
+import { ContinueListening } from "@/components/home/continue-listening";
+import { ExploreGrid } from "@/components/home/explore-grid";
+import { HomeHeader } from "@/components/home/home-header";
+import { NewSongs } from "@/components/home/new-songs";
+import { NextEvent } from "@/components/home/next-event";
+import { PlaylistsRow } from "@/components/home/playlists-row";
+import { ShopCarousel } from "@/components/home/shop-carousel";
+import { StoryOfDay } from "@/components/home/story-of-day";
+import { VideoCarousel } from "@/components/home/video-carousel";
+import { useSession } from "@/context/session";
+import { colors, spacing } from "@/theme";
 
 export default function Home() {
-  const { mode, parent } = useSession();
-  const greeting = mode === "parent" && parent ? `Salut, ${firstName(parent.name)}!` : "Salut!";
+  const { mode, communityBannerClosed, closeCommunityBanner } = useSession();
+  // Cine explorează fără cont nu vede bannerul comunității.
+  const showBanner = mode === "parent" && !communityBannerClosed;
 
   return (
-    <Screen title={greeting} subtitle="Ce ascultăm azi?">
-      <PlaceholderNote text="Pagina Acasă completă (căutare, Explorează, caruseluri) vine la pasul 5." />
-
-      <Text style={styles.section}>Scurtături</Text>
-      <View style={styles.list}>
-        <MenuRow label="Shop Kids" Icon={ShoppingBag} tone="pink" onPress={() => router.push("/shop")} />
-        {mode === "parent" && (
-          <MenuRow label="Comunitatea părinților" Icon={Users} tone="violet" onPress={() => router.push("/parinti")} />
-        )}
-        <MenuRow label="Evenimente & tabere" Icon={CalendarDays} tone="yellow" onPress={() => router.push("/evenimente")} />
-        <MenuRow label="Contact" Icon={Mail} tone="cyan" onPress={() => router.push("/contact")} />
-      </View>
-    </Screen>
+    <SafeAreaView style={styles.screen} edges={["top"]}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <HomeHeader />
+        <ContinueListening />
+        {showBanner && <CommunityBanner onClose={closeCommunityBanner} />}
+        <ExploreGrid />
+        <PlaylistsRow />
+        <NewSongs />
+        <VideoCarousel />
+        <StoryOfDay />
+        <NextEvent />
+        <ShopCarousel />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  section: { ...typography.h2, color: colors.ink, marginTop: spacing.md },
-  list: { gap: spacing.sm },
+  screen: { flex: 1, backgroundColor: colors.warm },
+  content: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.md,
+    paddingBottom: spacing["2xl"],
+    gap: 22,
+  },
 });

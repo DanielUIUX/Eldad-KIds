@@ -12,6 +12,9 @@ type Session = {
   signIn: (parent: Parent) => void;
   explore: () => void;
   signOut: () => void;
+  /** Bannerul comunității de pe Acasă, odată închis, nu mai apare (rămâne în Cont). */
+  communityBannerClosed: boolean;
+  closeCommunityBanner: () => void;
 };
 
 const SessionContext = createContext<Session | null>(null);
@@ -19,6 +22,7 @@ const SessionContext = createContext<Session | null>(null);
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<Session["mode"]>(null);
   const [parent, setParent] = useState<Parent | null>(null);
+  const [communityBannerClosed, setCommunityBannerClosed] = useState(false);
 
   const value = useMemo<Session>(
     () => ({
@@ -36,8 +40,10 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         setParent(null);
         setMode(null);
       },
+      communityBannerClosed,
+      closeCommunityBanner: () => setCommunityBannerClosed(true),
     }),
-    [mode, parent],
+    [mode, parent, communityBannerClosed],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
