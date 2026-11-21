@@ -44,6 +44,16 @@ export const stories: Story[] = [
     age: "6–10 ani",
     tone: "violet",
     image: require("../../../public/eldad-kids/povesti/ilustratii/david-si-goliat.jpg"),
+    // Voce AI (Higgsfield, motorul ElevenLabs). `sentenceStarts` = secunda la care începe fiecare
+    // propoziție, găsită din pauzele vocii, ca textul evidențiat să meargă odată cu ea.
+    audio: {
+      src: require("../../../public/eldad-kids/povesti/audio/david-si-goliat.m4a"),
+      voice: "ai",
+      sentenceStarts: [
+        0.06, 6.13, 12.19, 19.97, 30.63, 37.15, 43.67, 45.55, 50.83, 60.39, 68.15, 75.07, 81.31, 90.39, 93.35, 101.37,
+        106.79, 111.85, 122.31,
+      ],
+    },
     bibleReference: "1 Samuel 17",
     summary: "David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.",
     moral: "Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.",
