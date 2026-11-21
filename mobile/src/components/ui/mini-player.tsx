@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { Music, Pause, Play, X } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -5,8 +6,10 @@ import { colors, radius, sizes, spacing, Tone, tones, typography } from "@/theme
 
 type Props = {
   title: string;
+  /** Ex. „Eldad Kids · 1:09 / 4:30”. */
   details: string;
   tone?: Tone;
+  cover?: number | string;
   playing: boolean;
   /** Tap pe player: deschide Muzică. */
   onPress?: () => void;
@@ -15,8 +18,8 @@ type Props = {
   onClose?: () => void;
 };
 
-/** Mini Player din Figma: 60 px, fundal ink, stă deasupra tab bar-ului cât rulează audio. */
-export function MiniPlayer({ title, details, tone = "pink", playing, onPress, onTogglePlay, onClose }: Props) {
+/** Mini Player din Figma (componenta 14:269): 60 px, fundal ink, deasupra tab bar-ului. */
+export function MiniPlayer({ title, details, tone = "pink", cover, playing, onPress, onTogglePlay, onClose }: Props) {
   const t = tones[tone];
 
   return (
@@ -26,15 +29,19 @@ export function MiniPlayer({ title, details, tone = "pink", playing, onPress, on
       accessibilityLabel={`${title}, deschide Muzică`}
       style={styles.player}
     >
-      <View style={[styles.cover, { backgroundColor: t.soft }]}>
-        <Music size={20} color={t.dark} />
+      <View style={[styles.cover, { backgroundColor: t.soft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {cover ? (
+          <Image source={cover} style={StyleSheet.absoluteFill} contentFit="cover" />
+        ) : (
+          <Music size={20} color={t.dark} />
+        )}
       </View>
 
       <View style={styles.text}>
-        <Text style={[typography.label, { color: colors.white }]} numberOfLines={1}>
+        <Text style={styles.title} numberOfLines={1}>
           {title}
         </Text>
-        <Text style={[typography.caption, { color: colors.border }]} numberOfLines={1}>
+        <Text style={[typography.caption, styles.details]} numberOfLines={1}>
           {details}
         </Text>
       </View>
@@ -43,12 +50,13 @@ export function MiniPlayer({ title, details, tone = "pink", playing, onPress, on
         onPress={onTogglePlay}
         accessibilityRole="button"
         accessibilityLabel={playing ? "Pauză" : `Redă ${title}`}
-        style={styles.iconButton}
+        hitSlop={2}
+        style={({ pressed }) => [styles.playButton, pressed && { opacity: 0.8 }]}
       >
         {playing ? (
-          <Pause size={22} color={colors.white} fill={colors.white} />
+          <Pause size={18} color={colors.ink} fill={colors.ink} />
         ) : (
-          <Play size={22} color={colors.white} fill={colors.white} />
+          <Play size={18} color={colors.ink} fill={colors.ink} style={{ marginLeft: 2 }} />
         )}
       </Pressable>
 
@@ -56,9 +64,9 @@ export function MiniPlayer({ title, details, tone = "pink", playing, onPress, on
         onPress={onClose}
         accessibilityRole="button"
         accessibilityLabel="Oprește redarea"
-        style={styles.iconButton}
+        style={styles.close}
       >
-        <X size={20} color={colors.border} />
+        <X size={18} color={colors.muted} strokeWidth={2.4} />
       </Pressable>
     </Pressable>
   );
@@ -69,22 +77,38 @@ const styles = StyleSheet.create({
     minHeight: sizes.miniPlayer,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.sm,
+    gap: spacing.md,
     paddingLeft: spacing.sm,
     paddingRight: spacing["2xs"],
-    borderRadius: radius.lg,
+    borderRadius: radius.md,
     backgroundColor: colors.ink,
   },
   cover: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 10,
+    overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
   },
   text: { flex: 1, gap: 1 },
-  // 44 × 44: ținta minimă de atingere, chiar dacă iconița e mai mică.
-  iconButton: {
+  title: {
+    ...typography.buttonSmall, // Nunito ExtraBold
+    fontSize: 15,
+    lineHeight: 20,
+    color: colors.white,
+  },
+  details: { color: colors.border },
+  playButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.white,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  // X are 18 px vizibil, dar zona de atingere e 44 × 44.
+  close: {
     width: sizes.touchMin,
     height: sizes.touchMin,
     alignItems: "center",

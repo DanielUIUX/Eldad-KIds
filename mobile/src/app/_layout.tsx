@@ -3,6 +3,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+import { MusicPlayerProvider } from "@/context/music-player";
 import { colors, fontFiles } from "@/theme";
 
 // Ținem ecranul de pornire (splash) vizibil până se încarcă fonturile,
@@ -23,11 +24,13 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.warm },
-      }}
-    />
+    <MusicPlayerProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.warm },
+        }}
+      />
+    </MusicPlayerProvider>
   );
 }

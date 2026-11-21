@@ -7,28 +7,23 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button, Chip, MiniPlayer, SongRow, TabBar, TabKey, TextField } from "@/components/ui";
-import { colors, spacing, Tone, typography } from "@/theme";
+import { useMusicPlayer } from "@/context/music-player";
+import { formatTime } from "@/data/music";
+import { colors, spacing, typography } from "@/theme";
 
 const CATEGORIES = ["Toate", "Eldad Kids", "Închinare", "Povești biblice", "Live", "Colind"];
-
-const SONGS: { id: string; title: string; details: string; tone: Tone }[] = [
-  { id: "1", title: "Cu toată inima", details: "Eldad Kids · 2:52", tone: "pink" },
-  { id: "2", title: "Sunt doar un copil", details: "Eldad Kids · 3:10", tone: "cyan" },
-  { id: "3", title: "Lupta de la Gabaon", details: "Povești biblice · 4:14", tone: "yellow" },
-  { id: "4", title: "Daniel în Babilon", details: "Cântec animat · 3:01", tone: "violet" },
-];
 
 export default function Components() {
   const [category, setCategory] = useState("Toate");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [currentId, setCurrentId] = useState<string | null>("1");
-  const [playing, setPlaying] = useState(true);
   const [tab, setTab] = useState<TabKey>("acasa");
+  const music = useMusicPlayer();
+  const current = music.current;
 
-  const current = SONGS.find((s) => s.id === currentId);
   const emailError = email.length > 0 && !email.includes("@") ? "Adresa de email nu pare corectă." : undefined;
+  const visibleTracks = music.tracks.filter((t) => category === "Toate" || t.category === category);
 
   function fakeSubmit() {
     setLoading(true);
@@ -44,13 +39,31 @@ export default function Components() {
             Totul de aici se poate apăsa. Compară cu Figma.
           </Text>
 
+          <Text style={styles.section}>Cântece (audio real)</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            {CATEGORIES.map((c) => (
+              <Chip key={c} label={c} active={c === category} onPress={() => setCategory(c)} />
+            ))}
+          </ScrollView>
+          <View style={styles.songs}>
+            {visibleTracks.map((t) => (
+              <SongRow
+                key={t.id}
+                title={t.title}
+                details={`${t.category} · ${t.duration}`}
+                tone={t.tone}
+                cover={t.cover}
+                current={t.id === current?.id}
+                playing={music.playing}
+                onPress={() => music.playTrack(t)}
+              />
+            ))}
+          </View>
+          <SongRow title="Fără copertă" details="Eldad Kids · 2:52" tone="violet" />
+
           <Text style={styles.section}>Butoane</Text>
           <Button label="Creează cont de părinte" onPress={fakeSubmit} loading={loading} />
-          <Button
-            label="Am deja cont"
-            variant="secondary"
-            icon={<Mail size={20} color={colors.ink} />}
-          />
+          <Button label="Am deja cont" variant="secondary" icon={<Mail size={20} color={colors.ink} />} />
           <Button label="Dezactivat" disabled />
           <Button label="Vezi culorile și fonturile" variant="secondary" onPress={() => router.push("/design-system")} />
 
@@ -72,30 +85,6 @@ export default function Components() {
             password
           />
           <TextField label="Câmp dezactivat" value="Nu se poate modifica" disabled />
-
-          <Text style={styles.section}>Chipuri de filtru</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-            {CATEGORIES.map((c) => (
-              <Chip key={c} label={c} active={c === category} onPress={() => setCategory(c)} />
-            ))}
-          </ScrollView>
-
-          <Text style={styles.section}>Cântece</Text>
-          <View>
-            {SONGS.map((s) => (
-              <SongRow
-                key={s.id}
-                title={s.title}
-                details={s.details}
-                tone={s.tone}
-                playing={playing && s.id === currentId}
-                onPress={() => {
-                  setCurrentId(s.id);
-                  setPlaying(true);
-                }}
-              />
-            ))}
-          </View>
         </ScrollView>
       </SafeAreaView>
 
@@ -105,14 +94,12 @@ export default function Components() {
           <View style={styles.miniWrap}>
             <MiniPlayer
               title={current.title}
-              details={current.details}
+              details={`${current.category} · ${formatTime(music.currentTime)} / ${formatTime(music.duration)}`}
               tone={current.tone}
-              playing={playing}
-              onTogglePlay={() => setPlaying((p) => !p)}
-              onClose={() => {
-                setCurrentId(null);
-                setPlaying(false);
-              }}
+              cover={current.cover}
+              playing={music.playing}
+              onTogglePlay={music.togglePlay}
+              onClose={music.stop}
             />
           </View>
         )}
@@ -137,6 +124,7 @@ const styles = StyleSheet.create({
     marginTop: spacing["2xl"],
   },
   chips: { gap: spacing.sm, paddingVertical: 5 },
+  songs: { gap: spacing.xs },
   dock: { backgroundColor: colors.warm },
-  miniWrap: { paddingHorizontal: spacing.sm, paddingBottom: spacing.sm },
+  miniWrap: { paddingHorizontal: spacing.xl, paddingBottom: spacing.sm },
 });
