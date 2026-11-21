@@ -14,6 +14,7 @@ import { MusicPlayerProvider } from "@/context/music-player";
 import { ReadingProvider } from "@/context/reading";
 import { SessionProvider } from "@/context/session";
 import { colors, fontFiles } from "@/theme";
+import { applyUpdateAtLaunch } from "@/utils/app-update";
 import { loadSaved } from "@/utils/storage";
 
 // Ținem ecranul de pornire (splash) vizibil până se încarcă fonturile,
@@ -30,6 +31,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     loadSaved().then(() => setSavedLoaded(true));
+    // Aplicația instalată: caută o actualizare și o aplică dacă vine repede.
+    applyUpdateAtLaunch();
   }, []);
 
   const ready = (fontsLoaded || !!fontError) && savedLoaded;

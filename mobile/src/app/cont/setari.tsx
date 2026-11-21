@@ -3,13 +3,14 @@
 // Setările se păstrează pe telefon; după conturi, se vor salva în cont.
 import { useState } from "react";
 import { Linking, Platform, View } from "react-native";
-import { CalendarDays, Globe, Info, Play, ShoppingBag, Tv, Type, Users, Volume2, Wifi } from "lucide-react-native";
+import { CalendarDays, Globe, Info, Play, RefreshCw, ShoppingBag, Tv, Type, Users, Volume2, Wifi } from "lucide-react-native";
 
 import { SettingRow, SettingsGroup } from "@/components/settings";
 import { Sheet, SheetChoice, SheetNote } from "@/components/sheet";
 import { SubScreen } from "@/components/sub-screen";
 import { Button } from "@/components/ui";
 import { colors } from "@/theme";
+import { checkForUpdateNow, updateLabel } from "@/utils/app-update";
 import { type Settings, settings } from "@/data/preferences";
 
 export default function SettingsScreen() {
@@ -84,7 +85,8 @@ export default function SettingsScreen() {
       <SettingsGroup title="Aplicație">
         <SettingRow Icon={Globe} label="Limba" right="Română" onPress={() => setSheet("language")} />
         <SettingRow Icon={Type} label="Mărimea textului" right="Ca în telefon" onPress={() => setSheet("text")} />
-        <SettingRow Icon={Info} label="Versiunea aplicației" right="1.0" last />
+        <SettingRow Icon={Info} label="Versiunea aplicației" right={updateLabel()} />
+        <SettingRow Icon={RefreshCw} label="Caută actualizări" onPress={checkForUpdateNow} last />
       </SettingsGroup>
 
       <Sheet visible={sheet === "video"} onClose={closeSheet} title="Calitate video">
