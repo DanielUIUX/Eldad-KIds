@@ -84,6 +84,14 @@ export const stories: Story[] = [
     image: require("../../../public/eldad-kids/povesti/ilustratii/daniel-in-groapa-cu-lei.jpg"),
     // Leii sunt în partea de jos a imaginii: pe prima pagină păstrăm mijlocul, nu partea de sus.
     imageFocus: "center",
+    audio: {
+      src: require("../../../public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei.m4a"),
+      voice: "ai",
+      sentenceStarts: [
+        0.06, 2.81, 11.07, 14.01, 19.87, 26.11, 35.95, 41.09, 48.91, 54.51, 58.33, 62.67, 69.21, 75.27, 81.47, 84.23,
+        89.65,
+      ],
+    },
     bibleReference: "Daniel 6",
     summary: "Daniel a continuat să se roage lui Dumnezeu chiar atunci când o lege nedreaptă încerca să-l oprească.",
     moral: "Putem rămâne credincioși lui Dumnezeu chiar și atunci când este greu, iar El rămâne cu noi în încercări.",
