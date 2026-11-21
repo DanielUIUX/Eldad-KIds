@@ -22,7 +22,7 @@ export function ContinueListening() {
   const progress = music.duration > 0 ? Math.min(1, music.currentTime / music.duration) : 0;
 
   return (
-    <Pressable onPress={() => router.navigate("/muzica")} accessibilityRole="button" accessibilityLabel={`${track.title}, deschide Muzică`}>
+    <Pressable onPress={() => router.push("/player")} accessibilityRole="button" accessibilityLabel={`${track.title}, deschide playerul`}>
       <LinearGradient colors={[colors.pink, colors.pinkText]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
         {/* Cercurile albe, transparente, din fundal */}
         <View style={[styles.deco, { width: 200, height: 200, top: -80, right: -70, opacity: 0.1 }]} />

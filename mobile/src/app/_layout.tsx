@@ -37,6 +37,11 @@ export default function RootLayout() {
           <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
           <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
           <Stack.Screen name="cont-creat" options={{ gestureEnabled: false }} />
+          {/* Playerul mare urcă de jos, ca în prototipul Figma, și se închide trăgând în jos. */}
+          <Stack.Screen
+            name="player"
+            options={{ animation: "slide_from_bottom", gestureEnabled: true, gestureDirection: "vertical" }}
+          />
         </Stack>
       </MusicPlayerProvider>
     </SessionProvider>

@@ -11,7 +11,7 @@ type Props = {
   tone?: Tone;
   cover?: number | string;
   playing: boolean;
-  /** Tap pe player: deschide Muzică. */
+  /** Tap pe player: deschide playerul mare. */
   onPress?: () => void;
   onTogglePlay?: () => void;
   /** X: oprește redarea și ascunde playerul. */
@@ -26,7 +26,7 @@ export function MiniPlayer({ title, details, tone = "pink", cover, playing, onPr
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${title}, deschide Muzică`}
+      accessibilityLabel={`${title}, deschide playerul`}
       style={styles.player}
     >
       <View style={[styles.cover, { backgroundColor: t.soft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

@@ -9,7 +9,6 @@ import { ExploreGrid } from "@/components/home/explore-grid";
 import { HomeHeader } from "@/components/home/home-header";
 import { NewSongs } from "@/components/home/new-songs";
 import { NextEvent } from "@/components/home/next-event";
-import { PlaylistsRow } from "@/components/home/playlists-row";
 import { ShopCarousel } from "@/components/home/shop-carousel";
 import { StoryOfDay } from "@/components/home/story-of-day";
 import { VideoCarousel } from "@/components/home/video-carousel";
@@ -28,7 +27,6 @@ export default function Home() {
         <ContinueListening />
         {showBanner && <CommunityBanner onClose={closeCommunityBanner} />}
         <ExploreGrid />
-        <PlaylistsRow />
         <NewSongs />
         <VideoCarousel />
         <StoryOfDay />

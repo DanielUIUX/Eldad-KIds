@@ -25,7 +25,7 @@ function AppTabBar({ state, navigateToTab }: BottomTabBarProps) {
             tone={track.tone}
             cover={track.cover}
             playing={music.playing}
-            onPress={() => router.navigate("/muzica")}
+            onPress={() => router.push("/player")}
             onTogglePlay={music.togglePlay}
             onClose={music.stop}
           />
