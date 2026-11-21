@@ -1,10 +1,10 @@
 // „Din Eldad Shop” (Figma: hShop). Produsele vin live din eldadshop.ro.
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
 import { BookOpen } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { openExternal } from "@/utils/external";
 import { Carousel } from "@/components/home/carousel";
 import { SectionHeader } from "@/components/home/section-header";
 import { Button, Skeleton } from "@/components/ui";
@@ -29,7 +29,7 @@ export function ShopCarousel() {
           <Button
             label="Deschide eldadshop.ro"
             variant="secondary"
-            onPress={() => WebBrowser.openBrowserAsync(ELDADSHOP_URL)}
+            onPress={() => openExternal(ELDADSHOP_URL)}
           />
         </View>
       ) : (
@@ -45,7 +45,7 @@ export function ShopCarousel() {
             : products.map((p) => (
                 <Pressable
                   key={p.id}
-                  onPress={() => WebBrowser.openBrowserAsync(p.url)}
+                  onPress={() => openExternal(p.url)}
                   accessibilityRole="link"
                   accessibilityLabel={`${p.name}, ${p.price}. Se deschide pe eldadshop.ro`}
                   style={({ pressed }) => [styles.card, pressed && { transform: [{ scale: 0.97 }] }]}

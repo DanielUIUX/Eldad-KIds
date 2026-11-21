@@ -3,13 +3,13 @@
 // „Pe YouTube ↗”, povestea biblică legată și lista „Urmează”.
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
 import { ArrowUpRight, ChevronRight, Heart, Play, WifiOff } from "lucide-react-native";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import YoutubePlayer from "react-native-youtube-iframe";
 
+import { openExternal } from "@/utils/external";
 import { Button, TopBar } from "@/components/ui";
 import { useKidAccess, useKidMode } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
@@ -87,7 +87,7 @@ export default function VideoPlayerScreen() {
                 {kid ? "Videoclipul nu poate rula acum. Alege altul." : "Videoclipul nu poate rula aici. Îl poți vedea pe YouTube."}
               </Text>
               {!kid && (
-                <Button label="Deschide pe YouTube" onPress={() => WebBrowser.openBrowserAsync(youtubeUrl(video.youtubeId))} />
+                <Button label="Deschide pe YouTube" onPress={() => openExternal(youtubeUrl(video.youtubeId))} />
               )}
             </View>
           ) : (
@@ -141,7 +141,7 @@ export default function VideoPlayerScreen() {
           </Pressable>
           {!kid && (
           <Pressable
-            onPress={() => WebBrowser.openBrowserAsync(youtubeUrl(video.youtubeId))}
+            onPress={() => openExternal(youtubeUrl(video.youtubeId))}
             accessibilityRole="link"
             accessibilityLabel="Pe YouTube. Se deschide în afara aplicației"
             style={[styles.pill, styles.pillOutline]}

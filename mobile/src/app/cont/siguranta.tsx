@@ -10,14 +10,27 @@ import { useEnrollments } from "@/context/enrollments";
 import { useFavorites } from "@/context/favorites";
 import { useSession } from "@/context/session";
 import { colors, typography } from "@/theme";
-import { exportSaved, usePersisted } from "@/utils/storage";
+import { confirmLinks as confirmLinksPref, keepHistory } from "@/data/preferences";
+import { recentSearches } from "@/data/search";
+import { useReading } from "@/context/reading";
+import { exportSaved } from "@/utils/storage";
 
 export default function SafetyScreen() {
   const { mode, signOut } = useSession();
   const favorites = useFavorites();
   const enrollments = useEnrollments();
-  const [confirmLinks, setConfirmLinks] = usePersisted("safety.confirmLinks", true);
-  const [history, setHistory] = usePersisted("safety.history", true);
+  const reading = useReading();
+  const confirmLinks = confirmLinksPref.use();
+  const history = keepHistory.use();
+
+  // Oprirea istoricului șterge și ce era ținut minte până acum.
+  function setHistory(on: boolean) {
+    keepHistory.set(on);
+    if (!on) {
+      reading.clear();
+      recentSearches.set([]);
+    }
+  }
   // Documentele legale vor fi pe site; până atunci, rezumatul e în „Ce date salvăm”.
   const soon = (what: string) => () =>
     Alert.alert(what, "Documentul complet va fi publicat pe site. Până atunci, vezi „Ce date salvăm”.");
@@ -69,12 +82,16 @@ export default function SafetyScreen() {
           Icon={ArrowUpRight}
           label="Confirmare la linkuri externe"
           sub="Întreabă înainte să deschidă YouTube, WhatsApp sau magazinul"
-          right={{ toggle: confirmLinks, onChange: setConfirmLinks }}
+          right={{ toggle: confirmLinks, onChange: (on) => confirmLinksPref.set(on) }}
         />
         <SettingRow
           Icon={History}
           label="Istoric pe acest telefon"
-          sub="Pentru „Continuă să asculți” și „Continuă să citești”"
+          sub={
+            history
+              ? "Ține minte unde ai rămas în povești și ce ai căutat"
+              : "Oprit: nu ținem minte unde ai rămas și ce ai căutat"
+          }
           right={{ toggle: history, onChange: setHistory }}
           last
         />

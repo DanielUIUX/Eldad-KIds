@@ -11,6 +11,7 @@ import { LogBox } from "react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { Track, tracks as allTracks } from "@/data/music";
+import { settings } from "@/data/preferences";
 
 export type RepeatMode = "off" | "all" | "one";
 
@@ -270,7 +271,10 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
       return;
     }
     const isLast = queue.findIndex((t) => t.id === current.id) === queue.length - 1;
-    if (isLast && !shuffle && repeat === "off") {
+    // „Pornește automat următorul” oprit (Setări): ne oprim după fiecare cântec,
+    // în afară de cazul în care părintele a ales „Repetă tot”.
+    const autoplay = settings.get().autoplay || repeat === "all";
+    if (!autoplay || (isLast && !shuffle && repeat === "off")) {
       player.seekTo(0).catch(() => {});
       return;
     }

@@ -10,18 +10,11 @@ import { Sheet, SheetChoice, SheetNote } from "@/components/sheet";
 import { SubScreen } from "@/components/sub-screen";
 import { Button } from "@/components/ui";
 import { colors } from "@/theme";
-import { usePersisted } from "@/utils/storage";
+import { type Settings, settings } from "@/data/preferences";
 
 export default function SettingsScreen() {
-  const [s, setS] = usePersisted("settings", {
-    events: true,
-    newMedia: true,
-    shop: false,
-    community: true,
-    autoplay: true,
-    wifiOnly: true,
-  });
-  const set = (k: keyof typeof s) => (on: boolean) => setS((v) => ({ ...v, [k]: on }));
+  const s = settings.use();
+  const set = (k: keyof Settings) => (on: boolean) => settings.set((v) => ({ ...v, [k]: on }));
   const [sheet, setSheet] = useState<"video" | "language" | "text" | null>(null);
   const closeSheet = () => setSheet(null);
 

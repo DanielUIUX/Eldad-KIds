@@ -2,12 +2,12 @@
 // Comanda, plata și livrarea se fac pe site: butoanele cu săgeată deschid produsul acolo.
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import * as WebBrowser from "expo-web-browser";
 import { ArrowUpRight, BookOpen, Lock, ShoppingCart } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { openExternal } from "@/utils/external";
 import { NoInternet } from "@/components/offline";
 import { Button, Chip, Skeleton, TopBar } from "@/components/ui";
 import { ELDADSHOP_URL, ShopProduct, useKidsProducts } from "@/data/shop";
@@ -36,7 +36,7 @@ function discount(p: ShopProduct) {
   return old > 0 ? `-${Math.round((1 - now / old) * 100)}%` : undefined;
 }
 
-const open = (url: string) => WebBrowser.openBrowserAsync(url);
+const open = (url: string) => openExternal(url);
 
 export default function ShopScreen() {
   // Spațiu jos pentru butoanele telefonului (înapoi, acasă), ca ultimul element să nu stea sub ele.

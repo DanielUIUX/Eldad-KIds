@@ -9,6 +9,7 @@ import { Alert, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, View }
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { TopBar } from "@/components/ui";
+import { openExternal } from "@/utils/external";
 import { colors, spacing, typography } from "@/theme";
 
 /** Linkul de invitație în comunitate (încă nefurnizat). Când îl avem, îl punem aici. */
@@ -53,7 +54,7 @@ export default function ParentsScreen() {
       Alert.alert("Comunitatea WhatsApp", "Linkul de invitație încă nu a fost primit. Îl adăugăm când îl avem.");
       return;
     }
-    // Când avem linkul: Linking.openURL(WHATSAPP_INVITE) deschide WhatsApp.
+    openExternal(WHATSAPP_INVITE, { app: true });
   }
 
   return (

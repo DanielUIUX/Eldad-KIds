@@ -6,6 +6,7 @@ import { tracks } from "@/data/music";
 import { stories } from "@/data/stories";
 import { shortDate, videos } from "@/data/videos";
 import type { Tone } from "@/theme";
+import { keepHistory } from "@/data/preferences";
 import { persistStore } from "@/utils/storage";
 import { createStore } from "@/utils/store";
 
@@ -103,6 +104,8 @@ export const recentSearches = createStore<string[]>([]);
 persistStore("recentSearches", recentSearches);
 
 export function rememberSearch(q: string) {
+  // Cu „Istoric pe acest telefon” oprit, nu ținem minte căutările.
+  if (!keepHistory.get()) return;
   const t = q.trim();
   if (t.length < 2) return;
   recentSearches.set((list) => [t, ...list.filter((x) => normalize(x) !== normalize(t))].slice(0, 6));

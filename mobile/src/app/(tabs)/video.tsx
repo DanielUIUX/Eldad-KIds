@@ -3,12 +3,12 @@
 // Videoclipurile se văd în aplicație (ecranul /video/[id]).
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
 import { ArrowUpRight, Play, Search, ShieldCheck } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { openExternal } from "@/utils/external";
 import { Reveal, VideoSkeleton } from "@/components/reveal";
 import { NoInternet } from "@/components/offline";
 import { Chip } from "@/components/ui";
@@ -132,7 +132,7 @@ export default function VideoScreen() {
         {/* Canalul YouTube: iese din aplicație (marcat cu săgeată). Nu apare în modul copil. */}
         {!kid && (
         <Pressable
-          onPress={() => WebBrowser.openBrowserAsync(YOUTUBE_CHANNEL)}
+          onPress={() => openExternal(YOUTUBE_CHANNEL)}
           accessibilityRole="link"
           accessibilityLabel="Toate videoclipurile pe YouTube. Se deschide în afara aplicației"
           style={({ pressed }) => [styles.yt, pressed && styles.pressed]}
