@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { SectionHeader } from "@/components/home/section-header";
 import { type KidSection, useKidAccess } from "@/context/kid-mode";
+import { useVideos } from "@/data/videos";
 import { colors, spacing, Tone, tones, typography } from "@/theme";
 
 const TILES: { name: string; sub: string; tone: Tone; Icon: LucideIcon; href: Href }[] = [
@@ -19,6 +20,7 @@ const SECTION: Partial<Record<string, KidSection>> = { "/muzica": "music", "/pov
 export function ExploreGrid() {
   // În modul copil: fără Shop și fără secțiunile oprite de părinte.
   const { kid, can } = useKidAccess();
+  const videoCount = useVideos().length;
   const tiles = TILES.filter(({ href }) => {
     const section = SECTION[href as string];
     return section ? can(section) : !kid;
@@ -46,7 +48,7 @@ export function ExploreGrid() {
               </View>
               <View style={styles.flex} />
               <Text style={styles.name}>{name}</Text>
-              <Text style={styles.sub}>{sub}</Text>
+              <Text style={styles.sub}>{href === "/video" ? `${videoCount} videoclipuri` : sub}</Text>
             </Pressable>
           );
         })}

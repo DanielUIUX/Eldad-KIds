@@ -15,6 +15,7 @@ import { ReadingProvider } from "@/context/reading";
 import { SessionProvider } from "@/context/session";
 import { colors, fontFiles } from "@/theme";
 import { applyUpdateAtLaunch } from "@/utils/app-update";
+import { syncVideos } from "@/data/videos";
 import { loadSaved } from "@/utils/storage";
 
 // Ținem ecranul de pornire (splash) vizibil până se încarcă fonturile,
@@ -30,7 +31,11 @@ export default function RootLayout() {
   const endIntro = useCallback(() => setIntro(false), []);
 
   useEffect(() => {
-    loadSaved().then(() => setSavedLoaded(true));
+    loadSaved().then(() => {
+      setSavedLoaded(true);
+      // Videoclipurile noi din playlistul YouTube (după ce s-a citit lista salvată).
+      syncVideos();
+    });
     // Aplicația instalată: caută o actualizare și o aplică dacă vine repede.
     applyUpdateAtLaunch();
   }, []);

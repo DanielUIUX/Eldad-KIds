@@ -7,10 +7,11 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Carousel } from "@/components/home/carousel";
 import { SectionHeader } from "@/components/home/section-header";
-import { shortDate, videos } from "@/data/videos";
+import { shortDate, useVideos } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
 
 export function VideoCarousel() {
+  const videos = useVideos();
   return (
     <View style={styles.wrap}>
       <SectionHeader title="Video pentru tine" link="Vezi tot" onLink={() => router.navigate("/video")} />

@@ -16,7 +16,7 @@ import { useKidAccess, useKidMode } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
 import { getStory } from "@/data/stories";
-import { getVideo, shortDate, videos, youtubeUrl } from "@/data/videos";
+import { getVideo, shortDate, useVideos, youtubeUrl } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
 import { retryConnection, useOnline } from "@/utils/connection";
 
@@ -25,6 +25,7 @@ const DARK = "#24242C";
 
 export default function VideoPlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const videos = useVideos();
   const video = getVideo(id);
   const music = useMusicPlayer();
   const { width } = useWindowDimensions();
@@ -46,7 +47,11 @@ export default function VideoPlayerScreen() {
   }
 
   const story = video.storySlug && can("stories") ? getStory(video.storySlug) : undefined;
-  const next = videos.filter((v) => v.youtubeId !== video.youtubeId);
+  // „Urmează”: întâi cele din aceeași grupă, cel mult 8.
+  const next = [
+    ...videos.filter((v) => v.youtubeId !== video.youtubeId && v.group === video.group),
+    ...videos.filter((v) => v.youtubeId !== video.youtubeId && v.group !== video.group),
+  ].slice(0, 8);
   const playerWidth = width; // pe toată lățimea ecranului
   const playerHeight = Math.round((playerWidth * 9) / 16);
 

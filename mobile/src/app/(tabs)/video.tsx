@@ -4,7 +4,7 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { ArrowUpRight, Heart, Play, Search, Shield } from "lucide-react-native";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -14,7 +14,7 @@ import { NoInternet } from "@/components/offline";
 import { Chip } from "@/components/ui";
 import { useFavorite } from "@/context/favorites";
 import { useKidAccess } from "@/context/kid-mode";
-import { shortDate, Video, videos, YOUTUBE_CHANNEL } from "@/data/videos";
+import { shortDate, syncVideos, useVideos, Video, YOUTUBE_CHANNEL } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
 import { useOnline } from "@/utils/connection";
 
@@ -22,6 +22,7 @@ const FILTERS = [
   { label: "Toate", group: null, sub: "" },
   { label: "Cântece animate", group: "animat", sub: "Povești biblice cântate" },
   { label: "Cu echipa Eldad Kids", group: "echipa", sub: "Videoclipuri oficiale" },
+  { label: "Colinde", group: "colind", sub: "De Crăciun" },
 ] as const;
 
 // Culori din Figma care nu sunt în temă: cardul închis de pe „ink” și roșul YouTube.
@@ -34,6 +35,11 @@ function openVideo(v: Video) {
 
 export default function VideoScreen() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>(FILTERS[0]);
+  // Lista vine din aplicație + playlistul YouTube; la deschiderea tabului o reîmprospătăm.
+  const videos = useVideos();
+  useEffect(() => {
+    syncVideos();
+  }, []);
   const featured = videos[0]; // cel mai nou
   const [favorite, toggleFavorite] = useFavorite("video", featured.youtubeId);
   const { kid } = useKidAccess();
@@ -129,6 +135,8 @@ export default function VideoScreen() {
 
         {sections.map((sec) => {
           const list = videos.filter((v) => v.group === sec.group);
+          // O secțiune fără videoclipuri (de ex. Colinde, când playlistul nu are) nu apare.
+          if (!list.length) return null;
           return (
             <View key={sec.label} style={styles.section}>
               <View style={styles.sectionRow}>

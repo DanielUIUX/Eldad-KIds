@@ -4,7 +4,7 @@
 import { upcomingEvents } from "@/data/events";
 import { tracks } from "@/data/music";
 import { stories } from "@/data/stories";
-import { shortDate, videos } from "@/data/videos";
+import { allVideos, shortDate, type Video } from "@/data/videos";
 import type { Tone } from "@/theme";
 import { keepHistory } from "@/data/preferences";
 import { persistStore } from "@/utils/storage";
@@ -50,16 +50,6 @@ const INDEX: Entry[] = [
     titleKey: normalize(t.title),
     textKey: normalize(t.category),
   })),
-  ...videos.map((v) => ({
-    kind: "video" as const,
-    id: v.youtubeId,
-    title: v.title,
-    meta: `${v.kind} · ${shortDate(v.published)}`,
-    image: v.thumbnail,
-    tone: "violet" as const,
-    titleKey: normalize(v.title),
-    textKey: normalize(`${v.kind} ${v.description}`),
-  })),
   ...upcomingEvents().map((e) => ({
     kind: "event" as const,
     id: e.slug,
@@ -72,10 +62,24 @@ const INDEX: Entry[] = [
   })),
 ];
 
+const videoEntry = (v: Video): Entry => ({
+  kind: "video",
+  id: v.youtubeId,
+  title: v.title,
+  meta: `${v.kind} · ${shortDate(v.published)}`,
+  image: v.thumbnail,
+  tone: "violet",
+  titleKey: normalize(v.title),
+  textKey: normalize(`${v.kind} ${v.description}`),
+});
+
+/** Tot ce se poate căuta acum. Videoclipurile se citesc de fiecare dată, pentru că lista lor crește. */
+const entries = () => [...INDEX, ...allVideos().map(videoEntry)];
+
 export function search(query: string): SearchResult[] {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  const scored = INDEX.map((e) => {
+  const scored = entries().map((e) => {
     let score = 0;
     for (const w of words) {
       if (e.titleKey.startsWith(w)) score += 5;
@@ -93,7 +97,7 @@ export function search(query: string): SearchResult[] {
 
 /** „Populare acum” (din Figma), cât încă nu avem statistici reale. */
 export const POPULAR: SearchResult[] = ["1", "david-si-goliat", "O2WlUjPBMPc"]
-  .map((id) => INDEX.find((e) => e.id === id))
+  .map((id) => entries().find((e) => e.id === id))
   .filter((e): e is Entry => !!e);
 
 /** Sugestii pentru „N-am găsit nimic”. */
