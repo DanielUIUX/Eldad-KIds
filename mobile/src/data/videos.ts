@@ -81,7 +81,7 @@ export function shortDate(date: string) {
 // ---------- Playlistul YouTube ----------
 
 /** Playlistul din care aplicația ia videoclipurile noi. Se schimbă doar aici. */
-export const YOUTUBE_PLAYLIST_ID = "PLB1ZCvKaUkGAk1mkj6FEf6jqFApM9DYtf";
+export const YOUTUBE_PLAYLIST_ID = "PLEiMGSZW3XQo"; // „Animații creștine”
 /** Lista publică a playlistului (ultimele 15 videoclipuri), fără cont și fără cheie. */
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${YOUTUBE_PLAYLIST_ID}`;
 
