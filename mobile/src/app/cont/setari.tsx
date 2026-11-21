@@ -14,7 +14,7 @@ import { checkForUpdateNow, updateLabel } from "@/utils/app-update";
 import { type Settings, settings } from "@/data/preferences";
 
 export default function SettingsScreen() {
-  const s = settings.use();
+  const s = settings.useValue();
   const set = (k: keyof Settings) => (on: boolean) => settings.set((v) => ({ ...v, [k]: on }));
   const [sheet, setSheet] = useState<"video" | "language" | "text" | null>(null);
   const closeSheet = () => setSheet(null);

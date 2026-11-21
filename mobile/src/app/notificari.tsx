@@ -16,7 +16,7 @@ const LOOK = {
 };
 
 export default function NotificationsScreen() {
-  const read = readNotifications.use();
+  const read = readNotifications.useValue();
   const anyUnread = notifications.some((n) => !read.includes(n.id));
 
   const groups: { title: string; items: AppNotification[] }[] = [

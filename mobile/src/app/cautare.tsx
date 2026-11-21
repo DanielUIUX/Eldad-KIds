@@ -28,7 +28,7 @@ export default function SearchScreen() {
   const params = useLocalSearchParams<{ kind?: ResultKind }>();
   const insets = useSafeAreaInsets();
   const music = useMusicPlayer();
-  const recent = recentSearches.use();
+  const recent = recentSearches.useValue();
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<ResultKind | "all">(params.kind ?? "all");
 

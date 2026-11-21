@@ -67,6 +67,6 @@ export const markAllRead = () => readNotifications.set(notifications.map((n) => 
 
 /** Câte notificări necitite sunt (pentru punctul roz de pe clopoțel). */
 export function useUnreadCount() {
-  const read = readNotifications.use();
+  const read = readNotifications.useValue();
   return notifications.filter((n) => !read.includes(n.id)).length;
 }

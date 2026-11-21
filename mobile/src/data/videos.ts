@@ -174,7 +174,7 @@ function merge(fromPlaylist: Video[]) {
 
 /** Lista de videoclipuri, pentru ecrane (se reîmprospătează singură când vine playlistul). */
 export function useVideos() {
-  const fromPlaylist = playlistVideos.use();
+  const fromPlaylist = playlistVideos.useValue();
   return useMemo(() => merge(fromPlaylist), [fromPlaylist]);
 }
 

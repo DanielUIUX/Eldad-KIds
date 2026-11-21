@@ -20,8 +20,8 @@ export default function SafetyScreen() {
   const favorites = useFavorites();
   const enrollments = useEnrollments();
   const reading = useReading();
-  const confirmLinks = confirmLinksPref.use();
-  const history = keepHistory.use();
+  const confirmLinks = confirmLinksPref.useValue();
+  const history = keepHistory.useValue();
 
   // Oprirea istoricului șterge și ce era ținut minte până acum.
   function setHistory(on: boolean) {
