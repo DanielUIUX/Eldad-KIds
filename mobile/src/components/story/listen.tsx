@@ -59,7 +59,8 @@ export function Listen({ story, startParagraph, rate, onParagraphChange, onSwitc
       <View style={styles.titles}>
         <Text style={styles.title}>{story.title}</Text>
         <Text style={[typography.label, { color: colors.muted, textAlign: "center" }]}>
-          {[voiceLabel(story), story.duration, story.bibleReference].filter(Boolean).join(" · ")}
+          {/* Fără „7–8 min”: acela e timpul de citit; durata ascultării se vede la player. */}
+          {[voiceLabel(story), story.bibleReference].filter(Boolean).join(" · ")}
         </Text>
       </View>
 
