@@ -596,7 +596,7 @@ function TextPage({ story, index, fontSize }: { story: Story; index: number; fon
   const text = story.paragraphs[index - 1];
   const art = (
     <View style={styles.pageArt}>
-      <Image source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+      <Image source={story.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
     </View>
   );
   const body = {
@@ -703,8 +703,9 @@ const styles = StyleSheet.create({
     letterSpacing: 1.6,
     color: "rgba(255,255,255,0.85)",
   },
+  // Pătrat, ca ilustrația: pe copertă se vede toată imaginea.
   coverPlate: {
-    aspectRatio: 4 / 3,
+    aspectRatio: 1,
     borderRadius: 10,
     overflow: "hidden",
     borderWidth: 4,
@@ -739,7 +740,8 @@ const styles = StyleSheet.create({
     color: colors.muted,
     maxWidth: "70%",
   },
-  pageArt: { height: 160, borderRadius: 8, overflow: "hidden", backgroundColor: colors.violetSoft },
+  // Pe prima pagină ilustrația e 4:3 și se taie doar jos, ca să rămână capetele personajelor.
+  pageArt: { aspectRatio: 4 / 3, borderRadius: 8, overflow: "hidden", backgroundColor: colors.violetSoft },
   dropRow: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
   dropCap: {
     width: 60,

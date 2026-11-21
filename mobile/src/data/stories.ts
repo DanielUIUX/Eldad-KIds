@@ -1,5 +1,6 @@
 // Poveștile biblice: aceleași ca pe site (src/data/stories.ts din rădăcina repo-ului),
-// generate din fișierul site-ului. Ilustrațiile de copertă sunt în public/eldad-kids/povesti/coperti.
+// generate din fișierul site-ului. Ilustrațiile sunt în public/eldad-kids/povesti/ilustratii (pictate, pătrate, 1024 px);
+// poveștile care nu au încă una folosesc coperta desenată din public/eldad-kids/povesti/coperti.
 // Mai târziu, poveștile vor veni dintr-un CMS.
 import type { Tone } from "@/theme";
 
@@ -42,7 +43,7 @@ export const stories: Story[] = [
     duration: "7–8 min",
     age: "6–10 ani",
     tone: "violet",
-    image: require("../../../public/eldad-kids/povesti/coperti/david-si-goliat.svg"),
+    image: require("../../../public/eldad-kids/povesti/ilustratii/david-si-goliat.jpg"),
     bibleReference: "1 Samuel 17",
     summary: "David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.",
     moral: "Curajul adevărat nu vine din cât de puternici suntem noi, ci din încrederea că Dumnezeu este mai mare decât lucrurile care ne sperie.",

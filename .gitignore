@@ -5,3 +5,4 @@ node_modules
 
 # mediul Python pentru figma-plugin/tools/build.py
 .venv/
+/ilustratii-originale/

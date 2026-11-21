@@ -114,7 +114,14 @@ export default function Stories() {
             accessibilityLabel={`Povestea zilei: ${today.title}`}
           >
             <View style={styles.featuredArt}>
-              <Image transition={250} source={today.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image
+                transition={250}
+                source={today.image}
+                style={StyleSheet.absoluteFill}
+                contentFit="cover"
+                // Decupaj lat: păstrăm partea de sus a ilustrației, unde sunt fețele.
+                contentPosition={{ top: "22%", left: "50%" }}
+              />
             </View>
           </Pressable>
           <Text style={styles.featuredKicker}>POVESTEA ZILEI · {today.bibleReference.toUpperCase()}</Text>

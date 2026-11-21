@@ -26,7 +26,14 @@ export function StoryOfDay() {
         style={styles.card}
       >
         <View style={[styles.art, { backgroundColor: t.soft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Image transition={250} source={s.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image
+            transition={250}
+            source={s.image}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            // Decupaj lat: păstrăm partea de sus a ilustrației, unde sunt fețele.
+            contentPosition={{ top: "22%", left: "50%" }}
+          />
         </View>
 
         <View style={styles.badges}>
