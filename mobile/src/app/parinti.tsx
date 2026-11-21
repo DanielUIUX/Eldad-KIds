@@ -1,8 +1,9 @@
 // Comunitatea părinților (Figma: buildCommunity2 + specificația 5.11): hero violet,
-// „Ce primești”, regulile grupului (inclusiv că telefonul e vizibil celorlalți membri),
-// întrebări frecvente și „Intră în grupul WhatsApp”.
+// „Ce primești”, regulile (inclusiv că numărul de telefon rămâne privat), întrebări frecvente
+// și „Intră în comunitate”. E o comunitate WhatsApp de anunțuri, nu un grup obișnuit:
+// membrii primesc noutățile, dar nu își văd unii altora numerele de telefon.
 import { LinearGradient } from "expo-linear-gradient";
-import { CalendarDays, ChevronDown, Heart, Phone, ShieldCheck, Users } from "lucide-react-native";
+import { CalendarDays, ChevronDown, EyeOff, Heart, ShieldCheck, Users } from "lucide-react-native";
 import { useState } from "react";
 import { Alert, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,13 +11,13 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { TopBar } from "@/components/ui";
 import { colors, spacing, typography } from "@/theme";
 
-/** Linkul de invitație în grup (încă nefurnizat). Când îl avem, îl punem aici. */
+/** Linkul de invitație în comunitate (încă nefurnizat). Când îl avem, îl punem aici. */
 const WHATSAPP_INVITE = "";
 
 const BENEFITS = [
   { Icon: Heart, title: "Sfaturi și resurse pentru acasă", sub: "Idei pentru a vorbi cu copilul despre credință" },
   { Icon: CalendarDays, title: "Afli primul de evenimente și tabere", sub: "Anunțuri și locuri disponibile" },
-  { Icon: Users, title: "Sprijin și rugăciune între părinți", sub: "Un loc cald, doar între părinți" },
+  { Icon: Users, title: "La curent cu tot ce se întâmplă", sub: "Noutăți Eldad Kids, direct pe WhatsApp" },
 ];
 
 // Întrebările de pe site (pagina Părinți), adaptate pentru aplicație.
@@ -35,7 +36,7 @@ const FAQ = [
   },
   {
     q: "Copiii pot comenta sau discuta între ei?",
-    a: "Nu. Nu avem comentarii publice, chat între copii sau profiluri publice. Grupul WhatsApp e doar pentru adulți.",
+    a: "Nu. Nu avem comentarii publice, chat între copii sau profiluri publice. Comunitatea WhatsApp e doar pentru adulți.",
   },
   {
     q: "Poveștile sunt din Biblie?",
@@ -49,7 +50,7 @@ export default function ParentsScreen() {
 
   function join() {
     if (!WHATSAPP_INVITE) {
-      Alert.alert("Grupul WhatsApp", "Linkul de invitație în grup încă nu a fost primit. Îl adăugăm când îl avem.");
+      Alert.alert("Comunitatea WhatsApp", "Linkul de invitație încă nu a fost primit. Îl adăugăm când îl avem.");
       return;
     }
     // Când avem linkul: Linking.openURL(WHATSAPP_INVITE) deschide WhatsApp.
@@ -72,7 +73,7 @@ export default function ParentsScreen() {
           </View>
           <Text style={styles.heroTitle}>Comunitatea părinților Eldad Kids</Text>
           <Text style={[typography.body, { fontSize: 14, color: "rgba(255,255,255,0.92)" }]}>
-            Un grup WhatsApp doar pentru părinți: sfaturi, anunțuri despre evenimente și sprijin unul pentru altul.
+            O comunitate WhatsApp doar pentru părinți, unde ești la curent cu tot ce se întâmplă: sfaturi, evenimente și tabere.
           </Text>
         </LinearGradient>
 
@@ -94,15 +95,15 @@ export default function ParentsScreen() {
         <View style={styles.rules}>
           <ShieldCheck size={20} color={colors.cyanDark} />
           <Text style={[typography.body, { fontSize: 13, lineHeight: 18, color: colors.ink, flex: 1 }]}>
-            Grupul e doar pentru adulți. Copiii nu au acces la el din aplicație.
+            Comunitatea e doar pentru adulți. Copiii nu au acces la ea din aplicație.
           </Text>
         </View>
         <View style={styles.phone}>
-          <Phone size={20} color={colors.yellowDark} />
+          <EyeOff size={20} color={colors.cyanDark} />
           <Text style={[typography.body, { fontSize: 13, lineHeight: 18, color: colors.ink, flex: 1 }]}>
-            Bine de știut: în grupurile WhatsApp,{" "}
+            Nu e un grup obișnuit, ci o comunitate de anunțuri:{" "}
             <Text style={{ fontFamily: typography.button.fontFamily }}>
-              numărul tău de telefon e vizibil celorlalți membri
+              numărul tău de telefon nu e vizibil celorlalți părinți
             </Text>
             .
           </Text>
@@ -143,7 +144,7 @@ export default function ParentsScreen() {
         <Pressable
           onPress={join}
           accessibilityRole="link"
-          accessibilityLabel="Intră în grupul WhatsApp. Se deschide în afara aplicației"
+          accessibilityLabel="Intră în comunitatea WhatsApp. Se deschide în afara aplicației"
           style={({ pressed }) => [
             styles.cta,
             pressed && { backgroundColor: colors.pinkText, transform: [{ scale: 0.98 }] },
@@ -156,7 +157,7 @@ export default function ParentsScreen() {
             adjustsFontSizeToFit
             minimumFontScale={0.8}
           >
-            Intră în grupul WhatsApp
+            Intră în comunitate
           </Text>
         </Pressable>
         <Text style={[typography.caption, { color: colors.muted, textAlign: "center" }]}>
@@ -198,7 +199,7 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 14,
     borderRadius: 18,
-    backgroundColor: colors.yellowSoft,
+    backgroundColor: colors.cyanSoft,
     marginTop: -8,
   },
   faqHead: {

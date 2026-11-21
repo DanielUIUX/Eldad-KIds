@@ -51,7 +51,7 @@ export const notifications: AppNotification[] = [
     id: "community",
     kind: "community",
     title: "Comunitatea părinților",
-    sub: "Alătură-te grupului WhatsApp pentru anunțuri și resurse",
+    sub: "Intră în comunitatea WhatsApp pentru anunțuri și resurse",
     time: "acum 3 zile",
     day: "earlier",
     href: "/parinti",

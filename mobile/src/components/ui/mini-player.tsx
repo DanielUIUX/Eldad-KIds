@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { Music, Pause, Play, X } from "lucide-react-native";
+import { ChevronUp, Moon, Music, Pause, Play, X } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors, radius, sizes, spacing, Tone, tones, typography } from "@/theme";
@@ -16,10 +16,12 @@ type Props = {
   onTogglePlay?: () => void;
   /** X: oprește redarea și ascunde playerul. */
   onClose?: () => void;
+  /** Temporizatorul de somn, ex. „12 min” (lipsește când e oprit). */
+  sleepBadge?: string;
 };
 
 /** Mini Player din Figma (componenta 14:269): 60 px, fundal ink, deasupra tab bar-ului. */
-export function MiniPlayer({ title, details, tone = "pink", cover, playing, onPress, onTogglePlay, onClose }: Props) {
+export function MiniPlayer({ title, details, tone = "pink", cover, playing, onPress, onTogglePlay, onClose, sleepBadge }: Props) {
   const t = tones[tone];
 
   return (
@@ -38,13 +40,24 @@ export function MiniPlayer({ title, details, tone = "pink", cover, playing, onPr
       </View>
 
       <View style={styles.text}>
-        <Text style={styles.title} numberOfLines={1}>
-          {title}
-        </Text>
+        {/* Săgeata în sus arată că, apăsând pe player, se deschide playerul mare. */}
+        <View style={styles.titleRow}>
+          <Text style={[styles.title, styles.flexShrink]} numberOfLines={1}>
+            {title}
+          </Text>
+          <ChevronUp size={16} color={colors.border} strokeWidth={2.6} />
+        </View>
         <Text style={[typography.caption, styles.details]} numberOfLines={1}>
           {details}
         </Text>
       </View>
+
+      {sleepBadge ? (
+        <View style={styles.badge} accessibilityLabel={`Temporizator: ${sleepBadge}`}>
+          <Moon size={12} color={colors.violetDark} fill={colors.violetDark} />
+          <Text style={styles.badgeText}>{sleepBadge}</Text>
+        </View>
+      ) : null}
 
       <Pressable
         onPress={onTogglePlay}
@@ -99,6 +112,18 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   details: { color: colors.border },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: 4 },
+  flexShrink: { flexShrink: 1 },
+  badge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+    backgroundColor: colors.violetSoft,
+  },
+  badgeText: { ...typography.buttonSmall, fontSize: 12, lineHeight: 15, color: colors.violetDark },
   playButton: {
     width: 40,
     height: 40,

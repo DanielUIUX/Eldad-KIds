@@ -11,7 +11,7 @@ import { colors, radius, spacing, typography } from "@/theme";
 const BENEFITS = [
   "Sfaturi și resurse pentru acasă",
   "Afli primul de evenimente și tabere",
-  "Sprijin și rugăciune între părinți",
+  "Numărul tău de telefon rămâne privat",
 ];
 
 export default function AccountCreated() {
@@ -46,9 +46,9 @@ export default function AccountCreated() {
             </View>
           ))}
           <Button
-            label="Intră în grupul WhatsApp"
+            label="Intră în comunitate"
             onPress={() =>
-              Alert.alert("Grupul WhatsApp", "Linkul de invitație în grup încă nu a fost primit. Îl adăugăm când îl avem.")
+              Alert.alert("Comunitatea WhatsApp", "Linkul de invitație încă nu a fost primit. Îl adăugăm când îl avem.")
             }
           />
         </View>
@@ -60,7 +60,7 @@ export default function AccountCreated() {
             onPress={() => router.replace("/acasa")}
           />
           <Text style={[typography.caption, styles.center, { color: colors.muted }]}>
-            Se deschide WhatsApp. Grupul e doar pentru părinți.
+            Se deschide WhatsApp. Comunitatea e doar pentru părinți, iar numărul tău rămâne privat.
           </Text>
         </View>
       </ScrollView>

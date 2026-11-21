@@ -33,6 +33,13 @@ function AppTabBar({ state, navigateToTab }: BottomTabBarProps) {
             onPress={() => router.push("/player")}
             onTogglePlay={music.togglePlay}
             onClose={music.stop}
+            sleepBadge={
+              music.sleep
+                ? music.sleep.kind === "track"
+                  ? "final"
+                  : `${music.sleepMinutesLeft ?? music.sleep.minutes} min`
+                : undefined
+            }
           />
         </View>
       )}

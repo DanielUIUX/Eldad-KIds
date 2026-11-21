@@ -15,9 +15,6 @@ type Session = {
   signIn: (parent: Parent) => void;
   explore: () => void;
   signOut: () => void;
-  /** Bannerul comunității de pe Acasă, odată închis, nu mai apare (rămâne în Cont). */
-  communityBannerClosed: boolean;
-  closeCommunityBanner: () => void;
   children: Child[];
   updateParent: (p: Parent) => void;
   setChildren: (c: Child[]) => void;
@@ -29,7 +26,6 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   // Se păstrează pe telefon: părintele rămâne conectat și după ce închide aplicația.
   const [mode, setMode] = usePersisted<Session["mode"]>("session.mode", null);
   const [parent, setParent] = usePersisted<Parent | null>("session.parent", null);
-  const [communityBannerClosed, setCommunityBannerClosed] = usePersisted("session.communityBannerClosed", false);
   const [kids, setKids] = usePersisted<Child[]>("session.children", []);
 
   const value = useMemo<Session>(
@@ -49,13 +45,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         setKids([]);
         setMode(null);
       },
-      communityBannerClosed,
-      closeCommunityBanner: () => setCommunityBannerClosed(true),
       children: kids,
       updateParent: (p) => setParent(p),
       setChildren: setKids,
     }),
-    [mode, parent, communityBannerClosed, kids, setMode, setParent, setCommunityBannerClosed, setKids],
+    [mode, parent, kids, setMode, setParent, setKids],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

@@ -20,7 +20,7 @@ import { colors, spacing } from "@/theme";
 import { useOnline } from "@/utils/connection";
 
 export default function Home() {
-  const { mode, communityBannerClosed, closeCommunityBanner } = useSession();
+  const { mode } = useSession();
   // Cine explorează fără cont nu vede bannerul comunității.
   // În modul copil se văd doar secțiunile permise de părinte; comunitatea, evenimentele
   // și shopul sunt pentru adulți.
@@ -28,7 +28,7 @@ export default function Home() {
   // Fără internet: banda „Ești offline”, iar ce are nevoie de internet apare estompat.
   const online = useOnline();
   const dim = online ? undefined : styles.dim;
-  const showBanner = !kid && mode === "parent" && !communityBannerClosed;
+  const showBanner = !kid && mode === "parent";
 
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
@@ -37,7 +37,7 @@ export default function Home() {
         {!online && <OfflineBanner />}
         <Reveal id="acasa" skeleton={<HomeSkeleton />} gap={22}>
         {can("music") && <ContinueListening />}
-        {showBanner && <CommunityBanner onClose={closeCommunityBanner} />}
+        {showBanner && <CommunityBanner />}
         <ExploreGrid />
         {can("music") && <NewSongs />}
         {can("video") && (

@@ -101,7 +101,7 @@ export default function Account() {
           <Pressable
             onPress={go("/parinti")}
             accessibilityRole="button"
-            accessibilityLabel="Comunitatea părinților. Grup WhatsApp: sfaturi, evenimente, rugăciune"
+            accessibilityLabel="Comunitatea părinților. Comunitate WhatsApp: sfaturi, evenimente, tabere"
             style={({ pressed }) => [styles.community, pressed && { transform: [{ scale: 0.98 }] }]}
           >
             <View style={styles.communityDeco} />
@@ -111,7 +111,7 @@ export default function Account() {
             <View style={styles.flex}>
               <Text style={[typography.buttonSmall, { fontSize: 15, color: colors.ink }]}>Comunitatea părinților</Text>
               <Text style={[typography.caption, { color: colors.muted }]}>
-                Grup WhatsApp: sfaturi, evenimente, rugăciune
+                Comunitate WhatsApp: sfaturi, evenimente, tabere
               </Text>
             </View>
             <View style={styles.communityGo}>

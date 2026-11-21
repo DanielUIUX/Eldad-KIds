@@ -80,7 +80,7 @@ export default function EnrollConfirmed() {
         <View style={styles.community}>
           <Users size={20} color={colors.violetDark} />
           <Text style={[typography.body, { fontSize: 13, lineHeight: 18, color: colors.ink, flex: 1 }]}>
-            Anunțurile despre eveniment apar și în grupul părinților.
+            Anunțurile despre eveniment apar și în comunitatea părinților.
           </Text>
         </View>
 
