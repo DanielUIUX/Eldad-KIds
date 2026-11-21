@@ -217,11 +217,13 @@ export default function Account() {
 
         <Text style={styles.version}>Eldad Kids · versiunea 1.0</Text>
 
-        {/* Doar cât lucrăm la aplicație: ecranele de test. */}
-        <SettingsGroup title="Pentru dezvoltare">
-          <SettingRow Icon={Wrench} label="Componente" onPress={go("/components")} />
-          <SettingRow Icon={Palette} label="Design System" onPress={go("/design-system")} last />
-        </SettingsGroup>
+        {/* Ecranele de test: se văd doar cât lucrăm la aplicație (Expo Go), nu în aplicația instalată. */}
+        {__DEV__ && (
+          <SettingsGroup title="Pentru dezvoltare">
+            <SettingRow Icon={Wrench} label="Componente" onPress={go("/components")} />
+            <SettingRow Icon={Palette} label="Design System" onPress={go("/design-system")} last />
+          </SettingsGroup>
+        )}
       </ScrollView>
 
       <LogoutDialog visible={logoutOpen} onClose={() => setLogoutOpen(false)} />
