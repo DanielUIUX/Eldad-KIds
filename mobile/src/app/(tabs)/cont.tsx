@@ -200,7 +200,7 @@ export default function Account() {
             fg={colors.cyanDark}
             onPress={go("/cont/siguranta")}
           />
-          <SettingRow Icon={Info} label="Despre Eldad Kids" onPress={soon("Despre Eldad Kids")} />
+          <SettingRow Icon={Info} label="Despre Eldad Kids" onPress={go("/despre")} />
           <SettingRow Icon={Mail} label="Contact" onPress={go("/contact")} last />
         </SettingsGroup>
 
