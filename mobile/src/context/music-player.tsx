@@ -5,7 +5,7 @@
 // „Coada” e lista din care cântăm acum (toate cântecele sau un playlist).
 // „Urmează” e cântecul care vine după cel curent, ținând cont de amestecare.
 import { Asset } from "expo-asset";
-import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { type AudioPlayer, setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { isRunningInExpoGo } from "expo";
 import { LogBox } from "react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
@@ -13,6 +13,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Track, tracks as allTracks } from "@/data/music";
 
 export type RepeatMode = "off" | "all" | "one";
+
+/** Temporizatorul de somn: după un număr de minute sau la sfârșitul cântecului. */
+export type SleepTimer = { kind: "minutes"; minutes: number; endsAt: number } | { kind: "track" } | null;
+
+/** În ultimele secunde dinainte de oprire, muzica se stinge treptat. */
+const SLEEP_FADE_MS = 15_000;
 
 type PlayOptions = {
   /** Lista din care cântăm (implicit: toate cântecele). */
@@ -47,6 +53,11 @@ type MusicPlayer = {
   toggleShuffle: () => void;
   /** off → toate → unul → off */
   cycleRepeat: () => void;
+  sleep: SleepTimer;
+  /** Minute rămase până la oprire (pentru „Se oprește în 12 min”). */
+  sleepMinutesLeft: number | null;
+  /** Pornește temporizatorul (minute sau „track”); null îl oprește. */
+  setSleepTimer: (value: number | "track" | null) => void;
 };
 
 const DEFAULT_SOURCE = "Toate cântecele";
@@ -72,6 +83,11 @@ function lockScreenMetadata(track: Track) {
   return { title: track.title, artist: "Eldad Kids", albumTitle: track.category, artworkUrl };
 }
 
+/** Volumul playerului (obiect nativ; îl schimbăm printr-o funcție, nu direct în componentă). */
+function setVolume(player: AudioPlayer, volume: number) {
+  player.volume = volume;
+}
+
 function randomOther(queue: Track[], exceptId?: number) {
   const pool = queue.filter((t) => t.id !== exceptId);
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
@@ -87,6 +103,8 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
   const [repeat, setRepeat] = useState<RepeatMode>("off");
   /** Cu amestecarea pornită, alegem dinainte următorul cântec, ca să-l putem arăta la „Urmează”. */
   const [shuffleNext, setShuffleNext] = useState<Track | null>(null);
+  const [sleep, setSleep] = useState<SleepTimer>(null);
+  const [sleepMinutesLeft, setSleepMinutesLeft] = useState<number | null>(null);
 
   // Cum se poartă sunetul aplicației:
   // - se aude și când telefonul e pe silențios (copiii nu știu de butonul acela);
@@ -153,8 +171,16 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
   const togglePlay = useCallback(() => {
     if (!current) return;
     if (player.playing) player.pause();
-    else player.play();
-  }, [current, player]);
+    else {
+      // Temporizatorul a expirat cât era pe pauză: îl oprim, ca muzica să nu se oprească imediat.
+      if (sleep?.kind === "minutes" && sleep.endsAt <= Date.now()) {
+        setSleep(null);
+        setSleepMinutesLeft(null);
+        setVolume(player, 1);
+      }
+      player.play();
+    }
+  }, [current, player, sleep]);
 
   const stop = useCallback(() => {
     player.pause();
@@ -164,6 +190,9 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
       } catch {}
     }
     setCurrent(null);
+    setSleep(null);
+    setSleepMinutesLeft(null);
+    setVolume(player, 1);
   }, [player]);
 
   /** Cântecul de după cel curent, în ordinea cozii (null = am ajuns la final). */
@@ -203,6 +232,23 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
     setShuffleNext(on && current ? randomOther(queue, current.id) : null);
   }, [shuffle, current, queue]);
 
+  const setSleepTimer = useCallback(
+    (value: number | "track" | null) => {
+      setVolume(player, 1);
+      if (value === null) {
+        setSleep(null);
+        setSleepMinutesLeft(null);
+      } else if (value === "track") {
+        setSleep({ kind: "track" });
+        setSleepMinutesLeft(null);
+      } else {
+        setSleep({ kind: "minutes", minutes: value, endsAt: Date.now() + value * 60_000 });
+        setSleepMinutesLeft(value);
+      }
+    },
+    [player],
+  );
+
   const cycleRepeat = useCallback(() => {
     setRepeat((r) => (r === "off" ? "all" : r === "all" ? "one" : "off"));
   }, []);
@@ -210,6 +256,12 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
   // Când se termină un cântec: îl repetăm, trecem la următorul, sau ne oprim la finalul listei.
   const onFinish = useCallback(() => {
     if (!current) return;
+    // Temporizator „la sfârșitul cântecului”: ne oprim aici.
+    if (sleep?.kind === "track") {
+      setSleep(null);
+      player.seekTo(0).catch(() => {});
+      return;
+    }
     if (repeat === "one") {
       player
         .seekTo(0)
@@ -223,15 +275,34 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
       return;
     }
     next();
-  }, [current, next, player, queue, repeat, shuffle]);
+  }, [current, next, player, queue, repeat, shuffle, sleep]);
+
+  // Temporizatorul în minute: îl verificăm la fiecare actualizare a redării (de două ori pe
+  // secundă, și cu ecranul blocat). Spre final muzica se stinge, apoi se pune pe pauză.
+  const onTick = useCallback(() => {
+    if (sleep?.kind !== "minutes") return;
+    const left = sleep.endsAt - Date.now();
+    if (left <= 0) {
+      player.pause();
+      setVolume(player, 1);
+      setSleep(null);
+      setSleepMinutesLeft(null);
+      return;
+    }
+    if (left < SLEEP_FADE_MS) setVolume(player, Math.max(0.05, left / SLEEP_FADE_MS));
+    setSleepMinutesLeft(Math.ceil(left / 60_000));
+  }, [player, sleep]);
 
   const finishRef = useRef(onFinish);
+  const tickRef = useRef(onTick);
   useEffect(() => {
     finishRef.current = onFinish;
-  }, [onFinish]);
+    tickRef.current = onTick;
+  }, [onFinish, onTick]);
   useEffect(() => {
     const sub = player.addListener("playbackStatusUpdate", (s) => {
       if (s.didJustFinish) finishRef.current();
+      else if (s.playing) tickRef.current();
     });
     return () => sub.remove();
   }, [player]);
@@ -257,6 +328,9 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
       seek,
       toggleShuffle,
       cycleRepeat,
+      sleep,
+      sleepMinutesLeft,
+      setSleepTimer,
     }),
     [
       current,
@@ -277,6 +351,9 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
       seek,
       toggleShuffle,
       cycleRepeat,
+      sleep,
+      sleepMinutesLeft,
+      setSleepTimer,
     ],
   );
 

@@ -26,6 +26,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ProgressSlider } from "@/components/progress-slider";
 import { QueueSheet } from "@/components/queue-sheet";
+import { SleepSheet, sleepLabel } from "@/components/sleep-sheet";
 import { useKidAccess } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
@@ -38,6 +39,7 @@ export default function PlayerScreen() {
   const track = music.current;
   const [favorite, toggleFavorite] = useFavorite("song", music.current?.id);
   const [queueOpen, setQueueOpen] = useState(false);
+  const [sleepOpen, setSleepOpen] = useState(false);
   const { kid } = useKidAccess();
 
   // Dacă playerul a fost oprit (X din mini player), ecranul nu mai are ce arăta.
@@ -140,8 +142,20 @@ export default function PlayerScreen() {
 
         {/* Unelte */}
         <View style={styles.tools}>
-          <Tool label="Temporizator" onPress={soon("Temporizator")}>
-            <Timer size={22} color={colors.ink} />
+          {/* Cât timp temporizatorul merge, butonul e roz și arată minutele rămase. */}
+          <Tool
+            label={
+              music.sleep
+                ? music.sleep.kind === "track"
+                  ? "La final"
+                  : `${music.sleepMinutesLeft ?? music.sleep.minutes} min`
+                : "Temporizator"
+            }
+            a11y={sleepLabel(music.sleep, music.sleepMinutesLeft) ?? "Temporizator"}
+            active={!!music.sleep}
+            onPress={() => setSleepOpen(true)}
+          >
+            <Timer size={22} color={music.sleep ? colors.pink : colors.ink} />
           </Tool>
           <Tool label="Descarcă" onPress={soon("Descarcă")}>
             <Download size={22} color={colors.ink} />
@@ -185,6 +199,7 @@ export default function PlayerScreen() {
         )}
       </SafeAreaView>
       <QueueSheet visible={queueOpen} onClose={() => setQueueOpen(false)} />
+      <SleepSheet visible={sleepOpen} onClose={() => setSleepOpen(false)} />
     </LinearGradient>
   );
 }
@@ -226,11 +241,23 @@ function Control({
   );
 }
 
-function Tool({ label, onPress, children }: { label: string; onPress: () => void; children: React.ReactNode }) {
+function Tool({
+  label,
+  a11y,
+  active,
+  onPress,
+  children,
+}: {
+  label: string;
+  a11y?: string;
+  active?: boolean;
+  onPress: () => void;
+  children: React.ReactNode;
+}) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={styles.tool}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label} style={styles.tool}>
       {children}
-      <Text style={styles.toolLabel}>{label}</Text>
+      <Text style={[styles.toolLabel, active && { color: colors.pinkText }]}>{label}</Text>
     </Pressable>
   );
 }

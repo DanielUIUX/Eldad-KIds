@@ -4,8 +4,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { Headphones, Heart, Pause, Play, SkipBack, SkipForward, Timer } from "lucide-react-native";
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { SleepSheet, sleepLabel } from "@/components/sleep-sheet";
 import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
 import { formatTime } from "@/data/music";
@@ -17,9 +18,12 @@ export function ContinueListening() {
   const music = useMusicPlayer();
   const [favorite, toggleFavorite] = useFavorite("song", music.current?.id);
   const [barWidth, setBarWidth] = useState(0);
+  const [sleepOpen, setSleepOpen] = useState(false);
   const track = music.current;
   if (!track) return null;
 
+  // Temporizatorul e același ca în playerul mare: cât merge, apare sus, lângă „Se redă”.
+  const sleep = sleepLabel(music.sleep, music.sleepMinutesLeft);
   const progress = music.duration > 0 ? Math.min(1, music.currentTime / music.duration) : 0;
 
   return (
@@ -34,7 +38,7 @@ export function ContinueListening() {
             <Headphones size={14} color={colors.white} />
             <Text style={styles.pillText}>CONTINUĂ SĂ ASCULȚI</Text>
           </View>
-          <Text style={styles.status}>{music.playing ? "Se redă" : `Pauză la ${formatTime(music.currentTime)}`}</Text>
+          <Text style={styles.status}>{music.playing ? (sleep ?? "Se redă") : `Pauză la ${formatTime(music.currentTime)}`}</Text>
         </View>
 
         <View style={styles.track}>
@@ -94,22 +98,38 @@ export function ContinueListening() {
           <Ghost label="Cântecul următor" onPress={music.next}>
             <SkipForward size={22} color={colors.white} fill={colors.white} />
           </Ghost>
-          <Ghost label="Temporizator" onPress={() => Alert.alert("Temporizator", "Temporizatorul de somn vine într-un pas următor.")}>
+          <Ghost label={sleep ?? "Temporizator"} active={!!music.sleep} onPress={() => setSleepOpen(true)}>
             <Timer size={22} color={colors.white} />
           </Ghost>
         </View>
       </LinearGradient>
+      <SleepSheet visible={sleepOpen} onClose={() => setSleepOpen(false)} />
     </Pressable>
   );
 }
 
-function Ghost({ label, onPress, children }: { label: string; onPress: () => void; children: React.ReactNode }) {
+function Ghost({
+  label,
+  active,
+  onPress,
+  children,
+}: {
+  label: string;
+  /** Pornit (de ex. temporizatorul): cerc alb transparent în spate. */
+  active?: boolean;
+  onPress: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={({ pressed }) => [styles.ghost, pressed && { backgroundColor: "rgba(255,255,255,0.15)" }]}
+      style={({ pressed }) => [
+        styles.ghost,
+        active && { backgroundColor: "rgba(255,255,255,0.25)" },
+        pressed && { backgroundColor: "rgba(255,255,255,0.15)" },
+      ]}
     >
       {children}
     </Pressable>
