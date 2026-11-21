@@ -11,6 +11,8 @@ export type Settings = {
   /** Muzica trece singură la următorul cântec. */
   autoplay: boolean;
   wifiOnly: boolean;
+  /** Jingle-ul de la pornirea aplicației (lipsește la cei care au salvat setările mai demult = pornit). */
+  introSound?: boolean;
 };
 
 export const settings = createStore<Settings>({
@@ -20,6 +22,7 @@ export const settings = createStore<Settings>({
   community: true,
   autoplay: true,
   wifiOnly: true,
+  introSound: true,
 });
 persistStore("settings", settings);
 

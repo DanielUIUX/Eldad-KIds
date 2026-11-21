@@ -1,10 +1,11 @@
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
+import { Intro } from "@/components/intro";
 import { KidGuard } from "@/components/kid";
 import { EnrollmentsProvider } from "@/context/enrollments";
 import { FavoritesProvider } from "@/context/favorites";
@@ -23,6 +24,9 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontFiles);
   // Datele salvate pe telefon (favorite, setări, modul copil…) se citesc cât stă ecranul de pornire.
   const [savedLoaded, setSavedLoaded] = useState(false);
+  // Animația logoului de la intrare (o dată, la fiecare pornire a aplicației).
+  const [intro, setIntro] = useState(true);
+  const endIntro = useCallback(() => setIntro(false), []);
 
   useEffect(() => {
     loadSaved().then(() => setSavedLoaded(true));
@@ -70,6 +74,7 @@ export default function RootLayout() {
                   </Stack>
                   {/* Modul copil: ține copilul pe ecranele permise și pune pauza când expiră timpul. */}
                   <KidGuard />
+                  {intro && <Intro onDone={endIntro} />}
                 </KidModeProvider>
               </EnrollmentsProvider>
             </FavoritesProvider>

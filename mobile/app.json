@@ -28,7 +28,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFDF8",
+          "backgroundColor": "#FBF3DE",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 240
         }
@@ -41,7 +41,8 @@
           "recordAudioAndroid": false
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,
