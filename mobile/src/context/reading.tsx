@@ -1,7 +1,8 @@
 // Unde a rămas copilul în fiecare poveste: pagina la care a ajuns și dacă a terminat-o.
 // Folosit de „Continuă să citești” din Povești și de cartea care se redeschide la aceeași pagină.
-// Deocamdată se ține doar cât e deschisă aplicația; după conturi, se va salva în cont.
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+// Se păstrează pe telefon; după conturi, se va salva în cont.
+import { createContext, useCallback, useContext, useMemo } from "react";
+import { usePersisted } from "@/utils/storage";
 
 type Progress = { page: number; total: number; done: boolean };
 
@@ -16,18 +17,18 @@ type Reading = {
 const ReadingContext = createContext<Reading | null>(null);
 
 export function ReadingProvider({ children }: { children: React.ReactNode }) {
-  const [progress, setProgress] = useState<Record<string, Progress>>({});
-  const [lastSlug, setLastSlug] = useState<string | null>(null);
+  const [progress, setProgress] = usePersisted<Record<string, Progress>>("reading.progress", {});
+  const [lastSlug, setLastSlug] = usePersisted<string | null>("reading.lastSlug", null);
 
   const savePage = useCallback((slug: string, page: number, total: number) => {
     setProgress((p) => ({ ...p, [slug]: { page, total, done: p[slug]?.done ?? false } }));
     setLastSlug(slug);
-  }, []);
+  }, [setProgress, setLastSlug]);
 
   const markRead = useCallback((slug: string) => {
     setProgress((p) => ({ ...p, [slug]: { page: 0, total: p[slug]?.total ?? 1, done: true } }));
     setLastSlug((s) => (s === slug ? null : s));
-  }, []);
+  }, [setProgress, setLastSlug]);
 
   const value = useMemo(() => ({ progress, lastSlug, savePage, markRead }), [progress, lastSlug, savePage, markRead]);
   return <ReadingContext.Provider value={value}>{children}</ReadingContext.Provider>;

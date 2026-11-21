@@ -6,6 +6,7 @@ import { tracks } from "@/data/music";
 import { stories } from "@/data/stories";
 import { shortDate, videos } from "@/data/videos";
 import type { Tone } from "@/theme";
+import { persistStore } from "@/utils/storage";
 import { createStore } from "@/utils/store";
 
 export type ResultKind = "story" | "song" | "video" | "event";
@@ -99,6 +100,7 @@ export const SUGGESTIONS = ["David", "Curaj", "Alo, Alo", "Samuel"];
 
 /** Căutările recente (cele mai noi primele, maximum 6). */
 export const recentSearches = createStore<string[]>([]);
+persistStore("recentSearches", recentSearches);
 
 export function rememberSearch(q: string) {
   const t = q.trim();

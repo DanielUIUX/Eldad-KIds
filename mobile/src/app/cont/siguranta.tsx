@@ -2,18 +2,22 @@
 // nota despre copii și „Șterge contul” (cu confirmare).
 import { router } from "expo-router";
 import { ArrowUpRight, Download, FileText, History, ShieldCheck, Smile, Trash2, Users } from "lucide-react-native";
-import { useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";
 
 import { SettingRow, SettingsGroup } from "@/components/settings";
 import { SubScreen } from "@/components/sub-screen";
+import { useEnrollments } from "@/context/enrollments";
+import { useFavorites } from "@/context/favorites";
 import { useSession } from "@/context/session";
 import { colors, typography } from "@/theme";
+import { usePersisted } from "@/utils/storage";
 
 export default function SafetyScreen() {
   const { mode, signOut } = useSession();
-  const [confirmLinks, setConfirmLinks] = useState(true);
-  const [history, setHistory] = useState(true);
+  const favorites = useFavorites();
+  const enrollments = useEnrollments();
+  const [confirmLinks, setConfirmLinks] = usePersisted("safety.confirmLinks", true);
+  const [history, setHistory] = usePersisted("safety.history", true);
   const soon = (what: string) => () => Alert.alert(what, "Vine într-un pas următor.");
 
   function deleteAccount() {
@@ -23,7 +27,10 @@ export default function SafetyScreen() {
         text: "Șterge contul",
         style: "destructive",
         onPress: () => {
-          // Deocamdată nu există conturi reale: doar ieșim din cont.
+          // Deocamdată nu există conturi reale: ștergem de pe telefon favoritele și
+          // înscrierile, apoi ieșim din cont.
+          favorites.clear();
+          enrollments.clear();
           signOut();
           router.replace("/welcome");
         },

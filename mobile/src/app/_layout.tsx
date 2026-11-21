@@ -1,7 +1,7 @@
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
@@ -13,6 +13,7 @@ import { MusicPlayerProvider } from "@/context/music-player";
 import { ReadingProvider } from "@/context/reading";
 import { SessionProvider } from "@/context/session";
 import { colors, fontFiles } from "@/theme";
+import { loadSaved } from "@/utils/storage";
 
 // Ținem ecranul de pornire (splash) vizibil până se încarcă fonturile,
 // ca textul să nu apară o clipă cu fontul de sistem.
@@ -20,14 +21,21 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontFiles);
+  // Datele salvate pe telefon (favorite, setări, modul copil…) se citesc cât stă ecranul de pornire.
+  const [savedLoaded, setSavedLoaded] = useState(false);
 
   useEffect(() => {
-    if (fontsLoaded || fontError) {
+    loadSaved().then(() => setSavedLoaded(true));
+  }, []);
+
+  const ready = (fontsLoaded || !!fontError) && savedLoaded;
+  useEffect(() => {
+    if (ready) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError]);
+  }, [ready]);
 
-  if (!fontsLoaded && !fontError) {
+  if (!ready) {
     return null;
   }
 

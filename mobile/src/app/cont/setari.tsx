@@ -3,14 +3,14 @@
 // Deocamdată setările țin cât e deschisă aplicația; după conturi, se vor salva.
 import { Alert } from "react-native";
 import { CalendarDays, Globe, Info, Play, ShoppingBag, Tv, Type, Users, Wifi } from "lucide-react-native";
-import { useState } from "react";
 
 import { SettingRow, SettingsGroup } from "@/components/settings";
 import { SubScreen } from "@/components/sub-screen";
 import { colors } from "@/theme";
+import { usePersisted } from "@/utils/storage";
 
 export default function SettingsScreen() {
-  const [s, setS] = useState({
+  const [s, setS] = usePersisted("settings", {
     events: true,
     newMedia: true,
     shop: false,

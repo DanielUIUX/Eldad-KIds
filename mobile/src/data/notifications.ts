@@ -3,6 +3,7 @@
 import type { Href } from "expo-router";
 
 import { nextEvent, seatsLabel, shortWhen } from "@/data/events";
+import { persistStore } from "@/utils/storage";
 import { createStore } from "@/utils/store";
 
 export type AppNotification = {
@@ -59,6 +60,7 @@ export const notifications: AppNotification[] = [
 
 /** Notificările citite (id-uri). Primele două sunt necitite la început, ca în Figma. */
 export const readNotifications = createStore<string[]>(["shop-heidi", "community"]);
+persistStore("readNotifications", readNotifications);
 
 export const markRead = (id: string) => readNotifications.set((r) => (r.includes(id) ? r : [...r, id]));
 export const markAllRead = () => readNotifications.set(notifications.map((n) => n.id));

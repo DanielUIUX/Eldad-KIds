@@ -16,6 +16,7 @@ import { useMusicPlayer } from "@/context/music-player";
 import { useReading } from "@/context/reading";
 import { getStory } from "@/data/stories";
 import { colors, typography } from "@/theme";
+import { usePersisted } from "@/utils/storage";
 
 const FONT_SIZES = [19, 21, 24];
 const RATES = [0.85, 1, 1.15];
@@ -31,8 +32,9 @@ export default function StoryScreen() {
   const saved = progress[slug];
   const [page, setPage] = useState(saved && !saved.done ? saved.page : 0);
   const [mode, setMode] = useState<Mode>(startMode === "listen" ? "listen" : "read");
-  const [fontIdx, setFontIdx] = useState(1);
-  const [rateIdx, setRateIdx] = useState(1);
+  // Mărimea literelor și viteza vocii rămân cum le-a lăsat copilul.
+  const [fontIdx, setFontIdx] = usePersisted("story.fontIdx", 1);
+  const [rateIdx, setRateIdx] = usePersisted("story.rateIdx", 1);
   // Cartea s-a închis (s-a întors și pagina „Sfârșit”): arătăm întrebările și butoanele.
   const [finished, setFinished] = useState(false);
   // Crește la „Citește din nou”, ca să pornească o carte nouă, de la copertă.

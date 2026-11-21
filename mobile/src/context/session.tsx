@@ -1,7 +1,8 @@
 // Cine folosește aplicația: un părinte cu cont sau cineva care explorează fără cont.
 // Deocamdată nu există conturi reale: login-ul și înregistrarea doar setează starea de aici.
 // Când conectăm autentificarea (Google, email), doar acest fișier se schimbă.
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo } from "react";
+import { usePersisted } from "@/utils/storage";
 
 type Parent = { name: string; email: string; phone?: string };
 /** Doar nume și vârstă, pentru completarea automată la înscrieri. Copiii nu au cont. */
@@ -25,10 +26,11 @@ type Session = {
 const SessionContext = createContext<Session | null>(null);
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<Session["mode"]>(null);
-  const [parent, setParent] = useState<Parent | null>(null);
-  const [communityBannerClosed, setCommunityBannerClosed] = useState(false);
-  const [kids, setKids] = useState<Child[]>([]);
+  // Se păstrează pe telefon: părintele rămâne conectat și după ce închide aplicația.
+  const [mode, setMode] = usePersisted<Session["mode"]>("session.mode", null);
+  const [parent, setParent] = usePersisted<Parent | null>("session.parent", null);
+  const [communityBannerClosed, setCommunityBannerClosed] = usePersisted("session.communityBannerClosed", false);
+  const [kids, setKids] = usePersisted<Child[]>("session.children", []);
 
   const value = useMemo<Session>(
     () => ({
@@ -53,7 +55,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       updateParent: (p) => setParent(p),
       setChildren: setKids,
     }),
-    [mode, parent, communityBannerClosed, kids],
+    [mode, parent, communityBannerClosed, kids, setMode, setParent, setCommunityBannerClosed, setKids],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

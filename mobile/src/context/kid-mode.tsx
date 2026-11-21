@@ -1,8 +1,12 @@
 // Modul copil: un spațiu doar pentru copil (Muzică, Video, Povești), fără Shop, linkuri externe
 // sau setări. Părintele alege ce vede copilul, cât timp pe zi și cum se iese (întrebare pentru
 // adult sau lacătul ținut apăsat 3 secunde). Timpul curge doar cât aplicația e deschisă.
+// Totul se păstrează pe telefon: dacă aplicația e închisă și redeschisă, copilul rămâne în
+// modul copil, iar timpul folosit azi nu o ia de la capăt. A doua zi, timpul se resetează.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AppState } from "react-native";
+
+import { usePersisted } from "@/utils/storage";
 
 export type ExitMethod = "math" | "hold";
 
@@ -33,17 +37,33 @@ const DEFAULTS: KidSettings = { music: true, video: true, stories: true, minutes
 
 const KidModeContext = createContext<KidMode | null>(null);
 
+/** Timpul folosit într-o zi: secunde folosite și minute adăugate de părinte (în secunde). */
+type Clock = { day: string; used: number; bonus: number };
+
+/** „2026-11-21”, după ora telefonului. */
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+/** Dacă ceasul e de ieri (sau mai vechi), azi începe de la zero. */
+const forToday = (c: Clock): Clock => (c.day === todayKey() ? c : { day: todayKey(), used: 0, bonus: 0 });
+
 export function KidModeProvider({ children }: { children: React.ReactNode }) {
-  const [active, setActive] = useState(false);
-  const [settings, setSettings] = useState<KidSettings>(DEFAULTS);
-  const [used, setUsed] = useState(0);
-  const [bonus, setBonus] = useState(0);
+  const [active, setActive] = usePersisted("kid.active", false);
+  const [settings, setSettings] = usePersisted<KidSettings>("kid.settings", DEFAULTS);
+  const [clock, setClock] = usePersisted<Clock>("kid.clock", { day: "", used: 0, bonus: 0 }, forToday);
+  const { used, bonus } = clock;
   const [foreground, setForeground] = useState(AppState.currentState === "active");
 
   useEffect(() => {
-    const sub = AppState.addEventListener("change", (s) => setForeground(s === "active"));
+    const sub = AppState.addEventListener("change", (s) => {
+      setForeground(s === "active");
+      // Revenit în aplicație a doua zi: timpul o ia de la capăt.
+      if (s === "active") setClock(forToday);
+    });
     return () => sub.remove();
-  }, []);
+  }, [setClock]);
 
   const limit = settings.minutes === null ? null : settings.minutes * 60 + bonus;
   const remaining = limit === null ? null : Math.max(0, limit - used);
@@ -53,18 +73,23 @@ export function KidModeProvider({ children }: { children: React.ReactNode }) {
   // și timpul n-a expirat.
   useEffect(() => {
     if (!active || !foreground || timeUp) return;
-    const id = setInterval(() => setUsed((u) => u + 1), 1000);
+    const id = setInterval(() => setClock((c) => {
+      const t = forToday(c);
+      return { ...t, used: t.used + 1 };
+    }), 1000);
     return () => clearInterval(id);
-  }, [active, foreground, timeUp]);
+  }, [active, foreground, timeUp, setClock]);
 
   const start = useCallback((s: KidSettings) => {
     setSettings(s);
-    setUsed(0);
-    setBonus(0);
+    setClock({ day: todayKey(), used: 0, bonus: 0 });
     setActive(true);
-  }, []);
-  const stop = useCallback(() => setActive(false), []);
-  const extend = useCallback((minutes: number) => setBonus((b) => b + minutes * 60), []);
+  }, [setSettings, setClock, setActive]);
+  const stop = useCallback(() => setActive(false), [setActive]);
+  const extend = useCallback(
+    (minutes: number) => setClock((c) => ({ ...c, bonus: c.bonus + minutes * 60 })),
+    [setClock],
+  );
 
   const value = useMemo(
     () => ({ active, settings, used, remaining, timeUp, start, stop, extend }),

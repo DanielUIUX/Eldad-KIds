@@ -13,6 +13,7 @@ export function createStore<T>(initial: T) {
   const get = () => value;
   return {
     get,
+    subscribe,
     set(next: T | ((prev: T) => T)) {
       value = typeof next === "function" ? (next as (p: T) => T)(value) : next;
       listeners.forEach((l) => l());
