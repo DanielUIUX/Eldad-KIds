@@ -6,7 +6,8 @@
 // „Urmează” e cântecul care vine după cel curent, ținând cont de amestecare.
 import { Asset } from "expo-asset";
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
-import Constants, { ExecutionEnvironment } from "expo-constants";
+import { isRunningInExpoGo } from "expo";
+import { LogBox } from "react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { Track, tracks as allTracks } from "@/data/music";
@@ -57,7 +58,11 @@ const MusicPlayerContext = createContext<MusicPlayer | null>(null);
  * (notificarea cu player). Acolo nu cerem controalele de pe ecranul de blocare, ca să nu apară
  * eroarea „Failed to activate lock screen controls”. În versiunea proprie a aplicației merg.
  */
-const LOCK_SCREEN_SUPPORTED = Constants.executionEnvironment !== ExecutionEnvironment.StoreClient;
+const LOCK_SCREEN_SUPPORTED = !isRunningInExpoGo();
+
+// Plasă de siguranță: dacă Expo Go tot raportează lipsa serviciului de redare, mesajul nu e o
+// problemă a aplicației (în versiunea proprie serviciul există), așa că nu-l mai afișăm pe ecran.
+if (__DEV__) LogBox.ignoreLogs(["Failed to activate lock screen controls"]);
 
 /** Titlul, artistul și coperta afișate pe ecranul de blocare. */
 function lockScreenMetadata(track: Track) {
@@ -206,7 +211,10 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
   const onFinish = useCallback(() => {
     if (!current) return;
     if (repeat === "one") {
-      player.seekTo(0).then(() => player.play()).catch(() => {});
+      player
+        .seekTo(0)
+        .then(() => player.play())
+        .catch(() => {});
       return;
     }
     const isLast = queue.findIndex((t) => t.id === current.id) === queue.length - 1;
@@ -250,7 +258,26 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
       toggleShuffle,
       cycleRepeat,
     }),
-    [current, status.playing, status.currentTime, status.duration, source, queue, upNext, shuffle, repeat, playTrack, playAll, togglePlay, stop, next, previous, seek, toggleShuffle, cycleRepeat],
+    [
+      current,
+      status.playing,
+      status.currentTime,
+      status.duration,
+      source,
+      queue,
+      upNext,
+      shuffle,
+      repeat,
+      playTrack,
+      playAll,
+      togglePlay,
+      stop,
+      next,
+      previous,
+      seek,
+      toggleShuffle,
+      cycleRepeat,
+    ],
   );
 
   return <MusicPlayerContext.Provider value={value}>{children}</MusicPlayerContext.Provider>;

@@ -1,16 +1,15 @@
 // „Povestea zilei” (Figma: hStory). Povestea se schimbă în fiecare zi.
+import { Image } from "expo-image";
 import { router } from "expo-router";
 import { BookOpen, Headphones } from "lucide-react-native";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { SectionHeader } from "@/components/home/section-header";
-import { listenMinutes, stories } from "@/data/stories";
+import { listenMinutes, storyOfToday } from "@/data/stories";
 import { colors, spacing, tones, typography } from "@/theme";
 
-/** Aceeași poveste toată ziua, alta mâine. */
-function storyOfToday() {
-  const day = Math.floor(Date.now() / 86_400_000);
-  return stories[day % stories.length];
+function openStory(slug: string, mode?: "listen") {
+  router.push({ pathname: "/poveste/[slug]", params: mode ? { slug, mode } : { slug } });
 }
 
 export function StoryOfDay() {
@@ -21,16 +20,13 @@ export function StoryOfDay() {
     <View style={styles.wrap}>
       <SectionHeader title="Povestea zilei" />
       <Pressable
-        onPress={() => router.navigate("/povesti")}
+        onPress={() => openStory(s.slug)}
         accessibilityRole="button"
         accessibilityLabel={`Povestea zilei: ${s.title}`}
         style={styles.card}
       >
         <View style={[styles.art, { backgroundColor: t.soft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <View style={[styles.artDeco, { backgroundColor: t.main }]} />
-          <View style={styles.book}>
-            <BookOpen size={48} color={t.dark} />
-          </View>
+          <Image source={s.image} style={StyleSheet.absoluteFill} contentFit="cover" />
         </View>
 
         <View style={styles.badges}>
@@ -46,7 +42,7 @@ export function StoryOfDay() {
 
         <View style={styles.actions}>
           <Pressable
-            onPress={() => Alert.alert("Citește", "Modul carte vine odată cu ecranul Povești.")}
+            onPress={() => openStory(s.slug)}
             accessibilityRole="button"
             style={({ pressed }) => [styles.btn, { backgroundColor: colors.violetDark }, pressed && styles.pressed]}
           >
@@ -54,7 +50,7 @@ export function StoryOfDay() {
             <Text style={[styles.btnText, { color: colors.white }]}>Citește</Text>
           </Pressable>
           <Pressable
-            onPress={() => Alert.alert("Ascultă", "Povestea audio vine odată cu ecranul Povești.")}
+            onPress={() => openStory(s.slug, "listen")}
             accessibilityRole="button"
             style={({ pressed }) => [styles.btn, { backgroundColor: colors.violetSoft }, pressed && styles.pressed]}
           >
