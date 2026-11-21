@@ -4,7 +4,7 @@
 // - KidGate: „Doar pentru părinți”, un calcul simplu (Figma: buildKidGate).
 import { router, usePathname } from "expo-router";
 import { Clock, Lock } from "lucide-react-native";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -113,7 +113,14 @@ function makeQuestion() {
   return { a, b, right, answers };
 }
 
-/** „Doar pentru părinți”: un calcul simplu; răspunsul corect deblochează acțiunea. */
+/** Câte greșeli are voie cine încearcă; după a doua, se întoarce la modul copil. */
+const MAX_MISTAKES = 2;
+
+/**
+ * „Doar pentru părinți”: un calcul simplu; răspunsul corect deblochează acțiunea.
+ * După 2 greșeli apare un mesaj și ne întoarcem la modul copil; la următoarea
+ * deschidere vine alt calcul.
+ */
 export function KidGate({
   onSuccess,
   onCancel,
@@ -126,6 +133,26 @@ export function KidGate({
   // Întrebarea se alege o singură dată, la deschiderea ecranului.
   const [q] = useState(makeQuestion);
   const [wrongPick, setWrongPick] = useState<number | null>(null);
+  const [mistakes, setMistakes] = useState(0);
+  const locked = mistakes >= MAX_MISTAKES;
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Dacă ecranul se închide înainte de întoarcerea automată, n-o mai facem.
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  function pick(n: number) {
+    if (locked) return;
+    if (n === q.right) return onSuccess();
+    const count = mistakes + 1;
+    setWrongPick(n);
+    setMistakes(count);
+    if (count >= MAX_MISTAKES) timer.current = setTimeout(onCancel, 1800);
+  }
 
   return (
     <View style={styles.gate}>
@@ -146,12 +173,14 @@ export function KidGate({
         {q.answers.map((n) => (
           <Pressable
             key={n}
-            onPress={() => (n === q.right ? onSuccess() : setWrongPick(n))}
+            onPress={() => pick(n)}
+            disabled={locked}
             accessibilityRole="button"
             accessibilityLabel={String(n)}
             style={[
               styles.answer,
               wrongPick === n && { borderColor: colors.pinkText, backgroundColor: colors.pinkSoft },
+              locked && wrongPick !== n && { opacity: 0.5 },
             ]}
           >
             <Text style={[typography.display, { fontSize: 28, lineHeight: 34, color: colors.ink }]}>{n}</Text>
@@ -164,7 +193,11 @@ export function KidGate({
           { color: wrongPick !== null ? colors.pinkText : colors.muted, textAlign: "center" },
         ]}
       >
-        {wrongPick !== null ? "Nu e corect. Mai încearcă." : "Întrebarea se schimbă de fiecare dată."}
+        {locked
+          ? "Ai greșit de două ori. Ne întoarcem la modul copil…"
+          : wrongPick !== null
+            ? "Nu e corect. Mai ai o încercare."
+            : "Ai două încercări. Întrebarea se schimbă de fiecare dată."}
       </Text>
       <View style={{ flex: 1 }} />
       <View style={{ alignSelf: "stretch" }}>
