@@ -11,6 +11,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import YoutubePlayer from "react-native-youtube-iframe";
 
 import { Button, TopBar } from "@/components/ui";
+import { useKidAccess, useKidMode } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
 import { getStory } from "@/data/stories";
@@ -25,6 +26,9 @@ export default function VideoPlayerScreen() {
   const [favorite, toggleFavorite] = useFavorite("video", video?.youtubeId);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Modul copil: fără linkuri spre YouTube; când expiră timpul, playerul se oprește.
+  const { kid, can } = useKidAccess();
+  const { timeUp } = useKidMode();
 
   if (!video) {
     return (
@@ -35,7 +39,7 @@ export default function VideoPlayerScreen() {
     );
   }
 
-  const story = video.storySlug ? getStory(video.storySlug) : undefined;
+  const story = video.storySlug && can("stories") ? getStory(video.storySlug) : undefined;
   const next = videos.filter((v) => v.youtubeId !== video.youtubeId);
   const playerWidth = width - spacing.xl * 2;
   const playerHeight = Math.round((playerWidth * 9) / 16);
@@ -60,14 +64,18 @@ export default function VideoPlayerScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {/* Playerul */}
         <View style={[styles.player, { height: playerHeight }]}>
-          {failed ? (
+          {kid && timeUp ? (
+            <Image source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
+          ) : failed ? (
             <View style={styles.playerFallback}>
               <Image source={video.thumbnail} style={StyleSheet.absoluteFill} contentFit="cover" />
               <View style={styles.dim} />
               <Text style={[typography.label, { color: colors.white, textAlign: "center" }]}>
-                Videoclipul nu poate rula aici. Îl poți vedea pe YouTube.
+                {kid ? "Videoclipul nu poate rula acum. Alege altul." : "Videoclipul nu poate rula aici. Îl poți vedea pe YouTube."}
               </Text>
-              <Button label="Deschide pe YouTube" onPress={() => WebBrowser.openBrowserAsync(youtubeUrl(video.youtubeId))} />
+              {!kid && (
+                <Button label="Deschide pe YouTube" onPress={() => WebBrowser.openBrowserAsync(youtubeUrl(video.youtubeId))} />
+              )}
             </View>
           ) : (
             <>
@@ -118,6 +126,7 @@ export default function VideoPlayerScreen() {
             <Heart size={16} color={colors.pink} fill={favorite ? colors.pink : "transparent"} />
             <Text style={[styles.pillText, { color: colors.pinkText }]}>{favorite ? "La favorite" : "Favorit"}</Text>
           </Pressable>
+          {!kid && (
           <Pressable
             onPress={() => WebBrowser.openBrowserAsync(youtubeUrl(video.youtubeId))}
             accessibilityRole="link"
@@ -127,6 +136,7 @@ export default function VideoPlayerScreen() {
             <Text style={[styles.pillText, { color: colors.ink }]}>Pe YouTube</Text>
             <ArrowUpRight size={16} color={colors.ink} />
           </Pressable>
+          )}
         </View>
 
         {/* Povestea biblică cu același subiect */}

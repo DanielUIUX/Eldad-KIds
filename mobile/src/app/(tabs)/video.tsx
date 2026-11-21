@@ -10,6 +10,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Chip } from "@/components/ui";
+import { useKidAccess } from "@/context/kid-mode";
 import { shortDate, Video, videos, YOUTUBE_CHANNEL } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
 
@@ -26,6 +27,7 @@ function openVideo(v: Video) {
 export default function VideoScreen() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>(FILTERS[0]);
   const featured = videos[0]; // cel mai nou
+  const { kid } = useKidAccess();
   const sections = FILTERS.slice(1).filter((f) => !filter.group || f.group === filter.group);
 
   return (
@@ -118,7 +120,8 @@ export default function VideoScreen() {
           );
         })}
 
-        {/* Canalul YouTube: iese din aplicație (marcat cu săgeată) */}
+        {/* Canalul YouTube: iese din aplicație (marcat cu săgeată). Nu apare în modul copil. */}
+        {!kid && (
         <Pressable
           onPress={() => WebBrowser.openBrowserAsync(YOUTUBE_CHANNEL)}
           accessibilityRole="link"
@@ -138,6 +141,7 @@ export default function VideoScreen() {
           </View>
           <ArrowUpRight size={20} color={colors.pinkText} />
         </Pressable>
+        )}
 
         <View style={styles.note}>
           <ShieldCheck size={20} color={colors.cyanDark} />

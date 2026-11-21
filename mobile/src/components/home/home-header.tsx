@@ -4,6 +4,7 @@ import { Bell, Search, User } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Logo } from "@/components/ui";
+import { useKidAccess } from "@/context/kid-mode";
 import { useUnreadCount } from "@/data/notifications";
 import { firstName, initials, useSession } from "@/context/session";
 import { colors, sizes, spacing, typography } from "@/theme";
@@ -18,40 +19,53 @@ export function HomeHeader() {
   const { mode, parent } = useSession();
   const isParent = mode === "parent" && !!parent;
   const unread = useUnreadCount();
+  const { kid } = useKidAccess();
 
   return (
     <View style={styles.wrap}>
       <View style={styles.top}>
         <Logo width={104} />
-        <View style={styles.actions}>
-          <Pressable
-            onPress={() => router.push("/notificari")}
-            accessibilityRole="button"
-            accessibilityLabel={unread ? `Notificări, ${unread} ${unread === 1 ? "nouă" : "noi"}` : "Notificări"}
-            style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.soft }]}
-          >
-            <Bell size={22} color={colors.ink} />
-            {unread > 0 && <View style={styles.dot} />}
-          </Pressable>
-          <Pressable
-            onPress={() => router.navigate("/cont")}
-            accessibilityRole="button"
-            accessibilityLabel="Contul meu"
-            style={styles.avatar}
-          >
-            {isParent ? (
-              <Text style={styles.avatarText}>{initials(parent.name)}</Text>
-            ) : (
-              <User size={22} color={colors.violetDark} />
-            )}
-          </Pressable>
-        </View>
+        {/* Notificările și contul sunt pentru părinte: în modul copil nu apar. */}
+        {!kid && (
+          <View style={styles.actions}>
+            <Pressable
+              onPress={() => router.push("/notificari")}
+              accessibilityRole="button"
+              accessibilityLabel={
+                unread
+                  ? `Notificări, ${unread} ${unread === 1 ? "nouă" : "noi"}`
+                  : "Notificări"
+              }
+              style={({ pressed }) => [
+                styles.iconBtn,
+                pressed && { backgroundColor: colors.soft },
+              ]}
+            >
+              <Bell size={22} color={colors.ink} />
+              {unread > 0 && <View style={styles.dot} />}
+            </Pressable>
+            <Pressable
+              onPress={() => router.navigate("/cont")}
+              accessibilityRole="button"
+              accessibilityLabel="Contul meu"
+              style={styles.avatar}
+            >
+              {isParent ? (
+                <Text style={styles.avatarText}>{initials(parent.name)}</Text>
+              ) : (
+                <User size={22} color={colors.violetDark} />
+              )}
+            </Pressable>
+          </View>
+        )}
       </View>
 
       {/* Cine explorează fără cont nu vede salutul personalizat (specificația 5.5). */}
       {isParent ? (
         <View>
-          <Text style={[typography.body, styles.hello]}>{greetingFor(new Date().getHours())}</Text>
+          <Text style={[typography.body, styles.hello]}>
+            {greetingFor(new Date().getHours())}
+          </Text>
           <Text style={styles.name}>{firstName(parent.name)} 👋</Text>
         </View>
       ) : (
@@ -65,7 +79,9 @@ export function HomeHeader() {
         style={styles.search}
       >
         <Search size={20} color={colors.muted} />
-        <Text style={[typography.body, { color: colors.muted }]}>Caută cântece, povești, video…</Text>
+        <Text style={[typography.body, { color: colors.muted }]}>
+          Caută cântece, povești, video…
+        </Text>
       </Pressable>
     </View>
   );
@@ -73,7 +89,11 @@ export function HomeHeader() {
 
 const styles = StyleSheet.create({
   wrap: { gap: 18 },
-  top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  top: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   actions: { flexDirection: "row", alignItems: "center", gap: 10 },
   iconBtn: {
     width: sizes.touchMin,
@@ -104,9 +124,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  avatarText: { ...typography.buttonSmall, fontSize: 15, color: colors.violetDark },
+  avatarText: {
+    ...typography.buttonSmall,
+    fontSize: 15,
+    color: colors.violetDark,
+  },
   hello: { fontFamily: typography.label.fontFamily, color: colors.muted },
-  name: { ...typography.display, fontSize: 32, lineHeight: 36, color: colors.ink },
+  name: {
+    ...typography.display,
+    fontSize: 32,
+    lineHeight: 36,
+    color: colors.ink,
+  },
   search: {
     height: 52,
     flexDirection: "row",

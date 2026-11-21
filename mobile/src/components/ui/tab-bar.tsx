@@ -17,18 +17,20 @@ export const TABS: { key: TabKey; label: string; Icon: LucideIcon }[] = [
 type Props = {
   active: TabKey;
   onSelect?: (key: TabKey) => void;
+  /** Taburi ascunse (în modul copil: Cont și secțiunile oprite de părinte). */
+  hidden?: TabKey[];
 };
 
 /**
  * Tab Bar din Figma: 5 taburi. Tabul activ are fundal pink-soft și text ExtraBold
  * pink-text. Se lipește de marginea de jos și ține cont de bara de gesturi a telefonului.
  */
-export function TabBar({ active, onSelect }: Props) {
+export function TabBar({ active, onSelect, hidden }: Props) {
   const insets = useSafeAreaInsets();
 
   return (
     <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]} accessibilityRole="tablist">
-      {TABS.map(({ key, label, Icon }) => {
+      {TABS.filter((t) => !hidden?.includes(t.key)).map(({ key, label, Icon }) => {
         const on = key === active;
         return (
           <Pressable

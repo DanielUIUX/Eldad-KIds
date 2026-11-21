@@ -8,6 +8,7 @@ import { Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip } from "@/components/ui";
+import { useKidAccess } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { POPULAR, recentSearches, rememberSearch, ResultKind, search, SearchResult, SUGGESTIONS } from "@/data/search";
 import { colors, spacing, tones, typography } from "@/theme";
@@ -31,7 +32,14 @@ export default function SearchScreen() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<ResultKind | "all">(params.kind ?? "all");
 
-  const all = useMemo(() => search(query), [query]);
+  // În modul copil: doar ce a permis părintele (fără evenimente).
+  const { kid, can } = useKidAccess();
+  const allowedKind = (k: ResultKind) =>
+    k === "event" ? !kid : can(k === "song" ? "music" : k === "story" ? "stories" : "video");
+  const found = useMemo(() => search(query), [query]);
+  const all = found.filter((r) => allowedKind(r.kind));
+  const kinds = KINDS.filter((k) => k.kind === "all" || allowedKind(k.kind));
+  const popular = POPULAR.filter((r) => allowedKind(r.kind));
   const results = kind === "all" ? all : all.filter((r) => r.kind === kind);
   const hasQuery = query.trim().length > 0;
 
@@ -96,7 +104,7 @@ export default function SearchScreen() {
             contentContainerStyle={styles.chips}
             keyboardShouldPersistTaps="handled"
           >
-            {KINDS.map((k) => {
+            {kinds.map((k) => {
               const n = k.kind === "all" ? all.length : all.filter((r) => r.kind === k.kind).length;
               return (
                 <Chip
@@ -166,7 +174,7 @@ export default function SearchScreen() {
 
             <Text style={[typography.h2, { color: colors.ink }]}>Populare acum</Text>
             <View style={styles.popular}>
-              {POPULAR.map((r, i) => (
+              {popular.map((r, i) => (
                 <Pressable
                   key={r.id}
                   onPress={() => open(r)}
@@ -174,7 +182,7 @@ export default function SearchScreen() {
                   accessibilityLabel={`${i + 1}. ${r.title}`}
                   style={({ pressed }) => [
                     styles.popRow,
-                    i < POPULAR.length - 1 && styles.divider,
+                    i < popular.length - 1 && styles.divider,
                     pressed && { backgroundColor: colors.soft },
                   ]}
                 >

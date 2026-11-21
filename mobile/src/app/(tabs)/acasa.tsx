@@ -12,26 +12,30 @@ import { NextEvent } from "@/components/home/next-event";
 import { ShopCarousel } from "@/components/home/shop-carousel";
 import { StoryOfDay } from "@/components/home/story-of-day";
 import { VideoCarousel } from "@/components/home/video-carousel";
+import { useKidAccess } from "@/context/kid-mode";
 import { useSession } from "@/context/session";
 import { colors, spacing } from "@/theme";
 
 export default function Home() {
   const { mode, communityBannerClosed, closeCommunityBanner } = useSession();
   // Cine explorează fără cont nu vede bannerul comunității.
-  const showBanner = mode === "parent" && !communityBannerClosed;
+  // În modul copil se văd doar secțiunile permise de părinte; comunitatea, evenimentele
+  // și shopul sunt pentru adulți.
+  const { kid, can } = useKidAccess();
+  const showBanner = !kid && mode === "parent" && !communityBannerClosed;
 
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.content}>
         <HomeHeader />
-        <ContinueListening />
+        {can("music") && <ContinueListening />}
         {showBanner && <CommunityBanner onClose={closeCommunityBanner} />}
         <ExploreGrid />
-        <NewSongs />
-        <VideoCarousel />
-        <StoryOfDay />
-        <NextEvent />
-        <ShopCarousel />
+        {can("music") && <NewSongs />}
+        {can("video") && <VideoCarousel />}
+        {can("stories") && <StoryOfDay />}
+        {!kid && <NextEvent />}
+        {!kid && <ShopCarousel />}
       </ScrollView>
     </SafeAreaView>
   );

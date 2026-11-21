@@ -5,7 +5,9 @@ import { router } from "expo-router";
 import { Tabs, type BottomTabBarProps } from "expo-router/tabs";
 import { StyleSheet, View } from "react-native";
 
+import { KidStrip } from "@/components/kid";
 import { MiniPlayer, TabBar, type TabKey } from "@/components/ui";
+import { useKidAccess } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { formatTime } from "@/data/music";
 import { colors, spacing } from "@/theme";
@@ -14,9 +16,12 @@ function AppTabBar({ state, navigateToTab }: BottomTabBarProps) {
   const music = useMusicPlayer();
   const active = state.routes[state.index].name as TabKey;
   const track = music.current;
+  const { kid, hiddenTabs } = useKidAccess();
 
   return (
     <View style={styles.dock}>
+      {/* În modul copil: timpul rămas și lacătul pentru părinte, mereu la vedere. */}
+      {kid && <KidStrip />}
       {track && (
         <View style={styles.mini}>
           <MiniPlayer
@@ -33,6 +38,7 @@ function AppTabBar({ state, navigateToTab }: BottomTabBarProps) {
       )}
       <TabBar
         active={active}
+        hidden={hiddenTabs}
         onSelect={(key) => {
           const route = state.routes.find((r) => r.name === key);
           if (route && key !== active) navigateToTab(route.key);

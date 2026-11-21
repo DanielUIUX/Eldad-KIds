@@ -26,6 +26,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ProgressSlider } from "@/components/progress-slider";
 import { QueueSheet } from "@/components/queue-sheet";
+import { useKidAccess } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
 import { colors, tones, typography } from "@/theme";
@@ -37,6 +38,7 @@ export default function PlayerScreen() {
   const track = music.current;
   const [favorite, toggleFavorite] = useFavorite("song", music.current?.id);
   const [queueOpen, setQueueOpen] = useState(false);
+  const { kid } = useKidAccess();
 
   // Dacă playerul a fost oprit (X din mini player), ecranul nu mai are ce arăta.
   useEffect(() => {
@@ -144,6 +146,8 @@ export default function PlayerScreen() {
           <Tool label="Descarcă" onPress={soon("Descarcă")}>
             <Download size={22} color={colors.ink} />
           </Tool>
+          {/* „Trimite” deschide alte aplicații: nu apare în modul copil. */}
+          {!kid && (
           <Tool
             label="Trimite"
             onPress={() =>
@@ -152,6 +156,7 @@ export default function PlayerScreen() {
           >
             <Share2 size={22} color={colors.ink} />
           </Tool>
+          )}
           <Tool label="Lista" onPress={() => setQueueOpen(true)}>
             <List size={22} color={colors.ink} />
           </Tool>

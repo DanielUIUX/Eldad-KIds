@@ -4,6 +4,7 @@ import { BookOpen, LucideIcon, Music, Play, ShoppingBag } from "lucide-react-nat
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { SectionHeader } from "@/components/home/section-header";
+import { type KidSection, useKidAccess } from "@/context/kid-mode";
 import { colors, spacing, Tone, tones, typography } from "@/theme";
 
 const TILES: { name: string; sub: string; tone: Tone; Icon: LucideIcon; href: Href }[] = [
@@ -13,12 +14,21 @@ const TILES: { name: string; sub: string; tone: Tone; Icon: LucideIcon; href: Hr
   { name: "Shop Kids", sub: "Cărți pentru copii", tone: "pink", Icon: ShoppingBag, href: "/shop" },
 ];
 
+const SECTION: Partial<Record<string, KidSection>> = { "/muzica": "music", "/povesti": "stories", "/video": "video" };
+
 export function ExploreGrid() {
+  // În modul copil: fără Shop și fără secțiunile oprite de părinte.
+  const { kid, can } = useKidAccess();
+  const tiles = TILES.filter(({ href }) => {
+    const section = SECTION[href as string];
+    return section ? can(section) : !kid;
+  });
+
   return (
     <View style={styles.wrap}>
       <SectionHeader title="Explorează" />
       <View style={styles.grid}>
-        {TILES.map(({ name, sub, tone, Icon, href }) => {
+        {tiles.map(({ name, sub, tone, Icon, href }) => {
           const t = tones[tone];
           return (
             <Pressable

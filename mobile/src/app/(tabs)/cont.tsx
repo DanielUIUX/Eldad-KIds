@@ -122,7 +122,7 @@ export default function Account() {
 
         {/* Modul copil */}
         <Pressable
-          onPress={soon("Modul copil")}
+          onPress={go("/cont/modul-copil")}
           accessibilityRole="button"
           style={({ pressed }) => [styles.kid, pressed && { transform: [{ scale: 0.98 }] }]}
         >

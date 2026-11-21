@@ -54,7 +54,7 @@ export default function SafetyScreen() {
           sub="Ce vede copilul, timp de ecran, ieșire protejată"
           bg={colors.yellowSoft}
           fg={colors.yellowDark}
-          onPress={soon("Modul copil")}
+          onPress={() => router.push("/cont/modul-copil")}
         />
         <SettingRow
           Icon={ArrowUpRight}
