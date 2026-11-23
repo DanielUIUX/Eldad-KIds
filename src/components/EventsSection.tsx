@@ -21,22 +21,22 @@ const FEATURED_EVENT_IMAGE =
 
 const upcoming = [
   {
-    type: "Eveniment copii",
-    title: "Zi de bucurie Eldad Kids",
-    meta: "Suceava · 4–14 ani",
-    image: "/eldad-kids/events/zi-de-bucurie.svg",
+    type: "Atelier de Crăciun",
+    title: "Lumina din iesle",
+    meta: "Moșnița Veche · 4–12 ani",
+    image: "/eldad-kids/events/v1/atelier-creativ.svg",
   },
   {
-    type: "Muzică & familie",
-    title: "Cântăm împreună LIVE",
-    meta: "Câmpulung Moldovenesc · Toată familia",
-    image: "/eldad-kids/events/cantam-impreuna-live.svg",
+    type: "Seară de colinde",
+    title: "Colindăm împreună",
+    meta: "Timișoara · Toată familia",
+    image: "/eldad-kids/events/v1/cantam-impreuna.svg",
   },
   {
-    type: "Evanghelizare",
-    title: "O zi cu sens",
-    meta: "Bistrița · Copii & familii",
-    image: "/eldad-kids/events/o-zi-cu-sens.svg",
+    type: "Zi pentru copii",
+    title: "Acasă la Tatăl",
+    meta: "Dumbrăvița · 6–12 ani",
+    image: "/eldad-kids/events/v1/o-zi-cu-sens.svg",
   },
 ];
 
@@ -105,7 +105,7 @@ export function EventsSection() {
               </span>
               <span>
                 <MapPin size={17} />
-                Vatra Dornei
+                Moșnița Veche, Timiș
               </span>
               <span>
                 <Users size={17} />

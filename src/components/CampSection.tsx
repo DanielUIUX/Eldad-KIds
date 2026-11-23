@@ -112,7 +112,7 @@ export function CampSection() {
               </span>
               <span>
                 <MapPin size={15} />
-                Vatra Dornei
+                Moșnița Veche, Timiș
               </span>
               <span>
                 <Users size={15} />
