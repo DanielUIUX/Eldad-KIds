@@ -6,6 +6,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AppState } from "react-native";
 
+import { setKidActive } from "@/data/activity";
 import { usePersisted } from "@/utils/storage";
 
 export type ExitMethod = "math" | "hold";
@@ -54,6 +55,11 @@ export function KidModeProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = usePersisted<KidSettings>("kid.settings", DEFAULTS);
   const [clock, setClock] = usePersisted<Clock>("kid.clock", { day: "", used: 0, bonus: 0 }, forToday);
   const { used, bonus } = clock;
+
+  // Istoricul activității notează dacă ce se urmărește acum e în Modul copil.
+  useEffect(() => {
+    setKidActive(active);
+  }, [active]);
   const [foreground, setForeground] = useState(AppState.currentState === "active");
 
   useEffect(() => {

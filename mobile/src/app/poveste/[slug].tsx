@@ -14,6 +14,7 @@ import { BOOK, Mode, ModeSwitch, RoundButton } from "@/components/story/shared";
 import { Button } from "@/components/ui";
 import { useMusicPlayer } from "@/context/music-player";
 import { useReading } from "@/context/reading";
+import { useActivityTimer } from "@/data/activity";
 import { getStory } from "@/data/stories";
 import { colors, typography } from "@/theme";
 import { usePersisted } from "@/utils/storage";
@@ -39,6 +40,9 @@ export default function StoryScreen() {
   const [finished, setFinished] = useState(false);
   // Crește la „Citește din nou”, ca să pornească o carte nouă, de la copertă.
   const [round, setRound] = useState(0);
+
+  // Istoricul activității: cât a stat copilul în poveste, citind sau ascultând.
+  useActivityTimer("story", story?.slug, story?.title ?? "", !!story && !finished, mode === "listen" ? "Ascultată" : "Citită");
 
   const close = () => (router.canGoBack() ? router.back() : router.replace("/povesti"));
 

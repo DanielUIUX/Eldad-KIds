@@ -3,25 +3,7 @@
 // Fără cont: o invitație să-și facă unul, plus ce merge și fără cont.
 import { LinearGradient } from "expo-linear-gradient";
 import { router, type Href } from "expo-router";
-import {
-  CalendarDays,
-  ChevronRight,
-  Download,
-  Heart,
-  Info,
-  Lock,
-  LogOut,
-  Mail,
-  Palette,
-  Pencil,
-  Settings,
-  Shield,
-  ShoppingBag,
-  Smile,
-  Star,
-  Users,
-  Wrench,
-} from "lucide-react-native";
+import { CalendarDays, ChevronRight, Download, Heart, History, Info, Lock, LogOut, Mail, Palette, Pencil, Settings, Shield, ShoppingBag, Smile, Star, Users, Wrench } from "lucide-react-native";
 import { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -170,6 +152,14 @@ export default function Account() {
               bg={colors.yellowSoft}
               fg={colors.yellowDark}
               onPress={go("/cont/inscrieri")}
+            />
+            <SettingRow
+              Icon={History}
+              label="Istoric activitate"
+              sub="Ce s-a urmărit, ascultat și citit"
+              bg={colors.violetSoft}
+              fg={colors.violetDark}
+              onPress={go("/cont/activitate")}
               last
             />
           </SettingsGroup>

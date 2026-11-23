@@ -15,6 +15,7 @@ import { Button } from "@/components/ui";
 import { useKidAccess, useKidMode } from "@/context/kid-mode";
 import { useMusicPlayer } from "@/context/music-player";
 import { useFavorite } from "@/context/favorites";
+import { useActivityTimer } from "@/data/activity";
 import { getStory } from "@/data/stories";
 import { getVideo, shortDate, useVideos, youtubeUrl } from "@/data/videos";
 import { colors, spacing, typography } from "@/theme";
@@ -36,6 +37,9 @@ export default function VideoPlayerScreen() {
   const { kid, can } = useKidAccess();
   const { timeUp } = useKidMode();
   const online = useOnline();
+  // Istoricul activității: se numără doar cât videoclipul chiar rulează.
+  const [playing, setPlaying] = useState(false);
+  useActivityTimer("video", video?.youtubeId, video?.title ?? "", playing && !timeUp);
 
   if (!video) {
     return (
@@ -120,6 +124,8 @@ export default function VideoPlayerScreen() {
                 onReady={() => setReady(true)}
                 onError={() => setFailed(true)}
                 onChangeState={(state: string) => {
+                  if (state === "playing") setPlaying(true);
+                  else if (state === "paused" || state === "ended" || state === "unstarted") setPlaying(false);
                   // Muzica se oprește cât rulează videoclipul.
                   if (state === "playing" && music.playing) music.togglePlay();
                 }}
