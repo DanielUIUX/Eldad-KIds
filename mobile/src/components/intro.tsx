@@ -30,8 +30,15 @@ import { colors } from "@/theme";
 /** Care intrare se folosește: animația din cod sau videoclipul. */
 const INTRO_STYLE: "code" | "video" = "code";
 
-/** Aceeași lățime ca imaginea ecranului de pornire din app.json („imageWidth”). */
+/** Cât de lat e logoul în animație, după ce „crește”. */
 const LOGO_WIDTH = 240;
+/**
+ * Lățimea logoului pe ecranul de pornire al telefonului (app.json, „imageWidth”). Pe Android,
+ * ecranul de pornire arată imaginea printr-un cerc de 192 dp; un logo mai lat de ~170 dp ar
+ * fi tăiat la margini. Animația pornește de la această mărime, ca trecerea să nu se vadă.
+ */
+const SPLASH_LOGO_WIDTH = 164;
+const START_SCALE = SPLASH_LOGO_WIDTH / LOGO_WIDTH;
 /** Fundalul videoclipului și al ecranului de pornire (crem). */
 const CREAM = "#FBF3DE";
 
@@ -109,15 +116,16 @@ function CodeIntro({ onDone }: { onDone: () => void }) {
     opacity: (1 - span(ms.get(), FADE_FROM, TOTAL)) * (1 - out.get()),
   }));
 
-  // Logoul: sare la fiecare bătaie (cel mai tare la prima), se înclină puțin la început
-  // și crește ușor la ieșire.
+  // Logoul: crește la prima bătaie, sare ușor la fiecare, se înclină puțin la început
+  // și mai crește puțin la ieșire.
   const logo = useAnimatedStyle(() => {
     const t = ms.get();
     const bounce =
-      pulse(t, BEAT[0]) * 0.14 + pulse(t, BEAT[1]) * 0.07 + pulse(t, BEAT[2]) * 0.07 + pulse(t, BEAT[3]) * 0.1;
+      pulse(t, BEAT[0]) * 0.04 + pulse(t, BEAT[1]) * 0.07 + pulse(t, BEAT[2]) * 0.07 + pulse(t, BEAT[3]) * 0.1;
     return {
       transform: [
-        { scale: 1 + bounce + span(t, FADE_FROM, TOTAL) * 0.2 },
+        // Pornește mic, cât pe ecranul de pornire, și crește la prima bătaie.
+        { scale: START_SCALE + (1 - START_SCALE) * pop(t, BEAT[0], 460) + bounce + span(t, FADE_FROM, TOTAL) * 0.2 },
         { rotate: `${-4 * pulse(t, BEAT[0], 500)}deg` },
       ],
     };
@@ -351,7 +359,7 @@ function StillIntro({ onDone }: { onDone: () => void }) {
       <Animated.View style={styles.center}>
         <Image
           source={require("@/assets/images/logo.png")}
-          style={{ width: LOGO_WIDTH, height: LOGO_WIDTH / 2.17 }}
+          style={{ width: SPLASH_LOGO_WIDTH, height: SPLASH_LOGO_WIDTH / 2.17 }}
           contentFit="contain"
         />
       </Animated.View>
