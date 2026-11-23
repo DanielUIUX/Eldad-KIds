@@ -51,17 +51,18 @@ const BEAT = [150, 900, 1700, 2450];
  * Finalul cu strigătul copiilor: „Eldad Kids!” și apoi „Ieeeei!”, cu confetti.
  * Jingle-ul și strigătul sunt lipite într-un singur fișier (assets/audio/intro.m4a, făcut cu
  * tools/mix-intro.py), ca sunetul și animația să nu se decaleze. Momentele de mai jos sunt
- * măsurate pe acel fișier: strigătul începe la 2,72 s, bucuria la 4,4 s, sunetul ține 5,95 s.
+ * măsurate pe acel fișier: strigătul începe la 1,77 s (peste a treia bătaie, cu jingle-ul
+ * dat mai încet), bucuria la 3,15 s, iar sunetul ține 4,3 s.
  */
 const WITH_SHOUT: boolean = true;
 /** Când se aude „Eldad Kids!” (cele două părți) și când „Ieeeei!” (ms de la început). */
-const SHOUT_AT = 2720;
-const SHOUT_2_AT = 3450;
-const CHEER_AT = 4400;
+const SHOUT_AT = 1770;
+const SHOUT_2_AT = 2500;
+const CHEER_AT = 3150;
 
 /** Cât ține animația și de când începe să se estompeze. */
-const TOTAL = WITH_SHOUT ? 5950 : 3300;
-const FADE_FROM = WITH_SHOUT ? 5500 : 2950;
+const TOTAL = WITH_SHOUT ? 4300 : 3300;
+const FADE_FROM = WITH_SHOUT ? 3900 : 2950;
 
 const CONFETTI_COLORS = [colors.pink, colors.cyan, colors.yellow, colors.violet, colors.pinkSoft, colors.cyanSoft];
 /** Bucățile de confetti: direcție, distanță, mărime, formă. Fixe, ca să arate la fel de fiecare dată. */
