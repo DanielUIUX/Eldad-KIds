@@ -49,20 +49,19 @@ const BEAT = [150, 900, 1700, 2450];
 
 /**
  * Finalul cu strigătul copiilor: „Eldad Kids!” și apoi „Ieeeei!”, cu confetti.
- * Rămâne `false` până avem înregistrarea în assets/audio/intro.m4a (jingle + strigăt într-un
- * singur fișier, ca sunetul și animația să nu se decaleze). Momentele de mai jos se potrivesc
- * atunci după înregistrarea reală.
+ * Jingle-ul și strigătul sunt lipite într-un singur fișier (assets/audio/intro.m4a, făcut cu
+ * tools/mix-intro.py), ca sunetul și animația să nu se decaleze. Momentele de mai jos sunt
+ * măsurate pe acel fișier: strigătul începe la 2,72 s, bucuria la 4,4 s, sunetul ține 5,95 s.
  */
-// Pornit și fără sunet deocamdată, ca finalul cu confetti să poată fi văzut în aplicația
-// instalată; strigătul se adaugă în assets/audio/intro.m4a când vine înregistrarea.
 const WITH_SHOUT: boolean = true;
-/** Când se aude „Eldad Kids!” și când „Ieeeei!” (ms de la început). */
-const SHOUT_AT = 3000;
-const CHEER_AT = 4100;
+/** Când se aude „Eldad Kids!” (cele două părți) și când „Ieeeei!” (ms de la început). */
+const SHOUT_AT = 2720;
+const SHOUT_2_AT = 3450;
+const CHEER_AT = 4400;
 
 /** Cât ține animația și de când începe să se estompeze. */
-const TOTAL = WITH_SHOUT ? 5600 : 3300;
-const FADE_FROM = WITH_SHOUT ? 5200 : 2950;
+const TOTAL = WITH_SHOUT ? 5950 : 3300;
+const FADE_FROM = WITH_SHOUT ? 5500 : 2950;
 
 const CONFETTI_COLORS = [colors.pink, colors.cyan, colors.yellow, colors.violet, colors.pinkSoft, colors.cyanSoft];
 /** Bucățile de confetti: direcție, distanță, mărime, formă. Fixe, ca să arate la fel de fiecare dată. */
@@ -157,7 +156,9 @@ function CodeIntro({ onDone }: { onDone: () => void }) {
     let bounce =
       pulse(t, BEAT[0]) * 0.04 + pulse(t, BEAT[1]) * 0.07 + pulse(t, BEAT[2]) * 0.07 + pulse(t, BEAT[3]) * 0.1;
     // La strigăt logoul tresare, iar la „Ieeeei!” face saltul cel mare.
-    if (WITH_SHOUT) bounce += pulse(t, SHOUT_AT, 420) * 0.1 + pulse(t, CHEER_AT, 560) * 0.2;
+    if (WITH_SHOUT) {
+      bounce += pulse(t, SHOUT_AT, 420) * 0.1 + pulse(t, SHOUT_2_AT, 380) * 0.07 + pulse(t, CHEER_AT, 620) * 0.2;
+    }
     return {
       transform: [
         // Pornește mic, cât pe ecranul de pornire, și crește la prima bătaie.
