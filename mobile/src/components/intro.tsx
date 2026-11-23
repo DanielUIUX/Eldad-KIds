@@ -52,7 +52,7 @@ const BEAT = [150, 900, 1700, 2450];
  * Jingle-ul și strigătul sunt lipite într-un singur fișier (assets/audio/intro.m4a, făcut cu
  * tools/mix-intro.py), ca sunetul și animația să nu se decaleze. Momentele de mai jos sunt
  * măsurate pe acel fișier: strigătul începe la 1,77 s (peste a treia bătaie, cu jingle-ul
- * dat mai încet), bucuria la 3,15 s, iar sunetul ține 4,3 s.
+ * dat mai încet), bucuria la 3,15 s, iar sunetul ține 4,7 s.
  */
 const WITH_SHOUT: boolean = true;
 /** Când se aude „Eldad Kids!” (cele două părți) și când „Ieeeei!” (ms de la început). */
@@ -60,9 +60,13 @@ const SHOUT_AT = 1770;
 const SHOUT_2_AT = 2500;
 const CHEER_AT = 3150;
 
-/** Cât ține animația și de când începe să se estompeze. */
-const TOTAL = WITH_SHOUT ? 4300 : 3300;
-const FADE_FROM = WITH_SHOUT ? 3900 : 2950;
+/**
+ * Ecranul se estompează între FADE_FROM și FADE_TO. Intro-ul mai rămâne (nevăzut) până la
+ * TOTAL, ca bucuria copiilor să se termine firesc peste aplicație, nu să fie tăiată.
+ */
+const FADE_FROM = WITH_SHOUT ? 3950 : 2950;
+const FADE_TO = WITH_SHOUT ? 4350 : 3300;
+const TOTAL = WITH_SHOUT ? 4900 : 3300;
 
 const CONFETTI_COLORS = [colors.pink, colors.cyan, colors.yellow, colors.violet, colors.pinkSoft, colors.cyanSoft];
 /** Bucățile de confetti: direcție, distanță, mărime, formă. Fixe, ca să arate la fel de fiecare dată. */
@@ -147,7 +151,7 @@ function CodeIntro({ onDone }: { onDone: () => void }) {
   };
 
   const screen = useAnimatedStyle(() => ({
-    opacity: (1 - span(ms.get(), FADE_FROM, TOTAL)) * (1 - out.get()),
+    opacity: (1 - span(ms.get(), FADE_FROM, FADE_TO)) * (1 - out.get()),
   }));
 
   // Logoul: crește la prima bătaie, sare ușor la fiecare, se înclină puțin la început
@@ -163,7 +167,7 @@ function CodeIntro({ onDone }: { onDone: () => void }) {
     return {
       transform: [
         // Pornește mic, cât pe ecranul de pornire, și crește la prima bătaie.
-        { scale: START_SCALE + (1 - START_SCALE) * pop(t, BEAT[0], 460) + bounce + span(t, FADE_FROM, TOTAL) * 0.2 },
+        { scale: START_SCALE + (1 - START_SCALE) * pop(t, BEAT[0], 460) + bounce + span(t, FADE_FROM, FADE_TO) * 0.2 },
         { rotate: `${-4 * pulse(t, BEAT[0], 500) + (WITH_SHOUT ? 5 * pulse(t, CHEER_AT, 560) : 0)}deg` },
       ],
     };

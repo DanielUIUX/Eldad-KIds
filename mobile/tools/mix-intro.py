@@ -33,11 +33,13 @@ def read(path):
 
 
 jingle, shout, offset, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
+# Al cincilea argument (opțional): cât de lungă e stingerea de la final, în secunde.
+fade_seconds = float(sys.argv[5]) if len(sys.argv) > 5 else 0.45
 jl, jr = read(jingle)
 sl, sr_ = read(shout)
 start = int(offset * SR)
 n = max(len(jl), start + len(sl))
-fade = int(0.45 * SR)  # coada strigătului se stinge lin
+fade = int(fade_seconds * SR)  # coada strigătului se stinge lin
 gain_shout = 1.15
 frames = []
 for i in range(n):
