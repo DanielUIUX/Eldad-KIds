@@ -53,9 +53,9 @@ const BEAT = [150, 900, 1700, 2450];
  * singur fișier, ca sunetul și animația să nu se decaleze). Momentele de mai jos se potrivesc
  * atunci după înregistrarea reală.
  */
-// Deocamdată e pornit doar în Expo Go (dezvoltare), ca finalul cu confetti să poată fi văzut
-// înainte să existe sunetul; în aplicația instalată rămâne oprit. Când vine înregistrarea: `true`.
-const WITH_SHOUT: boolean = __DEV__;
+// Pornit și fără sunet deocamdată, ca finalul cu confetti să poată fi văzut în aplicația
+// instalată; strigătul se adaugă în assets/audio/intro.m4a când vine înregistrarea.
+const WITH_SHOUT: boolean = true;
 /** Când se aude „Eldad Kids!” și când „Ieeeei!” (ms de la început). */
 const SHOUT_AT = 3000;
 const CHEER_AT = 4100;
