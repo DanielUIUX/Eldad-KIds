@@ -3962,34 +3962,6 @@ function pageTitle(c, title, sub) { const g = F('Title', 'VERTICAL', { gap: 4 })
 function starRow(n, of, size) { const r = F('Stars', 'HORIZONTAL', { gap: 3 }); for (let k = 0; k < of; k++) r.appendChild(I(ic.star, k < n ? 'yellow' : '#e7e0d2', size || 14, true)); return r; }
 function closeOnArt(parent) { const b = box('Închide', 'paper', 44, 22); b.appendChild(I(ic.x, 'ink', 20)); parent.appendChild(b); return b; }
 
-function buildGamesHub() {
-  const s = gmScreen(GM.hub, true); const c = body(s, 24, false); c.paddingTop = 58;
-  topBar(c, '');
-  pageTitle(c, 'Jocuri', 'Învață poveștile Bibliei jucându-te.');
-  // jocul principal: ilustrația e cartea de vizită
-  const fe = F('Game · Quiz', 'VERTICAL', { gap: 12 }); add(c, fe, true);
-  const hero = artBox('Hero Art', ILL.david, 350, 220, 26, [0, 0.05, 1]); fe.appendChild(hero); hero.layoutSizingHorizontal = 'FILL';
-  const ft = F('Text', 'HORIZONTAL', { gap: 12, align: 'CENTER' }); add(fe, ft, true);
-  const tt = F('t', 'VERTICAL', { gap: 2 }); add(ft, tt, true); tt.appendChild(T('Știi povestea?', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, lh: 105 })); add(tt, T('Cinci întrebări după fiecare poveste. Răspunsurile se citesc și cu voce.', { st: 'SemiBold', sz: 14, c: 'muted', wrap: true, lh: 145 }), true);
-  const go = box('Play', 'pink', 52, 26); go.appendChild(I(ic.play, 'paper', 20, true)); ft.appendChild(go);
-  // celelalte jocuri, ca listă simplă
-  const list = F('More Games', 'VERTICAL', {}); add(c, list, true);
-  [['Guess', 'Ce poveste e asta?', 'Privești un detaliu și ghicești povestea.', ILL.daniel], ['Memory', 'Memorie biblică', 'Întorci cărțile și găsești perechile.', ILL.furtuna], ['Verse', 'Versetul săptămânii', 'Pui cuvintele la locul lor și înveți versetul.', ILL.samuel]].forEach(([n, t, d, ill], i, a) => {
-    const r = F('Game · ' + n, 'HORIZONTAL', { gap: 14, align: 'CENTER', py: 14 }); add(list, r, true);
-    if (i < a.length - 1) { r.strokes = [P(PAPER_LINE)]; r.strokeTopWeight = 0; r.strokeLeftWeight = 0; r.strokeRightWeight = 0; r.strokeBottomWeight = 1; r.strokeAlign = 'INSIDE'; }
-    r.appendChild(artBox('Thumb', ill, 64, 64, 18, ill.face));
-    const tx = F('t', 'VERTICAL', { gap: 2 }); add(r, tx, true); tx.appendChild(T(t, { f: 'Baloo 2', st: 'ExtraBold', sz: 19, lh: 110 })); add(tx, T(d, { st: 'SemiBold', sz: 13, c: 'muted', wrap: true, lh: 140 }), true);
-    r.appendChild(I(ic.chev, 'muted', 20));
-  });
-  // stickerele: obiectul memorabil
-  const sh = F('Stickers Head', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, sh, true);
-  sh.appendChild(T('Stickerele tale', { f: 'Baloo 2', st: 'ExtraBold', sz: 21 })); sh.appendChild(T('4 din 12', { st: 'Bold', sz: 14, c: 'muted' }));
-  const sr = F('Stickers Row', 'HORIZONTAL', { gap: -10, align: 'CENTER' }); add(c, sr, true);
-  [[ILL.david, -8], [ILL.furtuna, 5], [ILL.daniel, -3], [ILL.painile, 7], [ILL.samuel, -5, true]].forEach(([ill, rot, locked]) => sr.appendChild(sticker(ill.title, ill, 84, rot, locked)));
-  const see = F('See Stickers', 'HORIZONTAL', { justify: 'CENTER' }); add(c, see, true); see.appendChild(T('Vezi colecția', { st: 'ExtraBold', sz: 14, c: 'pink-text' }));
-  add(c, T('Jocurile nu au reclame, cumpărături sau clasamente. Le vezi și în Istoric activitate.', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, center: true, lh: 145 }), true);
-  return s;
-}
 function buildStoryPick() {
   const s = gmScreen(GM.pick, true); const c = body(s, 22, false); c.paddingTop = 58;
   topBar(c, '');
@@ -4095,27 +4067,6 @@ function buildMemoryGame() {
   add(fb, T('Pereche! Dumnezeu a închis gura leilor, iar Daniel a fost în siguranță.', { st: 'Bold', sz: 14, wrap: true, lh: 140 }), true);
   return s;
 }
-function buildVerseGame() {
-  const s = gmScreen(GM.verse, false); s.paddingLeft = s.paddingRight = 24; s.paddingTop = 54; s.paddingBottom = 30; s.itemSpacing = 22;
-  const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(s, tb, true);
-  const x = box('Închide', 'paper', 44, 22); hairline(x); x.appendChild(I(ic.x, 'ink', 20)); tb.appendChild(x);
-  const lb = box('Ascultă', 'paper', 44, 22); hairline(lb); lb.appendChild(I(icE.volume, 'ink', 20)); tb.appendChild(lb);
-  s.appendChild(T('Versetul săptămânii', { st: 'Bold', sz: 14, c: 'muted' }));
-  const words = F('Sentence', 'HORIZONTAL', { gap: 10 }); words.layoutWrap = 'WRAP'; words.counterAxisSpacing = 14; add(s, words, true);
-  ['Domnul', 'este', 'Păstorul', null, null, 'nu', 'voi', 'duce', 'lipsă', 'de', 'nimic.'].forEach((w, i) => {
-    if (w) words.appendChild(T(w, { f: 'Baloo 2', st: 'ExtraBold', sz: 34, lh: 110 }));
-    else { const slot = F('Blank ' + i, 'VERTICAL', {}); slot.primaryAxisSizingMode = 'FIXED'; slot.counterAxisSizingMode = 'FIXED'; slot.resize(78, 40); slot.strokes = [P('pink')]; slot.strokeTopWeight = 0; slot.strokeLeftWeight = 0; slot.strokeRightWeight = 0; slot.strokeBottomWeight = 3; slot.strokeAlign = 'INSIDE'; words.appendChild(slot); }
-  });
-  s.appendChild(T('Psalmul 23:1', { st: 'Bold', sz: 14, c: 'muted' }));
-  spacer(s);
-  s.appendChild(T('Alege cuvintele care lipsesc', { st: 'Bold', sz: 14, c: 'muted' }));
-  const bank = F('Word Bank', 'HORIZONTAL', { gap: 10 }); bank.layoutWrap = 'WRAP'; bank.counterAxisSpacing = 10; add(s, bank, true);
-  ['lumina', 'meu:', 'iubit', 'cel bun'].forEach(w => { const ch = F('Word · ' + w, 'HORIZONTAL', { fill: 'paper', r: 18, px: 18, py: 12 }); hairline(ch); ch.appendChild(T(w, { f: 'Baloo 2', st: 'ExtraBold', sz: 21 })); bank.appendChild(ch); });
-  const wk = F('Week', 'HORIZONTAL', { gap: 8, align: 'CENTER' }); add(s, wk, true);
-  ['L', 'Ma', 'Mi', 'J', 'V', 'S', 'D'].forEach((d, i) => { const b = box('Day ' + d, i < 3 ? 'ink' : 'paper', 36, 18); if (i >= 3) hairline(b); b.appendChild(T(d, { st: 'ExtraBold', sz: 12, c: i < 3 ? 'paper' : 'muted' })); wk.appendChild(b); });
-  wk.appendChild(T('Repetat 3 zile', { st: 'Bold', sz: 13, c: 'muted' }));
-  return s;
-}
 function buildStickers() {
   const s = gmScreen(GM.stickers, true); const c = body(s, 22, false); c.paddingTop = 58;
   topBar(c, '');
@@ -4130,6 +4081,128 @@ function buildStickers() {
   });
   return s;
 }
+// --- Jocuri (v3): fiecare joc are cardul lui, cu o mică imagine a felului în care se joacă ---
+GM.passage = 'Citește din Biblie · Psalmul 23';
+const PSALM23 = [
+  'Domnul este Păstorul meu: nu voi duce lipsă de nimic.',
+  'El mă paște în pășuni verzi și mă duce la ape de odihnă;',
+  'îmi înviorează sufletul și mă povățuiește pe cărări drepte, din pricina Numelui Său.',
+  'Chiar dacă ar fi să umblu prin valea umbrei morții, nu mă tem de niciun rău, căci Tu ești cu mine. Toiagul și nuiaua Ta mă mângâie.',
+  'Tu îmi întinzi masa în fața potrivnicilor mei; îmi ungi capul cu untdelemn și paharul meu este plin de dat peste el.',
+  'Da, fericirea și îndurarea mă vor însoți în toate zilele vieții mele și voi locui în Casa Domnului până la sfârșitul zilelor mele.',
+];
+function gameTile(name, bg, w, h) { const f = F('Game · ' + name, 'VERTICAL', { fill: bg, r: 28, px: 14, py: 14, gap: 10 }); f.primaryAxisSizingMode = 'FIXED'; f.counterAxisSizingMode = 'FIXED'; f.resize(w, h); f.clipsContent = true; return f; }
+function tileText(f, title, sub) { const t = F('Text', 'VERTICAL', { gap: 2 }); add(f, t, true); add(t, T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 20, wrap: true, lh: 105 }), true); add(t, T(sub, { st: 'SemiBold', sz: 12, c: 'ink', wrap: true, lh: 135 }), true); t.children[1].opacity = 0.7; return t; }
+function quizPreview(w) {
+  const p = figma.createFrame(); p.name = 'Preview'; p.resize(w, 210); p.fills = []; p.clipsContent = false;
+  const a = artBox('Art', ILL.david, w, 150, 20, [0.12, 0.02, 0.7]); p.appendChild(a);
+  [['O sabie', false, 112], ['O praștie', true, 150]].forEach(([l, good, y], i) => {
+    const pill = F('Pill', 'HORIZONTAL', { fill: good ? '#e9f6ea' : 'paper', r: 14, px: 10, py: 7, gap: 6, align: 'CENTER' }); p.appendChild(pill);
+    pill.strokes = [P(good ? HEX.success : PAPER_LINE)]; pill.strokeWeight = good ? 2 : 1; pill.strokeAlign = 'INSIDE';
+    pill.appendChild(T(l, { st: 'ExtraBold', sz: 12 })); if (good) pill.appendChild(I(ic.check, HEX.success, 12));
+    pill.x = i ? w - 92 : 8; pill.y = y + 20; pill.rotation = i ? -3 : 2;
+  });
+  return p;
+}
+function lensPreview(w) {
+  const p = figma.createFrame(); p.name = 'Preview'; p.resize(w, 104); p.fills = []; p.clipsContent = false;
+  const d = 92; const lens = figma.createEllipse(); lens.name = 'Lens'; lens.resize(d, d); art(lens, ILL.daniel, ILL.daniel.detail); lens.strokes = [P('ink')]; lens.strokeWeight = 5; lens.strokeAlign = 'INSIDE'; p.appendChild(lens); lens.x = 6; lens.y = 2;
+  const hd = figma.createRectangle(); hd.name = 'Handle'; hd.resize(14, 44); hd.cornerRadius = 7; hd.fills = [P('ink')]; hd.rotation = 40; p.appendChild(hd); hd.x = 84; hd.y = 84;
+  return p;
+}
+function memoryPreview(w) {
+  const p = figma.createFrame(); p.name = 'Preview'; p.resize(w, 104); p.fills = []; p.clipsContent = false;
+  const mk = (x, rot, ill) => { const c = figma.createFrame(); c.resize(58, 76); c.cornerRadius = 12; c.fills = [P(ill ? 'paper' : 'pink')]; c.clipsContent = true; if (ill) { const a = artBox('Art', ill, 50, 68, 9, ill.face); c.appendChild(a); a.x = 4; a.y = 4; } else { const st = I(ic.star, 'paper', 18, true); c.appendChild(st); st.x = 20; st.y = 29; } p.appendChild(c); c.x = x; c.y = 14; c.rotation = rot; };
+  mk(4, 10, null); mk(46, 0, ILL.furtuna); mk(90, -10, ILL.furtuna);
+  return p;
+}
+function buildGamesHub() {
+  const s = gmScreen(GM.hub, true); const c = body(s, 22, false); c.paddingTop = 58;
+  const top = F('Top', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(c, top, true);
+  const back = box('Înapoi', 'paper', 44, 22); hairline(back); back.appendChild(I(ic.back, 'ink', 22)); top.appendChild(back);
+  const chip = F('Stickers Chip', 'HORIZONTAL', { fill: 'paper', r: 22, px: 6, py: 6, gap: 8, align: 'CENTER' }); hairline(chip); top.appendChild(chip);
+  chip.appendChild(sticker('mini', ILL.david, 32, -6)); chip.appendChild(T('4 stickere', { st: 'ExtraBold', sz: 13 })); chip.paddingRight = 12;
+  pageTitle(c, 'Jocuri', 'Patru jocuri din poveștile Bibliei.');
+  // grila: quiz-ul înalt în stânga, două jocuri mici în dreapta, versetul pe toată lățimea
+  const grid = F('Games Grid', 'HORIZONTAL', { gap: 12 }); add(c, grid, true);
+  const quiz = gameTile('Quiz', 'pink-soft', 169, 372); grid.appendChild(quiz);
+  quiz.appendChild(quizPreview(141)); spacer(quiz); tileText(quiz, 'Știi povestea?', 'Cinci întrebări după fiecare poveste.');
+  const qb = F('Bottom', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(quiz, qb, true); qb.appendChild(T('6 povești', { st: 'Bold', sz: 12, c: 'pink-text' })); const pb = box('Play', 'pink', 40, 20); pb.appendChild(I(ic.play, 'paper', 16, true)); qb.appendChild(pb);
+  const col = F('Column', 'VERTICAL', { gap: 12 }); grid.appendChild(col);
+  const guess = gameTile('Guess', 'cyan-soft', 169, 180); col.appendChild(guess); guess.appendChild(lensPreview(141)); tileText(guess, 'Ce poveste e asta?', 'Ghicești din detaliu.');
+  const memo = gameTile('Memory', 'yellow-soft', 169, 180); col.appendChild(memo); memo.appendChild(memoryPreview(141)); tileText(memo, 'Memorie', 'Perechi din povești.');
+  // versetul săptămânii
+  const vs = F('Game · Verse', 'VERTICAL', { fill: 'violet-soft', r: 28, px: 18, py: 18, gap: 10 }); add(c, vs, true);
+  const vh = F('Head', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(vs, vh, true);
+  vh.appendChild(T('Versetul săptămânii', { f: 'Baloo 2', st: 'ExtraBold', sz: 20 })); vh.appendChild(T('24–30 noiembrie', { st: 'Bold', sz: 12, c: 'violetD' }));
+  const line = F('Verse Preview', 'HORIZONTAL', { gap: 8, align: 'MAX' }); line.layoutWrap = 'WRAP'; line.counterAxisSpacing = 6; add(vs, line, true);
+  ['Domnul', 'este', 'Păstorul', null].forEach(w => { if (w) line.appendChild(T(w, { f: 'Baloo 2', st: 'ExtraBold', sz: 24, c: 'violetD', lh: 110 })); else { const b = figma.createRectangle(); b.name = 'Blank'; b.resize(64, 3); b.cornerRadius = 2; b.fills = [P('violetD')]; line.appendChild(b); } });
+  const vb = F('Bottom', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(vs, vb, true); vb.appendChild(T('Psalmul 23:1, pasul 2 din 3', { st: 'Bold', sz: 12, c: 'ink' })); const vp = box('Play', 'violetD', 40, 20); vp.appendChild(I(ic.play, 'paper', 16, true)); vb.appendChild(vp);
+  // îndemnul la citit din Scriptură
+  const rd = F('Read Passage', 'HORIZONTAL', { fill: 'paper', r: 24, px: 12, py: 12, gap: 14, align: 'CENTER' }); hairline(rd); add(c, rd, true);
+  rd.appendChild(artBox('Thumb', ILL.david, 76, 96, 16, [0, 0.45, 0.42]));
+  const rt = F('Text', 'VERTICAL', { gap: 4 }); add(rd, rt, true);
+  rt.appendChild(T('Citiți împreună Psalmul 23', { f: 'Baloo 2', st: 'ExtraBold', sz: 18, lh: 110 }));
+  add(rt, T('Pasajul din care vine versetul săptămânii. Șase versete, cam trei minute.', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true, lh: 140 }), true);
+  rt.appendChild(T('Deschide Biblia', { st: 'ExtraBold', sz: 13, c: 'pink-text' }));
+  add(c, T('Fără reclame, cumpărături sau clasamente. Jocurile apar și în Istoric activitate.', { st: 'SemiBold', sz: 12, c: 'muted', wrap: true, center: true, lh: 145 }), true);
+  return s;
+}
+function buildVerseGame() {
+  const s = gmScreen(GM.verse, false); s.paddingLeft = s.paddingRight = 24; s.paddingTop = 54; s.paddingBottom = 30; s.itemSpacing = 20;
+  const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); add(s, tb, true);
+  const x = box('Închide', 'paper', 44, 22); hairline(x); x.appendChild(I(ic.x, 'ink', 20)); tb.appendChild(x);
+  const tt = F('Title', 'VERTICAL', { align: 'CENTER' }); tb.appendChild(tt); tt.appendChild(T('Versetul săptămânii', { st: 'ExtraBold', sz: 15 })); tt.appendChild(T('24–30 noiembrie', { st: 'Bold', sz: 12, c: 'muted' }));
+  const lb = box('Ascultă', 'paper', 44, 22); hairline(lb); lb.appendChild(I(icE.volume, 'ink', 20)); tb.appendChild(lb);
+  // cei trei pași de învățare (o secvență reală)
+  const steps = F('Steps', 'HORIZONTAL', { gap: 6 }); add(s, steps, true);
+  [['Citește', 'done'], ['Completează', 'now'], ['Spune-l din memorie', 'next']].forEach(([l, st], i) => {
+    const it = F('Step ' + (i + 1), 'VERTICAL', { gap: 6 }); grow(steps, it); it.layoutSizingVertical = 'HUG';
+    const r = figma.createRectangle(); r.name = 'Bar'; r.resize(100, 5); r.cornerRadius = 3; r.fills = [P(st === 'next' ? PAPER_LINE : st === 'now' ? 'pink' : 'ink')]; it.appendChild(r); r.layoutSizingHorizontal = 'FILL';
+    it.appendChild(T((i + 1) + '. ' + l, { st: st === 'now' ? 'ExtraBold' : 'Bold', sz: 12, c: st === 'next' ? 'muted' : 'ink' }));
+  });
+  const words = F('Sentence', 'HORIZONTAL', { gap: 10 }); words.layoutWrap = 'WRAP'; words.counterAxisSpacing = 14; add(s, words, true);
+  ['Domnul', 'este', 'Păstorul', null, null, 'nu', 'voi', 'duce', 'lipsă', 'de', 'nimic.'].forEach((w, i) => {
+    if (w) words.appendChild(T(w, { f: 'Baloo 2', st: 'ExtraBold', sz: 34, lh: 110 }));
+    else { const slot = F('Blank ' + i, 'VERTICAL', {}); slot.primaryAxisSizingMode = 'FIXED'; slot.counterAxisSizingMode = 'FIXED'; slot.resize(78, 40); slot.strokes = [P('pink')]; slot.strokeTopWeight = 0; slot.strokeLeftWeight = 0; slot.strokeRightWeight = 0; slot.strokeBottomWeight = 3; slot.strokeAlign = 'INSIDE'; words.appendChild(slot); }
+  });
+  s.appendChild(T('Psalmul 23:1', { st: 'Bold', sz: 14, c: 'muted' }));
+  s.appendChild(T('Alege cuvintele care lipsesc', { st: 'Bold', sz: 14, c: 'muted' }));
+  const bank = F('Word Bank', 'HORIZONTAL', { gap: 10 }); bank.layoutWrap = 'WRAP'; bank.counterAxisSpacing = 10; add(s, bank, true);
+  ['lumina', 'meu:', 'iubit', 'cel bun'].forEach(w => { const ch = F('Word · ' + w, 'HORIZONTAL', { fill: 'paper', r: 18, px: 18, py: 12 }); hairline(ch); ch.appendChild(T(w, { f: 'Baloo 2', st: 'ExtraBold', sz: 21 })); bank.appendChild(ch); });
+  spacer(s);
+  const rd = F('Read Passage', 'HORIZONTAL', { fill: 'paper', r: 22, px: 12, py: 12, gap: 12, align: 'CENTER' }); hairline(rd); add(s, rd, true);
+  rd.appendChild(artBox('Thumb', ILL.david, 52, 52, 14, [0, 0.45, 0.42]));
+  const rt = F('Text', 'VERTICAL', { gap: 2 }); add(rd, rt, true); rt.appendChild(T('Citește tot Psalmul 23', { st: 'ExtraBold', sz: 15 })); rt.appendChild(T('De unde vine versetul, cu părinții', { st: 'SemiBold', sz: 12, c: 'muted' }));
+  rd.appendChild(I(ic.chev, 'muted', 20));
+  return s;
+}
+function buildPassage() {
+  const s = gmScreen(GM.passage, true); s.itemSpacing = -28;
+  const hero = figma.createFrame(); hero.name = 'Hero'; hero.resize(390, 280); hero.clipsContent = true; s.appendChild(hero); hero.layoutSizingHorizontal = 'FILL';
+  hero.appendChild(artBox('Story Art', ILL.david, 390, 280, 0, [0, 0.3, 0.72]));
+  const tb = F('Top Bar', 'HORIZONTAL', { justify: 'SPACE_BETWEEN', align: 'CENTER' }); hero.appendChild(tb); tb.primaryAxisSizingMode = 'FIXED'; tb.resize(350, 44); tb.x = 20; tb.y = 54;
+  tb.appendChild(roundBtn('Înapoi', ic.back, 'ink')); const rt = F('Right', 'HORIZONTAL', { gap: 8 }); tb.appendChild(rt); rt.appendChild(roundBtn('Mărime text', ic.text, 'ink')); rt.appendChild(roundBtn('Ascultă', icE.volume, 'ink'));
+  const c = F('Content', 'VERTICAL', { fill: 'warm', px: 24, gap: 18 }); c.paddingTop = 26; c.paddingBottom = 40; c.topLeftRadius = c.topRightRadius = 28; s.appendChild(c); c.layoutSizingHorizontal = 'FILL';
+  const tt = F('Title', 'VERTICAL', { gap: 4 }); add(c, tt, true); tt.appendChild(T('Psalmul 23', { f: 'Baloo 2', st: 'ExtraBold', sz: 34, lh: 100 })); tt.appendChild(T('Un psalm al lui David, păstorul care a ajuns rege', { st: 'SemiBold', sz: 14, c: 'muted' }));
+  const txt = F('Passage', 'VERTICAL', { gap: 12 }); add(c, txt, true);
+  PSALM23.forEach((v, i) => {
+    const row = F('Verse ' + (i + 1), 'HORIZONTAL', { gap: 10, px: i === 0 ? 12 : 0, py: i === 0 ? 10 : 0, r: 14, fill: i === 0 ? 'pink-soft' : null }); add(txt, row, true);
+    row.appendChild(T(String(i + 1), { f: 'Baloo 2', st: 'ExtraBold', sz: 15, c: 'pink-text' }));
+    const vt = F('t', 'VERTICAL', { gap: 4 }); add(row, vt, true);
+    add(vt, T(v, { sz: 19, wrap: true, lh: 160, st: i === 0 ? 'SemiBold' : 'Regular' }), true);
+    if (i === 0) vt.appendChild(T('Versetul săptămânii', { st: 'ExtraBold', sz: 12, c: 'pink-text' }));
+  });
+  const talk = F('Talk', 'VERTICAL', { fill: 'paper', r: 22, px: 16, py: 16, gap: 10 }); hairline(talk); add(c, talk, true);
+  talk.appendChild(T('Vorbiți împreună', { f: 'Baloo 2', st: 'ExtraBold', sz: 20 }));
+  ['Ce face un păstor pentru oile lui?', 'În ce fel are Dumnezeu grijă de tine, ca un păstor?', 'Când ți-e frică, ce îți amintește versetul 4?'].forEach((q, i) => {
+    const r = F('Question', 'HORIZONTAL', { gap: 10 }); add(talk, r, true); r.appendChild(T(String(i + 1) + '.', { st: 'ExtraBold', sz: 15, c: 'violetD' })); add(r, T(q, { st: 'SemiBold', sz: 15, wrap: true, lh: 145 }), true);
+  });
+  btnP(c, 'Am citit împreună');
+  add(c, T('Traducerea Dumitru Cornilescu', { st: 'SemiBold', sz: 12, c: 'muted', center: true }), true);
+  return s;
+}
+
 async function addGameEntries() {
   const out = [];
   for (const name of ['Home', '05 Home · CTA după login']) {
@@ -4150,7 +4223,7 @@ async function buildGameScreens() {
   let sec = figma.currentPage.children.find(n => n.type === 'SECTION' && n.name === GM_SEC);
   if (sec) for (const k of sec.children.slice()) k.remove();
   else { const secs = figma.currentPage.children.filter(n => n.type === 'SECTION'); const bottom = Math.max(...secs.map(n => n.y + n.height)); sec = figma.createSection(); sec.name = GM_SEC; sec.x = 360; sec.y = bottom + 320; sec.fills = [{ type: 'SOLID', color: hx('#f3f1ec') }]; }
-  const frames = [buildGamesHub(), buildStoryPick(), quizQ(GM.q, ''), quizQ(GM.wrong, 'wrong'), quizQ(GM.right, 'right'), buildQuizDone(), buildGuessGame(), buildMemoryGame(), buildVerseGame(), buildStickers()];
+  const frames = [buildGamesHub(), buildStoryPick(), quizQ(GM.q, ''), quizQ(GM.wrong, 'wrong'), quizQ(GM.right, 'right'), buildQuizDone(), buildGuessGame(), buildMemoryGame(), buildVerseGame(), buildPassage(), buildStickers()];
   let x = 80, h = 0; for (const f of frames) { sec.appendChild(f); f.x = x; f.y = 160; x += 470; h = Math.max(h, f.height); }
   sec.resizeWithoutConstraints(x, h + 240);
   report.push('   ' + frames.length + ' ecrane în „' + GM_SEC + '”, cu ilustrațiile reale');
@@ -4163,8 +4236,10 @@ async function linkGames() {
   await link(GM.hub, byName('Game · Guess'), GM.guess);
   await link(GM.hub, byName('Game · Memory'), GM.memo);
   await link(GM.hub, byName('Game · Verse'), GM.verse);
-  await link(GM.hub, byName('See Stickers'), GM.stickers);
-  await link(GM.hub, byName('Stickers Row'), GM.stickers);
+  await link(GM.hub, byName('Stickers Chip'), GM.stickers);
+  await link(GM.hub, byName('Read Passage'), GM.passage);
+  await link(GM.verse, byName('Read Passage'), GM.passage);
+  await link(GM.passage, 'Am citit împreună', GM.hub);
   await link(GM.pick, byName('Story Quiz · David și uriașul Goliat'), GM.q);
   await link(GM.q, byName('Answer · O sabie și un scut'), GM.wrong);
   await link(GM.q, byName('Answer · Armura regelui Saul'), GM.wrong);
