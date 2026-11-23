@@ -27,7 +27,14 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'viewport'` (**setarea actuală**): ecranele trec de la 390 × 844 (iPhone) la **390 × 867**, proporția 20:9 a telefoanelor Android moderne (ex. Xiaomi 13T Pro). Pe aceste telefoane, în prototip, tab bar-ul și barele de jos stau acum lipite de marginea ecranului, fără conținut vizibil sub ele. Mută barele fixe, ferestrele de jos și fundalurile întunecate, apoi reface cartea și animația. Constanta `VH` din `src/main.js` controlează înălțimea pentru toate ecranele noi.
+- `'episode'` (**setarea actuală**): **Emisiuni · episodul de probă** („Noe și promisiunea curcubeului”), în secțiunea „6 · EMISIUNI · EPISOD”, după propunerea echipei Eldad (lecția biblică, cultură generală, lucru manual, joc de recapitulare):
+  - **Episod · Detaliu**: video, drumul celor 4 părți (Lecția ✓, Știai că? ✓, Atelier, Joc), ideea principală + întrebarea pentru acasă, 3 carduri „Știai că?”, cardul atelierului, cardul jocului și „Trimite creația” (pentru părinți);
+  - **Atelier** (toate lucrurile manuale + „Creațiile voastre”), **Atelier · Arca din cutie** (materiale, fișa PDF, pași, nota de siguranță), **Pasul 2 din 5**, **Gata!** (sticker);
+  - **Trimite creația**: poză (doar creația, fără fața copilului), prenume, vârstă, episod, acordurile părintelui, „Trimite pe WhatsApp”;
+  - **Jocul episodului**: întrebare cu voce și 3 răspunsuri cu imagini, starea „Indiciu” (fără „greșit” apăsat), finalul cu stele și sticker;
+  - **Modul copil · Acasă · cu Atelier**: a patra dală mare, „Creează”;
+  - prototip: punct de start „Eldad Kids · Episod (emisiuni)” și toate legăturile din flux.
+- `'viewport'`: ecranele la 390 × 867: ecranele trec de la 390 × 844 (iPhone) la **390 × 867**, proporția 20:9 a telefoanelor Android moderne (ex. Xiaomi 13T Pro). Pe aceste telefoane, în prototip, tab bar-ul și barele de jos stau acum lipite de marginea ecranului, fără conținut vizibil sub ele. Mută barele fixe, ferestrele de jos și fundalurile întunecate, apoi reface cartea și animația. Constanta `VH` din `src/main.js` controlează înălțimea pentru toate ecranele noi.
 - `'book'`: Poveste · Detaliu ca o carte: **Poveste · Detaliu este acum cartea** („David și uriașul Goliat”), în secțiunea „5 · POVESTE · DETALIU (MOD CARTE)”. Vechea pagină cu text derulat e scoasă, iar toate cardurile de povești deschid direct cartea.
   - sus, comutatorul **Citește | Ascultă**: Ascultă duce la ecranul nou **Poveste · Ascultă** (ilustrație, textul care se citește acum, cu propoziția evidențiată, progres, -10 / pauză / +10), iar Citește te întoarce la carte;
   - 9 ecrane: copertă, 7 pagini (câte un paragraf mare pe pagină, cu ilustrație pe paginile impare și literă mare la început) și final (Sfârșit, Ce învățăm, întrebări);
