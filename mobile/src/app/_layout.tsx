@@ -16,6 +16,7 @@ import { SessionProvider } from "@/context/session";
 import { colors, fontFiles } from "@/theme";
 import { applyUpdateAtLaunch } from "@/utils/app-update";
 import { syncVideos } from "@/data/videos";
+import { settings } from "@/data/preferences";
 import { loadSaved } from "@/utils/storage";
 
 // Ținem ecranul de pornire (splash) vizibil până se încarcă fonturile,
@@ -32,6 +33,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     loadSaved().then(() => {
+      // Părintele a oprit animația din Setări: aplicația se deschide direct.
+      if (settings.get().introAnimation === false) setIntro(false);
       setSavedLoaded(true);
       // Videoclipurile noi din playlistul YouTube (după ce s-a citit lista salvată).
       syncVideos();

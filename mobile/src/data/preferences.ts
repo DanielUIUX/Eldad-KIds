@@ -13,6 +13,8 @@ export type Settings = {
   wifiOnly: boolean;
   /** Jingle-ul de la pornirea aplicației (lipsește la cei care au salvat setările mai demult = pornit). */
   introSound?: boolean;
+  /** Animația logoului la pornire (lipsește la cei care au salvat setările mai demult = pornită). */
+  introAnimation?: boolean;
 };
 
 export const settings = createStore<Settings>({
@@ -23,6 +25,7 @@ export const settings = createStore<Settings>({
   autoplay: true,
   wifiOnly: true,
   introSound: true,
+  introAnimation: true,
 });
 persistStore("settings", settings);
 
