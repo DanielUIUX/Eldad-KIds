@@ -27,7 +27,13 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'episode'` (**setarea actuală**): **Emisiuni · episodul de probă** („Noe și promisiunea curcubeului”), în secțiunea „6 · EMISIUNI · EPISOD”, după propunerea echipei Eldad (lecția biblică, cultură generală, lucru manual, joc de recapitulare):
+- `'games'` (**setarea actuală**): **Jocuri biblice**, în secțiunea „7 · JOCURI BIBLICE” (același design ca aplicația; în Modul copil doar acces restrâns):
+  - **Jocuri** (hub): stickerele adunate, „Continuă”, cele 4 jocuri, nota pentru părinți;
+  - **Știi povestea?**: alegerea poveștii (stele pe poveste), întrebarea cu voce și 3 răspunsuri cu imagini, **Indiciu** la răspuns greșit, **Corect** cu explicație, **Final** cu stickerul poveștii;
+  - **Pune povestea în ordine** (Noe), **Memorie biblică** (perechi: Noe–arca, Daniel–leii, Iona–peștele), **Versetul săptămânii** (Psalmul 23:1, cuvintele lipsă, zilele repetate);
+  - **Stickerele mele**: 12 stickere, 4 câștigate;
+  - intrări: cardul „Jocuri biblice” pe Acasă și butonul „Joacă jocul poveștii” la finalul cărții.
+- `'episode'`: Emisiuni · episodul de probă: **Emisiuni · episodul de probă** („Noe și promisiunea curcubeului”), în secțiunea „6 · EMISIUNI · EPISOD”, după propunerea echipei Eldad (lecția biblică, cultură generală, lucru manual, joc de recapitulare):
   - **Episod · Detaliu**: video, drumul celor 4 părți (Lecția ✓, Știai că? ✓, Atelier, Joc), ideea principală + întrebarea pentru acasă, 3 carduri „Știai că?”, cardul atelierului, cardul jocului și „Trimite creația” (pentru părinți);
   - **Atelier** (toate lucrurile manuale + „Creațiile voastre”), **Atelier · Arca din cutie** (materiale, fișa PDF, pași, nota de siguranță), **Pasul 2 din 5**, **Gata!** (sticker);
   - **Trimite creația**: poză (doar creația, fără fața copilului), prenume, vârstă, episod, acordurile părintelui, „Trimite pe WhatsApp”;
