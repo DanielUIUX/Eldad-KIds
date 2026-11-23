@@ -1,6 +1,6 @@
 // Cine citește povestea în „Ascultă”. Două variante, cu aceleași comenzi:
 //
-// 1. Înregistrare (`story.audio`): voce AI generată sau un om care citește, fișier venit din CMS.
+// 1. Înregistrare (una din `story.voices`, aleasă de copil): voce AI generată sau un om care citește, fișier din CMS.
 //    Textul evidențiat urmează timpul din fișier: după `sentenceStarts` (secunda la care începe
 //    fiecare propoziție, dacă CMS-ul le are) sau, altfel, estimat după lungimea propozițiilor.
 // 2. Vocea telefonului (text în vorbire), când povestea nu are încă înregistrare.
@@ -98,6 +98,8 @@ export function useRecordedVoice(
   startIndex: number,
   rate: number,
   onStart: () => void,
+  /** Pornește singură după încărcare (când copilul a schimbat vocea în timp ce asculta). */
+  autoPlay = false,
 ): Narration {
   const player = useAudioPlayer(audio?.src ?? null, { updateInterval: 250 });
   const status = useAudioPlayerStatus(player);
@@ -129,8 +131,11 @@ export function useRecordedVoice(
   useEffect(() => {
     if (!audio || didSeek.current || !status.isLoaded || !total) return;
     didSeek.current = true;
-    if (startIndex > 0) player.seekTo(starts[startIndex] ?? 0).catch(() => {});
-  }, [audio, status.isLoaded, total, startIndex, starts, player]);
+    const seek = startIndex > 0 ? player.seekTo(starts[startIndex] ?? 0) : Promise.resolve();
+    seek.catch(() => {}).then(() => {
+      if (autoPlay) player.play();
+    });
+  }, [audio, status.isLoaded, total, startIndex, starts, player, autoPlay]);
 
   return {
     index,

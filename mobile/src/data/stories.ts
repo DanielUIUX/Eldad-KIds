@@ -9,6 +9,10 @@ import type { Tone } from "@/theme";
  * Fără ea, povestea e citită de vocea telefonului.
  */
 export type StoryAudio = {
+  /** Cheia vocii („celine”, „leo”), ca alegerea copilului să rămână aceeași la toate poveștile. */
+  id: string;
+  /** Numele povestitorului, arătat în alegerea vocii. */
+  name: string;
   /** Fișierul audio (adresă URL din CMS). */
   src: number | string;
   voice: "ai" | "human";
@@ -36,7 +40,8 @@ export type Story = {
   moral: string;
   paragraphs: string[];
   discussionQuestions: string[];
-  audio?: StoryAudio;
+  /** Înregistrările poveștii, câte una pentru fiecare povestitor; copilul alege vocea în „Ascultă”. */
+  voices?: StoryAudio[];
 };
 
 export const stories: Story[] = [
@@ -48,17 +53,32 @@ export const stories: Story[] = [
     age: "6–10 ani",
     tone: "violet",
     image: require("../../../public/eldad-kids/povesti/ilustratii/david-si-goliat.jpg"),
-    // Voce AI (Higgsfield, motorul ElevenLabs). `sentenceStarts` = secunda la care începe fiecare
-    // propoziție, găsită din pauzele vocii, ca textul evidențiat să meargă odată cu ea.
-    audio: {
-      src: require("../../../public/eldad-kids/povesti/audio/david-si-goliat.m4a"),
-      voice: "ai",
-      seconds: 129,
-      sentenceStarts: [
-        0.06, 6.13, 12.19, 19.97, 30.63, 37.15, 43.67, 45.55, 50.83, 60.39, 68.15, 75.07, 81.31, 90.39, 93.35, 101.37,
-        106.79, 111.85, 122.31,
-      ],
-    },
+    // Voci AI (Higgsfield, motorul ElevenLabs): Celine și Leo. `sentenceStarts` = secunda la care începe
+    // fiecare propoziție, găsită din pauzele vocii (tools/align-voice.py), ca textul evidențiat să meargă odată cu ea.
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: require("../../../public/eldad-kids/povesti/audio/david-si-goliat.m4a"),
+        voice: "ai",
+        seconds: 129,
+        sentenceStarts: [
+          0.06, 6.13, 12.19, 19.97, 30.63, 37.15, 43.67, 45.55, 50.83, 60.39, 68.15, 75.07, 81.31, 90.39, 93.35, 101.37,
+          106.79, 111.85, 122.31,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: require("../../../public/eldad-kids/povesti/audio/david-si-goliat-leo.m4a"),
+        voice: "ai",
+        seconds: 96,
+        sentenceStarts: [
+          0.12, 5.53, 10.19, 16.09, 23.97, 28.65, 33.49, 35.13, 38.69, 45.95, 52.15, 57.21, 61.43, 68.27, 70.17, 75.67,
+          79.37, 83.03, 90.45,
+        ],
+      },
+    ],
     bibleReference: "1 Samuel 17",
     summary:
       "David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.",
@@ -89,15 +109,30 @@ export const stories: Story[] = [
     image: require("../../../public/eldad-kids/povesti/ilustratii/daniel-in-groapa-cu-lei.jpg"),
     // Leii sunt în partea de jos a imaginii: pe prima pagină păstrăm mijlocul, nu partea de sus.
     imageFocus: "center",
-    audio: {
-      src: require("../../../public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei.m4a"),
-      voice: "ai",
-      seconds: 98,
-      sentenceStarts: [
-        0.06, 2.81, 11.07, 14.01, 19.87, 26.11, 35.95, 41.09, 48.91, 54.51, 58.33, 62.67, 69.21, 75.27, 81.47, 84.23,
-        89.65,
-      ],
-    },
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: require("../../../public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei.m4a"),
+        voice: "ai",
+        seconds: 98,
+        sentenceStarts: [
+          0.06, 2.81, 11.07, 14.01, 19.87, 26.11, 35.95, 41.09, 48.91, 54.51, 58.33, 62.67, 69.21, 75.27, 81.47, 84.23,
+          89.65,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: require("../../../public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei-leo.m4a"),
+        voice: "ai",
+        seconds: 72,
+        sentenceStarts: [
+          0.06, 2.49, 9.09, 11.15, 15.43, 20.09, 27.33, 31.23, 37.11, 41.11, 43.43, 47.07, 51.87, 56.47, 60.97, 62.61,
+          66.47,
+        ],
+      },
+    ],
     bibleReference: "Daniel 6",
     summary: "Daniel a continuat să se roage lui Dumnezeu chiar atunci când o lege nedreaptă încerca să-l oprească.",
     moral: "Putem rămâne credincioși lui Dumnezeu chiar și atunci când este greu, iar El rămâne cu noi în încercări.",
@@ -124,14 +159,28 @@ export const stories: Story[] = [
     age: "4–8 ani",
     tone: "cyan",
     image: require("../../../public/eldad-kids/povesti/ilustratii/isus-potoleste-furtuna.jpg"),
-    audio: {
-      src: require("../../../public/eldad-kids/povesti/audio/isus-potoleste-furtuna.m4a"),
-      voice: "ai",
-      seconds: 88,
-      sentenceStarts: [
-        0.12, 8.39, 12.45, 15.85, 20.57, 25.83, 31.71, 37.79, 42.59, 48.41, 54.51, 56.93, 64.63, 68.45, 73.21, 82.69,
-      ],
-    },
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: require("../../../public/eldad-kids/povesti/audio/isus-potoleste-furtuna.m4a"),
+        voice: "ai",
+        seconds: 88,
+        sentenceStarts: [
+          0.12, 8.39, 12.45, 15.85, 20.57, 25.83, 31.71, 37.79, 42.59, 48.41, 54.51, 56.93, 64.63, 68.45, 73.21, 82.69,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: require("../../../public/eldad-kids/povesti/audio/isus-potoleste-furtuna-leo.m4a"),
+        voice: "ai",
+        seconds: 62,
+        sentenceStarts: [
+          0.08, 7.29, 10.15, 12.43, 15.79, 19.83, 24.39, 27.99, 31.83, 35.59, 40.19, 41.61, 46.69, 49.15, 51.85, 58.49,
+        ],
+      },
+    ],
     bibleReference: "Marcu 4:35–41",
     summary:
       "Ucenicii s-au speriat când o furtună puternică a lovit barca, dar au descoperit că Isus era cu ei chiar în mijlocul fricii.",
@@ -160,15 +209,30 @@ export const stories: Story[] = [
     image: require("../../../public/eldad-kids/povesti/ilustratii/samuel-aude-glasul-lui-dumnezeu.jpg"),
     // Pe prima pagină păstrăm mijlocul imaginii: Samuel întreg, cu lampa lângă el.
     imageFocus: "center",
-    audio: {
-      src: require("../../../public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu.m4a"),
-      voice: "ai",
-      seconds: 84,
-      sentenceStarts: [
-        0.1, 6.41, 12.91, 16.61, 17.83, 20.01, 25.95, 31.15, 34.81, 41.35, 51.95, 56.21, 58.53, 59.77, 65.99, 71.33,
-        77.79,
-      ],
-    },
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: require("../../../public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu.m4a"),
+        voice: "ai",
+        seconds: 84,
+        sentenceStarts: [
+          0.1, 6.41, 12.91, 16.61, 17.83, 20.01, 25.95, 31.15, 34.81, 41.35, 51.95, 56.21, 58.53, 59.77, 65.99, 71.33,
+          77.79,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: require("../../../public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu-leo.m4a"),
+        voice: "ai",
+        seconds: 65,
+        sentenceStarts: [
+          0, 6.19, 11.65, 14.97, 15.99, 17.87, 22.47, 26.25, 29.05, 35.07, 41.09, 43.83, 45.89, 46.79, 51.47, 55.41,
+          59.89,
+        ],
+      },
+    ],
     bibleReference: "1 Samuel 3:1–10",
     summary:
       "Samuel era încă un copil atunci când Dumnezeu l-a chemat, iar el a învățat să răspundă cu o inimă gata să asculte.",
@@ -195,12 +259,26 @@ export const stories: Story[] = [
     age: "5–9 ani",
     tone: "yellow",
     image: require("../../../public/eldad-kids/povesti/ilustratii/isus-hraneste-cinci-mii-de-oameni.jpg"),
-    audio: {
-      src: require("../../../public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni.m4a"),
-      voice: "ai",
-      seconds: 82,
-      sentenceStarts: [0.1, 9.17, 13.69, 22.91, 26.53, 34.51, 40.73, 44.83, 53.17, 55.83, 65.83, 75.19],
-    },
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: require("../../../public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni.m4a"),
+        voice: "ai",
+        seconds: 82,
+        sentenceStarts: [0.1, 9.17, 13.69, 22.91, 26.53, 34.51, 40.73, 44.83, 53.17, 55.83, 65.83, 75.19],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: require("../../../public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni-leo.m4a"),
+        voice: "ai",
+        seconds: 59,
+        sentenceStarts: [
+          0.12, 6.53, 9.95, 16.99, 19.73, 25.25, 29.79, 32.91, 39.09, 41.23, 48.09, 53.75,
+        ],
+      },
+    ],
     bibleReference: "Ioan 6:1–13",
     summary: "Un băiat a oferit puținul pe care îl avea, iar Isus l-a folosit pentru a hrăni o mulțime întreagă.",
     moral:
@@ -227,12 +305,26 @@ export const stories: Story[] = [
     age: "5–9 ani",
     tone: "violet",
     image: require("../../../public/eldad-kids/povesti/ilustratii/zacheu-se-schimba.jpg"),
-    audio: {
-      src: require("../../../public/eldad-kids/povesti/audio/zacheu-se-schimba.m4a"),
-      voice: "ai",
-      seconds: 92,
-      sentenceStarts: [0.04, 5.35, 16.97, 20.69, 28.85, 32.91, 43.89, 48.31, 53.19, 61.97, 67.51, 79.63, 85.51, 89.09],
-    },
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: require("../../../public/eldad-kids/povesti/audio/zacheu-se-schimba.m4a"),
+        voice: "ai",
+        seconds: 92,
+        sentenceStarts: [0.04, 5.35, 16.97, 20.69, 28.85, 32.91, 43.89, 48.31, 53.19, 61.97, 67.51, 79.63, 85.51, 89.09],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: require("../../../public/eldad-kids/povesti/audio/zacheu-se-schimba-leo.m4a"),
+        voice: "ai",
+        seconds: 70,
+        sentenceStarts: [
+          0.04, 4.33, 13.31, 15.69, 21.67, 24.63, 32.81, 36.09, 39.69, 46.31, 50.77, 60.03, 64.45, 67.35,
+        ],
+      },
+    ],
     bibleReference: "Luca 19:1–10",
     summary:
       "Zacheu voia doar să-L vadă pe Isus, dar întâlnirea cu El i-a schimbat felul de a trăi și de a-i trata pe ceilalți.",
@@ -255,6 +347,11 @@ export const stories: Story[] = [
   },
 ];
 
+/** Vocea aleasă de copil, dacă povestea o are; altfel prima voce a poveștii. */
+export function pickVoice(story: Story, voiceId: string | undefined) {
+  return story.voices?.find((v) => v.id === voiceId) ?? story.voices?.[0];
+}
+
 export function getStory(slug: string) {
   return stories.find((s) => s.slug === slug);
 }
@@ -264,7 +361,8 @@ export function getStory(slug: string) {
  * altfel estimarea din timpul de citit („7–8 min” → „7 min”).
  */
 export function listenMinutes(story: Story) {
-  if (story.audio?.seconds) return `${Math.max(1, Math.round(story.audio.seconds / 60))} min`;
+  const seconds = story.voices?.[0]?.seconds;
+  if (seconds) return `${Math.max(1, Math.round(seconds / 60))} min`;
   const m = story.duration.match(/\d+/);
   return m ? `${m[0]} min` : story.duration;
 }
