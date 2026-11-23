@@ -99,6 +99,11 @@ def main():
             if rel not in assets:
                 assets[rel] = jpeg_b64(render_svg(rel))
             titles[title] = {"key": rel, "mode": "FILL"}
+    # Ilustrațiile reale ale poveștilor (acuarele), pentru jocuri: cheile „ill/<nume>”
+    for f in sorted((PUB / "povesti" / "ilustratii").glob("*.jpg")):
+        im = Image.open(f).convert("RGB")
+        im.thumbnail((720, 720))
+        assets["ill/" + f.stem] = jpeg_b64(im, 80)
     req = urllib.request.Request(SHOP_API, headers={"User-Agent": "eldad-kids-figma-plugin-build"})
     products = json.load(urllib.request.urlopen(req, timeout=30))
     for p in products:

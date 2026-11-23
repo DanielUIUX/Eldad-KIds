@@ -27,12 +27,9 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'games'` (**setarea actuală**): **Jocuri biblice**, în secțiunea „7 · JOCURI BIBLICE” (același design ca aplicația; în Modul copil doar acces restrâns):
-  - **Jocuri** (hub): stickerele adunate, „Continuă”, cele 4 jocuri, nota pentru părinți;
-  - **Știi povestea?**: alegerea poveștii (stele pe poveste), întrebarea cu voce și 3 răspunsuri cu imagini, **Indiciu** la răspuns greșit, **Corect** cu explicație, **Final** cu stickerul poveștii;
-  - **Pune povestea în ordine** (Noe), **Memorie biblică** (perechi: Noe–arca, Daniel–leii, Iona–peștele), **Versetul săptămânii** (Psalmul 23:1, cuvintele lipsă, zilele repetate);
-  - **Stickerele mele**: 12 stickere, 4 câștigate;
-  - intrări: cardul „Jocuri biblice” pe Acasă și butonul „Joacă jocul poveștii” la finalul cărții.
+- `'games'` (**setarea actuală**): **Jocuri biblice**, în secțiunea „7 · JOCURI BIBLICE”, în stil de carte ilustrată: piesele jocului sunt **ilustrațiile reale ale poveștilor** (acuarelele din `public/eldad-kids/povesti/ilustratii`, incluse de `tools/build.py` ca `ill/…`). Fără gradienți, cercuri decorative sau iconițe folosite ca ilustrații; un singur accent (roz) pentru acțiunea principală; stickere decupate din acuarele, ca stickerele adevărate.
+  - **Jocuri** (ilustrația jocului principal, lista celorlalte jocuri, rândul cu stickere), **Știi povestea?** (grilă cu ilustrațiile), **Quiz** (ilustrația pe toată lățimea, întrebare, 3 răspunsuri; stările Indiciu și Corect), **Final** (stickerul mare și versetul), **Ce poveste e asta?** (un detaliu din ilustrație), **Memorie biblică** (cărți cu detalii din ilustrații), **Versetul săptămânii** (tipografic), **Colecția ta** (12 stickere);
+  - intrări: cardul „Jocuri biblice” pe Acasă (cu două stickere) și „Joacă jocul poveștii” la finalul cărții.
 - `'episode'`: Emisiuni · episodul de probă: **Emisiuni · episodul de probă** („Noe și promisiunea curcubeului”), în secțiunea „6 · EMISIUNI · EPISOD”, după propunerea echipei Eldad (lecția biblică, cultură generală, lucru manual, joc de recapitulare):
   - **Episod · Detaliu**: video, drumul celor 4 părți (Lecția ✓, Știai că? ✓, Atelier, Joc), ideea principală + întrebarea pentru acasă, 3 carduri „Știai că?”, cardul atelierului, cardul jocului și „Trimite creația” (pentru părinți);
   - **Atelier** (toate lucrurile manuale + „Creațiile voastre”), **Atelier · Arca din cutie** (materiale, fișa PDF, pași, nota de siguranță), **Pasul 2 din 5**, **Gata!** (sticker);
