@@ -3934,6 +3934,10 @@ const ILL = {
   zacheu: { key: 'ill/zacheu-se-schimba', title: 'Zacheu și întâlnirea cu Isus', face: [0.28, 0.1, 0.42], detail: [0.6, 0.05, 0.35] },
 };
 const PAPER_LINE = '#ece6da';
+const icG = {
+  medal: '<circle cx="12" cy="15" r="6"/><path d="m8.2 9.8-3.7-6.8h5l2.5 4.5M15.8 9.8l3.7-6.8h-5L12 7.5"/>',
+  quote: '<path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 3-2 5-4 5zM14 21c3 0 7-1 7-8V5h-7v8h4c0 3-2 5-4 5z"/>',
+};
 const _imgCache = {};
 function illHash(key) { if (typeof ASSETS === 'undefined' || !ASSETS[key]) return null; return _imgCache[key] || (_imgCache[key] = figma.createImage(figma.base64Decode(ASSETS[key])).hash); }
 /** Umple un nod cu ilustrația; `crop` = [x, y, latura] din imagine (0–1), pentru detalii. */
