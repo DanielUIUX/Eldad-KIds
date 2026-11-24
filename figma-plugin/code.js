@@ -4131,21 +4131,24 @@ function buildGamesHub() {
   const qi = F('Info', 'HORIZONTAL', { px: 16, py: 14, gap: 12, align: 'CENTER' }); add(qz, qi, true);
   const qx = F('Text', 'VERTICAL', { gap: 2 }); add(qi, qx, true); qx.appendChild(T('Știi povestea?', { f: 'Baloo 2', st: 'ExtraBold', sz: 22, lh: 110 })); add(qx, T('5 întrebări din fiecare poveste, citite cu voce', { st: 'SemiBold', sz: 13, c: 'muted', wrap: true, lh: 135 }), true);
   const qb = F('Play', 'HORIZONTAL', { fill: 'pink', r: 22, px: 18, py: 12, gap: 6, align: 'CENTER' }); qb.appendChild(I(ic.play, 'paper', 13, true)); qb.appendChild(T('Joacă', { st: 'ExtraBold', sz: 15, c: 'paper' })); qi.appendChild(qb);
-  const grid = F('Games Row', 'HORIZONTAL', { gap: 12 }); add(games, grid, true);
-  const tile = (name, tone, title, sub, preview) => {
-    const t = F('Game · ' + name, 'VERTICAL', { fill: TONE[tone][0], r: 28, px: 14, py: 14, gap: 12 }); t.primaryAxisSizingMode = 'FIXED'; t.counterAxisSizingMode = 'FIXED'; t.resize(169, 206); t.clipsContent = true; grid.appendChild(t);
-    const pv = figma.createFrame(); pv.name = 'Preview'; pv.resize(141, 104); pv.fills = []; pv.clipsContent = false; t.appendChild(pv); preview(pv);
-    spacer(t);
-    const tx = F('Text', 'VERTICAL', { gap: 2 }); add(t, tx, true); add(tx, T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 18, lh: 117, wrap: true }), true); add(tx, T(sub, { st: 'SemiBold', sz: 12, c: TONE[tone][1] }), true);
+  // celelalte jocuri: carduri făcute la fel ca cel de sus, într-un rând care se derulează (unul întreg + o parte din următorul)
+  const grid = carousel(games, 'Games Slider');
+  const tile = (name, tone, tag, title, sub, preview) => {
+    const t = F('Game · ' + name, 'VERTICAL', { fill: 'paper', r: 28, stroke: 'border', sw: 1 }); t.resize(232, 10); t.counterAxisSizingMode = 'FIXED'; t.primaryAxisSizingMode = 'AUTO'; t.clipsContent = true; grid.appendChild(t);
+    const pv = figma.createFrame(); pv.name = 'Preview'; pv.resize(232, 150); pv.fills = [P(TONE[tone][0])]; pv.clipsContent = true; t.appendChild(pv); pv.layoutSizingHorizontal = 'FILL'; preview(pv);
+    const tg = dTag(tag, 'paper', 'ink'); pv.appendChild(tg); tg.x = 12; tg.y = 12;
+    const info = F('Info', 'HORIZONTAL', { px: 16, py: 14, gap: 10, align: 'CENTER' }); add(t, info, true);
+    const tx = F('Text', 'VERTICAL', { gap: 2 }); add(info, tx, true); add(tx, T(title, { f: 'Baloo 2', st: 'ExtraBold', sz: 20, lh: 110, lines: 1 }), true); add(tx, T(sub, { st: 'SemiBold', sz: 13, c: 'muted', lines: 1 }), true);
+    const pb = box('Play', 'pink', 44, 22); pb.appendChild(I(ic.play, 'paper', 15, true)); info.appendChild(pb);
     return t;
   };
-  tile('Guess', 'cyan', 'Ce poveste e asta?', '12 detalii de ghicit', pv => {
-    const lens = figma.createEllipse(); lens.name = 'Lens'; lens.resize(88, 88); art(lens, ILL.daniel, ILL.daniel.detail); lens.strokes = [P('ink')]; lens.strokeWeight = 5; lens.strokeAlign = 'INSIDE'; pv.appendChild(lens); lens.x = 18; lens.y = 2;
-    const hd2 = figma.createRectangle(); hd2.name = 'Handle'; hd2.resize(13, 40); hd2.cornerRadius = 7; hd2.fills = [P('ink')]; hd2.rotation = 40; pv.appendChild(hd2); hd2.x = 92; hd2.y = 80;
+  tile('Guess', 'cyan', '12 detalii', 'Ce poveste e?', 'Ghicește după detaliu', pv => {
+    const lens = figma.createEllipse(); lens.name = 'Lens'; lens.resize(104, 104); art(lens, ILL.daniel, ILL.daniel.detail); lens.strokes = [P('ink')]; lens.strokeWeight = 6; lens.strokeAlign = 'INSIDE'; pv.appendChild(lens); lens.x = 58; lens.y = 14;
+    const hd2 = figma.createRectangle(); hd2.name = 'Handle'; hd2.resize(15, 46); hd2.cornerRadius = 8; hd2.fills = [P('ink')]; hd2.rotation = 40; pv.appendChild(hd2); hd2.x = 144; hd2.y = 106;
   });
-  tile('Memory', 'yellow', 'Memorie', '6 perechi de găsit', pv => {
-    const mk = (x, rot, ill) => { const cd = figma.createFrame(); cd.resize(56, 74); cd.cornerRadius = 12; cd.fills = [P(ill ? 'paper' : 'pink')]; cd.clipsContent = true; if (ill) { const a = artBox('Art', ill, 48, 66, 9, ill.face); cd.appendChild(a); a.x = 4; a.y = 4; } else { const st = I(ic.star, 'paper', 18, true); cd.appendChild(st); st.x = 19; st.y = 28; } pv.appendChild(cd); cd.x = x; cd.y = 16; cd.rotation = rot; };
-    mk(6, 10, null); mk(44, 0, ILL.furtuna); mk(84, -10, ILL.furtuna);
+  tile('Memory', 'yellow', '6 perechi', 'Memorie', 'Găsește perechile', pv => {
+    const mk = (x, rot, ill) => { const cd = figma.createFrame(); cd.resize(64, 84); cd.cornerRadius = 13; cd.fills = [ill ? P('paper') : gradPaint(HEX.violet, HEX.violetD)]; cd.clipsContent = true; if (ill) { const a = artBox('Art', ill, 54, 74, 9, ill.face); cd.appendChild(a); a.x = 5; a.y = 5; } else { const q = T('?', { f: 'Baloo 2', st: 'ExtraBold', sz: 24, c: 'paper', lh: 100 }); cd.appendChild(q); q.x = 25; q.y = 30; } pv.appendChild(cd); cd.x = x; cd.y = 42; cd.rotation = rot; };
+    mk(38, 8, null); mk(86, 0, ILL.furtuna); mk(134, -8, ILL.furtuna);
   });
 
   // versetul săptămânii, ca „Povestea zilei” (card violet)
