@@ -26,6 +26,12 @@ export function MusicDeck() {
   const total = inBrowser ? duration || currentTrack.durationSeconds : 0;
   const progress = total ? Math.min(100, (currentTime / total) * 100) : 0;
 
+  // Brațul stă deoparte; când cântă se așază pe disc și înaintează spre mijloc odată cu cântecul.
+  const armAngle = playing ? 27 + (13 * progress) / 100 : -3;
+  // Textul de pe etichetă se repetă până înconjoară discul.
+  const phrase = `${currentTrack.title} • Eldad Kids • `;
+  const labelText = phrase.repeat(Math.max(1, Math.round(46 / phrase.length)));
+
   return (
     <section className={styles.stage} data-tone={inBrowser ? currentTrack.accent : undefined} data-playing={playing}>
       <div className={styles.top}>
@@ -75,7 +81,7 @@ export function MusicDeck() {
         </div>
 
         {/* Pick-upul. O apăsare pe disc pornește sau oprește cântecul. */}
-        <div className={styles.deck}>
+        <div className={styles.deck} style={{ "--arm": `${armAngle}deg` } as CSSProperties}>
           <button
             type="button"
             className={styles.platter}
@@ -85,14 +91,31 @@ export function MusicDeck() {
             <span className={styles.vinyl}>
               <span className={styles.label}>
                 {inBrowser && currentTrack.cover && <img src={currentTrack.cover} alt="" />}
+                {/* Textul tipărit pe etichetă, de jur împrejur. */}
+                <svg viewBox="0 0 100 100" aria-hidden>
+                  <path id="eticheta-disc" d="M50 50 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0" fill="none" />
+                  <text>
+                    <textPath href="#eticheta-disc" textLength="252" lengthAdjust="spacing">
+                      {inBrowser ? labelText : ""}
+                    </textPath>
+                  </text>
+                </svg>
               </span>
             </span>
+            <span className={styles.sheen} />
             <span className={styles.spindle} />
           </button>
+
+          <span className={styles.armRest} aria-hidden />
+          <span className={styles.armBase} aria-hidden />
           <span className={styles.arm} aria-hidden>
-            <span className={styles.armHead} />
+            <span className={styles.counter} />
+            <span className={styles.tube} />
+            <span className={styles.head} />
           </span>
-          <span className={styles.pivot} aria-hidden />
+          <span className={styles.armCap} aria-hidden />
+
+          <span className={styles.knob} aria-hidden />
           <span className={styles.lamp} aria-hidden />
         </div>
       </div>

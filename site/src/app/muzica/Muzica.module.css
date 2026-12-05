@@ -38,10 +38,10 @@
   transition: background-color 0.3s ease;
 }
 
-.stage[data-tone="cyan"] { --tone: var(--ds-cyan); --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); }
-.stage[data-tone="yellow"] { --tone: var(--ds-yellow); --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); }
-.stage[data-tone="violet"] { --tone: var(--ds-violet); --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); }
-.stage[data-tone="pink"] { --tone: var(--ds-pink); --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink-text); }
+.stage[data-tone="cyan"] { --on-tone: var(--ds-ink); --tone: var(--ds-cyan); --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); }
+.stage[data-tone="yellow"] { --on-tone: var(--ds-ink); --tone: var(--ds-yellow); --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); }
+.stage[data-tone="violet"] { --on-tone: #fff; --tone: var(--ds-violet); --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); }
+.stage[data-tone="pink"] { --on-tone: #fff; --tone: var(--ds-pink); --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink-text); }
 
 .stage::before {
   content: "";
@@ -184,53 +184,68 @@
   background: var(--ds-ink);
 }
 
-/* ---------- Pick-upul ---------- */
+/* ---------- Pick-upul ----------
+   Măsurile sunt în „cqw”: procente din lățimea pick-upului (100 lat, 80 înalt). */
 .deck {
-  /* Toate măsurile pornesc de la lățimea pick-upului. */
-  --w: min(100%, 420px);
   position: relative;
   justify-self: center;
-  width: var(--w);
+  width: min(100%, 420px);
   aspect-ratio: 5 / 4;
-  border-radius: 22px;
+  border-radius: 24px;
   container-type: inline-size;
   background:
-    linear-gradient(rgba(255, 238, 205, 0.18), rgba(40, 18, 4, 0.18)),
+    linear-gradient(rgba(255, 238, 205, 0.2), rgba(40, 18, 4, 0.2)),
     var(--ds-tex-wood) 0 0 / 900px 100%;
   box-shadow:
     inset 0 2px 0 rgba(255, 240, 210, 0.55),
-    inset 0 -8px 0 rgba(50, 24, 6, 0.38),
+    inset 0 0 0 1px rgba(255, 240, 210, 0.18),
+    inset 0 -8px 0 rgba(50, 24, 6, 0.4),
     0 26px 36px -18px rgba(30, 20, 10, 0.55);
 }
 
-/* Platanul de metal, cu discul pe el. */
+/* Platanul de metal periat, cu punctele de pe margine. */
 .platter {
   position: absolute;
-  top: 9%;
-  left: 6%;
-  width: 65.6%;
-  aspect-ratio: 1 / 1;
+  top: 6cqw;
+  left: 6cqw;
+  width: 68cqw;
+  height: 68cqw;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #d9d5cc;
+  background:
+    repeating-conic-gradient(rgba(40, 40, 48, 0.75) 0 1.2deg, rgba(0, 0, 0, 0) 1.2deg 3.6deg),
+    conic-gradient(#ecebe5, #b4b0a6, #f4f2ec, #a9a59b, #e6e3dc, #b9b5ab, #f4f2ec, #aeaaa0, #ecebe5);
   box-shadow:
-    inset 0 0 0 2px #b9b4a8,
-    0 3px 0 rgba(40, 18, 4, 0.35);
+    inset 0 0 0 0.35cqw #8f8b81,
+    0 0.9cqw 0 rgba(40, 18, 4, 0.4),
+    0 1.6cqw 2.4cqw rgba(30, 14, 2, 0.35);
   cursor: pointer;
 }
 
+/* Discul: șanțuri fine, benzi goale între piese, zona netedă de lângă etichetă. */
 .vinyl {
   position: absolute;
-  inset: 3.5%;
+  inset: 2.6cqw;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  /* Șanțurile discului și două reflexii de lumină. */
   background:
-    conic-gradient(from 20deg, rgba(255, 255, 255, 0) 0 8%, rgba(255, 255, 255, 0.16) 12%, rgba(255, 255, 255, 0) 17% 58%, rgba(255, 255, 255, 0.12) 62%, rgba(255, 255, 255, 0) 67%),
-    repeating-radial-gradient(circle, #17171d 0 1.5px, #24242c 1.5px 3px);
-  animation: spin 4s linear infinite;
+    radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 97.4%, #34343f 97.8% 99%, #15151a 99.4%),
+    radial-gradient(circle closest-side, #0d0d11 0 47%, rgba(0, 0, 0, 0) 47.6%),
+    radial-gradient(
+      circle closest-side,
+      rgba(0, 0, 0, 0) 60%,
+      rgba(5, 5, 8, 0.85) 60.4% 61.4%,
+      rgba(0, 0, 0, 0) 61.8% 74%,
+      rgba(5, 5, 8, 0.85) 74.4% 75.4%,
+      rgba(0, 0, 0, 0) 75.8% 86.6%,
+      rgba(5, 5, 8, 0.85) 87% 88%,
+      rgba(0, 0, 0, 0) 88.4%
+    ),
+    repeating-radial-gradient(circle, #121217 0 1px, #25252f 1px 2px);
+  box-shadow: 0 0.5cqw 0.9cqw rgba(0, 0, 0, 0.45);
+  animation: spin 3.6s linear infinite;
   animation-play-state: paused;
 }
 
@@ -244,98 +259,212 @@
   }
 }
 
-/* Eticheta din mijloc: coperta cântecului. */
+/* Luciul discului: lumina stă pe loc, nu se învârte odată cu el. */
+.sheen {
+  position: absolute;
+  inset: 2.6cqw;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 28deg,
+    rgba(255, 255, 255, 0) 0 3%,
+    rgba(255, 255, 255, 0.12) 6%,
+    rgba(255, 255, 255, 0.42) 10%,
+    rgba(255, 255, 255, 0.12) 14%,
+    rgba(255, 255, 255, 0) 18% 52%,
+    rgba(255, 255, 255, 0.1) 55%,
+    rgba(255, 255, 255, 0.32) 59.5%,
+    rgba(255, 255, 255, 0.1) 64%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  -webkit-mask-image: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 41%, #000 42%);
+  mask-image: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 41%, #000 42%);
+  pointer-events: none;
+}
+
+/* Eticheta de hârtie: culoarea cântecului, coperta la mijloc, textul de jur împrejur. */
 .label {
-  display: block;
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 40%;
   aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border: 3px solid var(--tone);
   border-radius: 50%;
   background: var(--tone);
-  transition: border-color 0.3s ease;
+  box-shadow:
+    inset 0 0 0 0.25cqw rgba(0, 0, 0, 0.18),
+    0 0 0 0.3cqw #08080b;
+  transition: background-color 0.3s ease;
 }
 
 .label img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 64%;
+  height: 64%;
+  border-radius: 50%;
   object-fit: cover;
 }
 
+.label svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.label text {
+  fill: var(--on-tone, var(--ds-ink));
+  font-family: var(--ds-font-title);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* Axul din mijloc. */
 .spindle {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 4.5%;
-  aspect-ratio: 1 / 1;
+  width: 2.6cqw;
+  height: 2.6cqw;
   border-radius: 50%;
-  background: #e9e6df;
-  box-shadow: inset 0 0 0 1.5px #9a958a;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9c5bb 45%, #7d796f);
+  box-shadow: 0 0 0 0.35cqw #15151a;
   transform: translate(-50%, -50%);
 }
 
-/* Brațul: stă deoparte, iar când cântă se așază pe disc. */
-.pivot {
+/* Baza brațului: inele de metal. */
+.armBase {
   position: absolute;
-  top: 9%;
-  right: 9%;
-  width: 13%;
-  aspect-ratio: 1 / 1;
+  top: 9cqw;
+  left: 77cqw;
+  width: 14cqw;
+  height: 14cqw;
   border-radius: 50%;
-  background: #2a2a32;
+  background: radial-gradient(circle, #3a3a44 0 34%, #17171d 35% 52%, #c9c5bb 53% 60%, #8f8b81 61% 68%, #2a2a32 69%);
   box-shadow:
-    inset 0 0 0 4px #4a4a55,
-    0 2px 0 rgba(40, 18, 4, 0.4);
+    0 0.8cqw 0 rgba(40, 18, 4, 0.4),
+    0 1.4cqw 1.8cqw rgba(30, 14, 2, 0.35);
 }
 
+/* Brațul se rotește în jurul bazei (punctul 84, 16). */
 .arm {
   position: absolute;
-  top: 15.5%;
-  right: 14.4%;
-  width: 2.2%;
-  height: 58%;
-  border-radius: 99px;
-  background: #e9e6df;
-  box-shadow: 2px 3px 0 rgba(30, 20, 10, 0.28);
-  transform-origin: 50% 0;
-  transform: rotate(-4deg);
-  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  top: 16cqw;
+  left: 84cqw;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--arm, -3deg));
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+  filter: drop-shadow(1cqw 1.5cqw 0.7cqw rgba(20, 10, 0, 0.38));
 }
 
-.stage[data-playing="true"] .arm {
-  transform: rotate(24deg);
-}
-
-.armHead {
+.tube {
   position: absolute;
-  bottom: -2%;
-  left: 50%;
-  width: 340%;
-  height: 16%;
-  border-radius: 4px;
-  background: #2a2a32;
-  transform: translateX(-50%);
+  top: -3cqw;
+  left: -0.8cqw;
+  width: 1.6cqw;
+  height: 41cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, #a9a59b, #fbfaf6 38%, #d6d2c9 62%, #8f8b81);
+}
+
+/* Contragreutatea, în spatele bazei. */
+.counter {
+  position: absolute;
+  top: -11.5cqw;
+  left: -3cqw;
+  width: 6cqw;
+  height: 7.5cqw;
+  border-radius: 1cqw;
+  background:
+    repeating-linear-gradient(rgba(255, 255, 255, 0.1) 0 0.25cqw, rgba(0, 0, 0, 0) 0.25cqw 0.75cqw),
+    linear-gradient(90deg, #1b1b21, #55555f 40%, #3a3a44 60%, #121216);
+}
+
+/* Capul brațului, puțin întors spre disc, cu doza și acul sub el. */
+.head {
+  position: absolute;
+  top: 36cqw;
+  left: -3.3cqw;
+  width: 5cqw;
+  height: 9cqw;
+  border-radius: 0.8cqw 0.8cqw 1.2cqw 1.2cqw;
+  background:
+    linear-gradient(#4a4a55 0 16%, rgba(0, 0, 0, 0) 16%),
+    linear-gradient(90deg, #17171d, #34343f 45%, #17171d);
+  transform: rotate(20deg);
+  transform-origin: 50% 0;
+}
+
+/* Mânerul mic de care se ridică brațul. */
+.head::after {
+  content: "";
+  position: absolute;
+  top: 1.4cqw;
+  left: 100%;
+  width: 3.4cqw;
+  height: 1cqw;
+  border-radius: 0 0.6cqw 0.6cqw 0;
+  background: linear-gradient(#f4f2ec, #a9a59b);
+}
+
+.armCap {
+  position: absolute;
+  top: 13.4cqw;
+  left: 81.4cqw;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9c5bb 45%, #7d796f);
+  box-shadow: 0 0 0 0.3cqw #17171d;
+}
+
+/* Suportul pe care se odihnește brațul. */
+.armRest {
+  position: absolute;
+  top: 43cqw;
+  left: 82.6cqw;
+  width: 4.6cqw;
+  height: 3.2cqw;
+  border: 0.8cqw solid #23232b;
+  border-top: 0;
+  border-radius: 0 0 1.4cqw 1.4cqw;
+  box-shadow: 0 0.6cqw 0 rgba(40, 18, 4, 0.35);
+}
+
+/* Butonul de turație. */
+.knob {
+  position: absolute;
+  top: 66cqw;
+  left: 83cqw;
+  width: 7cqw;
+  height: 7cqw;
+  border-radius: 50%;
+  background:
+    linear-gradient(#17171d, #17171d) 50% 12% / 0.6cqw 2.2cqw no-repeat,
+    conic-gradient(#ecebe5, #a9a59b, #f4f2ec, #a9a59b, #e6e3dc, #aeaaa0, #ecebe5);
+  box-shadow:
+    inset 0 0 0 0.3cqw #8f8b81,
+    0 0.7cqw 0 rgba(40, 18, 4, 0.4);
 }
 
 /* Beculețul: se aprinde în culoarea cântecului cât timp cântă. */
 .lamp {
   position: absolute;
-  right: 12.5%;
-  bottom: 11%;
-  width: 4%;
-  aspect-ratio: 1 / 1;
+  top: 68.2cqw;
+  left: 76cqw;
+  width: 2.6cqw;
+  height: 2.6cqw;
   border-radius: 50%;
-  background: #6b4a2a;
-  box-shadow: inset 0 0 0 2px rgba(40, 18, 4, 0.5);
+  background: #5b3d20;
+  box-shadow: inset 0 0 0 0.4cqw rgba(40, 18, 4, 0.55);
   transition: background-color 0.3s ease;
 }
 
 .stage[data-playing="true"] .lamp {
   background: var(--tone);
   box-shadow:
-    inset 0 0 0 2px rgba(40, 18, 4, 0.35),
-    0 0 10px 2px var(--tone);
+    inset 0 0 0 0.4cqw rgba(40, 18, 4, 0.3),
+    0 0 2.4cqw 0.6cqw var(--tone);
 }
 
 /* ---------- Toate cântecele ---------- */
@@ -402,9 +531,8 @@
   }
 
   .deck {
-    --w: min(100%, 520px);
+    width: min(100%, 540px);
     justify-self: end;
-    border-radius: 28px;
   }
 
   .songs {
