@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import {
+  Community,
   Events,
   HomeHero,
   Parents,
@@ -25,6 +26,7 @@ export default function Home() {
         <Stories />
         <Events />
         <Shop />
+        <Community />
         <Parents />
       </main>
       <Footer />

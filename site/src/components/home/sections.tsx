@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { HeroStories, type HeroStory } from "@/components/home/HeroStories";
 import { HomeVideos } from "@/components/home/HomeVideos";
 import { NewSongs } from "@/components/home/NewSongs";
 import { animatedSongs } from "@/data/songs";
@@ -48,10 +49,18 @@ function Section({
   );
 }
 
-/** Sus: titlul paginii și povestea zilei, cu ilustrația ei pe toată lățimea. */
+/** Sus: titlul paginii și poveștile, ca fâșii care se deschid (varianta 2).
+ *  Varianta 1 (o singură ilustrație lată) e păstrată pe ramura backup/acasa-hero-v1. */
 export function HomeHero() {
-  const story = storyOfToday(stories);
-  const href = `/povesti/${story.slug}`;
+  const today = stories.indexOf(storyOfToday(stories));
+  const list: HeroStory[] = stories.map((story) => ({
+    slug: story.slug,
+    title: story.title,
+    details: `${story.category}, ${story.age}`,
+    listen: listenMinutes(story),
+    image: story.image,
+    focus: story.imageFocus === "center" ? "50% 50%" : "50% 22%",
+  }));
 
   return (
     <section className={styles.hero}>
@@ -70,30 +79,7 @@ export function HomeHero() {
         </div>
       </div>
 
-      <article className={styles.feature} aria-labelledby="povestea-zilei">
-        <Link href={href} className={styles.featureArt} tabIndex={-1} aria-hidden>
-          <img
-            src={story.image}
-            alt=""
-            style={{ objectPosition: story.imageFocus === "center" ? "50% 50%" : "50% 22%" }}
-          />
-        </Link>
-        <div className={styles.featureCard}>
-          <span className={styles.featureLabel}>Povestea zilei</span>
-          <h2 id="povestea-zilei">{story.title}</h2>
-          <p>
-            {story.category}, {story.age}
-          </p>
-          <div className={styles.actions}>
-            <Link href={href} className={styles.buttonInk}>
-              Citește
-            </Link>
-            <Link href={`${href}?mod=asculta`} className={styles.buttonLine}>
-              Ascultă, {listenMinutes(story)}
-            </Link>
-          </div>
-        </div>
-      </article>
+      <HeroStories stories={list} today={today} />
     </section>
   );
 }
@@ -203,6 +189,21 @@ export async function Shop() {
         ))}
       </ul>
     </Section>
+  );
+}
+
+/** Comunitatea părinților de pe WhatsApp, ca bannerul din aplicație. Intrarea se face din pagina pentru părinți. */
+export function Community() {
+  return (
+    <section className={styles.community} aria-labelledby="comunitate">
+      <div>
+        <h2 id="comunitate">Comunitatea părinților</h2>
+        <p>Un grup de WhatsApp cu resurse pentru acasă, anunțuri despre evenimente și sprijin.</p>
+      </div>
+      <Link href="/parinti" className={styles.buttonViolet}>
+        Intră în comunitate
+      </Link>
+    </section>
   );
 }
 

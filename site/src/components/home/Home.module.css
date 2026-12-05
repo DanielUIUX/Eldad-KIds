@@ -143,18 +143,83 @@
   line-height: 1.5;
 }
 
-.feature {
-  position: relative;
+/* Fâșiile cu povești. Pe telefon se vede doar cea aleasă. */
+.strips {
+  display: grid;
+  gap: 12px;
+}
+
+.stripRow {
   display: grid;
   gap: 14px;
 }
 
-.featureArt {
-  display: block;
-  aspect-ratio: 4 / 3;
+.strip {
+  position: relative;
+  display: none;
   overflow: hidden;
   border-radius: 28px;
   background: var(--tile);
+}
+
+.stripOpen {
+  display: grid;
+  gap: 14px;
+  overflow: visible;
+  background: transparent;
+}
+
+.strip > img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: 28px;
+}
+
+.stripButton {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stripThumbs {
+  display: flex;
+  gap: 8px;
+}
+
+.stripThumbs li {
+  flex: 1;
+}
+
+.stripThumbs button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tile);
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.stripThumbs .thumbOn {
+  outline: 2.5px solid var(--ds-ink);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .featureCard {
@@ -515,6 +580,57 @@
   font-weight: 600;
 }
 
+/* ---------- Comunitatea părinților: panou violet deschis ---------- */
+.community {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  margin-inline: -8px;
+  padding: 28px 24px;
+  border-radius: 28px;
+  background: var(--ds-violet-soft);
+}
+
+.community h2 {
+  margin: 0 0 8px;
+  font-family: var(--ds-font-title);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.community p {
+  max-width: 44ch;
+  margin: 0;
+  color: #4b3f7a;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.buttonViolet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--ds-radius-pill);
+  color: #fff;
+  background: var(--ds-violet-dark);
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.buttonViolet:hover {
+  background: #5335b5;
+}
+
+/* Comunitatea și panoul pentru părinți stau aproape unul de altul. */
+.community + .parents {
+  margin-top: -48px;
+}
+
 /* ---------- Pentru părinți: panou închis ---------- */
 .parents {
   display: grid;
@@ -583,10 +699,20 @@
   }
 
   .panel,
-  .parents {
+  .parents,
+  .community {
     margin-inline: 0;
     padding: 44px;
     border-radius: 36px;
+  }
+
+  .community {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .community + .parents {
+    margin-top: -80px;
   }
 
   .row,
@@ -628,20 +754,56 @@
     margin-left: 0;
   }
 
-  .featureArt {
-    aspect-ratio: 2 / 1;
-    border-radius: 36px;
+  /* De aici în sus: toate poveștile pe un rând; cea aleasă e lată. */
+  .stripRow {
+    display: flex;
+    gap: 10px;
+    height: clamp(380px, 42vw, 520px);
+  }
+
+  .strip,
+  .stripOpen {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--tile);
+    transition: flex-grow 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .stripOpen {
+    flex-grow: 7;
+  }
+
+  .strip > img {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .stripThumbs {
+    display: none;
   }
 
   /* Cardul poveștii stă peste ilustrație, în colțul din stânga jos. */
   .featureCard {
     position: absolute;
-    left: 20px;
-    bottom: 20px;
-    width: min(400px, 46%);
-    padding: 24px;
+    left: 16px;
+    bottom: 16px;
+    width: min(380px, calc(100% - 32px));
+    padding: 22px;
     border: 0;
-    border-radius: 24px;
+    border-radius: 22px;
+    animation: cardIn 0.35s 0.15s ease-out backwards;
+  }
+
+  @keyframes cardIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
 
   .featureCard h2 {
@@ -653,10 +815,6 @@
 @media (min-width: 960px) {
   .hero {
     gap: 40px;
-  }
-
-  .featureArt {
-    aspect-ratio: 9 / 4;
   }
 
   .heroTop {
@@ -671,6 +829,10 @@
     padding: 64px;
   }
 
+  .community {
+    padding: 44px 64px;
+  }
+
   .parentsPoints li:first-child {
     padding-top: 0;
     border-top: 0;
@@ -680,7 +842,12 @@
 @media (prefers-reduced-motion: reduce) {
   .songPlay,
   .videoPlay,
-  .productCover img {
+  .productCover img,
+  .strip {
     transition: none;
+  }
+
+  .featureCard {
+    animation: none;
   }
 }
