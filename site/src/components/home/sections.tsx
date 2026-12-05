@@ -1,138 +1,106 @@
-// Secțiunile paginii Acasă. Aceleași piese ca pe ecranul Acasă din aplicație
-// (mobile/src/components/home), așezate pe lățimea unui site.
+// Secțiunile paginii Acasă. Puține elemente, mari, cu mult spațiu alb.
+// Conținutul e același ca pe ecranul Acasă din aplicație (mobile/src/components/home).
 import Link from "next/link";
-import { BookOpen, ChevronRight, Music, Play, ShoppingBag } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { SongsPlayer } from "@/components/SongsPlayer";
+import { HomeVideos } from "@/components/home/HomeVideos";
 import { NewSongs } from "@/components/home/NewSongs";
-import { musicTracks } from "@/data/music";
-import { songs } from "@/data/songs";
-import { stories, type StoryItem } from "@/data/stories";
+import { animatedSongs } from "@/data/songs";
+import { stories } from "@/data/stories";
 import { eventMeta, seatsLabel, upcomingEvents } from "@/lib/events";
 import { getKidsProducts } from "@/lib/eldadshop";
 import { listenMinutes, storyOfToday } from "@/lib/story-narration";
 import styles from "./Home.module.css";
 
-/** Secțiune cu titlu și, opțional, un link în dreapta („Vezi tot”). */
+/** Titlul unei secțiuni, cu un link în dreapta. */
+function Head({ id, title, link, href }: { id: string; title: string; link: string; href: string }) {
+  return (
+    <div className={styles.head}>
+      <h2 id={id}>{title}</h2>
+      <Link href={href} className={styles.headLink}>
+        {link}
+      </Link>
+    </div>
+  );
+}
+
 function Section({
   id,
   title,
   link,
   href,
+  panel,
   children,
 }: {
   id: string;
   title: string;
-  link?: string;
-  href?: string;
+  link: string;
+  href: string;
+  /** Secțiunea stă pe un panou colorat. */
+  panel?: "cyan" | "yellow";
   children: ReactNode;
 }) {
   return (
-    <section className={styles.section} aria-labelledby={id}>
-      <div className={styles.head}>
-        <h2 id={id}>{title}</h2>
-        {link && href && (
-          <Link href={href} className={styles.headLink}>
-            {link}
-          </Link>
-        )}
-      </div>
+    <section className={`${styles.section} ${panel ? styles.panel : ""}`} data-panel={panel} aria-labelledby={id}>
+      <Head id={id} title={title} link={link} href={href} />
       {children}
     </section>
   );
 }
 
-/** Sus: ce e Eldad Kids, în stânga; povestea zilei, în dreapta. */
+/** Sus: titlul paginii și povestea zilei, cu ilustrația ei pe toată lățimea. */
 export function HomeHero() {
   const story = storyOfToday(stories);
+  const href = `/povesti/${story.slug}`;
 
   return (
     <section className={styles.hero}>
-      <div className={styles.heroCopy}>
+      <div className={styles.heroTop}>
         <h1>Cântece și povești din Biblie pentru copii</h1>
-        <p>
-          Ascultă muzica Eldad Kids, citește sau ascultă o poveste și vezi
-          cântecele animate.
-        </p>
-        <div className={styles.heroActions}>
-          <Link href="/muzica" className={styles.heroMain}>
-            Ascultă muzică
-          </Link>
-          <Link href="/evenimente" className={styles.heroSecond}>
-            Vezi evenimentele
-          </Link>
-        </div>
-      </div>
-
-      <StoryOfDay story={story} />
-    </section>
-  );
-}
-
-function StoryOfDay({ story }: { story: StoryItem }) {
-  const href = `/povesti/${story.slug}`;
-  return (
-    <article className={styles.story} aria-labelledby="povestea-zilei">
-      <Link href={href} className={styles.storyArt} data-tone={story.tone} tabIndex={-1} aria-hidden>
-        <img
-          src={story.image}
-          alt=""
-          style={{ objectPosition: story.imageFocus === "center" ? "50% 50%" : "50% 22%" }}
-        />
-      </Link>
-      <div className={styles.storyBody}>
-        <span className={styles.storyLabel}>Povestea zilei</span>
-        <h2 id="povestea-zilei">{story.title}</h2>
-        <ul className={styles.badges}>
-          <li className={styles.badgeViolet}>{story.category}</li>
-          <li>{story.duration}</li>
-          <li>{story.age}</li>
-        </ul>
-        <p>{story.summary}</p>
-        <div className={styles.storyActions}>
-          <Link href={href} className={styles.storyRead}>
-            Citește
-          </Link>
-          <Link href={`${href}?mod=asculta`} className={styles.storyListen}>
-            Ascultă · {listenMinutes(story)}
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-const TILES = [
-  { name: "Muzică", sub: `${musicTracks.length} cântece`, tone: "cyan", Icon: Music, href: "/muzica" },
-  { name: "Povești", sub: `${stories.length} povești din Biblie`, tone: "yellow", Icon: BookOpen, href: "/povesti" },
-  { name: "Video", sub: `${songs.length} videoclipuri`, tone: "violet", Icon: Play, href: "/desene" },
-  { name: "Shop Kids", sub: "Cărți pentru copii", tone: "pink", Icon: ShoppingBag, href: "/shop" },
-] as const;
-
-/** Dalele „Explorează”: 2 × 2 pe telefon, 4 pe un rând pe ecran lat. */
-export function Explore() {
-  return (
-    <Section id="exploreaza" title="Explorează">
-      <ul className={styles.tiles}>
-        {TILES.map(({ name, sub, tone, Icon, href }) => (
-          <li key={href}>
-            <Link href={href} className={styles.tile} data-tone={tone}>
-              <span className={styles.tileIcon}>
-                <Icon size={20} fill={Icon === Play ? "currentColor" : "none"} />
-              </span>
-              <strong>{name}</strong>
-              <small>{sub}</small>
+        <div className={styles.heroSide}>
+          <p>Muzica Eldad Kids, povești de citit sau de ascultat și cântece animate.</p>
+          <div className={styles.actions}>
+            <Link href="/muzica" className={styles.buttonPink}>
+              Ascultă muzică
             </Link>
-          </li>
-        ))}
-      </ul>
-    </Section>
+            <Link href="/evenimente" className={styles.buttonLine}>
+              Vezi evenimentele
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <article className={styles.feature} aria-labelledby="povestea-zilei">
+        <Link href={href} className={styles.featureArt} tabIndex={-1} aria-hidden>
+          <img
+            src={story.image}
+            alt=""
+            style={{ objectPosition: story.imageFocus === "center" ? "50% 50%" : "50% 22%" }}
+          />
+        </Link>
+        <div className={styles.featureCard}>
+          <span className={styles.featureLabel}>Povestea zilei</span>
+          <h2 id="povestea-zilei">{story.title}</h2>
+          <p>
+            {story.category}, {story.age}
+          </p>
+          <div className={styles.actions}>
+            <Link href={href} className={styles.buttonInk}>
+              Citește
+            </Link>
+            <Link href={`${href}?mod=asculta`} className={styles.buttonLine}>
+              Ascultă, {listenMinutes(story)}
+            </Link>
+          </div>
+        </div>
+      </article>
+    </section>
   );
 }
 
 export function Songs() {
   return (
-    <Section id="cantece" title="Cântece" link="Vezi tot" href="/muzica">
+    <Section id="cantece" title="Cântece" link="Toate cântecele" href="/muzica" panel="cyan">
       <NewSongs />
     </Section>
   );
@@ -140,29 +108,27 @@ export function Songs() {
 
 export function Videos() {
   return (
-    <Section id="video" title="Video" link="Vezi tot" href="/desene">
-      <SongsPlayer items={songs} />
+    <Section id="video" title="Cântece animate" link="Toate videoclipurile" href="/desene">
+      <HomeVideos items={animatedSongs} />
     </Section>
   );
 }
 
-/** Celelalte povești, în afară de povestea zilei. */
+/** Trei povești, în afară de povestea zilei. */
 export function Stories() {
   const today = storyOfToday(stories);
-  const list = stories.filter((story) => story.slug !== today.slug).slice(0, 4);
+  const list = stories.filter((story) => story.slug !== today.slug).slice(0, 3);
 
   return (
-    <Section id="povesti" title="Povești" link="Vezi tot" href="/povesti">
-      <ul className={`${styles.carousel} ${styles.stories}`}>
+    <Section id="povesti" title="Povești" link="Toate poveștile" href="/povesti">
+      <ul className={`${styles.row} ${styles.stories}`}>
         {list.map((story) => (
           <li key={story.slug}>
             <Link href={`/povesti/${story.slug}`} className={styles.storyCard}>
-              <span className={styles.storyCardArt} data-tone={story.tone}>
-                <img src={story.image} alt="" loading="lazy" />
-              </span>
+              <img src={story.image} alt="" loading="lazy" />
               <strong>{story.title}</strong>
               <small>
-                {story.category} · {listenMinutes(story)}
+                {story.category}, {listenMinutes(story)}
               </small>
             </Link>
           </li>
@@ -172,13 +138,13 @@ export function Stories() {
   );
 }
 
-/** Următoarele evenimente, ca rândul „Evenimente” din aplicație. */
+/** Următoarele evenimente. */
 export function Events() {
   const list = upcomingEvents().slice(0, 3);
   if (list.length === 0) return null;
 
   return (
-    <Section id="evenimente" title="Evenimente" link="Toate" href="/evenimente">
+    <Section id="evenimente" title="Evenimente" link="Toate evenimentele" href="/evenimente" panel="yellow">
       <ul className={styles.events}>
         {list.map((event) => {
           // „5 DEC” → zi + lună; „28–30 DEC” → „28–30” + „DEC”.
@@ -189,13 +155,13 @@ export function Events() {
               <Link href={`/evenimente/${event.slug}`} className={styles.event}>
                 <span className={styles.eventDate}>
                   <strong className={day.length > 2 ? styles.eventDayLong : undefined}>{day}</strong>
-                  <small>{month}</small>
+                  <small>{month.toLowerCase()}</small>
                 </span>
                 <span className={styles.eventInfo}>
                   <strong>{event.title}</strong>
                   <small>{eventMeta(event)}</small>
-                  <span className={`${styles.seats} ${full ? styles.seatsFull : ""}`}>{seatsLabel(event)}</span>
                 </span>
+                <span className={`${styles.seats} ${full ? styles.seatsFull : ""}`}>{seatsLabel(event)}</span>
                 <ChevronRight size={20} aria-hidden />
               </Link>
             </li>
@@ -206,14 +172,14 @@ export function Events() {
   );
 }
 
-/** „Din Eldad Shop”, ca în aplicație: carduri mici cu poza cărții, numele și prețul. */
+/** Patru cărți din Eldad Shop. Dacă magazinul nu răspunde, secțiunea nu apare. */
 export async function Shop() {
-  const products = (await getKidsProducts(12)).filter((product) => product.inStock).slice(0, 8);
+  const products = (await getKidsProducts(8)).filter((product) => product.inStock).slice(0, 4);
   if (products.length === 0) return null;
 
   return (
-    <Section id="shop" title="Din Eldad Shop" link="Vezi tot" href="/shop">
-      <ul className={`${styles.carousel} ${styles.shop}`}>
+    <Section id="shop" title="Cărți din Eldad Shop" link="Toate cărțile" href="/shop">
+      <ul className={`${styles.row} ${styles.shop}`}>
         {products.map((product) => (
           <li key={product.id}>
             <a
@@ -224,7 +190,7 @@ export async function Shop() {
               aria-label={`${product.name}, ${product.price}. Se deschide pe eldadshop.ro`}
             >
               <span className={styles.productCover}>
-                {product.image ? <img src={product.image} alt="" loading="lazy" /> : <BookOpen size={32} />}
+                {product.image && <img src={product.image} alt="" loading="lazy" />}
               </span>
               {/* „Heidi – Johanna Spyri” → „Heidi”, ca în aplicație. */}
               <strong>{product.name.split(" – ")[0]}</strong>
@@ -261,15 +227,12 @@ export function Parents() {
     <section className={styles.parents} aria-labelledby="parinti">
       <div className={styles.parentsCopy}>
         <h2 id="parinti">Pentru părinți</h2>
-        <p>
-          Eldad Kids e făcut pentru copii, dar înscrierile și deciziile rămân la
-          părinte.
-        </p>
-        <div className={styles.heroActions}>
-          <Link href="/parinti" className={styles.parentsMain}>
+        <p>Eldad Kids e făcut pentru copii, dar înscrierile și deciziile rămân la părinte.</p>
+        <div className={styles.actions}>
+          <Link href="/parinti" className={styles.buttonWhite}>
             Pagina pentru părinți
           </Link>
-          <Link href="/despre" className={styles.heroSecond}>
+          <Link href="/despre" className={styles.buttonLineLight}>
             Despre noi
           </Link>
         </div>

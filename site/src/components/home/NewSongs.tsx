@@ -8,14 +8,14 @@ import { ToneCover } from "@/components/ui";
 import styles from "./Home.module.css";
 
 /** Aceleași cântece și aceeași ordine ca în aplicație. */
-const SONG_IDS = [2, 3, 10, 5, 4, 1];
+const SONG_IDS = [2, 3, 10, 5];
 
 export function NewSongs() {
   const { tracks, currentTrack, playing, playTrack } = useMusicPlayer();
   const list = SONG_IDS.flatMap((id) => tracks.find((track) => track.id === id) ?? []);
 
   return (
-    <ul className={`${styles.carousel} ${styles.songs}`}>
+    <ul className={`${styles.row} ${styles.songs}`}>
       {list.map((track) => {
         const current = track.id === currentTrack.id && playing;
         return (
@@ -30,16 +30,14 @@ export function NewSongs() {
                 <ToneCover tone={track.accent} src={track.cover} className={styles.songCover} />
                 <span className={`${styles.songPlay} ${current ? styles.songPlayOn : ""}`} aria-hidden>
                   {current ? (
-                    <Pause size={16} fill="currentColor" />
+                    <Pause size={20} fill="currentColor" />
                   ) : (
-                    <Play size={16} fill="currentColor" style={{ marginLeft: 2 }} />
+                    <Play size={20} fill="currentColor" style={{ marginLeft: 2 }} />
                   )}
                 </span>
               </span>
               <strong>{track.title}</strong>
-              <small>
-                {track.category} · {track.duration}
-              </small>
+              <small>{track.category}</small>
             </button>
           </li>
         );

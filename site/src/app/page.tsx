@@ -2,7 +2,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import {
   Events,
-  Explore,
   HomeHero,
   Parents,
   Shop,
@@ -21,7 +20,6 @@ export default function Home() {
       <Header />
       <main className={styles.page}>
         <HomeHero />
-        <Explore />
         <Songs />
         <Videos />
         <Stories />

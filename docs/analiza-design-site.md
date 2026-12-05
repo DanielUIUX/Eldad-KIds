@@ -84,12 +84,14 @@ Fiecare pas: verificat pe calculator și telefon, apoi publicat. Site-ul rămân
 Site-ul rămâne site: are secțiuni late (text + povestea zilei sus, grile pe 4–6 coloane), nu o coloană de telefon.
 Piesele sunt însă aceleași ca în aplicație: dale cu ton, coperți cu play, rândul de eveniment, bannerul violet, carduri plate.
 
-Hotărâri pentru site (5 decembrie 2026):
-- Fundal alb, nu crem.
-- Sus, un panou mare într-o culoare plină (violet), cu titlul și povestea zilei. Inspirat din exemplele de pe Dribbble și Behance trimise de Daniel: bloc de culoare saturată, titlu mare, conținut real în dreapta.
+Hotărâri pentru site (5 decembrie 2026), după exemplele trimise de Daniel (Dribbble, Behance):
+- Fundal alb, nu crem. Contururile și fundalurile de sub poze sunt gri neutru.
+- Puține elemente, mari, cu mult spațiu între secțiuni. Fără rânduri de carduri mici.
+- Sus: titlul mare, apoi ilustrația poveștii zilei pe toată lățimea, cu un card alb în colț.
+- Culoarea apare în panouri mari (Cântece pe albastru deschis, Evenimente pe galben deschis, Părinți pe negru), nu în multe carduri colorate.
 - Fără iconițe pe butoane. Titluri fără punct la final și fără formule în trei cuvinte.
-- „Din Eldad Shop” e ca în aplicație: carduri mici (poză, nume scurt, preț).
-- Secțiunea închisă „Pentru părinți” rămâne la capătul paginii, fără insignele decorative.
+- Fără dalele „Explorează”: repetau meniul.
+- „Cărți din Eldad Shop”: 4 cărți mari (poză, nume scurt, preț).
 
 ## 5. De scos și din aplicație (găsite pe ecranul Acasă)
 
