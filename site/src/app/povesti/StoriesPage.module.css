@@ -33,7 +33,6 @@
 }
 
 .intro p {
-  max-width: 40ch;
   margin: 0;
   color: var(--ds-muted);
   font-size: 18px;
@@ -95,7 +94,7 @@
 
 .shelf li {
   flex: none;
-  width: 138px;
+  width: 160px;
   scroll-snap-align: start;
 }
 
@@ -160,11 +159,12 @@
 }
 
 .pickTitle {
-  padding: 10px 10px 4px;
+  padding: 10px 8px 4px;
   font-family: var(--ds-font-title);
   font-size: 17px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.18;
+  text-wrap: balance;
 }
 
 .pick[aria-pressed="true"] .pickTitle {
@@ -179,8 +179,8 @@
 /* ---------- Panoul mare: cartea aleasă ---------- */
 .stage {
   display: grid;
-  gap: 28px;
-  padding: 28px 22px 30px;
+  gap: 24px;
+  padding: 24px;
   border-radius: 28px;
   background: var(--tone-soft);
   transition: background-color 0.25s ease;
@@ -222,8 +222,9 @@
 }
 
 .stageCopy h2 {
-  font-size: clamp(34px, 4.6vw, 60px);
-  line-height: 1.02;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .summary {
@@ -233,10 +234,11 @@
   font-size: 18px;
   font-weight: 600;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .bible {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: var(--tone-dark);
   font-size: 15px;
   font-weight: 800;
@@ -281,6 +283,29 @@
   background: rgba(255, 255, 255, 0.7);
 }
 
+/* ---------- Pagina deschisă: primele propoziții ale poveștii ---------- */
+.opening {
+  display: grid;
+  gap: 8px;
+  padding: 20px 24px 22px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.openingLabel {
+  margin: 0;
+  color: var(--tone-dark);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.openingText {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
 .read:focus-visible,
 .listen:focus-visible {
   outline: 3px solid var(--ds-ink);
@@ -304,11 +329,21 @@
   }
 
   .stage {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
     align-items: center;
-    gap: 48px;
-    padding: 48px;
+    gap: 32px 40px;
+    padding: 40px;
     border-radius: 36px;
+  }
+
+  .opening {
+    grid-column: 1 / -1;
+    padding: 24px 28px 26px;
+    border-radius: 24px;
+  }
+
+  .openingText {
+    font-size: 18px;
   }
 
   .stageBook {
@@ -335,8 +370,10 @@
   .stage {
     grid-column: 1;
     grid-row: 1;
-    min-height: 600px;
-    padding: 56px;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-content: space-between;
+    gap: 40px 48px;
+    padding: 48px;
   }
 
   .shelf {
@@ -347,7 +384,7 @@
     align-content: start;
     gap: 22px 0;
     margin: 0;
-    padding: 14px 0 0;
+    padding: 0;
     overflow: visible;
   }
 

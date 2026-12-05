@@ -11,6 +11,8 @@ export type ShelfStory = {
   slug: string;
   title: string;
   summary: string;
+  /** Primele propoziții ale poveștii, arătate ca o pagină deschisă. */
+  opening: string;
   tone: StoryTone;
   image: string;
   centered: boolean;
@@ -91,6 +93,10 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
                 Ascultă, {story.listen}
               </Link>
             </div>
+          </div>
+          <div className={styles.opening}>
+            <p className={styles.openingLabel}>Așa începe povestea</p>
+            <p className={styles.openingText}>{story.opening}</p>
           </div>
         </section>
       </div>

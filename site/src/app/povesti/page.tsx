@@ -14,12 +14,19 @@ export const metadata: Metadata = {
 // Povestea zilei se schimbă la miezul nopții; pagina se reface o dată pe oră.
 export const revalidate = 3600;
 
+/** Primele două propoziții ale poveștii, întregi (fără text tăiat la mijloc). */
+function opening(paragraph: string) {
+  const sentences = paragraph.match(/[^.!?]+[.!?]+/g) ?? [paragraph];
+  return sentences.slice(0, 2).join("").trim();
+}
+
 export default function StoriesPage() {
   const today = storyOfToday(stories);
   const list: ShelfStory[] = stories.map((story) => ({
     slug: story.slug,
     title: story.title,
     summary: story.summary,
+    opening: opening(story.paragraphs[0]),
     tone: story.tone,
     image: story.image,
     centered: story.imageFocus === "center",
