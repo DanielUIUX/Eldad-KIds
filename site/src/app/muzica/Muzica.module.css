@@ -1,53 +1,430 @@
+/* Pagina Muzică. Același perete și același lemn ca la Povești:
+   un pick-up din lemn, cu discul cântecului ales, și lista cântecelor dedesubt. */
+
 .page {
-  padding: 132px 0 96px;
-  color: #17171d;
+  --side: max(20px, calc((100% - 1240px) / 2 + 20px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-text);
 }
 
-.shell {
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
+.page h1,
+.page h2 {
+  margin: 0;
+  font-family: var(--ds-font-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-.kicker {
-  color: #c20a4d;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.13em;
+.page p {
+  margin: 0;
 }
 
-.page h1 {
-  max-width: 18ch;
-  margin: 10px 0 14px;
-  font-family: "Baloo 2", "Nunito", sans-serif;
-  font-size: clamp(38px, 6vw, 64px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+/* ---------- Peretele ---------- */
+.stage {
+  /* Până se alege cântecul: un perete crem. */
+  --tone: #d9cfba;
+  --tone-soft: #f3ecdd;
+  --tone-dark: #5a5a66;
+  position: relative;
+  display: grid;
+  gap: 40px;
+  padding: 28px var(--side) 48px;
+  overflow: clip;
+  background:
+    radial-gradient(120% 520px at 50% 0, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    var(--tone-soft);
+  transition: background-color 0.3s ease;
+}
+
+.stage[data-tone="cyan"] { --tone: var(--ds-cyan); --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); }
+.stage[data-tone="yellow"] { --tone: var(--ds-yellow); --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); }
+.stage[data-tone="violet"] { --tone: var(--ds-violet); --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); }
+.stage[data-tone="pink"] { --tone: var(--ds-pink); --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink-text); }
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ds-tex-plaster);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.stage > * {
+  position: relative;
+}
+
+.top {
+  display: grid;
+  gap: 28px;
+}
+
+/* ---------- Titlul și comenzile ---------- */
+.copy {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+}
+
+.copy h1 {
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1;
 }
 
 .lead {
-  max-width: 60ch;
-  margin: 0 0 36px;
-  color: #5f5d66;
+  max-width: 40ch;
+  color: #3d3d47;
   font-size: 18px;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-.audio {
-  margin-top: 72px;
+.now {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
 }
 
-.audio h2 {
-  margin: 8px 0 12px;
-  font-family: "Baloo 2", "Nunito", sans-serif;
-  font-size: clamp(30px, 4vw, 44px);
+.nowLabel {
+  color: var(--tone-dark);
+  font-size: 15px;
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
 }
 
-.audio .lead {
-  margin-bottom: 24px;
+.now h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.nowDetails {
+  color: #3d3d47;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.round,
+.play {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.round {
+  width: 48px;
+  height: 48px;
+  color: var(--ds-ink);
+  background: #fff;
+}
+
+.round:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.play {
+  width: 72px;
+  height: 72px;
+  color: #fff;
+  background: var(--ds-ink);
+}
+
+.play:hover {
+  background: #2c2c35;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  color: #3d3d47;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress input {
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  border-radius: 3px;
+  appearance: none;
+  background: linear-gradient(to right, var(--ds-ink) var(--progress, 0%), rgba(23, 23, 29, 0.18) var(--progress, 0%));
+  cursor: pointer;
+}
+
+.progress input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--ds-ink);
+}
+
+.progress input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ds-ink);
+}
+
+/* ---------- Pick-upul ---------- */
+.deck {
+  /* Toate măsurile pornesc de la lățimea pick-upului. */
+  --w: min(100%, 420px);
+  position: relative;
+  justify-self: center;
+  width: var(--w);
+  aspect-ratio: 5 / 4;
+  border-radius: 22px;
+  container-type: inline-size;
+  background:
+    linear-gradient(rgba(255, 238, 205, 0.18), rgba(40, 18, 4, 0.18)),
+    var(--ds-tex-wood) 0 0 / 900px 100%;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 210, 0.55),
+    inset 0 -8px 0 rgba(50, 24, 6, 0.38),
+    0 26px 36px -18px rgba(30, 20, 10, 0.55);
+}
+
+/* Platanul de metal, cu discul pe el. */
+.platter {
+  position: absolute;
+  top: 9%;
+  left: 6%;
+  width: 65.6%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d9d5cc;
+  box-shadow:
+    inset 0 0 0 2px #b9b4a8,
+    0 3px 0 rgba(40, 18, 4, 0.35);
+  cursor: pointer;
+}
+
+.vinyl {
+  position: absolute;
+  inset: 3.5%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  /* Șanțurile discului și două reflexii de lumină. */
+  background:
+    conic-gradient(from 20deg, rgba(255, 255, 255, 0) 0 8%, rgba(255, 255, 255, 0.16) 12%, rgba(255, 255, 255, 0) 17% 58%, rgba(255, 255, 255, 0.12) 62%, rgba(255, 255, 255, 0) 67%),
+    repeating-radial-gradient(circle, #17171d 0 1.5px, #24242c 1.5px 3px);
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+}
+
+.stage[data-playing="true"] .vinyl {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Eticheta din mijloc: coperta cântecului. */
+.label {
+  display: block;
+  width: 40%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 3px solid var(--tone);
+  border-radius: 50%;
+  background: var(--tone);
+  transition: border-color 0.3s ease;
+}
+
+.label img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spindle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.5%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #e9e6df;
+  box-shadow: inset 0 0 0 1.5px #9a958a;
+  transform: translate(-50%, -50%);
+}
+
+/* Brațul: stă deoparte, iar când cântă se așază pe disc. */
+.pivot {
+  position: absolute;
+  top: 9%;
+  right: 9%;
+  width: 13%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #2a2a32;
+  box-shadow:
+    inset 0 0 0 4px #4a4a55,
+    0 2px 0 rgba(40, 18, 4, 0.4);
+}
+
+.arm {
+  position: absolute;
+  top: 15.5%;
+  right: 14.4%;
+  width: 2.2%;
+  height: 58%;
+  border-radius: 99px;
+  background: #e9e6df;
+  box-shadow: 2px 3px 0 rgba(30, 20, 10, 0.28);
+  transform-origin: 50% 0;
+  transform: rotate(-4deg);
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.stage[data-playing="true"] .arm {
+  transform: rotate(24deg);
+}
+
+.armHead {
+  position: absolute;
+  bottom: -2%;
+  left: 50%;
+  width: 340%;
+  height: 16%;
+  border-radius: 4px;
+  background: #2a2a32;
+  transform: translateX(-50%);
+}
+
+/* Beculețul: se aprinde în culoarea cântecului cât timp cântă. */
+.lamp {
+  position: absolute;
+  right: 12.5%;
+  bottom: 11%;
+  width: 4%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #6b4a2a;
+  box-shadow: inset 0 0 0 2px rgba(40, 18, 4, 0.5);
+  transition: background-color 0.3s ease;
+}
+
+.stage[data-playing="true"] .lamp {
+  background: var(--tone);
+  box-shadow:
+    inset 0 0 0 2px rgba(40, 18, 4, 0.35),
+    0 0 10px 2px var(--tone);
+}
+
+/* ---------- Toate cântecele ---------- */
+.songs {
+  display: grid;
+  gap: 20px;
+  padding: 20px 14px;
+  border-radius: 24px;
+  background: #fffdf7;
+  box-shadow: 0 22px 40px -24px rgba(30, 20, 10, 0.45);
+}
+
+.songsHead {
+  display: grid;
+  gap: 14px;
+  padding-inline: 6px;
+}
+
+.songsHead h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Videoclipuri ---------- */
+.videos {
+  display: grid;
+  gap: 24px;
+  padding: 56px var(--side) 72px;
+  background: #fff;
+}
+
+.videos h2 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.05;
+}
+
+.page button:focus-visible,
+.progress input:focus-visible {
+  outline: 3px solid var(--ds-ink);
+  outline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .page {
+    --side: max(32px, calc((100% - 1240px) / 2 + 32px));
+  }
+
+  .stage {
+    gap: 56px;
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .deck {
+    --w: min(100%, 520px);
+    justify-self: end;
+    border-radius: 28px;
+  }
+
+  .songs {
+    padding: 32px 28px;
+    border-radius: 28px;
+  }
+
+    .videos {
+    padding-top: 80px;
+    padding-bottom: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl {
+    animation: none;
+  }
+
+  .arm,
+  .stage {
+    transition: none;
+  }
 }
