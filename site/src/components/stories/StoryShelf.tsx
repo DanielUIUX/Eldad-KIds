@@ -38,12 +38,12 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
 
   return (
     <main className={styles.page}>
-      <header className={styles.intro}>
-        <h1>Povești</h1>
-        <p>{stories.length} povești din Biblie. Scoate o carte de pe raft, apoi citește-o sau ascult-o.</p>
-      </header>
-
       <section className={styles.stage} data-tone={story.tone} aria-labelledby="poveste-aleasa">
+        <header className={styles.intro}>
+          <h1>Povești</h1>
+          <p>{stories.length} povești din Biblie. Scoate o carte de pe raft, apoi citește-o sau ascult-o.</p>
+        </header>
+
         <div className={styles.shelf}>
           <ul
             className={styles.books}
