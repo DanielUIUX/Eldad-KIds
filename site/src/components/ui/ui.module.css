@@ -1,0 +1,127 @@
+/* Componentele de bază, ca în aplicație (mobile/src/components/ui). Valorile vin din styles/tokens.css. */
+
+/* ---------- Buton: 52 px, pastilă ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-sm);
+  min-height: var(--ds-button);
+  padding: 0 var(--ds-space-xl);
+  border: 1.5px solid transparent;
+  border-radius: var(--ds-radius-pill);
+  font-family: var(--ds-font-text);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.button:active { transform: scale(0.98); }
+.button:disabled { opacity: 0.4; cursor: not-allowed; }
+.button:focus-visible { outline: 3px solid var(--ds-cyan); outline-offset: 2px; }
+.primary { color: #fff; background: var(--ds-pink); }
+.primary:hover { background: var(--ds-pink-text); }
+.secondary { color: var(--ds-ink); background: var(--ds-paper); border-color: var(--ds-border); }
+.secondary:hover { background: var(--ds-soft); }
+.dark { color: #fff; background: var(--ds-ink); }
+.dark:hover { background: #000; }
+.block { width: 100%; }
+
+/* ---------- Chip de filtru: 34 px ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ds-chip);
+  padding: 0 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-ink);
+  background: var(--ds-paper);
+  font-family: var(--ds-font-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip:hover { background: var(--ds-soft); }
+.chipActive,
+.chipActive:hover { color: #fff; border-color: var(--ds-ink); background: var(--ds-ink); }
+.chip:focus-visible { outline: 3px solid var(--ds-cyan); outline-offset: 2px; }
+
+/* ---------- Copertă: poza reală sau blocul colorat al tonului cu iconiță ---------- */
+.cover {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tonePink { color: var(--ds-pink); background: var(--ds-pink-soft); }
+.toneCyan { color: var(--ds-cyan-dark); background: var(--ds-cyan-soft); }
+.toneYellow { color: var(--ds-yellow-dark); background: var(--ds-yellow-soft); }
+.toneViolet { color: var(--ds-violet-dark); background: var(--ds-violet-soft); }
+
+/* ---------- Rând de cântec: 68 px, copertă 52, play roz 40 ---------- */
+.songRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  width: 100%;
+  min-height: var(--ds-song-row);
+  padding: var(--ds-space-sm) var(--ds-space-md) var(--ds-space-sm) var(--ds-space-sm);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-ink);
+  background: var(--ds-paper);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.songRow:hover { background: var(--ds-soft); }
+.songRow:focus-visible { outline: 3px solid var(--ds-cyan); outline-offset: 2px; }
+.songRowCurrent,
+.songRowCurrent:hover { border-color: var(--ds-pink-soft); background: var(--ds-pink-soft); }
+.songCover { width: 52px; height: 52px; border-radius: 14px; }
+.songText { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.songTitle {
+  overflow: hidden;
+  font-family: var(--ds-font-title);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.songDetails {
+  overflow: hidden;
+  color: var(--ds-muted);
+  font-family: var(--ds-font-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.songRowCurrent .songDetails { color: var(--ds-pink-text); }
+.songPlay {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ds-pink);
+}
+/* Triunghiul play pare descentrat optic; îl mutăm puțin spre dreapta. */
+.playNudge { margin-left: 2px; }
+
+.songList { display: grid; gap: var(--ds-space-xs); margin: 0; padding: 0; list-style: none; }
+
+/* Pe ecranele late, lista lungă de cântece stă pe două coloane. */
+@media (min-width: 900px) {
+  .songListWide { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ds-space-md); }
+}

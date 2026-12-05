@@ -1,51 +1,38 @@
-/* Mini-player: o bară de 64px. Controalele rare stau în ecranul extins. */
-.player {
-  --player-accent: #f70a63;
-  --player-progress: 0%;
+/* Playerul de muzică, ca în aplicație. Valorile vin din styles/tokens.css. */
+
+/* ---------- Mini player: 60 px, fundal ink ---------- */
+.mini {
   position: fixed;
   z-index: 72;
   left: 50%;
   bottom: max(12px, env(safe-area-inset-bottom));
-  width: min(560px, calc(100% - 24px));
-  transform: translateX(-50%);
-  color: #17171d;
-}
-
-.scrim {
-  position: fixed;
-  z-index: 71;
-  inset: 0;
-  border: 0;
-  background: rgba(23, 23, 29, 0.42);
-  cursor: pointer;
-}
-
-.mini {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 48px 44px;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  height: 64px;
-  padding: 6px 8px 6px 6px;
+  gap: var(--ds-space-sm);
+  width: min(520px, calc(100% - 24px));
+  min-height: var(--ds-mini-player);
+  padding: 0 var(--ds-space-2xs) 0 var(--ds-space-sm);
   overflow: hidden;
-  border: 1px solid rgba(23, 23, 29, 0.08);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 16px 44px rgba(23, 23, 29, 0.18);
-  backdrop-filter: blur(16px);
+  transform: translateX(-50%);
+  border-radius: var(--ds-radius-md);
+  color: #fff;
+  background: var(--ds-ink);
+  font-family: var(--ds-font-text);
+}
+
+.mini[hidden] {
+  display: none;
 }
 
 .miniInfo {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  display: flex;
+  flex: 1;
   align-items: center;
-  gap: 10px;
+  gap: var(--ds-space-md);
   min-width: 0;
-  height: 100%;
+  min-height: var(--ds-mini-player);
   padding: 0;
   border: 0;
-  border-radius: 14px;
   color: inherit;
   background: transparent;
   font: inherit;
@@ -53,327 +40,348 @@
   cursor: pointer;
 }
 
-.artwork {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  color: #fff;
-  background: var(--player-accent);
-  font-size: 24px;
-  font-weight: 900;
+.miniCover {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius-sm);
 }
 
-.copy {
+.miniText {
   display: grid;
+  flex: 1;
+  gap: 1px;
   min-width: 0;
 }
 
-.copy strong {
+.miniTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2xs);
+  min-width: 0;
+  color: var(--ds-border);
+}
+
+.miniTitle strong {
   overflow: hidden;
-  font-size: 16px;
-  font-weight: 850;
-  line-height: 1.25;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.copy span {
+.miniDetails {
   overflow: hidden;
-  color: #5f5d66;
-  font-size: 14px;
-  font-weight: 700;
+  color: var(--ds-border);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.chev {
+.miniPlay {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 28px;
-  color: #6e6e78;
-}
-
-.mainButton,
-.iconButton,
-.bigPlay {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
+  color: var(--ds-ink);
+  background: #fff;
   cursor: pointer;
 }
 
-.mainButton {
-  width: 48px;
-  height: 48px;
+/* X are 18 px vizibil, dar zona de apăsare e 44 × 44. */
+.miniClose {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--ds-touch);
+  height: var(--ds-touch);
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  color: #fff;
-  background: #17171d;
-}
-
-.iconButton {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  color: #4b4a53;
+  color: var(--ds-muted);
   background: transparent;
+  cursor: pointer;
 }
 
-.iconButton:hover,
-.on {
-  color: #17171d;
-  background: #f2f1ee;
+.miniClose:hover {
+  color: #fff;
 }
 
-.on {
-  color: var(--player-accent);
-}
-
-.line {
+/* Linia subțire de jos arată cât s-a ascultat. */
+.miniProgress {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: var(--player-progress);
   height: 3px;
-  background: var(--player-accent);
+  background: var(--ds-pink);
+  pointer-events: none;
 }
 
-/* Ecranul extins */
+.miniInfo:focus-visible,
+.miniPlay:focus-visible,
+.miniClose:focus-visible {
+  outline: 3px solid var(--ds-cyan);
+  outline-offset: 2px;
+}
+
+.nudge {
+  margin-left: 2px;
+}
+
+/* ---------- Playerul mare: foaie de jos ---------- */
+.overlay {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  background: var(--ds-overlay);
+}
+
 .sheet {
-  display: grid;
-  gap: 16px;
-  max-height: calc(100dvh - 110px);
-  margin-bottom: 10px;
-  padding: 20px;
+  position: fixed;
+  z-index: 201;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+  width: min(460px, 100%);
+  max-height: min(92vh, 920px);
+  padding: var(--ds-space-lg) var(--ds-space-2xl) calc(var(--ds-space-2xl) + 72px);
   overflow-y: auto;
-  border-radius: 28px;
-  color: #f6f1ee;
-  background: #17171d;
-  box-shadow: 0 30px 80px rgba(23, 23, 29, 0.4);
+  overscroll-behavior: contain;
+  transform: translateX(-50%);
+  border-radius: var(--ds-radius-xl) var(--ds-radius-xl) 0 0;
+  color: var(--ds-ink);
+  background: var(--ds-warm);
+  font-family: var(--ds-font-text);
+  animation: sheetUp 0.22s ease-out;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translate(-50%, 24px);
+    opacity: 0;
+  }
 }
 
 .sheetTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
+  gap: var(--ds-space-sm);
 }
 
-.sheet .iconButton {
-  color: #f6f1ee;
-}
-
-.sheet .iconButton:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.sheet .on {
-  color: var(--player-accent);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.bigArt {
+.round {
   display: grid;
+  flex: none;
   place-items: center;
-  width: min(210px, 52vw);
-  aspect-ratio: 1;
-  margin: 0 auto;
-  border-radius: 28px;
-  color: #fff;
-  background: var(--player-accent);
-  font-size: 72px;
-  font-weight: 900;
+  width: var(--ds-touch);
+  height: var(--ds-touch);
+  padding: 0;
+  border: 1.5px solid var(--ds-border);
+  border-radius: 50%;
+  color: var(--ds-ink);
+  background: var(--ds-paper);
+  cursor: pointer;
 }
 
-.sheetTitle {
+.round:hover {
+  background: var(--ds-soft);
+}
+
+.context {
   display: grid;
-  gap: 2px;
+  flex: 1;
+  justify-items: center;
   text-align: center;
 }
 
-.sheetTitle strong {
-  font-family: "Baloo 2", "Nunito", sans-serif;
-  font-size: 26px;
+.context span {
+  color: var(--ds-pink-text);
+  font-size: 11px;
   font-weight: 800;
-  line-height: 1.1;
 }
 
-.sheetTitle span {
-  color: #b9b4c0;
+.context strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.bigCover {
+  align-self: center;
+  width: min(260px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 30px;
+}
+
+.titles h2 {
+  margin: 0;
+  font-family: var(--ds-font-title);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.07;
+}
+
+.titles p {
+  margin: 2px 0 0;
+  color: var(--ds-muted);
   font-size: 16px;
   font-weight: 700;
 }
 
-.seek {
-  display: grid;
-  gap: 2px;
+/* Bara de progres și volumul: aceeași bară, roz până unde s-a ajuns. */
+.seek input,
+.volume {
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(90deg, var(--ds-pink) var(--progress, 0%), var(--ds-border) var(--progress, 0%));
+  appearance: none;
+  cursor: pointer;
 }
 
-.seek > div {
+.seek input::-webkit-slider-thumb,
+.volume::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--ds-pink);
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+}
+
+.seek input::-moz-range-thumb,
+.volume::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--ds-pink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.seek div {
   display: flex;
   justify-content: space-between;
-  color: #b9b4c0;
-  font-size: 14px;
+  margin-top: var(--ds-space-sm);
+  color: var(--ds-muted);
+  font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.progressInput {
-  width: 100%;
-  height: 28px;
-  margin: 0;
-  appearance: none;
-  -webkit-appearance: none;
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ds-ink);
   background: transparent;
   cursor: pointer;
 }
 
-.progressInput::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(
-    to right,
-    var(--player-accent) 0 var(--player-progress),
-    rgba(255, 255, 255, 0.22) var(--player-progress) 100%
-  );
+.control:hover {
+  background: var(--ds-soft);
 }
 
-.progressInput::-webkit-slider-thumb {
-  width: 18px;
-  height: 18px;
-  margin-top: -6px;
-  appearance: none;
-  -webkit-appearance: none;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: var(--player-accent);
-}
-
-.progressInput::-moz-range-track {
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.progressInput::-moz-range-progress {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--player-accent);
-}
-
-.progressInput::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: var(--player-accent);
-}
-
-.sheetControls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+.controlOn {
+  color: var(--ds-pink);
 }
 
 .bigPlay {
-  width: 72px;
-  height: 72px;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  color: #17171d;
-  background: #fff;
+  color: #fff;
+  background: var(--ds-pink);
+  cursor: pointer;
+}
+
+.bigPlay:hover {
+  background: var(--ds-pink-text);
+}
+
+.round:focus-visible,
+.control:focus-visible,
+.bigPlay:focus-visible,
+.upNext:focus-visible {
+  outline: 3px solid var(--ds-cyan);
+  outline-offset: 2px;
 }
 
 .volume {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
+  height: 4px;
 }
 
-.volume input {
-  width: 100%;
-  accent-color: var(--player-accent);
-}
-
-.queue {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 8px 0 0;
-  list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.queue button {
+.upNext {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 48px;
-  padding: 0 12px;
   align-items: center;
+  gap: var(--ds-space-md);
+  padding: 10px var(--ds-space-md);
   border: 0;
-  border-radius: 14px;
-  color: inherit;
-  background: transparent;
+  border-radius: 20px;
+  color: var(--ds-ink);
+  background: var(--ds-paper);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
-.queue button strong {
+.upText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.upNext small {
+  color: var(--ds-muted);
+  font-size: 11px;
   font-weight: 800;
 }
 
-.queue button span {
-  color: #b9b4c0;
-  font-variant-numeric: tabular-nums;
+.upNext strong {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.queue button[aria-current="true"] {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+.upCover {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
 }
 
-.player button:focus-visible,
-.player input:focus-visible {
-  outline: 3px solid #1fc6dd;
-  outline-offset: 2px;
-}
-
-@media (max-width: 520px) {
-  .player {
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: calc(100% - 16px);
-  }
-
-  .chev {
-    display: none;
-  }
+.queueTitle {
+  margin: var(--ds-space-sm) 0 0;
+  font-family: var(--ds-font-title);
+  font-size: 21px;
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player,
-  .mainButton,
-  .iconButton {
-    transition: none !important;
+  .sheet {
+    animation: none;
   }
-}
-
-.artwork img,
-.bigArt img {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  object-fit: cover;
-}
-
-.artwork,
-.bigArt {
-  overflow: hidden;
 }

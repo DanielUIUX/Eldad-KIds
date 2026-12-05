@@ -78,71 +78,6 @@
   letter-spacing: -0.02em;
 }
 
-.list {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.item {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  width: 100%;
-  padding: 8px 14px 8px 8px;
-  border: 1px solid rgba(23, 23, 29, 0.09);
-  border-radius: 16px;
-  color: #17171d;
-  background: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.item[aria-current="true"] {
-  border-color: #c20a4d;
-  background: #fff0f5;
-}
-
-.item img {
-  width: 96px;
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-.copy {
-  display: grid;
-  min-width: 0;
-}
-
-.copy strong {
-  overflow: hidden;
-  font-size: 17px;
-  font-weight: 850;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.copy small {
-  color: #5f5d66;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.itemPlay {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: #fff;
-  background: #17171d;
-}
-
 .channel {
   display: inline-flex;
   align-items: center;
@@ -161,7 +96,6 @@
 }
 
 .poster:focus-visible,
-.item:focus-visible,
 .channel:focus-visible {
   outline: 3px solid rgba(194, 10, 77, 0.45);
   outline-offset: 3px;
@@ -189,31 +123,9 @@
   font-size: clamp(32px, 4vw, 48px);
 }
 
-.stacked .list {
+.stacked .rows {
   grid-column: 1 / -1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.stacked .item {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px 10px 14px;
-  border-radius: 20px;
-}
-
-.stacked .item img {
-  width: 100%;
-  border-radius: 14px;
-}
-
-.stacked .copy,
-.stacked .itemPlay {
-  padding-inline: 4px;
-}
-
-.stacked .itemPlay {
-  display: none;
 }
 
 @media (max-width: 900px) {
@@ -223,22 +135,8 @@
 }
 
 @media (max-width: 560px) {
-  .stacked .list {
+  .stacked .rows {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .item {
-    grid-template-columns: 80px minmax(0, 1fr);
-  }
-
-  .item img {
-    width: 80px;
-  }
-
-  .itemPlay {
-    display: none;
   }
 }
 

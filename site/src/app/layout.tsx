@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./qa-v2.css";
+import "../styles/tokens.css";
 import { SiteNavigationUX } from "@/components/SiteNavigationUX";
 import { SkipToContent } from "@/components/SkipToContent";
 import { MusicPlayerProvider } from "@/context/MusicPlayerContext";

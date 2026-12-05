@@ -1,5 +1,9 @@
 "use client";
 
+// Playerul de muzică, ca în aplicație:
+// - mini playerul (Figma 14:269): bară închisă de 60 px, jos, cât timp se ascultă ceva;
+// - playerul mare (Figma 59:9634): se deschide apăsând pe mini player, ca o foaie de jos.
+// Apare abia după ce pornești un cântec; X îl oprește și îl ascunde.
 import {
   ChevronDown,
   ChevronUp,
@@ -8,32 +12,23 @@ import {
   Shuffle,
   SkipBack,
   SkipForward,
-  Square,
   Volume2,
   VolumeX,
+  X,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type CSSProperties } from "react";
-import { formatPlayerTime, type MusicAccent } from "@/data/music";
+import { useEffect, useState } from "react";
+import { formatPlayerTime } from "@/data/music";
 import { useMusicPlayer } from "@/context/MusicPlayerContext";
+import { SongList, SongRow, ToneCover } from "@/components/ui";
 import styles from "./GlobalMusicPlayer.module.css";
-
-const ACCENTS: Record<MusicAccent, string> = {
-  pink: "#f70a63",
-  cyan: "#1fa3b8",
-  yellow: "#d98a12",
-  violet: "#7e61f2",
-};
 
 export function GlobalMusicPlayer() {
   const pathname = usePathname();
-  // Ecranul extins se închide singur când se schimbă pagina.
+  // Playerul mare se închide singur când se schimbă pagina.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
-  const setOpen = (value: boolean | ((current: boolean) => boolean)) => {
-    const next = typeof value === "function" ? value(open) : value;
-    setOpenPath(next ? pathname : null);
-  };
+  const setOpen = (next: boolean) => setOpenPath(next ? pathname : null);
 
   const {
     tracks,
@@ -54,11 +49,16 @@ export function GlobalMusicPlayer() {
     setVolume,
     toggleMute,
     seek,
-    selectTrack,
+    playTrack,
   } = useMusicPlayer();
+
+  // Mini playerul apare când pornește un cântec și rămâne până apeși X.
+  const [visible, setVisible] = useState(false);
+  if (playing && !visible) setVisible(true);
 
   const isStoriesRoute = pathname === "/povesti" || pathname.startsWith("/povesti/");
 
+  // Pe paginile de povești vorbește povestitorul: muzica se oprește.
   useEffect(() => {
     if (isStoriesRoute && playing) pause();
   }, [isStoriesRoute, pause, playing]);
@@ -72,7 +72,7 @@ export function GlobalMusicPlayer() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Controale și copertă pe ecranul de blocare.
+  // Controale și copertă pe ecranul de blocare al telefonului.
   useEffect(() => {
     if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
     const session = navigator.mediaSession;
@@ -82,6 +82,7 @@ export function GlobalMusicPlayer() {
         title: currentTrack.title,
         artist: "Eldad Kids",
         album: currentTrack.category,
+        artwork: currentTrack.cover ? [{ src: currentTrack.cover }] : undefined,
       });
     }
 
@@ -99,170 +100,202 @@ export function GlobalMusicPlayer() {
     };
   }, [currentTrack, playing, togglePlay, previous, next]);
 
-  // Fără fișiere audio reale, mini-playerul nu are ce reda: cântecele sunt
-  // videoclipuri YouTube, redate în pagină.
-  if (isStoriesRoute || !hasRealAudio) return null;
+  if (isStoriesRoute || !hasRealAudio || !visible) return null;
 
-  const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
-  const accent = ACCENTS[currentTrack.accent] ?? ACCENTS.pink;
-  const vars = {
-    "--player-progress": `${progress}%`,
-    "--player-accent": accent,
-  } as CSSProperties;
+  const close = () => {
+    stop();
+    setVisible(false);
+    setOpenPath(null);
+  };
+
   const mutedNow = muted || volume === 0;
+  const position = Math.min(currentTime, duration);
+  const progress = duration > 0 ? (position / duration) * 100 : 0;
+  const index = tracks.findIndex((track) => track.id === currentTrack.id);
+  const upNext = tracks[(index + 1) % tracks.length];
 
   return (
     <>
       {open && (
-        <button
-          type="button"
-          className={styles.scrim}
-          aria-label="Închide playerul"
-          onClick={() => setOpen(false)}
-        />
+        <div className={styles.overlay} onClick={() => setOpen(false)} aria-hidden />
       )}
 
-      <section
-        className={`global-music-player ${styles.player} ${open ? styles.isOpen : ""}`}
-        aria-label="Player muzical Eldad Kids"
-        style={vars}
-      >
-        {open && (
-          <div className={styles.sheet}>
-            <div className={styles.sheetTop}>
-              <span>ACUM LA ELDAD KIDS</span>
-              <button
-                type="button"
-                className={styles.iconButton}
-                onClick={() => setOpen(false)}
-                aria-label="Închide playerul extins"
-              >
-                <ChevronDown size={22} />
-              </button>
+      {open && (
+        <section
+          className={styles.sheet}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Se redă: ${currentTrack.title}`}
+        >
+          <div className={styles.sheetTop}>
+            <button
+              type="button"
+              className={styles.round}
+              onClick={() => setOpen(false)}
+              aria-label="Închide playerul mare"
+            >
+              <ChevronDown size={22} />
+            </button>
+            <div className={styles.context}>
+              <span>SE REDĂ DIN</span>
+              <strong>Muzică Eldad Kids</strong>
             </div>
-
-            <div className={styles.bigArt} aria-hidden>
-              {currentTrack.cover ? <img src={currentTrack.cover} alt="" /> : "♪"}
-            </div>
-
-            <div className={styles.sheetTitle}>
-              <strong>{currentTrack.title}</strong>
-              <span>{currentTrack.category}</span>
-            </div>
-
-            <div className={styles.seek}>
-              <input
-                type="range"
-                min={0}
-                max={Math.max(duration, 1)}
-                step={1}
-                value={Math.min(currentTime, duration)}
-                onChange={(event) => seek(Number(event.target.value))}
-                aria-label="Poziția în cântec"
-                className={styles.progressInput}
-              />
-              <div>
-                <span>{formatPlayerTime(currentTime)}</span>
-                <span>{formatPlayerTime(duration)}</span>
-              </div>
-            </div>
-
-            <div className={styles.sheetControls}>
-              <button
-                type="button"
-                className={`${styles.iconButton} ${shuffle ? styles.on : ""}`}
-                onClick={toggleShuffle}
-                aria-pressed={shuffle}
-                aria-label={shuffle ? "Dezactivează amestecarea" : "Amestecă piesele"}
-              >
-                <Shuffle size={20} />
-              </button>
-              <button type="button" className={styles.iconButton} onClick={previous} aria-label="Cântecul anterior">
-                <SkipBack size={24} fill="currentColor" />
-              </button>
-              <button type="button" className={styles.bigPlay} onClick={togglePlay} aria-label={playing ? "Pauză" : "Redă"}>
-                {playing ? <Pause size={30} fill="currentColor" /> : <Play size={30} fill="currentColor" />}
-              </button>
-              <button type="button" className={styles.iconButton} onClick={next} aria-label="Cântecul următor">
-                <SkipForward size={24} fill="currentColor" />
-              </button>
-              <button type="button" className={styles.iconButton} onClick={stop} aria-label="Oprește și revino la început">
-                <Square size={18} fill="currentColor" />
-              </button>
-            </div>
-
-            <div className={styles.volume}>
-              <button
-                type="button"
-                className={styles.iconButton}
-                onClick={toggleMute}
-                aria-label={mutedNow ? "Activează sunetul" : "Dezactivează sunetul"}
-              >
-                {mutedNow ? <VolumeX size={20} /> : <Volume2 size={20} />}
-              </button>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={muted ? 0 : volume}
-                onChange={(event) => setVolume(Number(event.target.value))}
-                aria-label="Volum"
-              />
-            </div>
-
-            <ul className={styles.queue} aria-label="Lista de redare">
-              {tracks.map((track) => (
-                <li key={track.id}>
-                  <button
-                    type="button"
-                    onClick={() => selectTrack(track, true)}
-                    aria-current={track.id === currentTrack.id ? "true" : undefined}
-                  >
-                    <strong>{track.title}</strong>
-                    <span>{track.duration}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <button
+              type="button"
+              className={styles.round}
+              onClick={close}
+              aria-label="Oprește muzica și închide playerul"
+            >
+              <X size={20} />
+            </button>
           </div>
-        )}
 
-        <div className={styles.mini}>
-          <button
-            type="button"
-            className={styles.miniInfo}
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-label={open ? "Închide playerul extins" : "Deschide playerul extins"}
-          >
-            <span className={styles.artwork} aria-hidden>
-              {currentTrack.cover ? <img src={currentTrack.cover} alt="" /> : "♪"}
-            </span>
-            <span className={styles.copy}>
+          <ToneCover
+            tone={currentTrack.accent}
+            src={currentTrack.cover}
+            className={styles.bigCover}
+          />
+
+          <div className={styles.titles}>
+            <h2>{currentTrack.title}</h2>
+            <p>{currentTrack.category}</p>
+          </div>
+
+          <div className={styles.seek}>
+            <input
+              type="range"
+              min={0}
+              max={Math.max(duration, 1)}
+              step={1}
+              value={position}
+              onChange={(event) => seek(Number(event.target.value))}
+              aria-label="Unde ești în cântec"
+              style={{ "--progress": `${progress}%` } as React.CSSProperties}
+            />
+            <div>
+              <span>{formatPlayerTime(position)}</span>
+              <span>{formatPlayerTime(duration)}</span>
+            </div>
+          </div>
+
+          <div className={styles.controls}>
+            <button
+              type="button"
+              className={`${styles.control} ${shuffle ? styles.controlOn : ""}`}
+              onClick={toggleShuffle}
+              aria-pressed={shuffle}
+              aria-label={shuffle ? "Nu mai amesteca cântecele" : "Amestecă cântecele"}
+            >
+              <Shuffle size={22} />
+            </button>
+            <button type="button" className={styles.control} onClick={previous} aria-label="Cântecul anterior">
+              <SkipBack size={26} fill="currentColor" />
+            </button>
+            <button
+              type="button"
+              className={styles.bigPlay}
+              onClick={togglePlay}
+              aria-label={playing ? "Pauză" : "Redă"}
+            >
+              {playing ? (
+                <Pause size={32} fill="currentColor" />
+              ) : (
+                <Play size={32} fill="currentColor" className={styles.nudge} />
+              )}
+            </button>
+            <button type="button" className={styles.control} onClick={next} aria-label="Cântecul următor">
+              <SkipForward size={26} fill="currentColor" />
+            </button>
+            <button
+              type="button"
+              className={styles.control}
+              onClick={toggleMute}
+              aria-label={mutedNow ? "Pornește sunetul" : "Oprește sunetul"}
+            >
+              {mutedNow ? <VolumeX size={22} /> : <Volume2 size={22} />}
+            </button>
+          </div>
+
+          <input
+            type="range"
+            className={styles.volume}
+            min={0}
+            max={1}
+            step={0.01}
+            value={muted ? 0 : volume}
+            onChange={(event) => setVolume(Number(event.target.value))}
+            aria-label="Volum"
+            style={{ "--progress": `${(muted ? 0 : volume) * 100}%` } as React.CSSProperties}
+          />
+
+          {upNext && upNext.id !== currentTrack.id && (
+            <button type="button" className={styles.upNext} onClick={next}>
+              <ToneCover tone={upNext.accent} src={upNext.cover} className={styles.upCover} />
+              <span className={styles.upText}>
+                <small>URMEAZĂ</small>
+                <strong>{upNext.title}</strong>
+              </span>
+              <SkipForward size={20} fill="currentColor" />
+            </button>
+          )}
+
+          <h3 className={styles.queueTitle}>Toate cântecele</h3>
+          <SongList label="Lista de redare">
+            {tracks.map((track) => (
+              <li key={track.id}>
+                <SongRow
+                  title={track.title}
+                  details={`${track.category} · ${track.duration}`}
+                  tone={track.accent}
+                  cover={track.cover}
+                  current={track.id === currentTrack.id}
+                  playing={playing}
+                  onClick={() => playTrack(track)}
+                />
+              </li>
+            ))}
+          </SongList>
+        </section>
+      )}
+
+      <section className={styles.mini} aria-label="Player muzical Eldad Kids" hidden={open}>
+        <button
+          type="button"
+          className={styles.miniInfo}
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label={`${currentTrack.title}, deschide playerul mare`}
+        >
+          <ToneCover tone={currentTrack.accent} src={currentTrack.cover} className={styles.miniCover} />
+          <span className={styles.miniText}>
+            <span className={styles.miniTitle}>
               <strong>{currentTrack.title}</strong>
-              <span>{currentTrack.category}</span>
+              <ChevronUp size={16} aria-hidden />
             </span>
-            <span className={styles.chev} aria-hidden>
-              <ChevronUp size={18} />
+            <span className={styles.miniDetails}>
+              {currentTrack.category} · {formatPlayerTime(position)} / {formatPlayerTime(duration)}
             </span>
-          </button>
+          </span>
+        </button>
 
-          <button
-            type="button"
-            className={styles.mainButton}
-            onClick={togglePlay}
-            aria-label={playing ? "Pauză" : "Redă"}
-          >
-            {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
-          </button>
+        <button
+          type="button"
+          className={styles.miniPlay}
+          onClick={togglePlay}
+          aria-label={playing ? "Pauză" : `Redă ${currentTrack.title}`}
+        >
+          {playing ? (
+            <Pause size={18} fill="currentColor" />
+          ) : (
+            <Play size={18} fill="currentColor" className={styles.nudge} />
+          )}
+        </button>
 
-          <button type="button" className={styles.iconButton} onClick={next} aria-label="Cântecul următor">
-            <SkipForward size={22} fill="currentColor" />
-          </button>
+        <button type="button" className={styles.miniClose} onClick={close} aria-label="Oprește muzica și ascunde playerul">
+          <X size={18} />
+        </button>
 
-          <span className={styles.line} aria-hidden />
-        </div>
+        <span className={styles.miniProgress} style={{ width: `${progress}%` }} aria-hidden />
       </section>
     </>
   );

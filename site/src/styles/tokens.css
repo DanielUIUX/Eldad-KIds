@@ -1,0 +1,64 @@
+/*
+ * Sistemul de design Eldad Kids, aceleași valori ca în aplicație
+ * (mobile/src/theme/tokens.ts) și în docs/app-handoff.md, secțiunea 2.
+ * Componentele noi folosesc DOAR aceste variabile (prefix --ds-), ca site-ul și
+ * aplicația să arate la fel. Variabilele vechi (--ink, --ek-…) dispar la curățenie.
+ *
+ * Designul e plat: fără umbre, fără sticlă, fără degradeuri. Separarea vine din culoare.
+ */
+:root {
+  /* Culori: colecția „Eldad Colors” din Figma */
+  --ds-ink: #17171d; /* text principal, chip activ, mini player */
+  --ds-muted: #6e6e78; /* text secundar, iconițe inactive */
+  --ds-warm: #fffdf8; /* fundalul paginilor */
+  --ds-paper: #ffffff; /* carduri, câmpuri */
+  --ds-soft: #f6f4ef; /* separatoare, etichete neutre */
+  --ds-border: #e4dfd6; /* contur câmpuri, butoane secundare, chipuri */
+
+  --ds-pink: #f70a63; /* buton principal, accent brand */
+  --ds-pink-text: #c20a4d; /* linkuri, prețuri, text roz pe fundal deschis */
+  --ds-pink-soft: #ffd4e4; /* fundalul rândului care cântă, badge-uri */
+
+  --ds-cyan: #1fc6dd; /* accent Muzică */
+  --ds-cyan-soft: #c9f4f7;
+  --ds-cyan-dark: #0b8da1;
+
+  --ds-yellow: #ffc720; /* accent Povești, evenimente */
+  --ds-yellow-soft: #ffefae;
+  --ds-yellow-dark: #8d6a00;
+
+  --ds-violet: #7e61f2; /* accent Desene, comunitatea părinților */
+  --ds-violet-soft: #e1d8ff;
+  --ds-violet-dark: #6544cb;
+
+  --ds-green: #75cc7f;
+  --ds-success: #3f9a4a;
+  --ds-overlay: rgba(23, 23, 29, 0.55); /* fundalul de sub foaia de jos */
+
+  /* Spațiere: colecția „Eldad Spacing” */
+  --ds-space-2xs: 4px;
+  --ds-space-xs: 6px;
+  --ds-space-sm: 8px;
+  --ds-space-md: 12px;
+  --ds-space-lg: 16px;
+  --ds-space-xl: 20px;
+  --ds-space-2xl: 24px;
+
+  /* Colțuri rotunjite */
+  --ds-radius-sm: 10px; /* badge-uri, etichete */
+  --ds-radius-md: 16px; /* coperți mici, câmpuri, rânduri */
+  --ds-radius-lg: 22px; /* carduri, dale */
+  --ds-radius-xl: 28px; /* carduri mari, foi de jos */
+  --ds-radius-pill: 999px; /* butoane, chipuri */
+
+  /* Fonturi */
+  --ds-font-title: "Baloo 2", "Nunito", sans-serif;
+  --ds-font-text: "Nunito", ui-rounded, system-ui, sans-serif;
+
+  /* Dimensiuni fixe */
+  --ds-button: 52px;
+  --ds-touch: 44px;
+  --ds-chip: 34px;
+  --ds-song-row: 68px;
+  --ds-mini-player: 60px;
+}

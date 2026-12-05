@@ -3,6 +3,7 @@
 import { ExternalLink, Play } from "lucide-react";
 import { useState } from "react";
 import { eldadKidsChannelUrl, songs, type Song } from "@/data/songs";
+import { SongList, SongRow } from "@/components/ui";
 import styles from "./SongsPlayer.module.css";
 
 type SongsPlayerProps = {
@@ -63,29 +64,21 @@ export function SongsPlayer({
           <h3>{current.title}</h3>
         </div>
 
-        <ul className={styles.list} aria-label="Lista de cântece">
+        <SongList label="Lista de cântece" className={styles.rows}>
           {list.map((song, i) => (
             <li key={song.youtubeId}>
-              <button
-                type="button"
-                className={styles.item}
+              <SongRow
+                title={song.title}
+                details={`${song.kind} · ${song.published}`}
+                tone="pink"
+                cover={song.thumbnail}
+                current={i === index}
+                currentLabel={started ? "Se vede acum" : `${song.kind} · ${song.published}`}
                 onClick={() => choose(i)}
-                aria-current={i === index ? "true" : undefined}
-              >
-                <img src={song.thumbnail} alt="" loading="lazy" />
-                <span className={styles.copy}>
-                  <strong>{song.title}</strong>
-                  <small>
-                    {song.kind} · {song.published}
-                  </small>
-                </span>
-                <span className={styles.itemPlay} aria-hidden>
-                  <Play size={16} fill="currentColor" />
-                </span>
-              </button>
+              />
             </li>
           ))}
-        </ul>
+        </SongList>
 
         <a
           className={styles.channel}
