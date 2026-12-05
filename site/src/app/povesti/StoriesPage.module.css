@@ -62,7 +62,7 @@
   gap: 28px;
   /* Panoul ține toată lățimea ecranului și se lipește de subsol. */
   position: relative;
-  padding: 48px max(12px, calc(var(--side) - 8px)) 40px;
+  padding: 72px max(12px, calc(var(--side) - 8px)) 40px;
   overflow: clip;
   /* Peretele: culoarea poveștii, cu lumină care cade de sus. */
   background:

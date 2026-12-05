@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 56px;
-  padding: 48px var(--side) 72px;
+  padding: 72px var(--side) 72px;
   overflow: clip;
   color: var(--ds-ink);
   font-family: var(--ds-font-text);
