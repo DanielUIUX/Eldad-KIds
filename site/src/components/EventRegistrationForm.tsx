@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
-import { CheckCircle2, LockKeyhole, Plus, TicketCheck, Trash2 } from "lucide-react";
 import styles from "@/app/evenimente/[slug]/EventDetail.module.css";
 
 type EventRegistrationFormProps = {
@@ -76,17 +75,13 @@ export function EventRegistrationForm({
   if (!registrationOpen) {
     return (
       <div className={styles.registrationCard}>
-        <span className={styles.registrationKicker}>ÎNSCRIERE</span>
-        <h2>Înscrierile nu sunt încă deschise.</h2>
+        <h2>Înscrierile nu sunt încă deschise</h2>
         <p>
           Când evenimentul se deschide, aici vor apărea formularul și starea
           locurilor.
         </p>
 
-        <div className={styles.registrationInfo}>
-          <LockKeyhole size={19} />
-          <span>Înscrierea se face de către părinte sau tutore.</span>
-        </div>
+        <p className={styles.registrationInfo}>Înscrierea o face un părinte sau tutore.</p>
       </div>
     );
   }
@@ -94,12 +89,10 @@ export function EventRegistrationForm({
   if (submitted) {
     return (
       <div className={styles.registrationCard} role="status" aria-live="polite">
-        <span className={styles.demoBadge}>ÎN CURÂND</span>
-        <CheckCircle2 className={styles.successIcon} size={38} />
         <h2>
           {waitlist
-            ? "Lista de așteptare se deschide în curând."
-            : "Formularul se activează în curând."}
+            ? "Lista de așteptare se deschide în curând"
+            : "Formularul se activează în curând"}
         </h2>
         <p>
           Înscrierea la {eventTitle} nu a fost trimisă. Formularul se
@@ -184,10 +177,8 @@ export function EventRegistrationForm({
   return (
     <div className={styles.registrationCard} ref={topRef}>
       <div className={styles.registrationTopline}>
-        <span className={styles.availabilityInline}>
-          <TicketCheck size={16} />
-          {availabilityLabel}
-        </span>
+        <h2>Înscriere</h2>
+        <span className={styles.availabilityInline}>{availabilityLabel}</span>
       </div>
 
       <ol className={styles.steps} aria-label="Pașii înscrierii">
@@ -205,7 +196,7 @@ export function EventRegistrationForm({
 
       {step === 0 && (
         <form className={styles.form} onSubmit={onParent} noValidate>
-          <h2>Datele părintelui.</h2>
+          <h3>Datele părintelui</h3>
           {field("p-name", "Nume și prenume", parent.name, (v) => setParent({ ...parent, name: v }), errors.name, { autoComplete: "name" })}
           <div className={styles.formRow}>
             {field("p-phone", "Telefon", parent.phone, (v) => setParent({ ...parent, phone: v }), errors.phone, { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "07xx xxx xxx" })}
@@ -219,7 +210,7 @@ export function EventRegistrationForm({
 
       {step === 1 && (
         <form className={styles.form} onSubmit={onChildren} noValidate>
-          <h2>Datele copiilor.</h2>
+          <h3>Datele copiilor</h3>
           {children.map((child, i) => {
             const e = childErrors[i] ?? {};
             return (
@@ -235,7 +226,7 @@ export function EventRegistrationForm({
                     className={styles.ghostButton}
                     onClick={() => setChildren((l) => l.filter((_, j) => j !== i))}
                   >
-                    <Trash2 size={16} /> Șterge copilul {i + 1}
+                    Șterge copilul {i + 1}
                   </button>
                 )}
               </fieldset>
@@ -246,7 +237,7 @@ export function EventRegistrationForm({
             className={styles.ghostButton}
             onClick={() => setChildren((l) => [...l, emptyChild()])}
           >
-            <Plus size={16} /> Adaugă un alt copil
+            Adaugă un alt copil
           </button>
           {waitlist && (
             <p className={styles.waitNote}>
@@ -267,11 +258,11 @@ export function EventRegistrationForm({
 
       {step === 2 && (
         <form className={styles.form} onSubmit={onConfirm} noValidate>
-          <h2>Verifică și trimite.</h2>
+          <h3>Verifică și trimite</h3>
           <div className={styles.review}>
             <strong>{parent.name}</strong>
             <span>
-              {parent.phone} · {parent.email}
+              {parent.phone}, {parent.email}
             </span>
           </div>
           {children.map((c, i) => (

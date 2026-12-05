@@ -1,40 +1,32 @@
+// Pagina unui eveniment: biletul lui, mare, prins pe panoul de plută; dedesubt detaliile
+// și formularul de înscriere, pe foi albe.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  CalendarDays,
-  Check,
-  Clock3,
-  MapPin,
-  ShieldCheck,
-  TicketCheck,
-  UsersRound,
-} from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { EventRegistrationForm } from "@/components/EventRegistrationForm";
 import { events, getEventBySlug } from "@/data/events";
+import { seatsLabel, timeLabel, weekday } from "@/lib/events";
 import styles from "./EventDetail.module.css";
 
 type EventDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Aceleași culori ca pe panou, după felul evenimentului.
+const TONES = { copii: "pink", tabere: "cyan", muzica: "violet", evanghelizare: "yellow" } as const;
+
 export function generateStaticParams() {
   return events.map((event) => ({ slug: event.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: EventDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: EventDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const event = getEventBySlug(slug);
 
   if (!event) {
-    return {
-      title: "Eveniment | Eldad Kids",
-    };
+    return { title: "Eveniment | Eldad Kids" };
   }
 
   return {
@@ -43,159 +35,116 @@ export async function generateMetadata({
   };
 }
 
-export default async function EventDetailPage({
-  params,
-}: EventDetailPageProps) {
+export default async function EventDetailPage({ params }: EventDetailPageProps) {
   const { slug } = await params;
   const event = getEventBySlug(slug);
 
   if (!event) notFound();
 
+  // „28–30 DEC” → „28–30” și „dec”.
+  const [day, month] = event.dateLabel.split(" ");
+  const open = event.status === "open";
+
   return (
     <>
       <Header />
 
-      <main className={styles.page}>
-        <section className={styles.hero}>
-          <div className={styles.shell}>
-            <Link href="/evenimente" className={styles.backLink}>
-              <ArrowLeft size={18} />
-              Înapoi la evenimente
-            </Link>
+      <main className={styles.page} data-tone={TONES[event.type]}>
+        <Link href="/evenimente" className={styles.back}>
+          Înapoi la panou
+        </Link>
 
-            <div className={styles.heroGrid}>
-              <div className={styles.media}>
-                <img src={event.image} alt="" />
-                <span className={styles.mediaShade} />
-                <span className={styles.typeBadge}>{event.typeLabel}</span>
+        <div className={styles.frame}>
+          <div className={styles.cork}>
+            <div className={styles.ticket}>
+              <span className={styles.pin} aria-hidden />
+              <div className={styles.stub}>
+                <strong className={day.length > 2 ? styles.dayLong : undefined}>{day}</strong>
+                <span>{month.toLowerCase()}</span>
               </div>
-
-              <div className={styles.heroCopy}>
-                <span className={styles.status}>{event.statusLabel}</span>
-
+              <div className={styles.body}>
+                <p className={styles.kind}>{event.typeLabel}</p>
                 <h1>{event.title}</h1>
-                <p>{event.summary}</p>
+                <p className={styles.summary}>{event.summary}</p>
 
-                <div className={styles.infoGrid}>
+                <dl className={styles.facts}>
                   <div>
-                    <CalendarDays size={20} />
-                    <span>
-                      <small>DATA</small>
-                      <strong>{event.dateLong}</strong>
-                    </span>
+                    <dt>Când</dt>
+                    <dd>
+                      {weekday(event)}, {event.dateLong}, {timeLabel(event)}
+                    </dd>
                   </div>
-
                   <div>
-                    <Clock3 size={20} />
-                    <span>
-                      <small>ORA / DURATA</small>
-                      <strong>{event.time}</strong>
-                    </span>
+                    <dt>Unde</dt>
+                    <dd>
+                      {event.location}, {event.city}
+                    </dd>
                   </div>
-
                   <div>
-                    <MapPin size={20} />
-                    <span>
-                      <small>LOCAȚIA</small>
-                      <strong>{event.city}</strong>
-                    </span>
+                    <dt>Pentru cine</dt>
+                    <dd>{event.age}</dd>
                   </div>
-
                   <div>
-                    <UsersRound size={20} />
-                    <span>
-                      <small>VÂRSTA</small>
-                      <strong>{event.age}</strong>
-                    </span>
+                    <dt>Locuri</dt>
+                    <dd>
+                      {event.capacityLabel}. {seatsLabel(event)}
+                    </dd>
                   </div>
-                </div>
+                </dl>
 
-                <div className={styles.capacityStrip}>
-                  <span>
-                    <TicketCheck size={19} />
-                    <strong>{event.capacityLabel}</strong>
-                  </span>
-                  <span>{event.availabilityLabel}</span>
-                </div>
-
-                <a href="#inscriere" className={styles.primaryAction}>
-                  Înscriere prin părinte
+                <a href="#inscriere" className={styles.cta}>
+                  {open ? "Înscrie copilul" : "Vezi când se deschid înscrierile"}
                 </a>
               </div>
             </div>
           </div>
-        </section>
+        </div>
 
-        <section className={styles.contentSection}>
-          <div className={styles.shell}>
-            <div className={styles.contentGrid}>
-              <article className={styles.article}>
-                <span className={styles.kicker}>DESPRE EVENIMENT</span>
-                <h2>O experiență clară pentru copii și părinți.</h2>
-                <p>{event.description}</p>
+        <div className={styles.columns}>
+          <div className={styles.sheets}>
+            <section className={styles.sheet}>
+              <h2>Despre eveniment</h2>
+              <p>{event.description}</p>
+              <ul className={styles.list}>
+                {event.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
 
-                <div className={styles.highlights}>
-                  {event.highlights.map((item) => (
-                    <div key={item}>
-                      <span className={styles.check}>
-                        <Check size={17} />
-                      </span>
-                      <strong>{item}</strong>
-                    </div>
-                  ))}
-                </div>
+            <section className={styles.sheet}>
+              <h2>Programul</h2>
+              <ol className={styles.schedule}>
+                {event.schedule.map((item) => (
+                  <li key={`${item.time}-${item.title}`}>
+                    <span className={styles.hour}>{item.time}</span>
+                    <span>
+                      <strong>{item.title}</strong>
+                      <small>{item.detail}</small>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className={styles.small}>Program orientativ. Părinții primesc programul final înainte de eveniment.</p>
+            </section>
 
-                <section className={styles.scheduleSection}>
-                  <div className={styles.scheduleHeading}>
-                    <span className={styles.kicker}>PROGRAM</span>
-                    <h2>Cum arată ziua.</h2>
-                    <p>
-                      Program orientativ. Părinții primesc programul final înainte de eveniment.
-                    </p>
-                  </div>
-
-                  <div className={styles.timeline}>
-                    {event.schedule.map((item, index) => (
-                      <div className={styles.timelineItem} key={`${item.time}-${item.title}`}>
-                        <div className={styles.timelineRail}>
-                          <span className={styles.timelineDot}>{index + 1}</span>
-                          {index < event.schedule.length - 1 && (
-                            <span className={styles.timelineLine} />
-                          )}
-                        </div>
-
-                        <div className={styles.timelineCopy}>
-                          <span>{item.time}</span>
-                          <strong>{item.title}</strong>
-                          <p>{item.detail}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                <div className={styles.parentNote}>
-                  <ShieldCheck size={24} />
-                  <div>
-                    <span>PENTRU PĂRINȚI</span>
-                    <p>{event.parentNote}</p>
-                  </div>
-                </div>
-              </article>
-
-              <aside className={styles.registration} id="inscriere">
-                <EventRegistrationForm
-                  eventTitle={event.title}
-                  registrationOpen={event.status === "open"}
-                  availabilityLabel={event.availabilityLabel}
-                  ageMin={event.ageMin}
-                  ageMax={event.ageMax}
-                  seatsLeft={event.seatsLeft}
-                />
-              </aside>
-            </div>
+            <section className={styles.sheet}>
+              <h2>Pentru părinți</h2>
+              <p>{event.parentNote}</p>
+            </section>
           </div>
-        </section>
+
+          <aside className={styles.registration} id="inscriere">
+            <EventRegistrationForm
+              eventTitle={event.title}
+              registrationOpen={open}
+              availabilityLabel={seatsLabel(event)}
+              ageMin={event.ageMin}
+              ageMax={event.ageMax}
+              seatsLeft={event.seatsLeft}
+            />
+          </aside>
+        </div>
       </main>
 
       <Footer />

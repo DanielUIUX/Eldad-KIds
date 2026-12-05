@@ -28,6 +28,11 @@ export function weekday(event: EventItem) {
   return WEEKDAYS_LONG[startOf(event).getDay()];
 }
 
+/** „ora 10:30” pentru o oră; la tabere câmpul ține durata („3 zile”) și rămâne ca atare. */
+export function timeLabel(event: EventItem) {
+  return /^\d{1,2}:\d{2}$/.test(event.time) ? `ora ${event.time}` : event.time;
+}
+
 /** „Sâm. 10:30 · Moșnița Veche”. */
 export function eventMeta(event: EventItem) {
   return `${WEEKDAYS[startOf(event).getDay()]} ${event.time} · ${event.city}`;

@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { EventBoard, type BoardEvent } from "@/components/events/EventBoard";
 import { eventFilters } from "@/data/events";
-import { seatsLabel, upcomingEvents, weekday } from "@/lib/events";
+import { seatsLabel, timeLabel, upcomingEvents, weekday } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Evenimente | Eldad Kids",
@@ -26,7 +26,7 @@ export default function EventsPage() {
       summary: event.summary,
       day,
       month: month.toLowerCase(),
-      when: `${weekday(event)}, ora ${event.time}`,
+      when: `${weekday(event)}, ${timeLabel(event)}`,
       place: `${event.location}, ${event.city}`,
       age: event.age,
       seats: seatsLabel(event),
