@@ -1,5 +1,25 @@
 export type StoryTone = "pink" | "cyan" | "yellow" | "violet";
 
+/**
+ * O înregistrare a poveștii (voce AI sau un om care citește).
+ * Fără ea, povestea e citită de vocea browserului.
+ */
+export type StoryAudio = {
+  /** Cheia vocii („celine”, „leo”), ca alegerea copilului să rămână aceeași la toate poveștile. */
+  id: string;
+  /** Numele povestitorului, arătat în alegerea vocii. */
+  name: string;
+  /** Adresa fișierului audio. */
+  src: string;
+  voice: "ai" | "human";
+  /** Cât durează înregistrarea, în secunde. */
+  seconds?: number;
+  /** Numele celui care citește, pentru vocile reale. */
+  narrator?: string;
+  /** Secunda la care începe fiecare propoziție, pentru textul evidențiat. */
+  sentenceStarts?: number[];
+};
+
 export type StoryItem = {
   slug: string;
   title: string;
@@ -7,12 +27,17 @@ export type StoryItem = {
   duration: string;
   age: string;
   tone: StoryTone;
+  /** Ilustrația pictată (pătrată, 1024 px), aceeași ca în aplicație. */
   image: string;
+  /** Ce parte din ilustrație rămâne vizibilă când e tăiată: sus (implicit) sau mijlocul. */
+  imageFocus?: "top" | "center";
   summary: string;
   bibleReference: string;
   moral: string;
   paragraphs: string[];
   discussionQuestions: string[];
+  /** Înregistrările poveștii, câte una pentru fiecare povestitor (aceleași ca în aplicație). */
+  voices?: StoryAudio[];
 };
 
 export const stories: StoryItem[] = [
@@ -23,7 +48,31 @@ export const stories: StoryItem[] = [
     duration: "7–8 min",
     age: "6–10 ani",
     tone: "violet",
-    image: "/eldad-kids/povesti/v1/lumina-din-fereastra.svg",
+    image: "/eldad-kids/povesti/ilustratii/david-si-goliat.jpg",
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: "/eldad-kids/povesti/audio/david-si-goliat.m4a",
+        voice: "ai",
+        seconds: 129,
+        sentenceStarts: [
+          0.06, 6.13, 12.19, 19.97, 30.63, 37.15, 43.67, 45.55, 50.83, 60.39, 68.15, 75.07, 81.31, 90.39, 93.35, 101.37,
+          106.79, 111.85, 122.31,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: "/eldad-kids/povesti/audio/david-si-goliat-leo.m4a",
+        voice: "ai",
+        seconds: 96,
+        sentenceStarts: [
+          0.12, 5.53, 10.19, 16.09, 23.97, 28.65, 33.49, 35.13, 38.69, 45.95, 52.15, 57.21, 61.43, 68.27, 70.17, 75.67,
+          79.37, 83.03, 90.45,
+        ],
+      },
+    ],
     summary:
       "David era doar un tânăr păstor, dar a ales să se încreadă în Dumnezeu atunci când toți ceilalți se temeau de Goliat.",
     bibleReference: "1 Samuel 17",
@@ -51,7 +100,32 @@ export const stories: StoryItem[] = [
     duration: "7 min",
     age: "6–10 ani",
     tone: "yellow",
-    image: "/eldad-kids/povesti/v1/painea-impartita.svg",
+    image: "/eldad-kids/povesti/ilustratii/daniel-in-groapa-cu-lei.jpg",
+    imageFocus: "center",
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: "/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei.m4a",
+        voice: "ai",
+        seconds: 98,
+        sentenceStarts: [
+          0.06, 2.81, 11.07, 14.01, 19.87, 26.11, 35.95, 41.09, 48.91, 54.51, 58.33, 62.67, 69.21, 75.27, 81.47, 84.23,
+          89.65,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: "/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei-leo.m4a",
+        voice: "ai",
+        seconds: 72,
+        sentenceStarts: [
+          0.06, 2.49, 9.09, 11.15, 15.43, 20.09, 27.33, 31.23, 37.11, 41.11, 43.43, 47.07, 51.87, 56.47, 60.97, 62.61,
+          66.47,
+        ],
+      },
+    ],
     summary:
       "Daniel a continuat să se roage lui Dumnezeu chiar atunci când o lege nedreaptă încerca să-l oprească.",
     bibleReference: "Daniel 6",
@@ -79,7 +153,29 @@ export const stories: StoryItem[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "cyan",
-    image: "/eldad-kids/povesti/v1/cand-ploaia-nu-se-oprea.svg",
+    image: "/eldad-kids/povesti/ilustratii/isus-potoleste-furtuna.jpg",
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: "/eldad-kids/povesti/audio/isus-potoleste-furtuna.m4a",
+        voice: "ai",
+        seconds: 88,
+        sentenceStarts: [
+          0.12, 8.39, 12.45, 15.85, 20.57, 25.83, 31.71, 37.79, 42.59, 48.41, 54.51, 56.93, 64.63, 68.45, 73.21, 82.69,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: "/eldad-kids/povesti/audio/isus-potoleste-furtuna-leo.m4a",
+        voice: "ai",
+        seconds: 62,
+        sentenceStarts: [
+          0.08, 7.29, 10.15, 12.43, 15.79, 19.83, 24.39, 27.99, 31.83, 35.59, 40.19, 41.61, 46.69, 49.15, 51.85, 58.49,
+        ],
+      },
+    ],
     summary:
       "Ucenicii s-au speriat când o furtună puternică a lovit barca, dar au descoperit că Isus era cu ei chiar în mijlocul fricii.",
     bibleReference: "Marcu 4:35–41",
@@ -106,7 +202,32 @@ export const stories: StoryItem[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "pink",
-    image: "/eldad-kids/povesti/v1/curajul-adevarului.svg",
+    image: "/eldad-kids/povesti/ilustratii/samuel-aude-glasul-lui-dumnezeu.jpg",
+    imageFocus: "center",
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: "/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu.m4a",
+        voice: "ai",
+        seconds: 84,
+        sentenceStarts: [
+          0.1, 6.41, 12.91, 16.61, 17.83, 20.01, 25.95, 31.15, 34.81, 41.35, 51.95, 56.21, 58.53, 59.77, 65.99, 71.33,
+          77.79,
+        ],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: "/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu-leo.m4a",
+        voice: "ai",
+        seconds: 65,
+        sentenceStarts: [
+          0, 6.19, 11.65, 14.97, 15.99, 17.87, 22.47, 26.25, 29.05, 35.07, 41.09, 43.83, 45.89, 46.79, 51.47, 55.41,
+          59.89,
+        ],
+      },
+    ],
     summary:
       "Samuel era încă un copil atunci când Dumnezeu l-a chemat, iar el a învățat să răspundă cu o inimă gata să asculte.",
     bibleReference: "1 Samuel 3:1–10",
@@ -133,7 +254,27 @@ export const stories: StoryItem[] = [
     duration: "6–7 min",
     age: "5–9 ani",
     tone: "yellow",
-    image: "/eldad-kids/povesti/v1/painea-impartita.svg",
+    image: "/eldad-kids/povesti/ilustratii/isus-hraneste-cinci-mii-de-oameni.jpg",
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: "/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni.m4a",
+        voice: "ai",
+        seconds: 82,
+        sentenceStarts: [0.1, 9.17, 13.69, 22.91, 26.53, 34.51, 40.73, 44.83, 53.17, 55.83, 65.83, 75.19],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: "/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni-leo.m4a",
+        voice: "ai",
+        seconds: 59,
+        sentenceStarts: [
+          0.12, 6.53, 9.95, 16.99, 19.73, 25.25, 29.79, 32.91, 39.09, 41.23, 48.09, 53.75,
+        ],
+      },
+    ],
     summary:
       "Un băiat a oferit puținul pe care îl avea, iar Isus l-a folosit pentru a hrăni o mulțime întreagă.",
     bibleReference: "Ioan 6:1–13",
@@ -160,7 +301,27 @@ export const stories: StoryItem[] = [
     duration: "6 min",
     age: "5–9 ani",
     tone: "violet",
-    image: "/eldad-kids/povesti/v1/lumina-din-fereastra.svg",
+    image: "/eldad-kids/povesti/ilustratii/zacheu-se-schimba.jpg",
+    voices: [
+      {
+        id: "celine",
+        name: "Celine",
+        src: "/eldad-kids/povesti/audio/zacheu-se-schimba.m4a",
+        voice: "ai",
+        seconds: 92,
+        sentenceStarts: [0.04, 5.35, 16.97, 20.69, 28.85, 32.91, 43.89, 48.31, 53.19, 61.97, 67.51, 79.63, 85.51, 89.09],
+      },
+      {
+        id: "leo",
+        name: "Leo",
+        src: "/eldad-kids/povesti/audio/zacheu-se-schimba-leo.m4a",
+        voice: "ai",
+        seconds: 70,
+        sentenceStarts: [
+          0.04, 4.33, 13.31, 15.69, 21.67, 24.63, 32.81, 36.09, 39.69, 46.31, 50.77, 60.03, 64.45, 67.35,
+        ],
+      },
+    ],
     summary:
       "Zacheu voia doar să-L vadă pe Isus, dar întâlnirea cu El i-a schimbat felul de a trăi și de a-i trata pe ceilalți.",
     bibleReference: "Luca 19:1–10",

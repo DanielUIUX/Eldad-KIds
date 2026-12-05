@@ -8,16 +8,13 @@ import {
   Clock3,
   Headphones,
   Heart,
-  Pause,
-  Play,
   Search,
   Sparkles,
-  Square,
-  Volume2,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { stories, type StoryItem } from "@/data/stories";
+import { listenMinutes } from "@/lib/story-narration";
 import styles from "@/app/povesti/StoriesPage.module.css";
 
 const collections = [
@@ -44,31 +41,6 @@ export function StoriesLibraryClient() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("Toate");
   const [currentStory, setCurrentStory] = useState<StoryItem>(stories[0]);
-  const [playerOpen, setPlayerOpen] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [speechSupported, setSpeechSupported] = useState(true);
-  const runIdRef = useRef(0);
-
-  useEffect(() => {
-    setSpeechSupported(
-      typeof window !== "undefined" &&
-        "speechSynthesis" in window &&
-        "SpeechSynthesisUtterance" in window,
-    );
-
-    return () => {
-      runIdRef.current += 1;
-
-      if (
-        typeof window !== "undefined" &&
-        "speechSynthesis" in window
-      ) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
-
   const visibleStories = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("ro-RO");
 
@@ -85,92 +57,6 @@ export function StoriesLibraryClient() {
       return matchesFilter && matchesQuery;
     });
   }, [activeFilter, query]);
-
-  const stopSpeech = () => {
-    runIdRef.current += 1;
-
-    if (speechSupported) {
-      window.speechSynthesis.cancel();
-    }
-
-    setPlaying(false);
-    setPaused(false);
-  };
-
-  const speakStory = (story: StoryItem) => {
-    setCurrentStory(story);
-    setPlayerOpen(true);
-
-    if (!speechSupported) {
-      setPlaying(false);
-      setPaused(false);
-      return;
-    }
-
-    runIdRef.current += 1;
-    const currentRun = runIdRef.current;
-
-    window.speechSynthesis.cancel();
-    setPlaying(true);
-    setPaused(false);
-
-    const speakParagraph = (index: number) => {
-      if (currentRun !== runIdRef.current) return;
-
-      if (index >= story.paragraphs.length) {
-        setPlaying(false);
-        setPaused(false);
-        return;
-      }
-
-      const utterance = new SpeechSynthesisUtterance(
-        story.paragraphs[index],
-      );
-
-      utterance.lang = "ro-RO";
-      utterance.rate = 0.92;
-      utterance.pitch = 1;
-
-      utterance.onend = () => {
-        if (currentRun === runIdRef.current) {
-          speakParagraph(index + 1);
-        }
-      };
-
-      utterance.onerror = () => {
-        if (currentRun === runIdRef.current) {
-          setPlaying(false);
-          setPaused(false);
-        }
-      };
-
-      window.speechSynthesis.speak(utterance);
-    };
-
-    speakParagraph(0);
-  };
-
-  const toggleSpeech = () => {
-    if (!speechSupported) return;
-
-    if (!playing) {
-      speakStory(currentStory);
-      return;
-    }
-
-    if (paused) {
-      window.speechSynthesis.resume();
-      setPaused(false);
-    } else {
-      window.speechSynthesis.pause();
-      setPaused(true);
-    }
-  };
-
-  const closePlayer = () => {
-    stopSpeech();
-    setPlayerOpen(false);
-  };
 
   return (
     <main className={styles.page}>
@@ -202,14 +88,13 @@ export function StoriesLibraryClient() {
                   Citește povestea
                 </Link>
 
-                <button
-                  type="button"
+                <Link
+                  href={`/povesti/${currentStory.slug}?mod=asculta`}
                   className={styles.secondaryButton}
-                  onClick={() => speakStory(currentStory)}
                 >
                   <Headphones size={18} />
                   Ascultă povestea
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -219,23 +104,14 @@ export function StoriesLibraryClient() {
                   POVESTE SELECTATĂ
                 </span>
 
-                <div className={styles.moon} />
-                <div className={styles.starOne}>✦</div>
-                <div className={styles.starTwo}>✦</div>
-
-                <div className={styles.book}>
-                  <div className={styles.pageLeft}>
-                    <span className={styles.pageLine} />
-                    <span className={styles.pageLineShort} />
-                    <span className={styles.pageGlow} />
-                  </div>
-
-                  <div className={styles.pageRight}>
-                    <span className={styles.pageWindow} />
-                    <span className={styles.pageLine} />
-                    <span className={styles.pageLineShort} />
-                  </div>
-                </div>
+                <img
+                  key={currentStory.slug}
+                  src={currentStory.image}
+                  alt=""
+                  className={styles.featuredImage}
+                  style={{ objectPosition: currentStory.imageFocus === "center" ? "center" : "top" }}
+                />
+                <span className={styles.featuredShade} />
 
                 <div className={styles.featuredTitle}>
                   <span>{currentStory.category}</span>
@@ -250,13 +126,10 @@ export function StoriesLibraryClient() {
                     Citește
                   </Link>
 
-                  <button
-                    type="button"
-                    onClick={() => speakStory(currentStory)}
-                  >
+                  <Link href={`/povesti/${currentStory.slug}?mod=asculta`}>
                     <Headphones size={17} />
-                    Ascultă
-                  </button>
+                    Ascultă · {listenMinutes(currentStory)}
+                  </Link>
                 </div>
 
                 <span className={styles.featuredMeta}>
@@ -436,12 +309,13 @@ export function StoriesLibraryClient() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <span className={styles.storyBook}>
-                      <i />
-                      <i />
-                    </span>
-
-                    <span className={styles.storyOrbit} />
+                    <img
+                      src={story.image}
+                      alt=""
+                      className={styles.storyImage}
+                      style={{ objectPosition: story.imageFocus === "center" ? "center" : "top" }}
+                      loading="lazy"
+                    />
                   </button>
 
                   <div className={styles.storyCopy}>
@@ -473,13 +347,10 @@ export function StoriesLibraryClient() {
                       Citește
                     </Link>
 
-                    <button
-                      type="button"
-                      onClick={() => speakStory(story)}
-                    >
+                    <Link href={`/povesti/${story.slug}?mod=asculta`}>
                       <Headphones size={17} />
                       Ascultă
-                    </button>
+                    </Link>
                   </div>
                 </article>
               );
@@ -533,56 +404,6 @@ export function StoriesLibraryClient() {
         </div>
       </section>
 
-      {playerOpen && (
-        <div className={styles.audioDock}>
-          <div className={styles.audioArtwork}>♪</div>
-
-          <div className={styles.audioCopy}>
-            <span>
-              POVESTE AUDIO ·{" "}
-              {speechSupported ? "CITIRE VOCALĂ" : "INDISPONIBIL"}
-            </span>
-            <strong>{currentStory.title}</strong>
-          </div>
-
-          <div className={styles.audioControls}>
-            <Volume2 size={18} />
-
-            <button
-              type="button"
-              className={styles.audioPlay}
-              onClick={toggleSpeech}
-              disabled={!speechSupported}
-              aria-label={
-                !playing || paused ? "Redă" : "Pauză"
-              }
-            >
-              {!playing || paused ? (
-                <Play size={20} fill="currentColor" />
-              ) : (
-                <Pause size={20} fill="currentColor" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={closePlayer}
-              aria-label="Oprește și închide playerul"
-              style={{
-                display: "grid",
-                placeItems: "center",
-                width: 42,
-                height: 42,
-                border: 0,
-                borderRadius: 12,
-                cursor: "pointer",
-              }}
-            >
-              <Square size={17} fill="currentColor" />
-            </button>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

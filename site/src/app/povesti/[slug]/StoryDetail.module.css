@@ -249,14 +249,32 @@
   background: #17171d;
 }
 
-.listenIcon {
+.listenPlay {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 17px;
-  color: #17171d;
-  background: #fff;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--pink);
+  box-shadow: 0 10px 24px rgba(247, 10, 99, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.listenPlay:hover {
+  transform: scale(1.05);
+}
+
+.listenPlay:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.listenPlay :global(.lucide-play) {
+  margin-left: 3px;
 }
 
 .listenCopy span,
@@ -313,6 +331,88 @@
   padding: 0 14px;
 }
 
+.listenActions .listenRate {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+}
+
+.listenProgress {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.listenProgress input {
+  flex: 1;
+  height: 8px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--cyan) var(--progress, 0%),
+    rgba(255, 255, 255, 0.2) var(--progress, 0%)
+  );
+  appearance: none;
+  cursor: pointer;
+}
+
+.listenProgress input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #17171d;
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+}
+
+.listenProgress input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #17171d;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.voicePicker {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voicePicker > span {
+  margin-right: 4px;
+  color: #aeeaf1;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.voicePicker button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #fff;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.voicePicker .voiceActive {
+  border-color: #fff;
+  color: #17171d;
+  background: #fff;
+}
+
 .listenActions button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -345,6 +445,28 @@
 
 .storyBody p + p {
   margin-top: 8px;
+}
+
+.storyListening span {
+  cursor: pointer;
+}
+
+.storyBody span {
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.storyListening span:hover {
+  background: rgba(31, 198, 221, 0.12);
+}
+
+.storyBody .activeSentence,
+.storyListening .activeSentence:hover {
+  color: #17171d;
+  background: var(--yellow-soft);
+  box-shadow: 0 0 0 3px var(--yellow-soft);
 }
 
 .storyBody .activeParagraph {

@@ -68,7 +68,11 @@ export default async function StoryPage({
 
             <div className={styles.heroGrid}>
               <div className={styles.cover}>
-                <img src={story.image} alt="" />
+                <img
+                  src={story.image}
+                  alt=""
+                  style={{ objectPosition: story.imageFocus === "center" ? "center" : "top" }}
+                />
                 <span className={styles.coverShade} />
                 <span className={styles.coverCategory}>
                   {story.category}
