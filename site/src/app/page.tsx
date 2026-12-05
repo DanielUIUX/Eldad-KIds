@@ -4,7 +4,7 @@ import {
   Events,
   Explore,
   HomeHero,
-  ParentsBanner,
+  Parents,
   Shop,
   Songs,
   Stories,
@@ -27,7 +27,7 @@ export default function Home() {
         <Stories />
         <Events />
         <Shop />
-        <ParentsBanner />
+        <Parents />
       </main>
       <Footer />
     </>

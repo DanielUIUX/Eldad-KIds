@@ -10,7 +10,8 @@
   /* Culori: colecția „Eldad Colors” din Figma */
   --ds-ink: #17171d; /* text principal, chip activ, mini player */
   --ds-muted: #6e6e78; /* text secundar, iconițe inactive */
-  --ds-warm: #fffdf8; /* fundalul paginilor */
+  --ds-warm: #ffffff; /* fundalul paginilor: alb pe site (în aplicație e #fffdf8) */
+  --warm: #ffffff; /* același fundal alb și pentru paginile vechi, până sunt refăcute */
   --ds-paper: #ffffff; /* carduri, câmpuri */
   --ds-soft: #f6f4ef; /* separatoare, etichete neutre */
   --ds-border: #e4dfd6; /* contur câmpuri, butoane secundare, chipuri */
@@ -61,4 +62,9 @@
   --ds-chip: 34px;
   --ds-song-row: 68px;
   --ds-mini-player: 60px;
+}
+
+/* Antetul vechi avea fundal crem. Până e refăcut, îl facem alb, ca restul paginii. */
+body .header-shell {
+  background: rgba(255, 255, 255, 0.92);
 }

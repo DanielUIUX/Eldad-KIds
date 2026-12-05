@@ -84,6 +84,13 @@ Fiecare pas: verificat pe calculator și telefon, apoi publicat. Site-ul rămân
 Site-ul rămâne site: are secțiuni late (text + povestea zilei sus, grile pe 4–6 coloane), nu o coloană de telefon.
 Piesele sunt însă aceleași ca în aplicație: dale cu ton, coperți cu play, rândul de eveniment, bannerul violet, carduri plate.
 
+Hotărâri pentru site (5 decembrie 2026):
+- Fundal alb, nu crem.
+- Sus, un panou mare într-o culoare plină (violet), cu titlul și povestea zilei. Inspirat din exemplele de pe Dribbble și Behance trimise de Daniel: bloc de culoare saturată, titlu mare, conținut real în dreapta.
+- Fără iconițe pe butoane. Titluri fără punct la final și fără formule în trei cuvinte.
+- „Din Eldad Shop” e ca în aplicație: carduri mici (poză, nume scurt, preț).
+- Secțiunea închisă „Pentru părinți” rămâne la capătul paginii, fără insignele decorative.
+
 ## 5. De scos și din aplicație (găsite pe ecranul Acasă)
 
 Am verificat doar ecranul Acasă al aplicației. Restul ecranelor se verifică pe rând.
@@ -96,9 +103,10 @@ Am verificat doar ecranul Acasă al aplicației. Restul ecranelor se verifică p
 | Emoji-ul 👋 din salut | `home/home-header.tsx` | Decor |
 | Numere scrise de mână („11 cântece”, „6 povești din Biblie”) | `home/explore-grid.tsx` | Rămân greșite când se adaugă conținut. Pe site se numără singure |
 | Cartonașele SVG de la evenimente | `mobile/src/data/events.ts` (`events/v1/*.svg`) | Ilustrații provizorii, aceleași ca pe site |
+| Fundalul crem `#FFFDF8` (`warm`) | `mobile/src/theme/tokens.ts` | Pe site l-am făcut alb, la cererea lui Daniel. De hotărât dacă se schimbă și în aplicație |
 | Stiluri rămase nefolosite (`artDeco`, `book`) | `home/story-of-day.tsx` | Cod mort de la o variantă veche |
 
 ## 6. Rămas de făcut pe Acasă (ține de alți pași)
 
-- Antetul și subsolul sunt cele vechi (sticlă, umbră, „Credință. Bucurie. Aventură.”). Se refac o dată pentru tot site-ul.
+- Antetul și subsolul au încă stilul vechi (sticlă, umbră, cercuri în fundal). Textele de umplutură din subsol sunt scoase. Se refac o dată pentru tot site-ul.
 - „Emisiuni” e încă în meniu (pasul 7).

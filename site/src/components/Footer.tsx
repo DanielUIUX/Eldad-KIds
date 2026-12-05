@@ -1,27 +1,11 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Mail,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export function Footer() {
   return (
     <footer className="footer-v13">
       <div className="section-shell">
-        <div className="footer-v13-cta">
-          <div>
-            <span>ELDAD KIDS</span>
-            <h2>Credință. Bucurie. Aventură.</h2>
-          </div>
-
-          <Link href="/contact" className="footer-v13-cta-link">
-            <Mail size={18} />
-            Ia legătura cu noi
-            <ArrowUpRight size={18} />
-          </Link>
-        </div>
-
         <div className="footer-v13-main">
           <div className="footer-v13-brand">
             <Link href="/" className="footer-v13-logo" aria-label="Eldad Kids — Acasă">
@@ -29,8 +13,8 @@ export function Footer() {
             </Link>
 
             <p>
-              Muzică, povești, desene, emisiuni și experiențe create pentru ca
-              cei mici să-L descopere pe Dumnezeu cu bucurie.
+              Muzică, povești și desene prin care copiii Îl descoperă pe
+              Dumnezeu.
             </p>
 
             <span className="footer-v13-mission">Parte din Misiunea Eldad</span>
@@ -62,7 +46,7 @@ export function Footer() {
         </div>
 
         <div className="footer-v13-family">
-          <span>ECOSISTEMUL ELDAD</span>
+          <span>Site-urile Eldad</span>
 
           <div>
             <a href="https://www.eldad.ro/" target="_blank" rel="noreferrer">

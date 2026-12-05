@@ -66,31 +66,36 @@
   text-decoration: underline;
 }
 
-/* ---------- Sus: text + povestea zilei ---------- */
+/* ---------- Sus: panou violet cu text și povestea zilei ---------- */
 .hero {
   display: grid;
   gap: var(--ds-space-2xl);
   align-items: center;
+  padding: var(--ds-space-xl);
+  border-radius: var(--ds-radius-xl);
+  color: #fff;
+  background: var(--ds-violet-dark);
 }
 
 .heroCopy {
   display: grid;
   gap: var(--ds-space-lg);
   justify-items: start;
+  padding: var(--ds-space-sm) var(--ds-space-2xs) 0;
 }
 
 .heroCopy h1 {
   margin: 0;
   font-family: var(--ds-font-title);
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.08;
 }
 
 .heroCopy p {
-  max-width: 46ch;
+  max-width: 44ch;
   margin: 0;
-  color: var(--ds-muted);
+  color: var(--ds-violet-soft);
   font-size: 17px;
   font-weight: 600;
   line-height: 1.5;
@@ -102,13 +107,52 @@
   gap: 10px;
 }
 
+.heroMain,
+.heroSecond,
+.parentsMain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ds-button);
+  padding: 0 var(--ds-space-2xl);
+  border: 1.5px solid transparent;
+  border-radius: var(--ds-radius-pill);
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.heroMain {
+  color: var(--ds-ink);
+  background: var(--ds-yellow);
+}
+
+.heroSecond {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+.parentsMain {
+  color: var(--ds-ink);
+  background: #fff;
+}
+
+.heroMain:hover,
+.parentsMain:hover {
+  filter: brightness(0.94);
+}
+
+.heroSecond:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
 /* Cardul „Povestea zilei” */
 .story {
   display: grid;
   gap: var(--ds-space-md);
   padding: 14px;
-  border: 1.5px solid var(--ds-border);
-  border-radius: var(--ds-radius-xl);
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-ink);
   background: var(--ds-paper);
 }
 
@@ -189,9 +233,8 @@
 .storyListen {
   display: inline-flex;
   align-items: center;
-  gap: var(--ds-space-sm);
   min-height: var(--ds-touch);
-  padding: 0 18px;
+  padding: 0 var(--ds-space-xl);
   border-radius: var(--ds-radius-pill);
   font-size: 15px;
   font-weight: 800;
@@ -453,79 +496,127 @@
   background: var(--ds-soft);
 }
 
-/* ---------- Shop: pe telefon se derulează, ca în aplicație ---------- */
-.shop {
-  display: flex;
-  gap: var(--ds-space-md);
-  margin-inline: -20px;
-  padding-inline: 20px;
-  overflow-x: auto;
-  scroll-padding-inline: 20px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+/* ---------- Shop, ca în aplicație: carduri de 144 px ---------- */
+.shop > li {
+  width: 144px;
 }
 
-.shop::-webkit-scrollbar {
-  display: none;
-}
-
-.shop > * {
-  flex: none;
-  width: 240px;
-  height: auto;
-  scroll-snap-align: start;
-}
-
-/* ---------- Pentru părinți ---------- */
-.parents {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-md);
-  padding: 14px;
-  border-radius: var(--ds-radius-lg);
-  background: var(--ds-violet-soft);
+.product {
+  display: grid;
+  gap: var(--ds-space-xs);
+  height: 100%;
+  align-content: start;
+  padding: 10px;
+  border: 1.5px solid var(--ds-border);
+  border-radius: 20px;
+  background: var(--ds-paper);
   transition: transform 0.1s ease;
 }
 
-.parentsIcon {
+.product:active {
+  transform: scale(0.98);
+}
+
+.productCover {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
-  color: #fff;
-  background: var(--ds-violet-dark);
+  height: 150px;
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--ds-pink);
+  background: var(--ds-pink-soft);
 }
 
-.parentsText {
-  display: grid;
-  flex: 1;
-  gap: 2px;
-  min-width: 0;
+.productCover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.parentsText strong {
-  font-size: 15px;
+.product strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
   font-weight: 800;
-  line-height: 20px;
+  line-height: 17px;
 }
 
-.parentsText small {
+.productPrice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs);
+  align-items: baseline;
+  color: var(--ds-pink-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.productPrice s {
   color: var(--ds-muted);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.parentsGo {
+/* ---------- Pentru părinți: panou închis ---------- */
+.parents {
   display: grid;
-  flex: none;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: var(--ds-violet-dark);
-  background: var(--ds-paper);
+  gap: var(--ds-space-2xl);
+  padding: var(--ds-space-2xl) var(--ds-space-xl);
+  border-radius: var(--ds-radius-xl);
+  color: #fff;
+  background: var(--ds-ink);
+}
+
+.parentsCopy {
+  display: grid;
+  gap: var(--ds-space-lg);
+  justify-items: start;
+  align-content: center;
+}
+
+.parentsCopy h2 {
+  margin: 0;
+  font-family: var(--ds-font-title);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.parentsCopy p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ds-border);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.parentsPoints {
+  display: grid;
+  gap: var(--ds-space-sm);
+}
+
+.parentsPoints li {
+  display: grid;
+  gap: 2px;
+  padding: var(--ds-space-lg);
+  border-radius: var(--ds-radius-md);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.parentsPoints strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.parentsPoints span {
+  color: var(--ds-border);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 /* ---------- Tabletă și calculator ---------- */
@@ -541,18 +632,6 @@
 
   .tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .shop {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-inline: 0;
-    padding-inline: 0;
-    overflow: visible;
-  }
-
-  .shop > * {
-    width: auto;
   }
 
   .tile {
@@ -576,6 +655,16 @@
     width: auto;
   }
 
+  /* Shopul rămâne carusel până când încap 8 cărți pe un rând. */
+  .shop {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .shop > li {
+    width: 144px;
+  }
+
   .songs {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -583,38 +672,43 @@
   .stories {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
-  .parents {
-    padding: var(--ds-space-xl);
-  }
-
-  .parentsText strong {
-    font-size: 18px;
-    line-height: 24px;
-  }
-
-  .parentsText small {
-    font-size: 15px;
-  }
 }
 
 @media (min-width: 960px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 40px;
   }
 
   .heroCopy h1 {
-    font-size: 52px;
-    line-height: 1.06;
+    font-size: 56px;
+    line-height: 1.04;
+  }
+
+  .parents {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 48px;
+  }
+
+  .parentsCopy h2 {
+    font-size: 44px;
+  }
+
+  /* 8 cărți pe un rând */
+  .shop {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .shop > li {
+    width: auto;
   }
 
   .heroCopy p {
     font-size: 19px;
-  }
-
-  .story {
-    padding: var(--ds-space-lg);
   }
 
   .storyArt {

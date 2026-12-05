@@ -8,9 +8,9 @@ import { MusicPlayerProvider } from "@/context/MusicPlayerContext";
 import { GlobalMusicPlayer } from "@/components/GlobalMusicPlayer";
 
 export const metadata: Metadata = {
-  title: "Eldad Kids — Credință. Bucurie. Aventură.",
+  title: "Eldad Kids — cântece și povești din Biblie pentru copii",
   description:
-    "Muzică, povești, desene animate, emisiuni, evenimente și experiențe pentru copii — Eldad Kids.",
+    "Muzică, povești, desene animate și evenimente pentru copii, de la Eldad Kids.",
 };
 
 export default function RootLayout({

@@ -1,4 +1,4 @@
-import { BookOpen, ExternalLink } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import type { ShopProduct } from "@/lib/eldadshop";
 import styles from "./ProductCard.module.css";
 
@@ -42,7 +42,6 @@ export function ProductCard({ product }: { product: ShopProduct }) {
             rel="noopener noreferrer"
           >
             {product.inStock ? "Cumpără pe Eldad Shop" : "Vezi pe Eldad Shop"}
-            <ExternalLink size={15} />
           </a>
         </div>
       </div>

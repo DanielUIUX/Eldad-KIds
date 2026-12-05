@@ -1,11 +1,9 @@
 // Secțiunile paginii Acasă. Aceleași piese ca pe ecranul Acasă din aplicație
 // (mobile/src/components/home), așezate pe lățimea unui site.
 import Link from "next/link";
-import { BookOpen, ChevronRight, Headphones, Music, Play, ShoppingBag, Users } from "lucide-react";
+import { BookOpen, ChevronRight, Music, Play, ShoppingBag } from "lucide-react";
 import type { ReactNode } from "react";
-import { ButtonLink } from "@/components/ui";
 import { SongsPlayer } from "@/components/SongsPlayer";
-import { ProductCard } from "@/components/shop/ProductCard";
 import { NewSongs } from "@/components/home/NewSongs";
 import { musicTracks } from "@/data/music";
 import { songs } from "@/data/songs";
@@ -51,18 +49,18 @@ export function HomeHero() {
   return (
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
-        <h1>Cântece și povești din Biblie, pentru copii.</h1>
+        <h1>Cântece și povești din Biblie pentru copii</h1>
         <p>
           Ascultă muzica Eldad Kids, citește sau ascultă o poveste și vezi
           cântecele animate.
         </p>
         <div className={styles.heroActions}>
-          <ButtonLink href="/muzica" icon={<Play size={18} fill="currentColor" />}>
+          <Link href="/muzica" className={styles.heroMain}>
             Ascultă muzică
-          </ButtonLink>
-          <ButtonLink href="/evenimente" variant="secondary">
+          </Link>
+          <Link href="/evenimente" className={styles.heroSecond}>
             Vezi evenimentele
-          </ButtonLink>
+          </Link>
         </div>
       </div>
 
@@ -93,11 +91,9 @@ function StoryOfDay({ story }: { story: StoryItem }) {
         <p>{story.summary}</p>
         <div className={styles.storyActions}>
           <Link href={href} className={styles.storyRead}>
-            <BookOpen size={18} />
             Citește
           </Link>
           <Link href={`${href}?mod=asculta`} className={styles.storyListen}>
-            <Headphones size={18} />
             Ascultă · {listenMinutes(story)}
           </Link>
         </div>
@@ -210,36 +206,83 @@ export function Events() {
   );
 }
 
-/** Cărți din Eldad Shop. Dacă magazinul nu răspunde, secțiunea nu apare. */
+/** „Din Eldad Shop”, ca în aplicație: carduri mici cu poza cărții, numele și prețul. */
 export async function Shop() {
-  const products = (await getKidsProducts(8)).filter((product) => product.inStock).slice(0, 4);
+  const products = (await getKidsProducts(12)).filter((product) => product.inStock).slice(0, 8);
   if (products.length === 0) return null;
 
   return (
     <Section id="shop" title="Din Eldad Shop" link="Vezi tot" href="/shop">
-      <div className={styles.shop}>
+      <ul className={`${styles.carousel} ${styles.shop}`}>
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <li key={product.id}>
+            <a
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.product}
+              aria-label={`${product.name}, ${product.price}. Se deschide pe eldadshop.ro`}
+            >
+              <span className={styles.productCover}>
+                {product.image ? <img src={product.image} alt="" loading="lazy" /> : <BookOpen size={32} />}
+              </span>
+              {/* „Heidi – Johanna Spyri” → „Heidi”, ca în aplicație. */}
+              <strong>{product.name.split(" – ")[0]}</strong>
+              <span className={styles.productPrice}>
+                {product.price}
+                {product.regularPrice && <s>{product.regularPrice}</s>}
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }
 
-/** Bannerul pentru părinți, ca „Comunitatea părinților” din aplicație. */
-export function ParentsBanner() {
+const PARENT_POINTS = [
+  {
+    title: "Înscrierile le face un adult",
+    text: "La evenimente și tabere, formularul îl completează părintele sau tutorele.",
+  },
+  {
+    title: "Conținut pentru copii",
+    text: "Cântece, povești și desene din Biblie, potrivite pentru cei mici.",
+  },
+  {
+    title: "Parte din Misiunea Eldad",
+    text: "Eldad Kids este lucrarea pentru copii a Misiunii Eldad.",
+  },
+];
+
+/** Secțiunea închisă pentru părinți, de la capătul paginii. */
+export function Parents() {
   return (
-    <Link href="/parinti" className={styles.parents}>
-      <span className={styles.parentsIcon}>
-        <Users size={24} />
-      </span>
-      <span className={styles.parentsText}>
-        <strong>Pentru părinți</strong>
-        <small>Înscrieri la evenimente și tabere, siguranță și răspunsuri la întrebări.</small>
-      </span>
-      <span className={styles.parentsGo}>
-        <ChevronRight size={18} />
-      </span>
-    </Link>
+    <section className={styles.parents} aria-labelledby="parinti">
+      <div className={styles.parentsCopy}>
+        <h2 id="parinti">Pentru părinți</h2>
+        <p>
+          Eldad Kids e făcut pentru copii, dar înscrierile și deciziile rămân la
+          părinte.
+        </p>
+        <div className={styles.heroActions}>
+          <Link href="/parinti" className={styles.parentsMain}>
+            Pagina pentru părinți
+          </Link>
+          <Link href="/despre" className={styles.heroSecond}>
+            Despre noi
+          </Link>
+        </div>
+      </div>
+
+      <ul className={styles.parentsPoints}>
+        {PARENT_POINTS.map((point) => (
+          <li key={point.title}>
+            <strong>{point.title}</strong>
+            <span>{point.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
