@@ -173,7 +173,7 @@
   max-width: var(--sheet);
   margin: 8px auto 0;
   border-radius: 6px;
-  background: #fffdf7;
+  background: #ffffff;
   box-shadow:
     0 1px 0 rgba(30, 20, 10, 0.12),
     0 22px 40px -24px rgba(30, 20, 10, 0.45);
@@ -190,14 +190,14 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid #ece6d8;
+  border-bottom: 1px solid #e3e3e6;
 }
 
 .modeSwitch {
   display: flex;
   padding: 4px;
   border-radius: var(--ds-radius-pill);
-  background: #f1ecdf;
+  background: #e9e9ec;
 }
 
 .modeSwitch button {
@@ -241,14 +241,14 @@
   border: 0;
   border-radius: 50%;
   color: var(--ds-ink);
-  background: #f1ecdf;
+  background: #e9e9ec;
   font: inherit;
   cursor: pointer;
 }
 
 .textControls button:hover,
 .listenActions button:hover {
-  background: #e6dfcd;
+  background: #dbdbde;
 }
 
 /* Playerul. Pe ecrane mai mari rămâne sus cât timp se ascultă povestea. */
@@ -258,7 +258,7 @@
   align-items: center;
   gap: 12px 14px;
   padding: 14px 16px;
-  border-bottom: 1px solid #ece6d8;
+  border-bottom: 1px solid #e3e3e6;
   background: var(--tone-soft);
 }
 
@@ -426,7 +426,7 @@
 }
 
 .storyListening span:hover {
-  background: #f1ecdf;
+  background: #e9e9ec;
 }
 
 .storyListening .activeSentence,

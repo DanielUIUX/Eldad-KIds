@@ -4,7 +4,7 @@
   --border: rgba(23, 23, 29, 0.08);
   --pink: #f70a63;
   color: var(--ink);
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .shell {
@@ -14,7 +14,7 @@
 
 .hero {
   padding: 54px 0 76px;
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .backLink {
@@ -41,7 +41,7 @@
   overflow: hidden;
   border: 10px solid #fff;
   border-radius: 34px;
-  background: #f3eee5;
+  background: #ededf0;
   box-shadow: 0 26px 66px rgba(23, 23, 29, 0.1);
   isolation: isolate;
 }
@@ -326,7 +326,7 @@
   border-radius: 13px;
   outline: 0;
   color: var(--ink);
-  background: #fbfaf7;
+  background: #ffffff;
   font: inherit;
   font-size: 16px;
 }
@@ -386,7 +386,7 @@
   padding: 14px;
   border-radius: 15px;
   color: #54525b;
-  background: #f7f5f1;
+  background: #f4f4f7;
 }
 
 .registrationInfo svg {
@@ -508,7 +508,7 @@
   border: 1px solid rgba(82, 112, 68, 0.16);
   border-radius: 15px;
   color: #356d76;
-  background: #f5f3ef;
+  background: #f2f2f5;
 }
 
 .capacityStrip > span {
@@ -674,7 +674,7 @@
   padding: 5px 12px 5px 5px;
   border-radius: 999px;
   color: var(--body);
-  background: #f4f1ec;
+  background: #f0f0f3;
   font-size: 15px;
   font-weight: 800;
 }
@@ -713,7 +713,7 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: #fbfaf7;
+  background: #ffffff;
 }
 
 .child legend {
@@ -759,7 +759,7 @@
   border: 0;
   border-radius: 14px;
   color: var(--ink);
-  background: #f1eee9;
+  background: #ededf0;
   font-size: 16px;
   font-weight: 800;
   cursor: pointer;
@@ -770,7 +770,7 @@
   gap: 3px;
   padding: 14px 16px;
   border-radius: 15px;
-  background: #f7f5f1;
+  background: #f4f4f7;
   font-size: 16px;
   overflow-wrap: anywhere;
 }
@@ -785,7 +785,7 @@
   padding: 12px 14px;
   border-radius: 14px;
   color: #8a3a0c;
-  background: #fff1dd;
+  background: #ffffff;
   font-size: 16px;
   font-weight: 700;
 }

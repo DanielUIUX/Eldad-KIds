@@ -3,7 +3,7 @@
   --shows-body: #5f5d66;
   --shows-border: rgba(23, 23, 29, 0.085);
   --shows-pink: #f70a63;
-  --shows-cream: #fffdf8;
+  --shows-cream: #ffffff;
   color: var(--shows-ink);
   background: var(--shows-cream);
   overflow: clip;
@@ -16,7 +16,7 @@
 
 .hero {
   padding: 88px 0 90px;
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .heroGrid {
@@ -307,7 +307,7 @@
   border: 0;
   border-radius: 12px;
   color: var(--shows-body);
-  background: #f5f3ef;
+  background: #f2f2f5;
   cursor: pointer;
 }
 
@@ -386,7 +386,7 @@
   display: block;
   height: 270px;
   overflow: hidden;
-  background: #f2ece5;
+  background: #ececef;
 }
 
 .cardMedia img {
@@ -458,7 +458,7 @@
   padding: 0 9px;
   border-radius: 999px;
   color: var(--shows-body);
-  background: #f7f5f1;
+  background: #f4f4f7;
   font-size: 16px;
   font-weight: 750;
 }

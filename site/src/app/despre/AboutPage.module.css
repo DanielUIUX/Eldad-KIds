@@ -4,7 +4,7 @@
   --border: rgba(23, 23, 29, 0.085);
   --pink: #f70a63;
   color: var(--ink);
-  background: #fffdf8;
+  background: #ffffff;
   overflow: clip;
 }
 
@@ -15,7 +15,7 @@
 
 .hero {
   padding: 92px 0 96px;
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .heroGrid {
@@ -211,7 +211,7 @@
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: 25px;
-  background: #fffdf9;
+  background: #ffffff;
 }
 
 .pillarIcon {
@@ -241,7 +241,7 @@
 }
 
 .exploreSection {
-  background: #f7f5f1;
+  background: #f4f4f7;
 }
 
 .exploreCard {
@@ -320,7 +320,7 @@
 
 .familyCard {
   border: 1px solid var(--border);
-  background: #fff9f4;
+  background: #ffffff;
 }
 
 .familyCard p,

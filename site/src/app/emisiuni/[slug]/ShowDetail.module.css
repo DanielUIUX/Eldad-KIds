@@ -4,7 +4,7 @@
   --border: rgba(23, 23, 29, 0.085);
   --pink: #f70a63;
   color: var(--ink);
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .shell {
@@ -14,7 +14,7 @@
 
 .hero {
   padding: 48px 0 90px;
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .backLink {
@@ -41,7 +41,7 @@
   overflow: hidden;
   border: 10px solid #fff;
   border-radius: 34px;
-  background: #f2ece5;
+  background: #ececef;
   box-shadow: 0 26px 66px rgba(23, 23, 29, 0.1);
   isolation: isolate;
 }
@@ -226,7 +226,7 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 21px;
-  background: #fffdf9;
+  background: #ffffff;
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease,
@@ -493,7 +493,7 @@
   display: grid;
   place-items: center;
   min-height: 310px;
-  background: #f5f3ef;
+  background: #f2f2f5;
 }
 
 .previewIcon {

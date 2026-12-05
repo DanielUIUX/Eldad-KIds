@@ -6,7 +6,7 @@
   --events-pink: #f70a63;
   --events-cyan: #1fc6dd;
   --events-violet: #7e61f2;
-  --events-cream: #fffdf8;
+  --events-cream: #ffffff;
   color: var(--events-ink);
   background: var(--events-cream);
   overflow: clip;
@@ -19,7 +19,7 @@
 
 .hero {
   padding: 88px 0 40px;
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .heroGrid {
@@ -388,7 +388,7 @@
   position: relative;
   min-height: 246px;
   overflow: hidden;
-  background: #f4efe7;
+  background: #eeeef1;
 }
 
 .cardMedia::after {
@@ -396,7 +396,7 @@
   position: absolute;
   z-index: 2;
   inset: 0;
-  background: #f5f3ef;
+  background: #f2f2f5;
   pointer-events: none;
 }
 
@@ -451,7 +451,7 @@
   padding: 0 9px;
   border-radius: 999px;
   color: var(--events-body);
-  background: #f7f5f1;
+  background: #f4f4f7;
   font-size: 16px;
   font-weight: 750;
 }
@@ -497,7 +497,7 @@
   padding: 34px;
   border: 1px solid rgba(22, 54, 37, 0.08);
   border-radius: 30px;
-  background: #f5f3ef;
+  background: #f2f2f5;
 }
 
 .campsIcon {

@@ -23,9 +23,9 @@
 
 /* ---------- Peretele ---------- */
 .stage {
-  /* Până se alege cântecul: un perete crem. */
-  --tone: #d9cfba;
-  --tone-soft: #f3ecdd;
+  /* Până se alege cântecul: un perete gri deschis. */
+  --tone: #d5d5db;
+  --tone-soft: #e9e9ec;
   --tone-dark: #5a5a66;
   position: relative;
   display: grid;
@@ -473,7 +473,7 @@
   gap: 20px;
   padding: 20px 14px;
   border-radius: 24px;
-  background: #fffdf7;
+  background: #ffffff;
   box-shadow: 0 22px 40px -24px rgba(30, 20, 10, 0.45);
 }
 

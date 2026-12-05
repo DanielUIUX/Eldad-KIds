@@ -14,11 +14,11 @@
   /* Culori: colecția „Eldad Colors” din Figma */
   --ds-ink: #17171d; /* text principal, chip activ, mini player */
   --ds-muted: #6e6e78; /* text secundar, iconițe inactive */
-  --ds-warm: #ffffff; /* fundalul paginilor: alb pe site (în aplicație e #fffdf8) */
+  --ds-warm: #ffffff; /* fundalul paginilor: alb pe site (în aplicație e crem) */
   --warm: #ffffff; /* același fundal alb și pentru paginile vechi, până sunt refăcute */
   --ds-paper: #ffffff; /* carduri, câmpuri */
-  --ds-soft: #f6f4ef; /* separatoare, etichete neutre */
-  --ds-border: #e4dfd6; /* contur câmpuri, butoane secundare, chipuri */
+  --ds-soft: #f3f3f6; /* separatoare, etichete neutre */
+  --ds-border: #dedee1; /* contur câmpuri, butoane secundare, chipuri */
 
   --ds-pink: #f70a63; /* buton principal, accent brand */
   --ds-pink-text: #c20a4d; /* linkuri, prețuri, text roz pe fundal deschis */
