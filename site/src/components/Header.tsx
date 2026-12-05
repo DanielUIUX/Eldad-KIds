@@ -11,7 +11,6 @@ const mainLinks = [
   { label: "Muzică", href: "/muzica" },
   { label: "Desene", href: "/desene" },
   { label: "Povești", href: "/povesti" },
-  { label: "Emisiuni", href: "/emisiuni" },
   { label: "Evenimente", href: "/evenimente" },
   { label: "Pentru părinți", href: "/parinti" },
 ];

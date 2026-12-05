@@ -1,0 +1,140 @@
+/* Subsolul site-ului: alb, plat, fără decor. O linie gri îl desparte de pagină. */
+
+.footer {
+  border-top: 1px solid #e9e9ee;
+  color: var(--ds-ink);
+  background: #fff;
+  font-family: var(--ds-font-text);
+}
+
+.inner {
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin: 0 auto;
+  /* Jos rămâne loc pentru mini player, ca să nu acopere ultimul rând. */
+  padding: 48px 20px calc(96px + env(safe-area-inset-bottom));
+}
+
+.top {
+  display: grid;
+  gap: 40px;
+}
+
+.brand {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  justify-items: start;
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+
+.brand p {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.links ul {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--ds-ink);
+  font-family: var(--ds-font-title);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--ds-pink-text);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #e9e9ee;
+  color: var(--ds-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bottom p {
+  margin: 0;
+}
+
+.sites {
+  display: flex;
+  gap: 20px;
+}
+
+.sites a {
+  color: var(--ds-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sites a:hover {
+  color: var(--ds-pink-text);
+}
+
+.logo:focus-visible,
+.links a:focus-visible,
+.sites a:focus-visible {
+  outline: 3px solid var(--ds-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (min-width: 720px) {
+  .inner {
+    padding-top: 72px;
+  }
+
+  .top {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+  }
+
+  .links a {
+    font-size: 28px;
+  }
+
+  .bottom {
+    margin-top: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}

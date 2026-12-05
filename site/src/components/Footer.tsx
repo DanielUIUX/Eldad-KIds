@@ -1,73 +1,63 @@
+// Subsolul site-ului: alb, plat, ca antetul. Logo și o propoziție, linkurile paginilor,
+// apoi un rând cu anul și celelalte site-uri Eldad.
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { BrandLogo } from "@/components/BrandLogo";
+import styles from "./Footer.module.css";
+
+const kidsLinks = [
+  { label: "Muzică", href: "/muzica" },
+  { label: "Desene", href: "/desene" },
+  { label: "Povești", href: "/povesti" },
+  { label: "Evenimente", href: "/evenimente" },
+  { label: "Shop Kids", href: "/shop" },
+];
+
+const adultLinks = [
+  { label: "Pentru părinți", href: "/parinti" },
+  { label: "Înscrieri", href: "/inscrieri" },
+  { label: "Despre noi", href: "/despre" },
+  { label: "Contact", href: "/contact" },
+];
 
 export function Footer() {
   return (
-    <footer className="footer-v13">
-      <div className="section-shell">
-        <div className="footer-v13-main">
-          <div className="footer-v13-brand">
-            <Link href="/" className="footer-v13-logo" aria-label="Eldad Kids — Acasă">
-              <BrandLogo footer />
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.top}>
+          <div className={styles.brand}>
+            <Link href="/" className={styles.logo} aria-label="Eldad Kids, Acasă">
+              <img src="/eldad-kids-logo.png" alt="Eldad Kids" />
             </Link>
-
-            <p>
-              Muzică, povești și desene prin care copiii Îl descoperă pe
-              Dumnezeu.
-            </p>
-
-            <span className="footer-v13-mission">Parte din Misiunea Eldad</span>
+            <p>Muzică, povești și desene prin care copiii Îl descoperă pe Dumnezeu.</p>
           </div>
 
-          <div className="footer-v13-links">
-            <div>
-              <strong>Descoperă</strong>
-              <Link href="/muzica">Muzică</Link>
-              <Link href="/desene">Desene animate</Link>
-              <Link href="/povesti">Povești</Link>
-              <Link href="/emisiuni">Emisiuni</Link>
-            </div>
-
-            <div>
-              <strong>Participă</strong>
-              <Link href="/evenimente">Evenimente</Link>
-              <Link href="/shop">Shop Kids</Link>
-              <Link href="/parinti">Pentru părinți</Link>
-            </div>
-
-            <div>
-              <strong>Eldad Kids</strong>
-              <Link href="/despre">Despre noi</Link>
-              <Link href="/contact">Contact</Link>
-              <Link href="/parinti">Siguranță & părinți</Link>
-            </div>
-          </div>
+          <nav className={styles.links} aria-label="Paginile site-ului">
+            <ul>
+              {kidsLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <ul>
+              {adultLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <div className="footer-v13-family">
-          <span>Site-urile Eldad</span>
-
-          <div>
+        <div className={styles.bottom}>
+          <p>© 2026 Eldad Kids, parte din Misiunea Eldad</p>
+          <p className={styles.sites}>
             <a href="https://www.eldad.ro/" target="_blank" rel="noreferrer">
-              Misiunea Eldad
-              <ArrowUpRight size={15} />
+              eldad.ro
             </a>
-            <span>Eldad Media</span>
             <a href="https://eldadshop.ro/" target="_blank" rel="noreferrer">
-              Eldad Shop
-              <ArrowUpRight size={15} />
+              eldadshop.ro
             </a>
-            <strong>Eldad Kids</strong>
-          </div>
-        </div>
-
-        <div className="footer-v13-bottom">
-          <div>
-            <span>© 2026 Eldad Kids</span>
-            <span>Toate drepturile rezervate.</span>
-          </div>
-
+          </p>
         </div>
       </div>
     </footer>
