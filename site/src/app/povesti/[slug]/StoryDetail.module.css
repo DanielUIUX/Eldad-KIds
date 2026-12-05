@@ -1,716 +1,627 @@
+/* Pagina unei povești. Peretele și lemnul sunt aceleași ca pe pagina Povești:
+   cartea aleasă stă pe poliță, iar textul se citește pe o foaie de hârtie. */
+
 .page {
-  --ink: #17171d;
-  --body: #5f5d66;
-  --border: rgba(23, 23, 29, 0.085);
-  --pink: #f70a63;
-  color: var(--ink);
-  background: #fffdf8;
-}
+  --side: max(20px, calc((100% - 1240px) / 2 + 20px));
+  /* Lățimea foii: textul rămâne ușor de citit și pe ecrane late. */
+  --sheet: 760px;
 
-.shell {
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-}
-
-.shellNarrow {
-  width: min(860px, calc(100% - 48px));
-  margin: 0 auto;
-}
-
-.hero {
-  padding: 48px 0 82px;
-  background: #fffdf8;
-}
-
-.backLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--body);
-  font-size: 16px;
-  font-weight: 850;
-}
-
-.heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(390px, 1.08fr);
-  align-items: center;
-  gap: 58px;
-  margin-top: 28px;
-}
-
-.cover {
   position: relative;
-  min-height: 520px;
-  overflow: hidden;
-  border: 10px solid #fff;
-  border-radius: 34px;
-  background: #eee9f7;
-  box-shadow: 0 28px 70px rgba(23, 23, 29, 0.1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding: 20px var(--side) 64px;
+  overflow: clip;
+  color: var(--ds-ink);
+  font-family: var(--ds-font-text);
+  background:
+    radial-gradient(120% 520px at 50% 0, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    var(--tone-soft);
 }
 
-.cover img {
+.page[data-tone="cyan"],
+.page [data-tone="cyan"] { --tone: var(--ds-cyan); --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); --on-tone: var(--ds-ink); }
+.page[data-tone="yellow"],
+.page [data-tone="yellow"] { --tone: var(--ds-yellow); --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); --on-tone: var(--ds-ink); }
+.page[data-tone="violet"],
+.page [data-tone="violet"] { --tone: var(--ds-violet); --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); --on-tone: #fff; }
+.page[data-tone="pink"],
+.page [data-tone="pink"] { --tone: var(--ds-pink); --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink-text); --on-tone: #fff; }
+
+/* Granulația tencuielii. */
+.page::before {
+  content: "";
   position: absolute;
   inset: 0;
+  background: var(--ds-tex-plaster);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.page > * {
+  position: relative;
+}
+
+.page h1,
+.page h2 {
+  margin: 0;
+  font-family: var(--ds-font-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.page p {
+  margin: 0;
+}
+
+/* ---------- Sus: cartea pe poliță ---------- */
+.top {
+  display: grid;
+  gap: 20px;
+}
+
+.back {
+  justify-self: start;
+  color: var(--ds-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.back:hover {
+  color: var(--tone-dark);
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 20px;
+}
+
+.copy {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  order: -1;
+}
+
+.copy h1 {
+  font-size: clamp(36px, 5.4vw, 68px);
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 42ch;
+  color: #2f2f38;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  gap: 2px;
+  color: var(--ds-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.facts span {
+  color: #3d3d47;
+  font-weight: 600;
+}
+
+/* Cartea: coperta, cotorul în culoarea poveștii și marginea albă a foilor. */
+.book {
+  justify-self: center;
+  display: block;
+  width: min(62vw, 260px);
+  aspect-ratio: 1 / 1;
+  border-left: 14px solid var(--tone);
+  border-right: 5px solid #fff;
+  border-radius: 4px 6px 6px 4px;
+  overflow: hidden;
+  background: var(--tone);
+  box-shadow:
+    inset 3px 0 0 rgba(0, 0, 0, 0.12),
+    10px 0 18px -8px rgba(30, 20, 10, 0.4);
+}
+
+.book img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.coverShade {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 18, 22, 0) 55%,
-    rgba(18, 18, 22, 0.22) 100%
-  );
-}
-
-.coverCategory {
-  position: absolute;
-  z-index: 3;
-  left: 18px;
-  top: 18px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 12px;
-  border-radius: 999px;
-  color: #17171d;
-  background: rgba(255, 255, 255, 0.94);
-  font-size: 16px;
-  font-weight: 900;
-  backdrop-filter: blur(10px);
-}
-
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #c70a51;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.065em;
-}
-
-.heroCopy h1 {
-  margin: 12px 0 16px;
-  font-family: "Baloo 2", "Nunito", sans-serif;
-  font-size: clamp(54px, 5.9vw, 80px);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.052em;
-  text-wrap: balance;
-}
-
-.heroCopy > p {
-  margin: 0;
-  color: var(--body);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.7;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 22px;
-}
-
-.meta > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 11px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--body);
-  background: #fff;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.reference {
-  margin-top: 18px;
-  padding: 16px;
-  border: 1px solid rgba(126, 97, 242, 0.15);
-  border-radius: 17px;
-  background: #f6f3ff;
-}
-
-.reference span,
-.reference strong {
+/* Polița de lemn, ca pe pagina Povești. */
+.board {
+  position: relative;
   display: block;
+  height: 24px;
+  margin: -26px -4px 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(rgba(255, 238, 205, 0.42) 0 32%, rgba(50, 24, 6, 0.5) 32% calc(32% + 1.5px), rgba(0, 0, 0, 0) calc(32% + 1.5px)),
+    var(--ds-tex-wood) 0 0 / 900px 100%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 210, 0.6),
+    inset 0 -3px 0 rgba(50, 24, 6, 0.4);
 }
 
-.reference span {
-  color: #159fb3;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.055em;
+.board::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 10px;
+  right: 10px;
+  height: 34px;
+  background: linear-gradient(rgba(30, 20, 10, 0.3), rgba(30, 20, 10, 0));
+  filter: blur(5px);
 }
 
-.reference strong {
-  margin-top: 4px;
-  font-size: 19px;
-  font-weight: 900;
-}
-
-.readingSection {
-  padding: 88px 0 94px;
-  border-top: 1px solid rgba(23, 23, 29, 0.055);
-  background: #fff;
+/* ---------- Foaia de hârtie cu povestea ---------- */
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--sheet);
+  margin: 8px auto 0;
+  border-radius: 6px;
+  background: #fffdf7;
+  box-shadow:
+    0 1px 0 rgba(30, 20, 10, 0.12),
+    0 22px 40px -24px rgba(30, 20, 10, 0.45);
 }
 
 .reader {
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  background: #fffdf9;
-  box-shadow: 0 18px 50px rgba(23, 23, 29, 0.045);
+  display: grid;
 }
 
 .readerToolbar {
-  position: sticky;
-  z-index: 3;
-  top: 78px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 13px;
-  border-bottom: 1px solid var(--border);
-  border-radius: 28px 28px 0 0;
-  background: rgba(255, 253, 249, 0.96);
-  backdrop-filter: blur(14px);
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #ece6d8;
 }
 
 .modeSwitch {
   display: flex;
-  gap: 7px;
-}
-
-.modeSwitch button,
-.textControls button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  color: var(--body);
-  background: #fff;
-  font-size: 16px;
-  font-weight: 850;
-  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--ds-radius-pill);
+  background: #f1ecdf;
 }
 
 .modeSwitch button {
-  gap: 7px;
-  padding: 0 13px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-ink);
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .modeSwitch .modeActive {
   color: #fff;
-  border-color: var(--ink);
-  background: var(--ink);
+  background: var(--ds-ink);
 }
 
 .textControls {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  color: #5a5a66;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.textControls > span {
-  margin-right: 2px;
-  color: var(--body);
-  font-size: 16px;
-  font-weight: 800;
+.textControls span {
+  margin-right: 4px;
 }
 
-.textControls button {
-  width: 44px;
+.textControls button,
+.listenActions button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ds-ink);
+  background: #f1ecdf;
+  font: inherit;
+  cursor: pointer;
 }
 
+.textControls button:hover,
+.listenActions button:hover {
+  background: #e6dfcd;
+}
+
+/* Playerul. Pe ecrane mai mari rămâne sus cât timp se ascultă povestea. */
 .listenPanel {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
-  margin: 18px 18px 0;
-  padding: 17px;
-  border-radius: 20px;
-  color: #fff;
-  background: #17171d;
+  gap: 12px 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #ece6d8;
+  background: var(--tone-soft);
 }
 
 .listenPlay {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   color: #fff;
-  background: var(--pink);
-  box-shadow: 0 10px 24px rgba(247, 10, 99, 0.35);
+  background: var(--ds-ink);
   cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.listenPlay:hover {
-  transform: scale(1.05);
 }
 
 .listenPlay:disabled {
-  opacity: 0.5;
-  cursor: wait;
+  opacity: 0.4;
+  cursor: default;
 }
 
-.listenPlay :global(.lucide-play) {
-  margin-left: 3px;
-}
-
-.listenCopy span,
-.listenCopy strong,
-.listenCopy small {
-  display: block;
-}
-
-.listenCopy span {
-  color: #aeeaf1;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.05em;
+.listenCopy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .listenCopy strong {
-  margin-top: 3px;
-  color: #fff;
+  overflow: hidden;
+  font-family: var(--ds-font-title);
   font-size: 19px;
-  font-weight: 900;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .listenCopy small {
-  margin-top: 3px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 16px;
-  line-height: 1.4;
+  color: #3d3d47;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .listenActions {
+  grid-column: 1 / -1;
   display: flex;
-  align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .listenActions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 46px;
-  min-height: 46px;
-  border: 0;
-  border-radius: 13px;
-  color: #17171d;
   background: #fff;
-  font-size: 16px;
-  font-weight: 900;
-  cursor: pointer;
 }
 
-.listenActions .listenPrimary {
-  gap: 7px;
-  min-width: 118px;
-  padding: 0 14px;
+.listenActions button:hover {
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .listenActions .listenRate {
-  min-width: 56px;
-  font-variant-numeric: tabular-nums;
+  width: auto;
+  min-width: 52px;
+  padding: 0 12px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 15px;
+  font-weight: 800;
 }
 
 .listenProgress {
   grid-column: 1 / -1;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 15px;
+  gap: 10px;
+  color: #3d3d47;
+  font-size: 13px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .listenProgress input {
-  flex: 1;
-  height: 8px;
+  width: 100%;
+  height: 6px;
   margin: 0;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--cyan) var(--progress, 0%),
-    rgba(255, 255, 255, 0.2) var(--progress, 0%)
-  );
+  border-radius: 3px;
   appearance: none;
+  background: linear-gradient(to right, var(--ds-ink) var(--progress, 0%), rgba(26, 26, 31, 0.18) var(--progress, 0%));
   cursor: pointer;
 }
 
 .listenProgress input::-webkit-slider-thumb {
-  width: 18px;
-  height: 18px;
-  border: 3px solid #17171d;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: #fff;
   appearance: none;
+  background: var(--ds-ink);
 }
 
 .listenProgress input::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: 3px solid #17171d;
+  width: 16px;
+  height: 16px;
+  border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: var(--ds-ink);
 }
 
 .voicePicker {
   grid-column: 1 / -1;
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-}
-
-.voicePicker > span {
-  margin-right: 4px;
-  color: #aeeaf1;
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  color: #3d3d47;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .voicePicker button {
-  min-height: 40px;
+  min-height: 36px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  color: #fff;
-  background: transparent;
-  font-size: 16px;
-  font-weight: 850;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-ink);
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
   cursor: pointer;
 }
 
 .voicePicker .voiceActive {
-  border-color: #fff;
-  color: #17171d;
-  background: #fff;
-}
-
-.listenActions button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  color: #fff;
+  background: var(--ds-ink);
 }
 
 .speechWarning {
   grid-column: 1 / -1;
-  margin: 0;
-  color: #fff2f5;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
+/* Textul poveștii. */
 .storyBody {
-  padding: 34px clamp(24px, 6vw, 64px) 44px;
-}
-
-.storyBody p {
-  margin: 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  color: #2f2e34;
+  display: grid;
+  gap: 1.1em;
+  padding: 28px 22px 36px;
+  color: #23232b;
   font-size: var(--story-font-size, 20px);
-  font-weight: 600;
-  line-height: 1.82;
-  transition:
-    background 0.18s ease,
-    color 0.18s ease;
+  font-weight: 500;
+  line-height: 1.7;
 }
 
-.storyBody p + p {
-  margin-top: 8px;
+/* Prima literă mare, ca într-o carte de povești. */
+.storyBody p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  color: var(--tone-dark);
+  font-family: var(--ds-font-title);
+  font-size: 3.1em;
+  font-weight: 700;
+  line-height: 0.82;
 }
 
 .storyListening span {
+  border-radius: 4px;
   cursor: pointer;
 }
 
-.storyBody span {
-  border-radius: 6px;
-  transition: background 0.2s ease, color 0.2s ease;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
 .storyListening span:hover {
-  background: rgba(31, 198, 221, 0.12);
+  background: #f1ecdf;
 }
 
-.storyBody .activeSentence,
+.storyListening .activeSentence,
 .storyListening .activeSentence:hover {
-  color: #17171d;
-  background: var(--yellow-soft);
-  box-shadow: 0 0 0 3px var(--yellow-soft);
+  background: var(--tone-soft);
+  box-shadow: 0 0 0 3px var(--tone-soft);
 }
 
-.storyBody .activeParagraph {
-  color: #25252b;
-  background: #f4f1ff;
-  box-shadow: inset 3px 0 0 #1fc6dd;
-}
-
-.moralSection {
-  padding: 0 0 112px;
-  background: #fff;
-}
-
-.moralCard,
-.questionsCard {
-  border-radius: 26px;
-}
-
-.moralCard {
+/* ---------- După poveste ---------- */
+.after {
+  box-sizing: border-box;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px;
-  padding: 28px;
-  color: #fff;
-  background: #17171d;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--sheet);
+  margin-inline: auto;
 }
 
-.moralCard > svg {
-  color: #aeeaf1;
-}
-
-.moralCard span,
-.questionsHeading span {
-  display: block;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.055em;
-}
-
-.moralCard span {
-  color: #aeeaf1;
-}
-
-.moralCard h2,
-.questionsCard h2 {
-  margin: 6px 0 8px;
-  font-family: "Baloo 2", "Nunito", sans-serif;
-  font-size: clamp(32px, 3.6vw, 45px);
-  font-weight: 800;
-  line-height: 0.98;
-}
-
-.moralCard h2 {
-  color: #fff;
-}
-
-.moralCard p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 17px;
-  line-height: 1.65;
-}
-
-.questionsCard {
-  margin-top: 14px;
-  padding: 28px;
-  border: 1px solid var(--border);
-  background: #fffdf9;
-}
-
-.questionsHeading {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.questionsHeading > svg {
-  flex: 0 0 auto;
-  color: var(--pink-text);
-}
-
-.questionsHeading span {
-  color: #c70a51;
-}
-
-.questionsCard h2 {
-  color: var(--ink);
-}
-
-.questionsCard ol {
+.note {
   display: grid;
+  align-content: start;
   gap: 10px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: questions;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
 }
 
-.questionsCard li {
-  counter-increment: questions;
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
-  align-items: center;
-  gap: 11px;
-  min-height: 56px;
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  color: #38373d;
-  background: #fff;
-  font-size: 16px;
-  font-weight: 750;
+.note h2 {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.note p,
+.note li {
+  color: #2f2f38;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.5;
 }
 
-.questionsCard li::before {
-  content: counter(questions);
+.note ul {
   display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  color: #fff;
-  background: #17171d;
-  font-size: 16px;
-  font-weight: 900;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.page a:focus-visible,
-.page button:focus-visible {
-  outline: 3px solid rgba(247, 10, 99, 0.3);
+.note li {
+  padding: 12px 0;
+  border-top: 1px solid rgba(26, 26, 31, 0.14);
+}
+
+.note li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.note li:last-child {
+  padding-bottom: 0;
+}
+
+/* ---------- Povestea următoare ---------- */
+.next {
+  box-sizing: border-box;
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: var(--sheet);
+  margin-inline: auto;
+}
+
+.nextStory {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 20px;
+  color: var(--on-tone);
+  background: var(--tone);
+  text-decoration: none;
+}
+
+.nextStory img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.nextStory span {
+  display: grid;
+  gap: 2px;
+}
+
+.nextStory small {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nextStory strong {
+  font-family: var(--ds-font-title);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.nextStory:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.back:focus-visible,
+.nextStory:focus-visible,
+.page button:focus-visible,
+.listenProgress input:focus-visible {
+  outline: 3px solid var(--ds-ink);
   outline-offset: 3px;
 }
 
-@media (max-width: 900px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
+@media (min-width: 720px) {
+  .page {
+    --side: max(32px, calc((100% - 1240px) / 2 + 32px));
+    gap: 40px;
+    padding-top: 28px;
+    padding-bottom: 96px;
   }
 
-  .cover {
-    min-height: 500px;
-  }
-}
-
-@media (max-width: 760px) {
-  .shell,
-  .shellNarrow {
-    width: min(100% - 24px, 1180px);
+  .head {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 40px;
   }
 
-  .hero {
-    padding: 34px 0 66px;
+  .copy {
+    order: 0;
+    padding-bottom: 56px;
   }
 
-  .heroGrid {
-    gap: 28px;
-    margin-top: 22px;
+  .book {
+    width: 280px;
+    border-left-width: 18px;
   }
 
-  .cover {
-    min-height: 390px;
-    border-width: 8px;
-    border-radius: 27px;
+  .board {
+    height: 38px;
+    margin: -30px -16px 0;
+    border-radius: 4px;
   }
 
-  .heroCopy h1 {
-    font-size: clamp(48px, 14.5vw, 60px);
-  }
-
-  .heroCopy > p {
-    font-size: 16px;
-  }
-
-  .readingSection {
-    padding: 66px 0 74px;
-  }
-
-  .reader {
-    border-radius: 22px;
-  }
-
-  .readerToolbar {
-    top: 64px;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 9px;
-    border-radius: 22px 22px 0 0;
-  }
-
-  .modeSwitch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .modeSwitch button {
-    width: 100%;
-  }
-
-  .textControls {
-    justify-content: flex-end;
+  .readerToolbar,
+  .listenPanel {
+    padding: 16px 28px;
   }
 
   .listenPanel {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px;
-    margin: 12px 12px 0;
-    padding: 14px;
+    position: sticky;
+    top: 76px;
+    z-index: 5;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .listenActions {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-
-  .listenActions .listenPrimary {
-    flex: 1;
+    grid-column: auto;
   }
 
   .storyBody {
-    padding: 24px 13px 31px;
+    padding: 44px 64px 56px;
   }
 
-  .storyBody p {
-    padding: 10px 11px;
-    line-height: 1.75;
+  .after {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .moralSection {
-    padding-bottom: 82px;
+  .note {
+    padding: 28px;
   }
 
-  .moralCard,
-  .questionsCard {
-    padding: 23px 19px;
-    border-radius: 22px;
-  }
-
-  .moralCard {
-    grid-template-columns: 1fr;
+  .next {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .storyBody p {
-    transition: none !important;
+@media (min-width: 1024px) {
+  .book {
+    width: 340px;
+  }
+
+  .head {
+    gap: 64px;
+  }
+
+  .copy {
+    padding-bottom: 72px;
   }
 }

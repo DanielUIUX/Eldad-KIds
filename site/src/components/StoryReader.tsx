@@ -4,8 +4,6 @@
 // cu propoziția care se aude evidențiată în text. Un clic pe o propoziție sare acolo.
 // Poveștile fără înregistrare sunt citite de vocea browserului.
 import {
-  BookOpen,
-  Headphones,
   Minus,
   Pause,
   Play,
@@ -322,7 +320,6 @@ export function StoryReader({
             onClick={() => chooseMode("citeste")}
             aria-pressed={mode === "citeste"}
           >
-            <BookOpen size={18} />
             Citește
           </button>
 
@@ -332,7 +329,6 @@ export function StoryReader({
             onClick={() => chooseMode("asculta")}
             aria-pressed={mode === "asculta"}
           >
-            <Headphones size={18} />
             Ascultă
           </button>
         </div>
@@ -373,7 +369,6 @@ export function StoryReader({
           </button>
 
           <div className={styles.listenCopy}>
-            <span>ASCULTĂ POVESTEA</span>
             <strong>{story.title}</strong>
             <small>
               {voice
