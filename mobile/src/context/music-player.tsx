@@ -10,6 +10,7 @@ import { isRunningInExpoGo } from "expo";
 import { LogBox } from "react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
+import { useActivityTimer } from "@/data/activity";
 import { Track, tracks as allTracks } from "@/data/music";
 import { settings } from "@/data/preferences";
 
@@ -310,6 +311,9 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
     });
     return () => sub.remove();
   }, [player]);
+
+  // Istoricul activității: cât s-a ascultat fiecare cântec.
+  useActivityTimer("song", current ? String(current.id) : undefined, current?.title ?? "", status.playing);
 
   const value = useMemo<MusicPlayer>(
     () => ({

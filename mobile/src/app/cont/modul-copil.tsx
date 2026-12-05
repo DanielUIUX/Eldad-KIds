@@ -1,7 +1,7 @@
 // Modul copil · Setare (Figma: buildKidSetup): ce vede copilul, timp de ecran pe zi,
 // cum se iese și „Pornește modul copil”.
 import { router } from "expo-router";
-import { ArrowUpRight, BookOpen, Check, Music, Play, ShoppingBag, Smile } from "lucide-react-native";
+import { ArrowUpRight, BookOpen, Check, History, Music, Play, ShoppingBag, Smile } from "lucide-react-native";
 import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -50,6 +50,18 @@ export default function KidSetup() {
           </Text>
         </View>
       </View>
+
+      <SettingsGroup title="Ce a făcut copilul">
+        <SettingRow
+          Icon={History}
+          label="Istoric activitate"
+          sub="Video, muzică și povești din Modul copil, cu ora și cât timp"
+          bg={colors.violetSoft}
+          fg={colors.violetDark}
+          onPress={() => router.push({ pathname: "/cont/activitate", params: { f: "kid" } })}
+          last
+        />
+      </SettingsGroup>
 
       <SettingsGroup title="Ce vede copilul">
         <SettingRow

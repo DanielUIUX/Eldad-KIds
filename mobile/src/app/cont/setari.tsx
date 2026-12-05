@@ -3,7 +3,7 @@
 // Setările se păstrează pe telefon; după conturi, se vor salva în cont.
 import { useState } from "react";
 import { Linking, Platform, View } from "react-native";
-import { CalendarDays, Globe, Info, Play, RefreshCw, ShoppingBag, Tv, Type, Users, Volume2, Wifi } from "lucide-react-native";
+import { CalendarDays, Globe, Info, Play, RefreshCw, ShoppingBag, Sparkles, Tv, Type, Users, Volume2, Wifi } from "lucide-react-native";
 
 import { SettingRow, SettingsGroup } from "@/components/settings";
 import { Sheet, SheetChoice, SheetNote } from "@/components/sheet";
@@ -75,11 +75,20 @@ export default function SettingsScreen() {
         />
         <SettingRow Icon={Tv} label="Calitate video" right="Automat" onPress={() => setSheet("video")} />
         <SettingRow
-          Icon={Volume2}
-          label="Sunet la pornire"
-          right={{ toggle: s.introSound !== false, onChange: set("introSound") }}
-          last
+          Icon={Sparkles}
+          label="Animația la pornire"
+          sub="Logoul animat de la deschiderea aplicației"
+          right={{ toggle: s.introAnimation !== false, onChange: set("introAnimation") }}
+          last={s.introAnimation === false}
         />
+        {s.introAnimation !== false && (
+          <SettingRow
+            Icon={Volume2}
+            label="Sunet la pornire"
+            right={{ toggle: s.introSound !== false, onChange: set("introSound") }}
+            last
+          />
+        )}
       </SettingsGroup>
 
       <SettingsGroup title="Aplicație">

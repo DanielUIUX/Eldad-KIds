@@ -1,6 +1,6 @@
 // „Ascultă” (Figma: buildStoryListen): povestea citită cu voce, propoziție cu propoziție.
 // Propoziția care se aude e evidențiată, ca copilul să poată urmări textul.
-// Dacă povestea are înregistrare (voce AI sau un om, din CMS), se aude aceea;
+// Dacă povestea are înregistrări (voci AI sau oameni, din CMS), se aude vocea aleasă sus, în dreapta;
 // altfel citește vocea românească a telefonului (la fel ca site-ul). Vezi narration.ts.
 import { Image } from "expo-image";
 import { BookOpen, Pause, Play, SkipBack, SkipForward } from "lucide-react-native";
@@ -10,35 +10,55 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { toSentences, useDeviceVoice, useRecordedVoice } from "@/components/story/narration";
 import { BOOK } from "@/components/story/shared";
 import { formatTime } from "@/data/music";
-import type { Story } from "@/data/stories";
+import type { Story, StoryAudio } from "@/data/stories";
 import { colors, typography } from "@/theme";
 
 type Props = {
   story: Story;
+  /** Înregistrarea aleasă (povestitorul); fără ea citește vocea telefonului. */
+  audio: StoryAudio | undefined;
   /** Paragraful de la care pornește (pagina din carte − 1). */
   startParagraph: number;
-  rate: number;
+  /** Pornește singură (copilul a schimbat vocea în timp ce asculta). */
+  autoPlay: boolean;
+  onPlayingChange: (playing: boolean) => void;
   onParagraphChange: (paragraph: number) => void;
   onSwitchToRead: () => void;
   /** Chemat când pornește vocea (ca să oprim muzica). */
   onStart: () => void;
 };
 
-/** Ce scrie sub titlu, după cine citește. La vocea înregistrată AI nu scriem nimic. */
-function voiceLabel(story: Story) {
-  if (!story.audio) return "Citită de vocea telefonului";
-  if (story.audio.voice === "human") return `Citită de ${story.audio.narrator ?? "un narator"}`;
-  return null;
+/** Vocea poveștilor are mereu viteza normală (butonul de viteză a făcut loc alegerii vocii). */
+const RATE = 1;
+
+/** Ce scrie sub titlu: cine citește povestea. */
+function voiceLabel(audio: StoryAudio | undefined) {
+  if (!audio) return "Citită de vocea telefonului";
+  if (audio.voice === "human") return `Citită de ${audio.narrator ?? audio.name}`;
+  return `Povestește ${audio.name}`;
 }
 
-export function Listen({ story, startParagraph, rate, onParagraphChange, onSwitchToRead, onStart }: Props) {
+export function Listen({
+  story,
+  audio,
+  startParagraph,
+  autoPlay,
+  onPlayingChange,
+  onParagraphChange,
+  onSwitchToRead,
+  onStart,
+}: Props) {
   const sentences = useMemo(() => toSentences(story.paragraphs), [story]);
   const startIndex = Math.max(0, sentences.findIndex((s) => s.paragraph === startParagraph));
 
   // Ambele „voci” există, dar doar una e folosită (regulile React cer aceleași hook-uri mereu).
-  const device = useDeviceVoice(sentences, startIndex, rate, !story.audio, onStart);
-  const recorded = useRecordedVoice(story.audio, sentences, startIndex, rate, onStart);
-  const { index, playing, elapsed, total, toggle, step } = story.audio ? recorded : device;
+  const device = useDeviceVoice(sentences, startIndex, RATE, !audio, onStart);
+  const recorded = useRecordedVoice(audio, sentences, startIndex, RATE, onStart, autoPlay);
+  const { index, playing, elapsed, total, toggle, step } = audio ? recorded : device;
+
+  useEffect(() => {
+    onPlayingChange(playing);
+  }, [playing, onPlayingChange]);
 
   const current = sentences[Math.min(index, sentences.length - 1)];
 
@@ -60,7 +80,7 @@ export function Listen({ story, startParagraph, rate, onParagraphChange, onSwitc
         <Text style={styles.title}>{story.title}</Text>
         <Text style={[typography.label, { color: colors.muted, textAlign: "center" }]}>
           {/* Fără „7–8 min”: acela e timpul de citit; durata ascultării se vede la player. */}
-          {[voiceLabel(story), story.bibleReference].filter(Boolean).join(" · ")}
+          {[voiceLabel(audio), story.bibleReference].filter(Boolean).join(" · ")}
         </Text>
       </View>
 

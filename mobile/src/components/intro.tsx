@@ -30,17 +30,62 @@ import { colors } from "@/theme";
 /** Care intrare se folosește: animația din cod sau videoclipul. */
 const INTRO_STYLE: "code" | "video" = "code";
 
-/** Aceeași lățime ca imaginea ecranului de pornire din app.json („imageWidth”). */
+/** Cât de lat e logoul în animație, după ce „crește”. */
 const LOGO_WIDTH = 240;
+/**
+ * Lățimea logoului pe ecranul de pornire al telefonului (app.json, „imageWidth”). Pe Android,
+ * ecranul de pornire arată imaginea printr-un cerc de 192 dp; un logo mai lat de ~170 dp ar
+ * fi tăiat la margini. Animația pornește de la această mărime, ca trecerea să nu se vadă.
+ */
+const SPLASH_LOGO_WIDTH = 164;
+const START_SCALE = SPLASH_LOGO_WIDTH / LOGO_WIDTH;
 /** Fundalul videoclipului și al ecranului de pornire (crem). */
 const CREAM = "#FBF3DE";
 
 // ---------- Animația din cod ----------
 
-/** Cât ține animația (ms) și când cad cele patru bătăi ale jingle-ului. */
-const TOTAL = 3300;
+/** Când cad cele patru bătăi ale jingle-ului (ms). */
 const BEAT = [150, 900, 1700, 2450];
-const FADE_FROM = 2950;
+
+/**
+ * Finalul cu strigătul copiilor: „Eldad Kids!” și apoi „Ieeeei!”, cu confetti.
+ * Jingle-ul și strigătul sunt lipite într-un singur fișier (assets/audio/intro.m4a, făcut cu
+ * tools/mix-intro.py), ca sunetul și animația să nu se decaleze. Momentele de mai jos sunt
+ * măsurate pe acel fișier: strigătul începe la 1,77 s (peste a treia bătaie, cu jingle-ul
+ * dat mai încet), bucuria la 3,15 s, iar sunetul ține 4,7 s.
+ */
+const WITH_SHOUT: boolean = true;
+/** Când se aude „Eldad Kids!” (cele două părți) și când „Ieeeei!” (ms de la început). */
+const SHOUT_AT = 1770;
+const SHOUT_2_AT = 2500;
+const CHEER_AT = 3150;
+
+/**
+ * Ecranul se estompează între FADE_FROM și FADE_TO. Intro-ul mai rămâne (nevăzut) până la
+ * TOTAL, ca bucuria copiilor să se termine firesc peste aplicație, nu să fie tăiată.
+ */
+const FADE_FROM = WITH_SHOUT ? 3950 : 2950;
+const FADE_TO = WITH_SHOUT ? 4350 : 3300;
+const TOTAL = WITH_SHOUT ? 4900 : 3300;
+
+const CONFETTI_COLORS = [colors.pink, colors.cyan, colors.yellow, colors.violet, colors.pinkSoft, colors.cyanSoft];
+/** Bucățile de confetti: direcție, distanță, mărime, formă. Fixe, ca să arate la fel de fiecare dată. */
+const CONFETTI = Array.from({ length: 34 }, (_, i) => {
+  // Un „amestec” simplu din indice, în loc de numere la întâmplare.
+  const r = (n: number) => {
+    const x = Math.sin((i + 1) * 12.9898 * n) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  return {
+    angle: -Math.PI / 2 + (r(1) - 0.5) * Math.PI * 1.5, // mai ales în sus și în lateral
+    distance: 110 + r(2) * 190,
+    size: 7 + r(3) * 8,
+    round: r(4) > 0.6,
+    spin: (r(5) - 0.5) * 900,
+    delay: r(6) * 120,
+    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+  };
+});
 
 /** 0 înainte de `at`, apoi urcă la 1 în `dur` ms, cu o mică depășire (ca un arc). */
 function pop(ms: number, at: number, dur = 420) {
@@ -106,19 +151,24 @@ function CodeIntro({ onDone }: { onDone: () => void }) {
   };
 
   const screen = useAnimatedStyle(() => ({
-    opacity: (1 - span(ms.get(), FADE_FROM, TOTAL)) * (1 - out.get()),
+    opacity: (1 - span(ms.get(), FADE_FROM, FADE_TO)) * (1 - out.get()),
   }));
 
-  // Logoul: sare la fiecare bătaie (cel mai tare la prima), se înclină puțin la început
-  // și crește ușor la ieșire.
+  // Logoul: crește la prima bătaie, sare ușor la fiecare, se înclină puțin la început
+  // și mai crește puțin la ieșire.
   const logo = useAnimatedStyle(() => {
     const t = ms.get();
-    const bounce =
-      pulse(t, BEAT[0]) * 0.14 + pulse(t, BEAT[1]) * 0.07 + pulse(t, BEAT[2]) * 0.07 + pulse(t, BEAT[3]) * 0.1;
+    let bounce =
+      pulse(t, BEAT[0]) * 0.04 + pulse(t, BEAT[1]) * 0.07 + pulse(t, BEAT[2]) * 0.07 + pulse(t, BEAT[3]) * 0.1;
+    // La strigăt logoul tresare, iar la „Ieeeei!” face saltul cel mare.
+    if (WITH_SHOUT) {
+      bounce += pulse(t, SHOUT_AT, 420) * 0.1 + pulse(t, SHOUT_2_AT, 380) * 0.07 + pulse(t, CHEER_AT, 620) * 0.2;
+    }
     return {
       transform: [
-        { scale: 1 + bounce + span(t, FADE_FROM, TOTAL) * 0.2 },
-        { rotate: `${-4 * pulse(t, BEAT[0], 500)}deg` },
+        // Pornește mic, cât pe ecranul de pornire, și crește la prima bătaie.
+        { scale: START_SCALE + (1 - START_SCALE) * pop(t, BEAT[0], 460) + bounce + span(t, FADE_FROM, FADE_TO) * 0.2 },
+        { rotate: `${-4 * pulse(t, BEAT[0], 500) + (WITH_SHOUT ? 5 * pulse(t, CHEER_AT, 560) : 0)}deg` },
       ],
     };
   });
@@ -149,6 +199,9 @@ function CodeIntro({ onDone }: { onDone: () => void }) {
         <Floating ms={ms} at={BEAT[3]} x={-95} delay={0} Icon={Sparkle} color={colors.cyan} size={20} fill />
         <Floating ms={ms} at={BEAT[3]} x={70} delay={60} Icon={Star} color={colors.pink} size={18} fill />
 
+        {/* Strigătul: o undă galbenă pe „Eldad Kids!”, apoi confetti pe „Ieeeei!”. */}
+        {WITH_SHOUT && <Ring ms={ms} at={SHOUT_AT} color={colors.yellow} size={LOGO_WIDTH * 1.05} x={0} />}
+
         <Animated.View style={[styles.center, logo]} pointerEvents="none">
           <Image
             source={require("@/assets/images/logo.png")}
@@ -156,8 +209,47 @@ function CodeIntro({ onDone }: { onDone: () => void }) {
             contentFit="contain"
           />
         </Animated.View>
+
+        {/* Confetti peste logo, ca să pară că sare spre privitor. */}
+        {WITH_SHOUT && CONFETTI.map((c, i) => <ConfettiPiece key={i} ms={ms} at={CHEER_AT} piece={c} />)}
       </Pressable>
     </Animated.View>
+  );
+}
+
+/** O bucată de confetti: pleacă din spatele logoului, zboară în afară, apoi cade și se stinge. */
+function ConfettiPiece({ ms, at, piece }: { ms: SharedValue<number>; at: number; piece: (typeof CONFETTI)[number] }) {
+  const { width, height } = useWindowDimensions();
+  const animated = useAnimatedStyle(() => {
+    const p = span(ms.get(), at + piece.delay, at + piece.delay + 1100);
+    // Pleacă repede și încetinește; greutatea o trage în jos spre final.
+    const fly = 1 - (1 - p) * (1 - p) * (1 - p);
+    return {
+      opacity: p <= 0 ? 0 : p > 0.7 ? Math.max(0, (1 - p) / 0.3) : 1,
+      transform: [
+        { translateX: Math.cos(piece.angle) * piece.distance * fly },
+        { translateY: Math.sin(piece.angle) * piece.distance * fly + p * p * 170 },
+        { rotate: `${piece.spin * p}deg` },
+        { scale: 0.4 + Math.min(1, p * 5) * 0.6 },
+      ],
+    };
+  });
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        {
+          position: "absolute",
+          left: width / 2 - piece.size / 2,
+          top: height / 2 - piece.size / 2,
+          width: piece.size,
+          height: piece.round ? piece.size : piece.size * 0.55,
+          borderRadius: piece.round ? piece.size / 2 : 2,
+          backgroundColor: piece.color,
+        },
+        animated,
+      ]}
+    />
   );
 }
 
@@ -351,7 +443,7 @@ function StillIntro({ onDone }: { onDone: () => void }) {
       <Animated.View style={styles.center}>
         <Image
           source={require("@/assets/images/logo.png")}
-          style={{ width: LOGO_WIDTH, height: LOGO_WIDTH / 2.17 }}
+          style={{ width: SPLASH_LOGO_WIDTH, height: SPLASH_LOGO_WIDTH / 2.17 }}
           contentFit="contain"
         />
       </Animated.View>

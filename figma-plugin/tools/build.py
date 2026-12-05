@@ -1,6 +1,6 @@
 """Construiește figma-plugin/code.js = imaginile (base64) + src/main.js.
 
-Imaginile vin din proiect (public/eldad-kids) și, pentru Shop, din eldadshop.ro.
+Imaginile vin din proiect (site/public/eldad-kids) și, pentru Shop, din eldadshop.ro.
 Rulează cu un Python care are Pillow și resvg-py:
     python -m venv .venv && .venv/bin/pip install pillow resvg-py
     .venv/bin/python figma-plugin/tools/build.py
@@ -16,17 +16,17 @@ import resvg_py
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PUB = ROOT / "public" / "eldad-kids"
+PUB = ROOT / "site" / "public" / "eldad-kids"
 PLUGIN = ROOT / "figma-plugin"
 
-# Cântece: titlu → copertă YouTube (src/data/music.ts)
+# Cântece: titlu → copertă YouTube (site/src/data/music.ts)
 MUSIC = {
     "Alo, Alo": "n0HTj8DL9X8", "Laudă": "z3_IzGRJJ6s", "Mare și Sfânt": "7Uk7-xA9DGY",
     "În fiecare zi": "-NrmmM4Kiks", "Dorința mea": "A2ZqU9XHbfU", "Lupta de la Gabaon": "qdHkF3lS2FY",
     "Învață de la Iov": "MWnVOY6CNCk", "Veniți copii de pretutindeni": "7zzRrV9M4-U",
     "A frânt temeliile morții": "AGBoKjRfoIQ", "Ce minunat e Dumnezeu": "hYv4p4mSueU", "Azi mă închin": "fOm5SpZdsE4",
 }
-# Povești: titlu → ilustrație (src/data/stories.ts)
+# Povești: titlu → ilustrație (site/src/data/stories.ts)
 STORIES = {
     "David și uriașul Goliat": "povesti/v1/lumina-din-fereastra.svg",
     "Daniel în groapa cu lei": "povesti/v1/painea-impartita.svg",
@@ -35,7 +35,7 @@ STORIES = {
     "Isus hrănește mulțimea": "povesti/v1/painea-impartita.svg",
     "Zacheu și întâlnirea cu Isus": "povesti/v1/lumina-din-fereastra.svg",
 }
-# Serii: titlu → ilustrație (src/data/shows.ts)
+# Serii: titlu → ilustrație (site/src/data/shows.ts)
 SHOWS = {
     "Clubul Curajului": "emisiuni/v1/clubul-curajului.svg",
     "Biblia pentru mine": "emisiuni/v1/biblia-pentru-mine.svg",
@@ -44,14 +44,14 @@ SHOWS = {
     "Misiunea de azi": "emisiuni/v1/misiunea-de-azi.svg",
     "Familia mea": "emisiuni/v1/familia-mea.svg",
 }
-# Evenimente: titlu → ilustrație (src/data/events.ts)
+# Evenimente: titlu → ilustrație (site/src/data/events.ts)
 EVENTS = {
     "Zi de bucurie Eldad Kids": "events/v1/zi-de-bucurie.svg",
     "Cântăm împreună LIVE": "events/v1/cantam-impreuna.svg",
     "O zi cu sens": "events/v1/o-zi-cu-sens.svg",
     "Tabăra Curaj": "events/v1/tabara-curaj.svg",
 }
-# Video: titlu → copertă YouTube 16:9 (src/data/songs.ts)
+# Video: titlu → copertă YouTube 16:9 (site/src/data/songs.ts)
 VIDEOS = {
     "Samuel": "0OsPfCCujFs", "Daniel în Babilon": "Rbr-fvpQUis",
     "Cu toată inima": "O2WlUjPBMPc", "Sunt doar un copil": "0YbhOZSBHYU",
@@ -99,6 +99,11 @@ def main():
             if rel not in assets:
                 assets[rel] = jpeg_b64(render_svg(rel))
             titles[title] = {"key": rel, "mode": "FILL"}
+    # Ilustrațiile reale ale poveștilor (acuarele), pentru jocuri: cheile „ill/<nume>”
+    for f in sorted((PUB / "povesti" / "ilustratii").glob("*.jpg")):
+        im = Image.open(f).convert("RGB")
+        im.thumbnail((720, 720))
+        assets["ill/" + f.stem] = jpeg_b64(im, 80)
     req = urllib.request.Request(SHOP_API, headers={"User-Agent": "eldad-kids-figma-plugin-build"})
     products = json.load(urllib.request.urlopen(req, timeout=30))
     for p in products:

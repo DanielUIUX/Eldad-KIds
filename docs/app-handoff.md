@@ -45,7 +45,7 @@ Toate culorile sunt variabile Figma în colecția **Eldad Colors** și au acelea
 
 Pentru iconițele așezate pe fundalurile `-soft` se folosesc nuanțe închise: cyan #0B8DA1, galben #8D6A00, violet #6544CB. Valorile vin din `globals.css` (`.mega-icon-*`).
 
-**Tonul de culoare al conținutului:** fiecare cântec, poveste sau serie are un `accent` sau `tone` în `src/data/*.ts`. Coperta folosește `-soft` ca fundal și nuanța închisă pentru iconiță. Fotografiile și coperțile reale își păstrează culorile originale (regula din Visual System V3.1).
+**Tonul de culoare al conținutului:** fiecare cântec, poveste sau serie are un `accent` sau `tone` în `site/src/data/*.ts`. Coperta folosește `-soft` ca fundal și nuanța închisă pentru iconiță. Fotografiile și coperțile reale își păstrează culorile originale (regula din Visual System V3.1).
 
 ### Tipografie
 | Token | Font | Mărime / line-height | Utilizare |
@@ -117,7 +117,7 @@ Welcome ─┬─ „Creează cont de părinte” → Register → Cont creat (C
 
 | Componentă | Variantă | Proprietăți | Note |
 |---|---|---|---|
-| `Brand/Logo` | – | – | Logoul oficial (`public/eldad-kids-logo.jpg`, decupat, fundal transparent). **Doar pe fundal deschis.** Raport 2,12:1, înălțime minimă 40 px. Pe Acasă are lățimea 96, în barele de login 102, pe Welcome 260. |
+| `Brand/Logo` | – | – | Logoul oficial (`site/public/eldad-kids-logo.jpg`, decupat, fundal transparent). **Doar pe fundal deschis.** Raport 2,12:1, înălțime minimă 40 px. Pe Acasă are lățimea 96, în barele de login 102, pe Welcome 260. |
 | `Button/Primary` | – | `Etichetă` (text) | 52 px înălțime, lățime FILL, `color-pink`, text `font-button` alb. |
 | `Button/Secondary` | – | `Etichetă` | 52 px, `color-paper`, contur 1,5 px `color-border`, text `color-ink`. |
 | `Input Field` | – | `Etichetă`, `Text`, `Ochi` (bool) | Etichetă deasupra (`font-label`) și câmp de 52 px cu raza 16. `Ochi` arată sau ascunde parola. |
@@ -163,7 +163,7 @@ Ordinea secțiunilor: bara de sus (logo, clopoțel de notificări cu punct roz, 
 - Audio-ul e partajat cu mini playerul global, la fel ca `GlobalMusicPlayer` de pe site.
 
 ### 5.7 Video (fost „Desene”)
-- Conținutul real vine din `src/data/songs.ts`: 2 cântece animate (Samuel, Daniel în Babilon) și 2 videoclipuri oficiale cu echipa (Cu toată inima, Sunt doar un copil). Fiecare are copertă YouTube 16:9 și data publicării. Durata nu e afișată, pentru că nu e în date.
+- Conținutul real vine din `site/src/data/songs.ts`: 2 cântece animate (Samuel, Daniel în Babilon) și 2 videoclipuri oficiale cu echipa (Cu toată inima, Sunt doar un copil). Fiecare are copertă YouTube 16:9 și data publicării. Durata nu e afișată, pentru că nu e în date.
 - Ecranul **Player video**: playerul, etichetele (tip, dată), descrierea, Favorit, „Pe YouTube ↗”, legătura spre povestea biblică cu același subiect și lista „Urmează”.
 - Linkul spre canal: `https://www.youtube.com/@EldadKids` (iese din aplicație, marcat cu ↗).
 - Seriile de mai jos rămân doar concept, până apar serii reale.

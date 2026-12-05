@@ -1,7 +1,7 @@
 """Generează ilustrațiile de copertă pentru poveștile Eldad Kids (SVG, 1200x900).
 
 Stil: plat, rotunjit, prietenos pentru copii, în paleta Eldad Kids.
-Rulare (din folderul mobile): python3 tools/make-covers.py ../public/eldad-kids/povesti/coperti
+Rulare (din folderul mobile): python3 tools/make-covers.py ../site/public/eldad-kids/povesti/coperti
 """
 import math
 import os

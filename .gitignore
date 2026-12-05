@@ -1,7 +1,8 @@
 node_modules
 .vercel
-
 .next/
+tsconfig.tsbuildinfo
+.DS_Store
 
 # mediul Python pentru figma-plugin/tools/build.py
 .venv/
