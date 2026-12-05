@@ -16,6 +16,8 @@ export type ShelfStory = {
   summary: string;
   /** Primele propoziții ale poveștii, arătate ca o pagină deschisă. */
   opening: string;
+  /** Ideea de ținut minte din poveste. */
+  moral: string;
   tone: StoryTone;
   image: string;
   centered: boolean;
@@ -43,9 +45,18 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
 
       <section className={styles.stage} data-tone={story.tone} aria-labelledby="poveste-aleasa">
         <div className={styles.shelf}>
-          <ul className={styles.books} aria-label="Toate poveștile">
+          <ul
+            className={styles.books}
+            aria-label="Toate poveștile"
+            onKeyDown={(event) => {
+              // Săgețile stânga/dreapta trec la cartea de alături.
+              if (event.key === "ArrowRight") step(1);
+              if (event.key === "ArrowLeft") step(-1);
+            }}
+          >
             {stories.map((item) => {
               const open = item.slug === story.slug;
+              const isToday = item.slug === today;
               return (
                 <li key={item.slug}>
                   <button
@@ -53,10 +64,12 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
                     className={styles.book}
                     data-tone={item.tone}
                     aria-pressed={open}
-                    aria-label={open ? `Citește ${item.title}` : item.title}
+                    data-today={isToday || undefined}
+                    aria-label={`${open ? `Citește ${item.title}` : item.title}${isToday ? ", povestea zilei" : ""}`}
                     onClick={() => (open ? router.push(`/povesti/${item.slug}`) : setSlug(item.slug))}
                   >
                     <span className={styles.spine}>
+                      {isToday && <span className={styles.ribbon} />}
                       <span className={styles.spineTitle}>{item.title}</span>
                     </span>
                     <span className={styles.cover}>
@@ -65,6 +78,8 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
                         alt=""
                         style={item.centered ? { objectPosition: "center" } : undefined}
                       />
+                      {isToday && <span className={styles.ribbon} />}
+                      <span className={styles.coverTitle}>{item.title}</span>
                     </span>
                   </button>
                 </li>
@@ -74,7 +89,7 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
           <span className={styles.board} aria-hidden />
         </div>
 
-        <div className={styles.detail}>
+        <div key={story.slug} className={styles.detail}>
           <div className={styles.copy} aria-live="polite">
             {story.slug === today && <p className={styles.todayLabel}>Povestea zilei</p>}
             <h2 id="poveste-aleasa">{story.title}</h2>
@@ -89,10 +104,16 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
             </div>
           </div>
 
-          <div className={styles.opening}>
-            <p className={styles.openingLabel}>Așa începe povestea</p>
-            <p className={styles.openingText}>{story.opening}</p>
-            <p className={styles.openingBible}>Din Biblie: {story.bible}</p>
+          <div className={styles.pages}>
+            <div className={styles.opening}>
+              <p className={styles.openingLabel}>Așa începe povestea</p>
+              <p className={styles.openingText}>{story.opening}</p>
+              <p className={styles.openingBible}>Din Biblie: {story.bible}</p>
+            </div>
+            <div className={styles.moral}>
+              <p className={styles.openingLabel}>Ce învățăm</p>
+              <p className={styles.moralText}>{story.moral}</p>
+            </div>
           </div>
         </div>
 

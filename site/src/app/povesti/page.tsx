@@ -32,6 +32,7 @@ export default function StoriesPage() {
     title: story.title,
     summary: keepHyphens(story.summary),
     opening: opening(story.paragraphs[0]),
+    moral: keepHyphens(story.moral),
     tone: story.tone,
     image: story.image,
     centered: story.imageFocus === "center",

@@ -4,11 +4,12 @@
 .page {
   box-sizing: border-box;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
+  /* Marginea de la stânga și dreapta: conținutul stă pe 1240px, la mijloc. */
+  --side: max(20px, calc((100% - 1240px) / 2 + 20px));
   width: 100%;
-  max-width: 1240px;
-  margin-inline: auto;
-  padding: 28px 20px 96px;
+  padding: 28px 0 0;
   color: var(--ds-ink);
   font-family: var(--ds-font-text);
 }
@@ -29,6 +30,7 @@
 .intro {
   display: grid;
   gap: 8px;
+  padding-inline: var(--side);
 }
 
 .intro h1 {
@@ -59,9 +61,9 @@
 
   display: grid;
   gap: 28px;
-  padding: 28px 12px 24px;
+  /* Panoul ține toată lățimea ecranului și se lipește de subsol. */
+  padding: 28px max(12px, calc(var(--side) - 8px)) 40px;
   overflow: clip;
-  border-radius: 28px;
   background: var(--tone-soft);
   transition: background-color 0.3s ease;
 }
@@ -148,8 +150,42 @@
   content: "";
 }
 
+/* Două linii subțiri, sus și jos, ca la cotoarele de cărți. */
+.spine::before {
+  position: absolute;
+  inset: 9px 0;
+  border-block: 2px solid currentColor;
+  opacity: 0.4;
+  content: "";
+}
+
+/* Semnul de carte alb: povestea zilei. */
+.ribbon {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 9px;
+  height: 20px;
+  margin-left: -4.5px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+
+.cover .ribbon {
+  left: auto;
+  right: 12%;
+  width: 7%;
+  height: 17%;
+  margin: 0;
+}
+
+.book[data-today] .spineTitle {
+  max-height: calc(100% - 64px);
+}
+
 .spineTitle {
-  max-height: calc(100% - 20px);
+  max-height: calc(100% - 36px);
   overflow: hidden;
   font-family: var(--ds-font-title);
   font-size: 11px;
@@ -174,6 +210,21 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 22%;
+}
+
+/* Titlul tipărit pe copertă, pe o bandă în culoarea cărții. */
+.coverTitle {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.6em 0.8em 0.65em;
+  color: var(--on-tone);
+  background: var(--tone);
+  font-family: var(--ds-font-title);
+  font-size: calc(var(--bh, var(--h)) * 0.064);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: left;
+  text-wrap: balance;
 }
 
 /* Cât cartea e pe raft, din copertă se vede doar o muchie: o facem albă, ca paginile. */
@@ -300,6 +351,39 @@
   background: rgba(255, 255, 255, 0.7);
 }
 
+.pages {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.moral {
+  display: grid;
+  gap: 8px;
+  padding: 18px 22px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.moralText {
+  color: #3d3d47;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Când alegi altă carte, textul ei apare lin. */
+.detail {
+  animation: detailIn 0.3s ease;
+}
+
+@keyframes detailIn {
+  from {
+    opacity: 0;
+  }
+}
+
 .opening {
   display: grid;
   align-content: start;
@@ -376,8 +460,9 @@
 
 @media (min-width: 720px) {
   .page {
+    --side: max(32px, calc((100% - 1240px) / 2 + 32px));
     gap: 36px;
-    padding: 48px 32px 128px;
+    padding-top: 48px;
   }
 
   .stage {
@@ -385,8 +470,7 @@
     --spine: 50px;
 
     gap: 40px;
-    padding: 48px 40px 36px;
-    border-radius: 36px;
+    padding: 48px var(--side) 56px;
   }
 
   .books {
@@ -412,6 +496,21 @@
     border-radius: 24px;
   }
 
+  .moral {
+    padding: 20px 28px 22px;
+    border-radius: 24px;
+  }
+
+  .spine::before {
+    inset: 14px 0;
+  }
+
+  .ribbon {
+    width: 12px;
+    height: 30px;
+    margin-left: -6px;
+  }
+
   .openingText {
     font-size: 18px;
   }
@@ -423,11 +522,11 @@
 
 @media (min-width: 1024px) {
   .stage {
-    --h: 340px;
-    --spine: 64px;
+    --h: 372px;
+    --spine: 70px;
 
     gap: 48px;
-    padding: 56px 56px 40px;
+    padding: 64px var(--side) 72px;
   }
 
   .books {
@@ -454,5 +553,9 @@
   .board,
   .book {
     transition: none;
+  }
+
+  .detail {
+    animation: none;
   }
 }
