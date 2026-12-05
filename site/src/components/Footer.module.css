@@ -1,9 +1,11 @@
-/* Subsolul site-ului: alb, plat, fără decor. O linie gri îl desparte de pagină. */
+/* Subsolul site-ului: un bloc negru pe toată lățimea, plat, fără decor.
+   Părțile sunt despărțite de linii subțiri. */
 
 .footer {
-  border-top: 1px solid #e9e9ee;
-  color: var(--ds-ink);
-  background: #fff;
+  --rule: rgba(255, 255, 255, 0.16);
+  --dim: #c9c9d1;
+  color: #fff;
+  background: var(--ds-ink);
   font-family: var(--ds-font-text);
 }
 
@@ -12,12 +14,119 @@
   max-width: 1240px;
   margin: 0 auto;
   /* Jos rămâne loc pentru mini player, ca să nu acopere ultimul rând. */
-  padding: 48px 20px calc(96px + env(safe-area-inset-bottom));
+  padding: 56px 20px calc(96px + env(safe-area-inset-bottom));
 }
 
+/* ---------- Pentru părinți ---------- */
+.parents {
+  display: grid;
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.parentsCopy {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  justify-items: start;
+}
+
+.parentsCopy h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--ds-font-title);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.parentsCopy p {
+  max-width: 34ch;
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.buttonWhite,
+.buttonLine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: var(--ds-radius-pill);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.buttonWhite {
+  color: var(--ds-ink);
+  background: #fff;
+}
+
+.buttonWhite:hover {
+  background: #e9e9ee;
+}
+
+.buttonLine {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.buttonLine:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.points {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: grid;
+  gap: 4px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.points li:last-child {
+  padding-bottom: 0;
+}
+
+.points strong {
+  font-family: var(--ds-font-title);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.points span {
+  color: var(--dim);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---------- Logo și linkuri ---------- */
 .top {
   display: grid;
   gap: 40px;
+  padding-top: 48px;
 }
 
 .brand {
@@ -36,7 +145,7 @@
 .brand p {
   max-width: 30ch;
   margin: 0;
-  color: var(--ds-muted);
+  color: var(--dim);
   font-size: 17px;
   font-weight: 600;
   line-height: 1.5;
@@ -60,7 +169,7 @@
 .links a {
   display: inline-block;
   padding: 6px 0;
-  color: var(--ds-ink);
+  color: #fff;
   font-family: var(--ds-font-title);
   font-size: 24px;
   font-weight: 700;
@@ -69,9 +178,10 @@
 }
 
 .links a:hover {
-  color: var(--ds-pink-text);
+  color: var(--ds-pink-soft);
 }
 
+/* ---------- Rândul de jos ---------- */
 .bottom {
   display: flex;
   flex-wrap: wrap;
@@ -79,8 +189,8 @@
   gap: 8px 24px;
   margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid #e9e9ee;
-  color: var(--ds-muted);
+  border-top: 1px solid var(--rule);
+  color: var(--dim);
   font-size: 15px;
   font-weight: 600;
 }
@@ -95,17 +205,19 @@
 }
 
 .sites a {
-  color: var(--ds-ink);
+  color: #fff;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .sites a:hover {
-  color: var(--ds-pink-text);
+  color: var(--ds-pink-soft);
 }
 
 .logo:focus-visible,
+.buttonWhite:focus-visible,
+.buttonLine:focus-visible,
 .links a:focus-visible,
 .sites a:focus-visible {
   outline: 3px solid var(--ds-cyan);
@@ -113,14 +225,31 @@
   border-radius: 6px;
 }
 
+.buttonWhite:focus-visible,
+.buttonLine:focus-visible {
+  border-radius: var(--ds-radius-pill);
+}
+
 @media (min-width: 720px) {
   .inner {
-    padding-top: 72px;
+    padding-top: 80px;
+  }
+
+  .parents {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 48px;
+    padding-bottom: 72px;
+  }
+
+  .points li:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .top {
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 48px;
+    padding-top: 64px;
   }
 
   .links a {

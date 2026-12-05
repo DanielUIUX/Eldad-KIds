@@ -115,6 +115,6 @@ Am verificat doar ecranul Acasă al aplicației. Restul ecranelor se verifică p
 
 ## 6. Rămas de făcut pe Acasă (ține de alți pași)
 
-- Antetul și subsolul sunt refăcute: albe, plate. Subsolul are logo, o propoziție, linkurile paginilor și un rând cu celelalte site-uri Eldad.
+- Antetul e alb și plat. Subsolul e un bloc negru pe toată lățimea, pe toate paginile: sus partea „Pentru părinți” (mutată de pe Acasă), apoi logo, linkurile paginilor și un rând cu celelalte site-uri Eldad.
 - „Emisiuni” e scos din meniu și din subsol. Pagina există încă și mai are linkuri din Despre și Părinți (pașii 6–7).
 - Butonul „Intră în comunitate” duce la pagina Părinți până primim linkul de WhatsApp.

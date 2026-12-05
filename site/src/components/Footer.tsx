@@ -1,7 +1,22 @@
-// Subsolul site-ului: alb, plat, ca antetul. Logo și o propoziție, linkurile paginilor,
-// apoi un rând cu anul și celelalte site-uri Eldad.
+// Subsolul site-ului: un singur bloc negru, pe toată lățimea.
+// Sus e partea pentru părinți, apoi linkurile paginilor și rândul cu site-urile Eldad.
 import Link from "next/link";
 import styles from "./Footer.module.css";
+
+const parentPoints = [
+  {
+    title: "Înscrierile le face un adult",
+    text: "La evenimente și tabere, formularul îl completează părintele sau tutorele.",
+  },
+  {
+    title: "Conținut pentru copii",
+    text: "Cântece, povești și desene din Biblie, potrivite pentru cei mici.",
+  },
+  {
+    title: "Parte din Misiunea Eldad",
+    text: "Eldad Kids este lucrarea pentru copii a Misiunii Eldad.",
+  },
+];
 
 const kidsLinks = [
   { label: "Muzică", href: "/muzica" },
@@ -22,6 +37,30 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
+        <section className={styles.parents} aria-labelledby="subsol-parinti">
+          <div className={styles.parentsCopy}>
+            <h2 id="subsol-parinti">Pentru părinți</h2>
+            <p>Eldad Kids e făcut pentru copii, dar înscrierile și deciziile rămân la părinte.</p>
+            <div className={styles.actions}>
+              <Link href="/parinti" className={styles.buttonWhite}>
+                Pagina pentru părinți
+              </Link>
+              <Link href="/despre" className={styles.buttonLine}>
+                Despre noi
+              </Link>
+            </div>
+          </div>
+
+          <ul className={styles.points}>
+            {parentPoints.map((point) => (
+              <li key={point.title}>
+                <strong>{point.title}</strong>
+                <span>{point.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <div className={styles.top}>
           <div className={styles.brand}>
             <Link href="/" className={styles.logo} aria-label="Eldad Kids, Acasă">

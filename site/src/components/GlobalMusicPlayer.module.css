@@ -14,6 +14,8 @@
   padding: 0 var(--ds-space-2xs) 0 var(--ds-space-sm);
   overflow: hidden;
   transform: translateX(-50%);
+  /* Conturul îl desparte de subsolul negru. */
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--ds-radius-md);
   color: #fff;
   background: var(--ds-ink);
