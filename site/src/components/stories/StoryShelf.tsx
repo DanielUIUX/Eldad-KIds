@@ -3,7 +3,7 @@
 // Raftul de povești: fiecare poveste e o carte. Cartea aleasă se deschide pe panoul mare,
 // care ia culoarea poveștii. La început e aleasă povestea zilei.
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { StoryTone } from "@/data/stories";
 import styles from "@/app/povesti/StoriesPage.module.css";
 
@@ -36,6 +36,15 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
   const story = stories.find((item) => item.slug === slug) ?? stories[0];
   const href = `/povesti/${story.slug}`;
 
+  // Pe telefon raftul se trage cu degetul: la început aducem în față cartea zilei.
+  const shelf = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const list = shelf.current;
+    const picked = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!list || !picked || list.scrollWidth <= list.clientWidth) return;
+    list.scrollLeft = picked.offsetLeft - (list.clientWidth - picked.offsetWidth) / 2;
+  }, []);
+
   return (
     <main className={styles.page}>
       <header className={styles.intro}>
@@ -44,16 +53,21 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
       </header>
 
       <div className={styles.layout}>
-        <ul className={styles.shelf} aria-label="Toate poveștile">
+        <ul ref={shelf} className={styles.shelf} aria-label="Toate poveștile">
           {stories.map((item) => (
             <li key={item.slug}>
               <button
                 type="button"
                 className={styles.pick}
+                data-tone={item.tone}
                 aria-pressed={item.slug === story.slug}
                 onClick={() => setSlug(item.slug)}
               >
-                <Book story={item} lazy />
+                <span className={styles.slot}>
+                  <Book story={item} lazy />
+                  {item.slug === today && <span className={styles.todayMark}>Azi</span>}
+                </span>
+                <span className={styles.board} aria-hidden />
                 <span className={styles.pickTitle}>{item.title}</span>
               </button>
             </li>
@@ -61,7 +75,7 @@ export function StoryShelf({ stories, today }: { stories: ShelfStory[]; today: s
         </ul>
 
         <section className={styles.stage} data-tone={story.tone} aria-live="polite" aria-labelledby="poveste-aleasa">
-          <Link href={href} tabIndex={-1} aria-hidden className={styles.stageBook}>
+          <Link key={story.slug} href={href} tabIndex={-1} aria-hidden className={styles.stageBook}>
             <Book story={story} />
           </Link>
           <div className={styles.stageCopy}>

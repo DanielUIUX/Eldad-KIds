@@ -72,21 +72,20 @@
   object-position: 50% 22%;
 }
 
-/* ---------- Raftul ---------- */
+/* ---------- Raftul: cărțile stau pe o poliță gri ---------- */
 .layout {
   display: grid;
-  gap: 20px;
+  gap: 24px;
 }
 
 .shelf {
   display: flex;
-  gap: 4px;
   margin: 0 -20px;
-  padding: 6px 14px 4px;
+  padding: 14px 20px 0;
   overflow-x: auto;
   list-style: none;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 14px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
   scrollbar-width: none;
 }
 
@@ -96,17 +95,16 @@
 
 .shelf li {
   flex: none;
-  width: 136px;
+  width: 138px;
   scroll-snap-align: start;
 }
 
 .pick {
   display: grid;
-  gap: 10px;
   width: 100%;
-  padding: 6px;
+  padding: 0;
   border: 0;
-  border-radius: 18px;
+  border-radius: 14px;
   color: var(--ds-ink);
   background: transparent;
   font: inherit;
@@ -114,29 +112,63 @@
   cursor: pointer;
 }
 
-.pick .book {
-  transition: transform 0.18s ease;
+.slot {
+  position: relative;
+  display: block;
+  padding: 0 8px;
+}
+
+.slot .book {
+  transform-origin: 30% 100%;
+  transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 .pick:hover .book {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
 }
 
-/* Cartea aleasă stă pe un fundal gri, puțin ridicată. */
-.pick[aria-pressed="true"] {
-  background: #f1f1f4;
-}
-
+/* Cartea aleasă e scoasă puțin de pe raft. */
 .pick[aria-pressed="true"] .book {
-  transform: translateY(-4px) rotate(-2deg);
+  transform: translateY(-12px) rotate(-3deg);
+}
+
+.board {
+  display: block;
+  height: 8px;
+  background: #e6e6ec;
+}
+
+.shelf li:first-child .board {
+  border-radius: 4px 0 0 4px;
+}
+
+.shelf li:last-child .board {
+  border-radius: 0 4px 4px 0;
+}
+
+.todayMark {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: var(--ds-radius-pill);
+  color: #fff;
+  background: var(--ds-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .pickTitle {
-  padding: 0 2px 2px;
+  padding: 10px 10px 4px;
   font-family: var(--ds-font-title);
   font-size: 17px;
   font-weight: 700;
   line-height: 1.15;
+}
+
+.pick[aria-pressed="true"] .pickTitle {
+  color: var(--tone-dark);
 }
 
 .pick:focus-visible {
@@ -156,8 +188,17 @@
 
 .stageBook {
   display: block;
-  width: min(250px, 72%);
+  width: min(260px, 74%);
   transform: rotate(-3deg);
+  transform-origin: 20% 100%;
+  /* La fiecare carte aleasă, cartea mare se așază din nou pe panou. */
+  animation: bookDown 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@keyframes bookDown {
+  from {
+    transform: translateY(-14px) rotate(-9deg);
+  }
 }
 
 .stageBook .book {
@@ -253,26 +294,33 @@
   }
 
   .shelf {
-    margin: 0 -6px;
-    padding: 6px 0 4px;
+    margin: 0 -32px;
+    padding-inline: 32px;
+    scroll-padding-inline: 32px;
   }
 
   .shelf li {
-    width: 150px;
+    width: 156px;
   }
 
   .stage {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 40px;
+    gap: 48px;
     padding: 48px;
     border-radius: 36px;
   }
 
   .stageBook {
     width: 100%;
-    max-width: 380px;
+    max-width: 420px;
     justify-self: center;
+  }
+
+  .stageBook .book {
+    --spine: 18px;
+    --pages: 7px;
+    --corner: 28px;
   }
 }
 
@@ -297,9 +345,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-content: start;
-    gap: 6px;
-    margin: -6px;
-    padding: 0;
+    gap: 22px 0;
+    margin: 0;
+    padding: 14px 0 0;
     overflow: visible;
   }
 
@@ -307,24 +355,41 @@
     width: auto;
   }
 
-  .pick {
-    padding: 10px;
-    border-radius: 22px;
+  /* Două cărți pe fiecare poliță. */
+  .shelf li:nth-child(odd) .board {
+    border-radius: 4px 0 0 4px;
   }
 
-  .book {
+  .shelf li:nth-child(even) .board {
+    border-radius: 0 4px 4px 0;
+  }
+
+  .slot {
+    padding: 0 14px;
+  }
+
+  .slot .book {
     --corner: 18px;
     --spine: 11px;
   }
 
+  .todayMark {
+    right: 18px;
+  }
+
   .pickTitle {
+    padding-inline: 14px;
     font-size: 18px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pick .book,
+  .slot .book,
   .stage {
     transition: none;
+  }
+
+  .stageBook {
+    animation: none;
   }
 }
