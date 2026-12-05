@@ -1,11 +1,10 @@
-/* Pagina Povești: fundal alb, puține elemente mari, culoarea vine din tonul poveștilor. */
+/* Pagina Povești: fundal alb, ilustrații mari, fără carduri colorate.
+   Culoarea vine din ilustrații. */
 
 .page {
-  --tile: #f4f4f7;
-
   box-sizing: border-box;
   display: grid;
-  gap: 56px;
+  gap: 64px;
   width: 100%;
   max-width: 1240px;
   margin-inline: auto;
@@ -15,11 +14,20 @@
 }
 
 .page h1,
-.page h2 {
+.page h2,
+.page h3 {
   margin: 0;
   font-family: var(--ds-font-title);
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
 }
 
 /* ---------- Titlul paginii ---------- */
@@ -41,239 +49,188 @@
   line-height: 1.5;
 }
 
-/* ---------- Povestea zilei: panou pe culoarea poveștii ---------- */
+/* ---------- Povestea zilei: ilustrația pe toată lățimea, cu un card alb ---------- */
 .today {
+  position: relative;
   display: grid;
-  gap: 24px;
-  margin-top: -24px;
-  padding: 14px 14px 28px;
-  border-radius: 28px;
-  background: var(--tone-soft);
+  gap: 20px;
+  margin-top: -32px;
 }
-
-.today[data-tone="cyan"] { --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); }
-.today[data-tone="yellow"] { --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); }
-.today[data-tone="violet"] { --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); }
-.today[data-tone="pink"] { --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink-text); }
 
 .todayArt {
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 28px;
+  background: #f4f4f7;
 }
 
-.todayArt img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
-}
-
-.todayCopy {
+.todayCard {
   display: grid;
-  align-content: center;
-  gap: 14px;
+  gap: 12px;
   justify-items: start;
-  padding-inline: 8px;
 }
 
 .todayLabel {
   margin: 0;
-  color: var(--tone-dark);
+  color: var(--ds-pink-text);
   font-size: 16px;
   font-weight: 800;
 }
 
-.todayCopy h2 {
-  font-size: clamp(32px, 4.4vw, 56px);
-  line-height: 1.04;
+.todayCard h2 {
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.05;
 }
 
 .todaySummary {
-  max-width: 44ch;
-  margin: 0;
-  color: #3d3d47;
-  font-size: 18px;
+  max-width: 40ch;
+  margin: 0 0 6px;
+  color: #4a4a55;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.5;
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  margin: 4px 0 8px;
-}
-
-.facts div {
-  display: grid;
-  gap: 2px;
-}
-
-.facts dt {
-  color: #55555f;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.facts dd {
-  margin: 0;
-  font-family: var(--ds-font-title);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
+/* ---------- Butoanele unei povești ---------- */
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 4px 6px;
 }
 
-.buttonInk,
-.buttonWhite {
+.read,
+.listen {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0 26px;
+  min-height: 48px;
   border-radius: var(--ds-radius-pill);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
   transition: background-color 0.15s ease;
 }
 
-.buttonInk {
+.read {
+  padding: 0 24px;
   color: #fff;
   background: var(--ds-ink);
 }
 
-.buttonInk:hover {
+.read:hover {
   background: #000;
 }
 
-.buttonWhite {
+.listen {
+  padding: 0 16px;
   color: var(--ds-ink);
-  background: #fff;
 }
 
-.buttonWhite:hover {
-  background: rgba(255, 255, 255, 0.7);
+.listen:hover {
+  background: #f4f4f7;
 }
 
-.buttonInk:focus-visible,
-.buttonWhite:focus-visible {
-  outline: 3px solid var(--ds-ink);
+.read:focus-visible,
+.listen:focus-visible {
+  outline: 3px solid var(--ds-cyan);
   outline-offset: 2px;
 }
 
-/* ---------- Toate poveștile ---------- */
-.all {
+/* ---------- Celelalte povești ---------- */
+.more {
   display: grid;
-  gap: 24px;
+  gap: 28px;
 }
 
-.allHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
-}
-
-.allHead h2,
-.after h2 {
+.more h2 {
   font-size: clamp(28px, 3.4vw, 44px);
   line-height: 1.08;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chips button {
-  min-height: 40px;
-  padding: 0 16px;
-  border-color: #e9e9ee;
-  font-size: 15px;
-}
-
 .grid {
   display: grid;
-  gap: 16px;
+  gap: 44px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* ---------- După poveste ---------- */
-.after {
+.story {
   display: grid;
   gap: 10px;
-  padding: 28px 24px;
-  border-radius: 28px;
-  background: var(--tile);
+  align-content: start;
 }
 
-.after p {
-  max-width: 52ch;
-  margin: 0;
+.art {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f4f4f7;
+}
+
+.story h3 {
+  font-size: 26px;
+  line-height: 1.12;
+}
+
+.story p {
+  max-width: 46ch;
+  margin: 0 0 4px;
   color: #4a4a55;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
 }
 
 @media (min-width: 720px) {
   .page {
-    gap: 80px;
-    padding: 48px 32px 120px;
+    gap: 96px;
+    padding: 48px 32px 128px;
   }
 
   .today {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 40px;
-    margin-top: -40px;
-    padding: 20px;
-    border-radius: 36px;
+    margin-top: -56px;
   }
 
   .todayArt {
-    aspect-ratio: 1;
-    border-radius: 22px;
-  }
-
-  .todayCopy {
-    padding: 12px 20px 12px 0;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .after {
-    padding: 44px;
+    aspect-ratio: 2 / 1;
     border-radius: 36px;
   }
-}
 
-@media (min-width: 1024px) {
-  .today {
-    gap: 56px;
-  }
-
-  .todayArt {
-    aspect-ratio: 5 / 4;
+  /* Cardul alb stă peste colțul de jos al ilustrației. */
+  .todayCard {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: min(440px, 46%);
+    padding: 28px;
+    border-radius: 28px;
+    background: #fff;
   }
 
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 56px 24px;
+  }
+
+  /* Primele două povești sunt mari, următoarele trei mai mici. */
+  .grid > li {
+    grid-column: span 2;
+  }
+
+  .grid > li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .grid > li:nth-child(-n + 2) h3 {
+    font-size: 34px;
+  }
+
+  .art {
+    border-radius: 28px;
   }
 }

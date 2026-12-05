@@ -1,5 +1,5 @@
-// Cardul unei povești: bloc colorat cu ilustrația, titlul, două rânduri despre poveste
-// și cele două feluri de a o parcurge. Același pe Acasă și pe pagina Povești.
+// Cardul unei povești: bloc colorat cu ilustrația, titlul, rezumatul
+// și cele două feluri de a o parcurge. Folosit pe Acasă.
 import Link from "next/link";
 import type { StoryItem } from "@/data/stories";
 import { listenMinutes } from "@/lib/story-narration";
@@ -19,9 +19,6 @@ export function StoryCard({ story }: { story: StoryItem }) {
         />
       </Link>
       <h3>{story.title}</h3>
-      <p className={styles.facts}>
-        {story.category}, {story.age}
-      </p>
       <p className={styles.summary}>{story.summary}</p>
       <div className={styles.actions}>
         <Link href={href} className={styles.read}>
