@@ -21,6 +21,13 @@ export function upcomingEvents(now = new Date()) {
     .sort((a, b) => startOf(a).getTime() - startOf(b).getTime());
 }
 
+const WEEKDAYS_LONG = ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"];
+
+/** Ziua săptămânii în care începe evenimentul, ex. „Sâmbătă”. */
+export function weekday(event: EventItem) {
+  return WEEKDAYS_LONG[startOf(event).getDay()];
+}
+
 /** „Sâm. 10:30 · Moșnița Veche”. */
 export function eventMeta(event: EventItem) {
   return `${WEEKDAYS[startOf(event).getDay()]} ${event.time} · ${event.city}`;

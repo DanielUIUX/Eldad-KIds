@@ -7,8 +7,9 @@
  * Designul e plat: fără umbre, fără sticlă, fără degradeuri. Separarea vine din culoare.
  */
 :root {
-  /* Texturi desenate din cod (fără poze): fibră de lemn și granulație de tencuială. */
+  /* Texturi desenate din cod (fără poze): fibră de lemn, plută și granulație de tencuială. */
   --ds-tex-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='80'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.42' numOctaves='5' seed='23'/%3E%3CfeColorMatrix values='0 0 0 0 0.30  0 0 0 0 0.15  0 0 0 0 0.05  3.2 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23c9935a'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23w%29'/%3E%3C/svg%3E");
+  --ds-tex-cork: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33  0 0 0 0 0.19  0 0 0 0 0.07  2.6 0 0 0 -1.15'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.86  0 0 0 0 0.62  2.2 0 0 0 -0.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23c4925a'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29' opacity='0.55'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23a%29'/%3E%3C/svg%3E");
   --ds-tex-plaster: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
 
   /* Culori: colecția „Eldad Colors” din Figma */
