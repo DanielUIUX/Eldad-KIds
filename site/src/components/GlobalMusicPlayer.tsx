@@ -3,7 +3,8 @@
 // Playerul de muzică, ca în aplicație:
 // - mini playerul (Figma 14:269): bară închisă de 60 px, jos, cât timp se ascultă ceva;
 // - playerul mare (Figma 59:9634): se deschide apăsând pe mini player, ca o foaie de jos.
-// Apare abia după ce pornești un cântec; X îl oprește și îl ascunde.
+// Mini playerul stă mereu jos pe ecran. X îl oprește și îl ascunde (alegerea se ține minte),
+// iar când alegi din nou un cântec, apare la loc.
 import {
   ChevronDown,
   ChevronUp,
@@ -17,11 +18,42 @@ import {
   X,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { formatPlayerTime } from "@/data/music";
 import { useMusicPlayer } from "@/context/MusicPlayerContext";
 import { SongList, SongRow, ToneCover } from "@/components/ui";
 import styles from "./GlobalMusicPlayer.module.css";
+
+/** Ținem minte dacă vizitatorul a închis playerul cu X, și după ce redeschide site-ul. */
+const HIDDEN_KEY = "eldad-kids:player-ascuns";
+const HIDDEN_EVENT = "eldad-kids:player-ascuns-schimbat";
+
+function readHidden() {
+  try {
+    return window.localStorage.getItem(HIDDEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setHidden(hidden: boolean) {
+  try {
+    if (hidden) window.localStorage.setItem(HIDDEN_KEY, "1");
+    else window.localStorage.removeItem(HIDDEN_KEY);
+  } catch {
+    // fără localStorage: alegerea ține doar cât e deschisă pagina
+  }
+  window.dispatchEvent(new Event(HIDDEN_EVENT));
+}
+
+function subscribeHidden(onChange: () => void) {
+  window.addEventListener(HIDDEN_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(HIDDEN_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
 
 export function GlobalMusicPlayer() {
   const pathname = usePathname();
@@ -52,9 +84,13 @@ export function GlobalMusicPlayer() {
     playTrack,
   } = useMusicPlayer();
 
-  // Mini playerul apare când pornește un cântec și rămâne până apeși X.
-  const [visible, setVisible] = useState(false);
-  if (playing && !visible) setVisible(true);
+  // Vizibil mereu, în afară de cazul în care a fost închis cu X.
+  const hidden = useSyncExternalStore(subscribeHidden, readHidden, () => false);
+
+  // Un cântec ales din nou (din listă sau de pe ecranul de blocare) aduce playerul înapoi.
+  useEffect(() => {
+    if (playing) setHidden(false);
+  }, [playing]);
 
   const isStoriesRoute = pathname === "/povesti" || pathname.startsWith("/povesti/");
 
@@ -100,11 +136,11 @@ export function GlobalMusicPlayer() {
     };
   }, [currentTrack, playing, togglePlay, previous, next]);
 
-  if (isStoriesRoute || !hasRealAudio || !visible) return null;
+  if (isStoriesRoute || !hasRealAudio || hidden) return null;
 
   const close = () => {
     stop();
-    setVisible(false);
+    setHidden(true);
     setOpenPath(null);
   };
 
