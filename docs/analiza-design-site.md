@@ -68,7 +68,7 @@ Aplicația folosește acuarelele reale (povești), coperțile YouTube (video) ș
 
 1. **Fundația** – un fișier nou `site/src/styles/tokens.css` cu exact valorile aplicației (culori, raze, spațieri, tipografie). Componentele de bază: Buton, Chip, Card, Copertă cu ton.
 2. **Playerul** – mini playerul ca în aplicație (ink, 60 px) și rândul de cântec de 68 px, pe Acasă și Muzică.
-3. **Acasă** – ordinea din aplicație: Povestea zilei, Continuă să asculți, Explorează 2×2, Cântece noi, Video, Următorul eveniment, Shop, Părinți. Fără etichete plutitoare și fără kickere.
+3. **Acasă** (făcut, pe ramura `feat/site-acasa`) – ordinea din aplicație: Povestea zilei, Continuă să asculți, Explorează 2×2, Cântece noi, Video, Următorul eveniment, Shop, Părinți. Fără etichete plutitoare și fără kickere.
 4. **Povești** – cardurile ca în aplicație; pagina poveștii cu modul „carte” și ecranul de după citire.
 5. **Evenimente** – carduri plate; în loc de cartonașele SVG, poze reale (le cer de la voi) sau o copertă simplă cu ton și dată.
 6. **Părinți, Despre, Contact** – texte rescrise simplu, fără insigne și fără fraze de broșură.
@@ -76,3 +76,29 @@ Aplicația folosește acuarelele reale (povești), coperțile YouTube (video) ș
 8. **Curățenie** – ștergem stratul vechi din `globals.css` (V1.2 → V3.1), toate `!important`-urile și SVG-urile provizorii nefolosite.
 
 Fiecare pas: verificat pe calculator și telefon, apoi publicat. Site-ul rămâne funcțional între pași.
+
+---
+
+## 4. Regula pentru site
+
+Site-ul rămâne site: are secțiuni late (text + povestea zilei sus, grile pe 4–6 coloane), nu o coloană de telefon.
+Piesele sunt însă aceleași ca în aplicație: dale cu ton, coperți cu play, rândul de eveniment, bannerul violet, carduri plate.
+
+## 5. De scos și din aplicație (găsite pe ecranul Acasă)
+
+Am verificat doar ecranul Acasă al aplicației. Restul ecranelor se verifică pe rând.
+
+| Ce | Unde | De ce |
+|---|---|---|
+| Cercul decorativ din colțul dalelor „Explorează” | `mobile/src/components/home/explore-grid.tsx` (`deco`) | Decor fără rost. Pe site dalele sunt deja fără el |
+| Titlul „Video pentru tine” | `home/video-carousel.tsx` | Lista nu e aleasă pentru copil; e aceeași pentru toți. Pe site: „Video” |
+| Titlul „Cântece noi” | `home/new-songs.tsx` | Lista e fixă, nu cele mai noi. Pe site: „Cântece” |
+| Emoji-ul 👋 din salut | `home/home-header.tsx` | Decor |
+| Numere scrise de mână („11 cântece”, „6 povești din Biblie”) | `home/explore-grid.tsx` | Rămân greșite când se adaugă conținut. Pe site se numără singure |
+| Cartonașele SVG de la evenimente | `mobile/src/data/events.ts` (`events/v1/*.svg`) | Ilustrații provizorii, aceleași ca pe site |
+| Stiluri rămase nefolosite (`artDeco`, `book`) | `home/story-of-day.tsx` | Cod mort de la o variantă veche |
+
+## 6. Rămas de făcut pe Acasă (ține de alți pași)
+
+- Antetul și subsolul sunt cele vechi (sticlă, umbră, „Credință. Bucurie. Aventură.”). Se refac o dată pentru tot site-ul.
+- „Emisiuni” e încă în meniu (pasul 7).

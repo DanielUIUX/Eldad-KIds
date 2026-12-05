@@ -50,3 +50,8 @@ export function listenMinutes(story: StoryItem) {
   const m = story.duration.match(/\d+/);
   return m ? `${m[0]} min` : story.duration;
 }
+
+/** Povestea zilei: se schimbă în fiecare zi, la fel ca în aplicație. */
+export function storyOfToday(stories: StoryItem[], now = Date.now()) {
+  return stories[Math.floor(now / 86_400_000) % stories.length];
+}

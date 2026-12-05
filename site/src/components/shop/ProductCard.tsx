@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { BookOpen, ExternalLink } from "lucide-react";
 import type { ShopProduct } from "@/lib/eldadshop";
 import styles from "./ProductCard.module.css";
 
@@ -16,7 +16,7 @@ export function ProductCard({ product }: { product: ShopProduct }) {
           <img src={product.image} alt="" loading="lazy" />
         ) : (
           <span className={styles.placeholder} aria-hidden>
-            ✦
+            <BookOpen size={32} />
           </span>
         )}
         {!product.inStock && <span className={styles.badge}>Stoc epuizat</span>}

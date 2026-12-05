@@ -1,31 +1,33 @@
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { ExploreGrid } from "@/components/ExploreGrid";
-import { Featured } from "@/components/Featured";
-import { MusicSection } from "@/components/MusicSection";
-import { StorySection } from "@/components/StorySection";
-import { EventsSection } from "@/components/EventsSection";
-import { ShopSection } from "@/components/ShopSection";
-import { ParentsSection } from "@/components/ParentsSection";
 import { Footer } from "@/components/Footer";
-import { HomeMotion } from "@/components/HomeMotion";
-import { MobileCarouselController } from "@/components/MobileCarouselController";
+import {
+  Events,
+  Explore,
+  HomeHero,
+  ParentsBanner,
+  Shop,
+  Songs,
+  Stories,
+  Videos,
+} from "@/components/home/sections";
+import styles from "@/components/home/Home.module.css";
+
+// Pagina se reface din oră în oră, ca povestea zilei și evenimentele să fie la zi.
+export const revalidate = 3600;
 
 export default function Home() {
   return (
     <>
-      <HomeMotion />
-      <MobileCarouselController />
       <Header />
-      <main>
-        <Hero />
-        <ExploreGrid />
-        <EventsSection />
-        <Featured />
-        <MusicSection />
-        <StorySection />
-        <ShopSection />
-        <ParentsSection />
+      <main className={styles.page}>
+        <HomeHero />
+        <Explore />
+        <Songs />
+        <Videos />
+        <Stories />
+        <Events />
+        <Shop />
+        <ParentsBanner />
       </main>
       <Footer />
     </>

@@ -4,10 +4,9 @@
   min-width: 0;
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgba(23, 23, 29, 0.09);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 14px 38px rgba(23, 23, 29, 0.06);
+  border: 1.5px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-paper);
 }
 
 /* Imaginea: pătrat, umple cadrul, nu împinge cardul mai lat. */
@@ -39,21 +38,20 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  color: #c20a4d;
-  font-size: 40px;
+  color: var(--ds-pink);
+  background: var(--ds-pink-soft);
 }
 
 .badge {
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  color: #fff;
-  background: #17171d;
-  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-pink-text);
+  background: var(--ds-pink-soft);
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.04em;
 }
 
 .body {
@@ -111,8 +109,9 @@
 }
 
 .price strong {
-  font-size: 20px;
-  font-weight: 900;
+  color: var(--ds-pink-text);
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .price s {
@@ -130,22 +129,23 @@
   min-height: 46px;
   padding: 0 16px;
   border-radius: 999px;
-  color: #fff;
-  background: #17171d;
+  border: 1.5px solid var(--ds-border);
+  color: var(--ds-ink);
+  background: var(--ds-paper);
   font-size: 15px;
-  font-weight: 850;
+  font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .buy:hover {
-  background: #c20a4d;
+  background: var(--ds-soft);
 }
 
 .media:focus-visible,
 .buy:focus-visible {
-  outline: 3px solid rgba(194, 10, 77, 0.45);
-  outline-offset: 3px;
+  outline: 3px solid var(--ds-cyan);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

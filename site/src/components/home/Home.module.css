@@ -1,0 +1,637 @@
+/* Pagina Acasă. Aceleași piese ca în aplicație, pe lățimea unui site.
+   Valorile vin din styles/tokens.css. Fără umbre, fără degradeuri. */
+
+.page {
+  display: grid;
+  gap: 40px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 24px 20px 120px;
+  color: var(--ds-ink);
+  font-family: var(--ds-font-text);
+}
+
+:where(.page) ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--ds-cyan);
+  outline-offset: 2px;
+}
+
+/* Tonurile de conținut: fundal pal + culoare închisă pentru iconiță. */
+.page [data-tone="cyan"] { --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); }
+.page [data-tone="yellow"] { --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); }
+.page [data-tone="violet"] { --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); }
+.page [data-tone="pink"] { --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink); }
+
+/* ---------- Titlul de secțiune ---------- */
+.section {
+  display: grid;
+  gap: var(--ds-space-md);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+}
+
+.head h2 {
+  margin: 0;
+  font-family: var(--ds-font-title);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-touch);
+  color: var(--ds-pink-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.headLink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Sus: text + povestea zilei ---------- */
+.hero {
+  display: grid;
+  gap: var(--ds-space-2xl);
+  align-items: center;
+}
+
+.heroCopy {
+  display: grid;
+  gap: var(--ds-space-lg);
+  justify-items: start;
+}
+
+.heroCopy h1 {
+  margin: 0;
+  font-family: var(--ds-font-title);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.heroCopy p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Cardul „Povestea zilei” */
+.story {
+  display: grid;
+  gap: var(--ds-space-md);
+  padding: 14px;
+  border: 1.5px solid var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-paper);
+}
+
+.storyArt {
+  display: block;
+  height: 164px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--tone-soft);
+}
+
+.storyArt img,
+.storyCardArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storyBody {
+  display: grid;
+  gap: 10px;
+}
+
+.storyLabel {
+  color: var(--ds-pink-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.storyBody h2 {
+  margin: 0;
+  font-family: var(--ds-font-title);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.13;
+}
+
+.storyBody p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--ds-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs);
+}
+
+.badges li {
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-soft);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+}
+
+.badges .badgeViolet {
+  color: var(--ds-violet-dark);
+  background: var(--ds-violet-soft);
+}
+
+.storyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.storyRead,
+.storyListen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  min-height: var(--ds-touch);
+  padding: 0 18px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.storyRead {
+  color: #fff;
+  background: var(--ds-violet-dark);
+}
+
+.storyListen {
+  color: var(--ds-violet-dark);
+  background: var(--ds-violet-soft);
+}
+
+/* ---------- Dalele „Explorează” ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-md);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 124px;
+  padding: 14px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--tone-soft);
+  transition: transform 0.1s ease;
+}
+
+.tile:active,
+.song:active,
+.storyCard:active,
+.event:active,
+.parents:active {
+  transform: scale(0.98);
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: auto;
+  border-radius: 13px;
+  color: var(--tone-dark);
+  background: var(--ds-paper);
+}
+
+.tile strong {
+  margin-top: var(--ds-space-md);
+  font-family: var(--ds-font-title);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 22px;
+}
+
+.tile small {
+  color: var(--ds-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Carusel: pe telefon se derulează, pe ecran lat devine grilă ---------- */
+.carousel {
+  display: flex;
+  gap: var(--ds-space-md);
+  margin-inline: -20px;
+  padding-inline: 20px;
+  overflow-x: auto;
+  scroll-padding-inline: 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel > li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.songs > li {
+  width: 148px;
+}
+
+.stories > li {
+  width: 200px;
+}
+
+/* Cântec: copertă pătrată cu buton play alb */
+.song,
+.storyCard {
+  display: grid;
+  gap: var(--ds-space-xs);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: var(--ds-ink);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.songArt {
+  position: relative;
+  display: block;
+}
+
+.songCover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--ds-radius-lg);
+}
+
+.songPlay {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--ds-pink);
+  background: var(--ds-paper);
+}
+
+.songPlayOn {
+  color: #fff;
+  background: var(--ds-pink);
+}
+
+.song strong,
+.storyCard strong {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song small,
+.storyCard small {
+  overflow: hidden;
+  color: var(--ds-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storyCardArt {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  background: var(--tone-soft);
+}
+
+.storyCardArt img {
+  object-position: 50% 22%;
+}
+
+/* ---------- Evenimente ---------- */
+.events {
+  display: grid;
+  gap: var(--ds-space-sm);
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: var(--ds-space-md);
+  border: 1.5px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-muted);
+  background: var(--ds-paper);
+  transition: transform 0.1s ease;
+}
+
+.event:hover,
+.storyRead:hover,
+.storyListen:hover {
+  filter: brightness(0.97);
+}
+
+.eventDate {
+  display: grid;
+  flex: none;
+  place-content: center;
+  justify-items: center;
+  width: 64px;
+  height: 72px;
+  border-radius: 18px;
+  color: var(--ds-yellow-dark);
+  background: var(--ds-yellow-soft);
+}
+
+.eventDate strong {
+  font-family: var(--ds-font-title);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.eventDate .eventDayLong {
+  font-size: 18px;
+}
+
+.eventDate small {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.eventInfo {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.eventInfo strong {
+  color: var(--ds-ink);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.eventInfo small {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.seats {
+  padding: 3px 8px;
+  border-radius: 8px;
+  color: var(--ds-pink-text);
+  background: var(--ds-pink-soft);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 14px;
+}
+
+.seatsFull {
+  color: var(--ds-muted);
+  background: var(--ds-soft);
+}
+
+/* ---------- Shop: pe telefon se derulează, ca în aplicație ---------- */
+.shop {
+  display: flex;
+  gap: var(--ds-space-md);
+  margin-inline: -20px;
+  padding-inline: 20px;
+  overflow-x: auto;
+  scroll-padding-inline: 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.shop::-webkit-scrollbar {
+  display: none;
+}
+
+.shop > * {
+  flex: none;
+  width: 240px;
+  height: auto;
+  scroll-snap-align: start;
+}
+
+/* ---------- Pentru părinți ---------- */
+.parents {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: 14px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-violet-soft);
+  transition: transform 0.1s ease;
+}
+
+.parentsIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  color: #fff;
+  background: var(--ds-violet-dark);
+}
+
+.parentsText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.parentsText strong {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
+}
+
+.parentsText small {
+  color: var(--ds-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.parentsGo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ds-violet-dark);
+  background: var(--ds-paper);
+}
+
+/* ---------- Tabletă și calculator ---------- */
+@media (min-width: 720px) {
+  .page {
+    gap: 56px;
+    padding-top: 40px;
+  }
+
+  .head h2 {
+    font-size: 26px;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .shop {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .shop > * {
+    width: auto;
+  }
+
+  .tile {
+    min-height: 148px;
+    padding: var(--ds-space-lg);
+  }
+
+  .events {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--ds-space-md);
+  }
+
+  .carousel {
+    display: grid;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .carousel > li {
+    width: auto;
+  }
+
+  .songs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .stories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .parents {
+    padding: var(--ds-space-xl);
+  }
+
+  .parentsText strong {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .parentsText small {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .heroCopy h1 {
+    font-size: 52px;
+    line-height: 1.06;
+  }
+
+  .heroCopy p {
+    font-size: 19px;
+  }
+
+  .story {
+    padding: var(--ds-space-lg);
+  }
+
+  .storyArt {
+    height: 240px;
+  }
+
+  .storyBody h2 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .song,
+  .storyCard,
+  .event,
+  .parents {
+    transition: none;
+  }
+}
