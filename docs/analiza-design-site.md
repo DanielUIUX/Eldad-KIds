@@ -73,8 +73,8 @@ Aplicația folosește acuarelele reale (povești), coperțile YouTube (video) ș
 5. **Muzică** – refăcută (ramura `feat/site-muzica`) în aceeași familie cu raftul de la Povești: pe același perete stă un pick-up din lemn, cu discul cântecului ales (coperta e eticheta discului). Discul se învârte și brațul se așază pe el cât timp cântă; peretele ia culoarea cântecului. Lângă el: titlul, cântecul curent, înapoi / play / înainte și bara de timp. Dedesubt, pe o foaie: toate cântecele, cu etichete după fel (Laudă, Închinare, Colind…). Jos, pe alb: videoclipurile. Scoase: etichetele cu majuscule și textele de umplutură.
 6. **Evenimente** – carduri plate; în loc de cartonașele SVG, poze reale (le cer de la voi) sau o copertă simplă cu ton și dată.
 7. **Părinți, Despre, Contact** – texte rescrise simplu, fără insigne și fără fraze de broșură.
-7. **Emisiuni** – ascundem pagina până există conținut real (sau o lăsăm cu „În curând”).
-8. **Curățenie** – ștergem stratul vechi din `globals.css` (V1.2 → V3.1), toate `!important`-urile și SVG-urile provizorii nefolosite.
+8. **Emisiuni** – ascundem pagina până există conținut real (sau o lăsăm cu „În curând”).
+9. **Curățenie** – ștergem stratul vechi din `globals.css` (V1.2 → V3.1), toate `!important`-urile și SVG-urile provizorii nefolosite.
 
 Fiecare pas: verificat pe calculator și telefon, apoi publicat. Site-ul rămâne funcțional între pași.
 
