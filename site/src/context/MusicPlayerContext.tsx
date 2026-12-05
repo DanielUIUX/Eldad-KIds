@@ -42,10 +42,35 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
+/** Ultimul cântec de start, ca la următorul refresh să fie sigur altul. */
+const START_KEY = "eldad-kids:cantec-de-start";
+
+function pickStartTrack(): MusicTrack {
+  if (typeof window === "undefined") return musicTracks[0];
+  let lastId: string | null = null;
+  try {
+    lastId = window.localStorage.getItem(START_KEY);
+  } catch {
+    // fără localStorage: doar la întâmplare
+  }
+  const others = musicTracks.filter((track) => String(track.id) !== lastId);
+  const pool = others.length ? others : musicTracks;
+  const track = pool[Math.floor(Math.random() * pool.length)];
+  try {
+    window.localStorage.setItem(START_KEY, String(track.id));
+  } catch {
+    // nu contează
+  }
+  return track;
+}
+
 export function MusicPlayerProvider({ children }: { children: ReactNode }) {
-  const [currentTrack, setCurrentTrack] = useState<MusicTrack>(musicTracks[0]);
+  // La fiecare vizită (și la fiecare refresh) playerul pornește cu alt cântec, ales la întâmplare,
+  // iar cântecele următoare vin tot amestecate. Pe server alegerea nu contează: playerul se
+  // desenează abia în browser (vezi GlobalMusicPlayer).
+  const [currentTrack, setCurrentTrack] = useState<MusicTrack>(pickStartTrack);
   const [playing, setPlaying] = useState(false);
-  const [shuffle, setShuffle] = useState(false);
+  const [shuffle, setShuffle] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [volume, setVolumeState] = useState(0.82);
   const [muted, setMuted] = useState(false);
@@ -211,10 +236,6 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
     return () => window.clearInterval(timer);
   }, [currentTrack, next, playing]);
-
-  useEffect(() => {
-    setCurrentTime(0);
-  }, [currentTrack.id]);
 
   const value = useMemo<MusicPlayerContextValue>(
     () => ({
