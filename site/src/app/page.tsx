@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import {
   Community,
   Events,
+  Explore,
   HomeHero,
   Parents,
   Shop,
@@ -10,6 +11,7 @@ import {
   Stories,
   Videos,
 } from "@/components/home/sections";
+import { HomePlayer } from "@/components/home/HomePlayer";
 import styles from "@/components/home/Home.module.css";
 
 // Pagina se reface din oră în oră, ca povestea zilei și evenimentele să fie la zi.
@@ -21,12 +23,14 @@ export default function Home() {
       <Header />
       <main className={styles.page}>
         <HomeHero />
+        <HomePlayer />
+        <Explore />
         <Songs />
         <Videos />
         <Stories />
+        <Community />
         <Events />
         <Shop />
-        <Community />
         <Parents />
       </main>
       <Footer />

@@ -63,8 +63,3 @@
   --ds-song-row: 68px;
   --ds-mini-player: 60px;
 }
-
-/* Antetul vechi avea fundal crem. Până e refăcut, îl facem alb, ca restul paginii. */
-body .header-shell {
-  background: rgba(255, 255, 255, 0.92);
-}

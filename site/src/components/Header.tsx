@@ -1,237 +1,115 @@
 "use client";
 
+// Antetul site-ului: bară albă, plată. Pe telefon și tabletă, linkurile stau într-un
+// meniu care coboară de sub bară, pe tot ecranul.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  BookOpen,
-  CalendarDays,
-  Headphones,
-  Info,
-  Mail,
-  Mic2,
-  PlayCircle,
-  ShoppingBag,
-  Users,
-} from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { BrandLogo } from "@/components/BrandLogo";
-import styles from "./HeaderNavV2.module.css";
+import { useEffect, useState } from "react";
+import styles from "./Header.module.css";
 
 const mainLinks = [
-  { label: "Muzică", href: "/muzica", icon: Headphones },
-  { label: "Desene", href: "/desene", icon: PlayCircle },
-  { label: "Povești", href: "/povesti", icon: BookOpen },
-  { label: "Emisiuni", href: "/emisiuni", icon: Mic2 },
-  { label: "Evenimente", href: "/evenimente", icon: CalendarDays },
-  { label: "Pentru părinți", href: "/parinti", icon: Users },
+  { label: "Muzică", href: "/muzica" },
+  { label: "Desene", href: "/desene" },
+  { label: "Povești", href: "/povesti" },
+  { label: "Emisiuni", href: "/emisiuni" },
+  { label: "Evenimente", href: "/evenimente" },
+  { label: "Pentru părinți", href: "/parinti" },
 ];
 
 const moreLinks = [
-  { label: "Shop Kids", href: "/shop", icon: ShoppingBag },
-  { label: "Despre noi", href: "/despre", icon: Info },
-  { label: "Contact", href: "/contact", icon: Mail },
+  { label: "Shop Kids", href: "/shop" },
+  { label: "Despre noi", href: "/despre" },
+  { label: "Contact", href: "/contact" },
 ];
 
-function routeIsActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Meniul ține minte pe ce pagină a fost deschis: când se schimbă pagina, se închide singur.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const close = () => setOpenPath(null);
 
-  const openMenu = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setMounted(true);
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => setOpen(true));
-    });
-  };
-
-  const closeMenu = () => {
-    setOpen(false);
-
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => {
-      setMounted(false);
-    }, 360);
-  };
-
-  const toggleMenu = () => {
-    if (open) closeMenu();
-    else openMenu();
-  };
-
+  // Cât e meniul deschis: Escape îl închide, iar pagina din spate nu se derulează.
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenPath(null);
     };
-
-    window.addEventListener("keydown", onKeyDown);
-
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      if (closeTimer.current) clearTimeout(closeTimer.current);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
     };
-  }, []);
+  }, [open]);
 
   return (
-    <header className={`site-header ${open ? "menu-is-open" : ""}`}>
-      <div className={`header-shell ${styles.headerShellV2}`}>
-        <Link href="/" className="brand-link" aria-label="Eldad Kids — Acasă">
-          <BrandLogo />
+    <header className={styles.header}>
+      <div className={styles.bar}>
+        <Link href="/" className={styles.logo} aria-label="Eldad Kids, Acasă" onClick={close}>
+          <img src="/eldad-kids-logo.png" alt="Eldad Kids" />
         </Link>
 
-        <nav
-          className={`desktop-nav ${styles.desktopNav}`}
-          aria-label="Navigație principală"
-        >
-          {mainLinks.map((item) => {
-            const active = routeIsActive(pathname, item.href);
-
-            return (
-              <Link
-                key={item.href}
-                className={`nav-link ${active ? styles.activeNav : ""}`}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className={styles.nav} aria-label="Navigație principală">
+          {mainLinks.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="header-actions">
-          <Link
-            href="/inscrieri"
-            className={`parents-button desktop-only ${
-              routeIsActive(pathname, "/inscrieri") ? styles.parentsActive : ""
-            }`}
-            aria-current={
-              routeIsActive(pathname, "/inscrieri") ? "page" : undefined
-            }
-          >
-            Înscrieri
-          </Link>
+        <Link href="/inscrieri" className={styles.signup}>
+          Înscrieri
+        </Link>
 
-          <button
-            className={`mobile-menu-button ${open ? "is-open" : ""}`}
-            onClick={toggleMenu}
-            aria-label={open ? "Închide meniul" : "Deschide meniul"}
-            aria-expanded={open}
-            aria-controls="eldad-kids-mobile-menu"
-          >
-            <span className="burger-line burger-line-top" />
-            <span className="burger-line burger-line-mid" />
-            <span className="burger-line burger-line-bottom" />
-          </button>
-        </div>
+        <button
+          type="button"
+          className={styles.burger}
+          onClick={() => setOpenPath(open ? null : pathname)}
+          aria-label={open ? "Închide meniul" : "Deschide meniul"}
+          aria-expanded={open}
+          aria-controls="meniu"
+        >
+          <span />
+          <span />
+        </button>
       </div>
 
-      {mounted && (
-        <>
-          <button
-            type="button"
-            className={`mobile-menu-backdrop ${open ? "is-open" : ""}`}
-            onClick={closeMenu}
-            aria-label="Închide meniul"
-            tabIndex={open ? 0 : -1}
-          />
-
-          <div
-            id="eldad-kids-mobile-menu"
-            className={`mobile-menu ${styles.mobileMenuV2} ${
-              open ? "is-open" : "is-closing"
-            }`}
-            aria-hidden={!open}
-          >
-            <div className="mobile-menu-head mobile-menu-stagger">
-              <span>Meniu</span>
-              <small>Lumea Eldad Kids</small>
-            </div>
-
-            <div className="mobile-discover">
-              {mainLinks.map((item, index) => {
-                const Icon = item.icon;
-                const active = routeIsActive(pathname, item.href);
-
-                return (
-                  <Link
-                    href={item.href}
-                    key={item.href}
-                    onClick={closeMenu}
-                    className={`mobile-menu-stagger ${
-                      active ? styles.mobileActive : ""
-                    }`}
-                    style={
-                      { "--menu-index": index + 1 } as React.CSSProperties
-                    }
-                    tabIndex={open ? 0 : -1}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    <Icon size={20} />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-            </div>
-
+      <div id="meniu" className={styles.menu} data-open={open} inert={!open}>
+        <nav className={styles.menuMain} aria-label="Meniu">
+          {mainLinks.map((item) => (
             <Link
-              className={`parents-button mobile-menu-stagger ${
-                styles.mobileParents
-              } ${
-                routeIsActive(pathname, "/inscrieri")
-                  ? styles.parentsActive
-                  : ""
-              }`}
-              href="/inscrieri"
-              onClick={closeMenu}
-              style={{ "--menu-index": 8 } as React.CSSProperties}
-              tabIndex={open ? 0 : -1}
-              aria-current={
-                routeIsActive(pathname, "/inscrieri") ? "page" : undefined
-              }
+              key={item.href}
+              href={item.href}
+              onClick={close}
+              aria-current={isActive(pathname, item.href) ? "page" : undefined}
             >
-              Înscrieri
+              {item.label}
             </Link>
+          ))}
+        </nav>
 
-            <div className={styles.mobileUtilityGrid}>
-              {moreLinks.map((item, index) => {
-                const Icon = item.icon;
-                const active = routeIsActive(pathname, item.href);
+        <nav className={styles.menuMore} aria-label="Alte pagini">
+          {moreLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={close}
+              aria-current={isActive(pathname, item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-                return (
-                  <Link
-                    href={item.href}
-                    key={item.href}
-                    onClick={closeMenu}
-                    className={`${styles.mobileUtilityLink} mobile-menu-stagger ${
-                      active ? styles.mobileActive : ""
-                    }`}
-                    style={
-                      { "--menu-index": index + 9 } as React.CSSProperties
-                    }
-                    tabIndex={open ? 0 : -1}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    <span className={styles.mobileUtilityIcon}>
-                      <Icon size={19} />
-                    </span>
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </>
-      )}
+        <Link href="/inscrieri" className={styles.menuSignup} onClick={close}>
+          Înscrie copilul la un eveniment
+        </Link>
+      </div>
     </header>
   );
 }

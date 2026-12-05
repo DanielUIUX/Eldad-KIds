@@ -1,12 +1,12 @@
-// Secțiunile paginii Acasă. Puține elemente, mari, cu mult spațiu alb.
+// Secțiunile paginii Acasă. Fundal alb, mult spațiu, culoare în blocuri mari.
 // Conținutul e același ca pe ecranul Acasă din aplicație (mobile/src/components/home).
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { BookOpen, CalendarDays, Heart, Music, Play, ShoppingBag, Users } from "lucide-react";
 import { HeroStories, type HeroStory } from "@/components/home/HeroStories";
 import { HomeVideos } from "@/components/home/HomeVideos";
-import { NewSongs } from "@/components/home/NewSongs";
-import { animatedSongs } from "@/data/songs";
+import { HomeSongs } from "@/components/home/HomeSongs";
+import { musicTracks } from "@/data/music";
+import { animatedSongs, songs } from "@/data/songs";
 import { stories } from "@/data/stories";
 import { eventMeta, seatsLabel, upcomingEvents } from "@/lib/events";
 import { getKidsProducts } from "@/lib/eldadshop";
@@ -22,30 +22,6 @@ function Head({ id, title, link, href }: { id: string; title: string; link: stri
         {link}
       </Link>
     </div>
-  );
-}
-
-function Section({
-  id,
-  title,
-  link,
-  href,
-  panel,
-  children,
-}: {
-  id: string;
-  title: string;
-  link: string;
-  href: string;
-  /** Secțiunea stă pe un panou colorat. */
-  panel?: "cyan" | "yellow";
-  children: ReactNode;
-}) {
-  return (
-    <section className={`${styles.section} ${panel ? styles.panel : ""}`} data-panel={panel} aria-labelledby={id}>
-      <Head id={id} title={title} link={link} href={href} />
-      {children}
-    </section>
   );
 }
 
@@ -84,77 +60,151 @@ export function HomeHero() {
   );
 }
 
+const TILES = [
+  { name: "Muzică", sub: `${musicTracks.length} cântece`, tone: "cyan", Icon: Music, href: "/muzica" },
+  { name: "Povești", sub: `${stories.length} povești din Biblie`, tone: "yellow", Icon: BookOpen, href: "/povesti" },
+  { name: "Video", sub: `${songs.length} videoclipuri`, tone: "violet", Icon: Play, href: "/desene" },
+  { name: "Shop Kids", sub: "Cărți pentru copii", tone: "pink", Icon: ShoppingBag, href: "/shop" },
+] as const;
+
+/** Dalele „Explorează”, ca în aplicație: 2 × 2 pe telefon, 4 pe un rând pe ecran lat. */
+export function Explore() {
+  return (
+    <section className={styles.section} aria-labelledby="exploreaza">
+      <div className={styles.head}>
+        <h2 id="exploreaza">Explorează</h2>
+      </div>
+      <ul className={styles.tiles}>
+        {TILES.map(({ name, sub, tone, Icon, href }) => (
+          <li key={href}>
+            <Link href={href} className={styles.tile} data-tone={tone}>
+              <span className={styles.tileIcon}>
+                <Icon size={24} fill={Icon === Play ? "currentColor" : "none"} />
+              </span>
+              <strong>{name}</strong>
+              <small>{sub}</small>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Cântece: titlul în stânga, lista în dreapta. */
 export function Songs() {
   return (
-    <Section id="cantece" title="Cântece" link="Toate cântecele" href="/muzica" panel="cyan">
-      <NewSongs />
-    </Section>
+    <section className={`${styles.section} ${styles.split}`} aria-labelledby="cantece">
+      <div className={styles.splitCopy}>
+        <h2 id="cantece">Cântece</h2>
+        <p>Apasă pe un cântec și îl asculți mai departe în timp ce te uiți prin site.</p>
+        <Link href="/muzica" className={styles.buttonLine}>
+          Toate cele {musicTracks.length} cântece
+        </Link>
+      </div>
+      <HomeSongs />
+    </section>
   );
 }
 
+/** Cântecele animate, pe un panou violet. */
 export function Videos() {
   return (
-    <Section id="video" title="Cântece animate" link="Toate videoclipurile" href="/desene">
+    <section className={`${styles.section} ${styles.cinema}`} aria-labelledby="video">
+      <Head id="video" title="Cântece animate" link="Toate videoclipurile" href="/desene" />
       <HomeVideos items={animatedSongs} />
-    </Section>
+    </section>
   );
 }
 
-/** Trei povești, în afară de povestea zilei. */
+/** Trei povești, fiecare pe culoarea ei. */
 export function Stories() {
   const today = storyOfToday(stories);
   const list = stories.filter((story) => story.slug !== today.slug).slice(0, 3);
 
   return (
-    <Section id="povesti" title="Povești" link="Toate poveștile" href="/povesti">
+    <section className={styles.section} aria-labelledby="povesti">
+      <Head id="povesti" title="Povești" link="Toate poveștile" href="/povesti" />
       <ul className={`${styles.row} ${styles.stories}`}>
-        {list.map((story) => (
-          <li key={story.slug}>
-            <Link href={`/povesti/${story.slug}`} className={styles.storyCard}>
-              <img src={story.image} alt="" loading="lazy" />
-              <strong>{story.title}</strong>
-              <small>
-                {story.category}, {listenMinutes(story)}
-              </small>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
-/** Următoarele evenimente. */
-export function Events() {
-  const list = upcomingEvents().slice(0, 3);
-  if (list.length === 0) return null;
-
-  return (
-    <Section id="evenimente" title="Evenimente" link="Toate evenimentele" href="/evenimente" panel="yellow">
-      <ul className={styles.events}>
-        {list.map((event) => {
-          // „5 DEC” → zi + lună; „28–30 DEC” → „28–30” + „DEC”.
-          const [day, month] = event.dateLabel.split(" ");
-          const full = event.status === "full" || event.seatsLeft === 0;
+        {list.map((story) => {
+          const href = `/povesti/${story.slug}`;
           return (
-            <li key={event.slug}>
-              <Link href={`/evenimente/${event.slug}`} className={styles.event}>
-                <span className={styles.eventDate}>
-                  <strong className={day.length > 2 ? styles.eventDayLong : undefined}>{day}</strong>
-                  <small>{month.toLowerCase()}</small>
-                </span>
-                <span className={styles.eventInfo}>
-                  <strong>{event.title}</strong>
-                  <small>{eventMeta(event)}</small>
-                </span>
-                <span className={`${styles.seats} ${full ? styles.seatsFull : ""}`}>{seatsLabel(event)}</span>
-                <ChevronRight size={20} aria-hidden />
-              </Link>
+            <li key={story.slug}>
+              <article className={styles.storyCard} data-tone={story.tone}>
+                <Link href={href} tabIndex={-1} aria-hidden className={styles.storyArt}>
+                  <img src={story.image} alt="" loading="lazy" />
+                </Link>
+                <h3>{story.title}</h3>
+                <p>{story.summary}</p>
+                <div className={styles.actions}>
+                  <Link href={href} className={styles.buttonInk}>
+                    Citește
+                  </Link>
+                  <Link href={`${href}?mod=asculta`} className={styles.buttonClear}>
+                    Ascultă, {listenMinutes(story)}
+                  </Link>
+                </div>
+              </article>
             </li>
           );
         })}
       </ul>
-    </Section>
+    </section>
+  );
+}
+
+/** Evenimente: următorul, mare, pe galben; apoi încă două. */
+export function Events() {
+  const [first, ...rest] = upcomingEvents().slice(0, 3);
+  if (!first) return null;
+  const [day, month] = first.dateLabel.split(" ");
+
+  return (
+    <section className={styles.section} aria-labelledby="evenimente">
+      <Head id="evenimente" title="Evenimente" link="Toate evenimentele" href="/evenimente" />
+      <div className={styles.events}>
+        <article className={styles.eventMain}>
+          <p className={styles.eventBigDate}>
+            {day} <span>{month.toLowerCase()}</span>
+          </p>
+          <h3>{first.title}</h3>
+          <p className={styles.eventSummary}>{first.summary}</p>
+          <p className={styles.eventFacts}>
+            {eventMeta(first)}, {first.age}
+          </p>
+          <div className={styles.actions}>
+            <Link href={`/evenimente/${first.slug}`} className={styles.buttonInk}>
+              Detalii și înscriere
+            </Link>
+            <span className={styles.seats}>{seatsLabel(first)}</span>
+          </div>
+        </article>
+
+        <ul className={styles.eventList}>
+          {rest.map((event) => {
+            // „19 DEC” → zi + lună; „28–30 DEC” → „28–30” + „DEC”.
+            const [d, m] = event.dateLabel.split(" ");
+            return (
+              <li key={event.slug}>
+                <Link href={`/evenimente/${event.slug}`} className={styles.event}>
+                  <span className={styles.eventDate}>
+                    <strong className={d.length > 2 ? styles.eventDayLong : undefined}>{d}</strong>
+                    <small>{m.toLowerCase()}</small>
+                  </span>
+                  <span className={styles.eventInfo}>
+                    <strong>{event.title}</strong>
+                    <small>
+                      {eventMeta(event)}, {event.age}
+                    </small>
+                    <span className={styles.seats}>{seatsLabel(event)}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -164,7 +214,8 @@ export async function Shop() {
   if (products.length === 0) return null;
 
   return (
-    <Section id="shop" title="Cărți din Eldad Shop" link="Toate cărțile" href="/shop">
+    <section className={styles.section} aria-labelledby="shop">
+      <Head id="shop" title="Cărți din Eldad Shop" link="Toate cărțile" href="/shop" />
       <ul className={`${styles.row} ${styles.shop}`}>
         {products.map((product) => (
           <li key={product.id}>
@@ -188,21 +239,45 @@ export async function Shop() {
           </li>
         ))}
       </ul>
-    </Section>
+    </section>
   );
 }
 
-/** Comunitatea părinților de pe WhatsApp, ca bannerul din aplicație. Intrarea se face din pagina pentru părinți. */
+// Aceleași trei lucruri ca pe ecranul „Părinți” din aplicație.
+const COMMUNITY_BENEFITS = [
+  { Icon: Heart, title: "Sfaturi și resurse pentru acasă", sub: "Idei pentru a vorbi cu copilul despre credință" },
+  { Icon: CalendarDays, title: "Afli primul de evenimente și tabere", sub: "Anunțuri și locuri disponibile" },
+  { Icon: Users, title: "La curent cu tot ce se întâmplă", sub: "Noutăți Eldad Kids, direct pe WhatsApp" },
+];
+
+/** Comunitatea părinților de pe WhatsApp. Intrarea se face din pagina pentru părinți. */
 export function Community() {
   return (
     <section className={styles.community} aria-labelledby="comunitate">
-      <div>
+      <div className={styles.communityCopy}>
         <h2 id="comunitate">Comunitatea părinților</h2>
-        <p>Un grup de WhatsApp cu resurse pentru acasă, anunțuri despre evenimente și sprijin.</p>
+        <p>O comunitate WhatsApp doar pentru părinți: sfaturi, evenimente și tabere.</p>
+        <Link href="/parinti" className={styles.buttonViolet}>
+          Intră în comunitate
+        </Link>
+        <p className={styles.communityNote}>
+          Nu e un grup obișnuit, ci o comunitate de anunțuri. Numărul tău de telefon nu e vizibil celorlalți părinți.
+        </p>
       </div>
-      <Link href="/parinti" className={styles.buttonViolet}>
-        Intră în comunitate
-      </Link>
+
+      <ul className={styles.benefits}>
+        {COMMUNITY_BENEFITS.map(({ Icon, title, sub }) => (
+          <li key={title}>
+            <span className={styles.benefitIcon}>
+              <Icon size={22} />
+            </span>
+            <span>
+              <strong>{title}</strong>
+              <small>{sub}</small>
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

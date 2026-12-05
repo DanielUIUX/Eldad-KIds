@@ -90,7 +90,11 @@ Hotărâri pentru site (5 decembrie 2026), după exemplele trimise de Daniel (Dr
 - Sus: titlul mare, apoi ilustrația poveștii zilei pe toată lățimea, cu un card alb în colț.
 - Culoarea apare în panouri mari (Cântece pe albastru deschis, Evenimente pe galben deschis, Părinți pe negru), nu în multe carduri colorate.
 - Fără iconițe pe butoane. Titluri fără punct la final și fără formule în trei cuvinte.
-- Fără dalele „Explorează”: repetau meniul.
+- Dalele „Explorează” rămân, ca în aplicație (cerut de Daniel), fără cercul decorativ.
+- Sub hero stă cardul roz de player, ca „Continuă să asculți” din aplicație: se deschide când pornești un cântec.
+- Cântecele sunt rânduri ca în aplicație, nu coperți mari. Cântecele animate stau pe un panou violet.
+- Comunitatea părinților e un panou violet deschis, cu cele trei beneficii din aplicație, pus înaintea evenimentelor.
+- Antetul e alb și plat. Pe telefon și tabletă meniul coboară de sub bară într-o singură mișcare, fără efecte în cascadă.
 - „Cărți din Eldad Shop”: 4 cărți mari (poză, nume scurt, preț).
 
 ## 5. De scos și din aplicație (găsite pe ecranul Acasă)
@@ -106,9 +110,11 @@ Am verificat doar ecranul Acasă al aplicației. Restul ecranelor se verifică p
 | Numere scrise de mână („11 cântece”, „6 povești din Biblie”) | `home/explore-grid.tsx` | Rămân greșite când se adaugă conținut. Pe site se numără singure |
 | Cartonașele SVG de la evenimente | `mobile/src/data/events.ts` (`events/v1/*.svg`) | Ilustrații provizorii, aceleași ca pe site |
 | Fundalul crem `#FFFDF8` (`warm`) | `mobile/src/theme/tokens.ts` | Pe site l-am făcut alb, la cererea lui Daniel. De hotărât dacă se schimbă și în aplicație |
+| Degradeul roz, cercurile decorative și eticheta cu majuscule | `home/continue-listening.tsx` | Aplicația e plată; pe site cardul e roz simplu |
 | Stiluri rămase nefolosite (`artDeco`, `book`) | `home/story-of-day.tsx` | Cod mort de la o variantă veche |
 
 ## 6. Rămas de făcut pe Acasă (ține de alți pași)
 
-- Antetul și subsolul au încă stilul vechi (sticlă, umbră, cercuri în fundal). Textele de umplutură din subsol sunt scoase. Se refac o dată pentru tot site-ul.
+- Antetul e refăcut. Subsolul are încă stilul vechi (cercuri în fundal); textele de umplutură sunt scoase.
+- Butonul „Intră în comunitate” duce la pagina Părinți până primim linkul de WhatsApp.
 - „Emisiuni” e încă în meniu (pasul 7).

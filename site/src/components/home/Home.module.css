@@ -253,26 +253,166 @@
   font-weight: 600;
 }
 
+/* ---------- Cardul de player de sub hero ---------- */
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  min-height: 80px;
+  margin-top: -40px;
+  padding: 12px;
+  border-radius: 24px;
+  color: #fff;
+  background: var(--ds-pink);
+}
+
+.playerOpen {
+  padding: 18px;
+  border-radius: 28px;
+}
+
+.playerTrack {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.playerCover {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  background: var(--ds-pink-soft);
+}
+
+.playerOpen .playerCover {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+}
+
+.playerText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.playerText small,
+.playerText span,
+.playerBar div {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.playerText strong {
+  overflow: hidden;
+  font-family: var(--ds-font-title);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playerOpen .playerText strong {
+  font-size: 26px;
+}
+
+.playerBar {
+  flex: 1 1 100%;
+  order: 3;
+}
+
+.playerBar input {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 8px 0;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(90deg, #fff var(--progress, 0%), rgba(255, 255, 255, 0.3) var(--progress, 0%));
+  appearance: none;
+  cursor: pointer;
+}
+
+.playerBar input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+}
+
+.playerBar input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.playerBar div {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.playerControls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.playerPlay,
+.playerGhost {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.playerPlay {
+  width: 48px;
+  height: 48px;
+  color: var(--ds-pink);
+  background: #fff;
+}
+
+.playerOpen .playerPlay {
+  width: 64px;
+  height: 64px;
+}
+
+.playerGhost {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: transparent;
+}
+
+.playerGhost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.page .player button:focus-visible,
+.page .player input:focus-visible {
+  outline-color: #fff;
+}
+
 /* ---------- Secțiuni ---------- */
 .section {
   display: grid;
   gap: 24px;
   min-width: 0;
-}
-
-/* Panou colorat: un câmp mare și calm de culoare. */
-.panel {
-  margin-inline: -8px;
-  padding: 28px 20px 24px;
-  border-radius: 28px;
-}
-
-.panel[data-panel="cyan"] {
-  background: var(--ds-cyan-soft);
-}
-
-.panel[data-panel="yellow"] {
-  background: var(--ds-yellow-soft);
 }
 
 .head {
@@ -282,7 +422,8 @@
   gap: 16px;
 }
 
-.head h2 {
+.head h2,
+.splitCopy h2 {
   margin: 0;
   font-family: var(--ds-font-title);
   font-size: clamp(28px, 3.6vw, 44px);
@@ -294,7 +435,7 @@
 .headLink {
   flex: none;
   padding: 10px 0;
-  color: var(--ds-ink);
+  color: inherit;
   font-size: 15px;
   font-weight: 800;
   text-decoration: underline;
@@ -303,7 +444,7 @@
 }
 
 .headLink:hover {
-  color: var(--ds-pink-text);
+  opacity: 0.7;
 }
 
 /* Rând de carduri: pe telefon se derulează lateral, pe ecran lat e grilă. */
@@ -324,106 +465,123 @@
 
 .row > li {
   flex: none;
-  width: 68vw;
-  max-width: 280px;
+  width: 78vw;
+  max-width: 320px;
   scroll-snap-align: start;
 }
 
-.panel .row {
-  margin-inline: -20px;
+.shop > li {
+  width: 62vw;
+  max-width: 260px;
 }
 
-/* ---------- Cântece ---------- */
-.song,
-.storyCard,
-.product {
+/* ---------- Explorează: dalele din aplicație ---------- */
+.page [data-tone="cyan"] { --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); }
+.page [data-tone="yellow"] { --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); }
+.page [data-tone="violet"] { --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); }
+.page [data-tone="pink"] { --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink); }
+
+.tiles {
   display: grid;
-  gap: 4px;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  color: var(--ds-ink);
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.songArt {
-  position: relative;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.songCover {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 24px;
-}
-
-.songPlay {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  color: var(--ds-ink);
-  background: #fff;
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 132px;
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--tone-soft);
   transition: transform 0.15s ease;
 }
 
-.song:hover .songPlay {
-  transform: scale(1.08);
+.tile:hover {
+  transform: translateY(-3px);
 }
 
-.songPlayOn {
-  color: #fff;
-  background: var(--ds-pink);
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: auto;
+  border-radius: 14px;
+  color: var(--tone-dark);
+  background: #fff;
 }
 
-.song strong,
-.storyCard strong,
-.product strong,
-.videos strong {
+.tile strong {
+  margin-top: 16px;
   font-family: var(--ds-font-title);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
-.song small,
-.storyCard small,
-.videos small {
-  color: var(--ds-muted);
-  font-size: 15px;
+.tile small {
+  color: #4a4a55;
+  font-size: 14px;
   font-weight: 600;
 }
 
-.panel .song small {
-  color: var(--ds-cyan-dark);
+/* ---------- Cântece: titlul în stânga, lista în dreapta ---------- */
+.splitCopy {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  align-content: start;
 }
 
-/* ---------- Video ---------- */
+.splitCopy p {
+  max-width: 30ch;
+  margin: 0 0 6px;
+  color: var(--ds-muted);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---------- Cântece animate: panou violet ---------- */
+.cinema {
+  margin-inline: -8px;
+  padding: 28px 16px 24px;
+  border-radius: 28px;
+  color: #fff;
+  background: var(--ds-violet-dark);
+}
+
 .videos {
   display: grid;
-  gap: 28px;
+  gap: 24px;
 }
 
 .videos li {
   display: grid;
-  gap: 4px;
+  gap: 2px;
+}
+
+.videos strong {
+  font-family: var(--ds-font-title);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.videos small {
+  color: var(--ds-violet-soft);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .videoFrame {
   position: relative;
   aspect-ratio: 16 / 9;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 22px;
   background: var(--ds-ink);
 }
 
@@ -441,12 +599,12 @@
 
 .videoPlay {
   position: absolute;
-  left: 20px;
-  bottom: 20px;
+  left: 16px;
+  bottom: 16px;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   color: var(--ds-ink);
   background: #fff;
@@ -457,30 +615,146 @@
   transform: scale(1.08);
 }
 
-/* ---------- Povești ---------- */
-.storyCard img {
-  height: auto;
-  aspect-ratio: 1;
-  margin-bottom: 8px;
+/* ---------- Povești: fiecare pe culoarea ei ---------- */
+.storyCard {
+  display: grid;
+  gap: 10px;
+  height: 100%;
+  align-content: start;
+  padding: 14px 14px 18px;
   border-radius: 28px;
-  background: var(--tile);
+  background: var(--tone-soft);
 }
 
-/* ---------- Evenimente ---------- */
+.storyArt {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.storyArt img {
+  object-position: 50% 22%;
+}
+
+.storyCard h3 {
+  margin: 0 4px;
+  font-family: var(--ds-font-title);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.storyCard p {
+  display: -webkit-box;
+  margin: 0 4px 6px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: #4a4a55;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.storyCard .actions {
+  margin: auto 4px 0;
+}
+
+.buttonClear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.buttonClear:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Evenimente: următorul mare, apoi încă două ---------- */
 .events {
   display: grid;
-  gap: 8px;
+  gap: 14px;
+}
+
+.eventMain {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--ds-yellow-soft);
+}
+
+.eventMain p,
+.eventMain h3 {
+  margin: 0;
+}
+
+.eventBigDate {
+  color: var(--ds-yellow-dark);
+  font-family: var(--ds-font-title);
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.eventBigDate span {
+  font-size: 0.42em;
+  letter-spacing: 0;
+}
+
+.eventMain h3 {
+  font-family: var(--ds-font-title);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.eventSummary {
+  max-width: 52ch;
+  color: #4a4a55;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.eventFacts {
+  margin-bottom: 8px !important;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.eventMain .actions {
+  align-items: center;
+}
+
+.eventList {
+  display: grid;
+  gap: 14px;
 }
 
 .event {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  padding: 14px;
-  border-radius: 22px;
+  gap: 16px;
+  height: 100%;
+  padding: 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
   color: var(--ds-muted);
   background: #fff;
+  transition: border-color 0.15s ease;
+}
+
+.event:hover {
+  border-color: var(--ds-ink);
 }
 
 .eventDate {
@@ -488,42 +762,43 @@
   flex: none;
   place-content: center;
   justify-items: center;
-  width: 68px;
-  height: 68px;
-  border-radius: 18px;
+  width: 76px;
+  height: 84px;
+  border-radius: 20px;
   color: var(--ds-yellow-dark);
   background: var(--ds-yellow-soft);
 }
 
 .eventDate strong {
   font-family: var(--ds-font-title);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 1;
 }
 
 .eventDate .eventDayLong {
-  font-size: 17px;
+  font-size: 19px;
 }
 
 .eventDate small {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .eventInfo {
   display: grid;
   flex: 1;
-  gap: 2px;
+  gap: 4px;
+  justify-items: start;
   min-width: 0;
 }
 
 .eventInfo strong {
   color: var(--ds-ink);
   font-family: var(--ds-font-title);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .eventInfo small {
@@ -532,8 +807,6 @@
 }
 
 .seats {
-  order: 3;
-  margin-left: 84px;
   padding: 5px 12px;
   border-radius: var(--ds-radius-pill);
   color: var(--ds-pink-text);
@@ -542,12 +815,25 @@
   font-weight: 800;
 }
 
-.seatsFull {
-  color: var(--ds-muted);
-  background: var(--tile);
+.eventMain .seats {
+  color: var(--ds-ink);
+  background: #fff;
 }
 
 /* ---------- Shop ---------- */
+.product {
+  display: grid;
+  gap: 4px;
+  color: var(--ds-ink);
+}
+
+.product strong {
+  font-family: var(--ds-font-title);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 .productCover {
   display: block;
   aspect-ratio: 1;
@@ -583,41 +869,53 @@
 /* ---------- Comunitatea părinților: panou violet deschis ---------- */
 .community {
   display: grid;
-  gap: 20px;
-  justify-items: start;
+  gap: 28px;
   margin-inline: -8px;
-  padding: 28px 24px;
+  padding: 28px 20px;
   border-radius: 28px;
   background: var(--ds-violet-soft);
 }
 
-.community h2 {
-  margin: 0 0 8px;
-  font-family: var(--ds-font-title);
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 700;
-  line-height: 1.1;
+.communityCopy {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  align-content: center;
 }
 
-.community p {
-  max-width: 44ch;
+.communityCopy h2 {
   margin: 0;
-  color: #4b3f7a;
-  font-size: 17px;
+  font-family: var(--ds-font-title);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.communityCopy p {
+  max-width: 36ch;
+  margin: 0 0 6px;
+  color: #3f3470;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.5;
+}
+
+.communityCopy .communityNote {
+  margin: 6px 0 0;
+  font-size: 14px;
 }
 
 .buttonViolet {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 52px;
+  padding: 0 26px;
   border-radius: var(--ds-radius-pill);
   color: #fff;
   background: var(--ds-violet-dark);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -626,9 +924,47 @@
   background: #5335b5;
 }
 
-/* Comunitatea și panoul pentru părinți stau aproape unul de altul. */
-.community + .parents {
-  margin-top: -48px;
+.benefits {
+  display: grid;
+  gap: 10px;
+}
+
+.benefits li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.benefits li > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.benefitIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  color: var(--ds-violet-dark);
+  background: var(--ds-violet-soft);
+}
+
+.benefits strong {
+  font-family: var(--ds-font-title);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.benefits small {
+  color: var(--ds-muted);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 /* ---------- Pentru părinți: panou închis ---------- */
@@ -698,7 +1034,23 @@
     padding: 48px 32px 160px;
   }
 
-  .panel,
+  .player {
+    flex-wrap: nowrap;
+    gap: 24px;
+    margin-top: -64px;
+    padding: 14px 20px 14px 14px;
+  }
+
+  .playerOpen {
+    padding: 20px 24px 20px 20px;
+  }
+
+  .playerBar {
+    flex: 1.4 1 0;
+    order: 0;
+  }
+
+  .cinema,
   .parents,
   .community {
     margin-inline: 0;
@@ -706,17 +1058,7 @@
     border-radius: 36px;
   }
 
-  .community {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
-
-  .community + .parents {
-    margin-top: -80px;
-  }
-
-  .row,
-  .panel .row {
+  .row {
     display: grid;
     margin-inline: 0;
     padding-inline: 0;
@@ -728,15 +1070,21 @@
     max-width: none;
   }
 
-  .songs,
+  .tiles,
   .shop {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
   }
 
+  .tile {
+    min-height: 176px;
+    padding: 20px;
+    border-radius: 28px;
+  }
+
   .stories {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: 20px;
   }
 
   .videos {
@@ -744,14 +1092,9 @@
     gap: 24px;
   }
 
-  .event {
-    flex-wrap: nowrap;
-    padding: 16px 20px 16px 16px;
-  }
-
-  .seats {
-    order: 0;
-    margin-left: 0;
+  .eventMain {
+    padding: 36px;
+    border-radius: 36px;
   }
 
   /* De aici în sus: toate poveștile pe un rând; cea aleasă e lată. */
@@ -823,14 +1166,29 @@
     gap: 48px;
   }
 
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 64px;
+  }
+
+  .events {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .eventList {
+    gap: 20px;
+  }
+
+  .community,
   .parents {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 64px;
     padding: 64px;
   }
 
-  .community {
-    padding: 44px 64px;
+  .cinema {
+    padding: 56px 64px 64px;
   }
 
   .parentsPoints li:first-child {
@@ -840,10 +1198,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .songPlay,
   .videoPlay,
   .productCover img,
-  .strip {
+  .strip,
+  .tile {
     transition: none;
   }
 
