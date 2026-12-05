@@ -1,5 +1,5 @@
-/* Pagina Povești: un raft cu cărți și un panou mare pe care se deschide cartea aleasă.
-   Plat: cotorul, paginile și coperta din spate sunt culori pline, fără umbre moi. */
+/* Pagina Povești: un raft cu cărți în picioare. Cartea aleasă se întoarce cu coperta în față,
+   iar panoul ia culoarea ei. Culori pline, fără umbre moi și fără degradeuri. */
 
 .page {
   box-sizing: border-box;
@@ -41,61 +41,131 @@
   font-size: 18px;
   font-weight: 600;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 /* ---------- Culorile poveștilor ---------- */
-.page [data-tone="cyan"] { --tone: var(--ds-cyan); --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); }
-.page [data-tone="yellow"] { --tone: var(--ds-yellow); --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); }
-.page [data-tone="violet"] { --tone: var(--ds-violet); --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); }
-.page [data-tone="pink"] { --tone: var(--ds-pink); --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink-text); }
+.page [data-tone="cyan"] { --tone: var(--ds-cyan); --tone-soft: var(--ds-cyan-soft); --tone-dark: var(--ds-cyan-dark); --on-tone: var(--ds-ink); }
+.page [data-tone="yellow"] { --tone: var(--ds-yellow); --tone-soft: var(--ds-yellow-soft); --tone-dark: var(--ds-yellow-dark); --on-tone: var(--ds-ink); }
+.page [data-tone="violet"] { --tone: var(--ds-violet); --tone-soft: var(--ds-violet-soft); --tone-dark: var(--ds-violet-dark); --on-tone: #fff; }
+.page [data-tone="pink"] { --tone: var(--ds-pink); --tone-soft: var(--ds-pink-soft); --tone-dark: var(--ds-pink-text); --on-tone: #fff; }
 
-/* ---------- Cartea ----------
-   Coperta din față (ilustrația, cu cotor), paginile albe și coperta din spate,
-   decalate puțin, ca la o carte văzută din față. */
-.book {
-  --spine: 10px;
-  --pages: 4px;
-  --corner: 16px;
+/* ---------- Panoul: raftul sus, cartea aleasă dedesubt ---------- */
+.stage {
+  /* Înălțimea cărților și lățimea cotorului; cresc pe ecrane mai mari. */
+  --h: 176px;
+  --spine: 25px;
+  --turn: 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
 
-  display: block;
-  padding: 0 calc(var(--pages) * 2) calc(var(--pages) * 2) 0;
+  display: grid;
+  gap: 28px;
+  padding: 28px 12px 24px;
+  overflow: clip;
+  border-radius: 28px;
+  background: var(--tone-soft);
+  transition: background-color 0.3s ease;
 }
 
+/* ---------- Raftul ---------- */
+.shelf {
+  display: grid;
+}
+
+.books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.books li {
+  flex: none;
+}
+
+/* Cărțile au înălțimi puțin diferite, ca pe un raft adevărat. */
+.books li:nth-child(3n + 2) { --bh: calc(var(--h) * 0.92); }
+.books li:nth-child(3n) { --bh: calc(var(--h) * 0.96); }
+
+/* O carte: cotorul (spre tine) și coperta (ascunsă pe muchie până o alegi). */
+.book {
+  --bh: inherit;
+
+  display: flex;
+  width: var(--spine);
+  height: var(--bh, var(--h));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  perspective: 1100px;
+  transition:
+    width var(--turn),
+    margin var(--turn),
+    transform 0.2s ease;
+}
+
+.book:hover {
+  transform: translateY(-6px);
+}
+
+.book[aria-pressed="true"] {
+  width: calc(var(--spine) + var(--bh, var(--h)) * 0.96);
+  margin-inline: calc(var(--spine) * -0.5) calc(var(--spine) * 0.3);
+  transform: none;
+}
+
+.spine,
 .cover {
   position: relative;
-  display: block;
-  aspect-ratio: 1;
+  flex: none;
+  height: 100%;
   overflow: hidden;
-  border-left: var(--spine) solid var(--tone);
-  border-radius: 4px var(--corner) var(--corner) 4px;
-  background: var(--tone-soft);
+  transition: transform var(--turn);
 }
 
-/* Paginile și coperta din spate: două forme pline, fără estompare. */
-.book {
-  position: relative;
+.spine {
+  display: grid;
+  place-items: center;
+  width: var(--spine);
+  border-radius: 3px 0 0 3px;
+  color: var(--on-tone);
+  background: var(--tone);
+  transform-origin: right center;
 }
 
-.book::before,
-.book::after {
+/* Fața întoarsă într-o parte e puțin mai închisă. */
+.spine::after {
   position: absolute;
-  inset: 0 calc(var(--pages) * 2) calc(var(--pages) * 2) 0;
-  border-radius: 4px var(--corner) var(--corner) 4px;
+  inset: 0;
+  background: #17171d;
+  opacity: 0;
+  transition: opacity var(--turn);
   content: "";
 }
 
-.book::before {
-  transform: translate(calc(var(--pages) * 2), calc(var(--pages) * 2));
-  background: var(--tone);
-}
-
-.book::after {
-  transform: translate(var(--pages), var(--pages));
-  background: #fff;
+.spineTitle {
+  max-height: calc(100% - 20px);
+  overflow: hidden;
+  font-family: var(--ds-font-title);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
 }
 
 .cover {
-  z-index: 1;
+  width: var(--bh, var(--h));
+  border-radius: 0 5px 5px 0;
+  background: var(--tone-soft);
+  transform: rotateY(90deg);
+  transform-origin: left center;
 }
 
 .cover img {
@@ -106,154 +176,65 @@
   object-position: 50% 22%;
 }
 
-/* Linia subțire de lângă cotor, unde se îndoaie coperta. */
+/* Cât cartea e pe raft, din copertă se vede doar o muchie: o facem albă, ca paginile. */
+.cover::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: #fff;
+  transition: opacity 0.2s ease;
+  content: "";
+}
+
+.book[aria-pressed="true"] .cover::before {
+  opacity: 0;
+}
+
+/* Linia de lângă cotor, unde se îndoaie coperta. */
 .cover::after {
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.45);
   content: "";
 }
 
-.todayMark {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 3px 10px;
-  border-radius: var(--ds-radius-pill);
-  color: var(--ds-ink);
-  background: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.4;
+.book[aria-pressed="true"] .spine {
+  transform: rotateY(-68deg);
 }
 
-/* ---------- Raftul ---------- */
-.layout {
-  display: grid;
-  gap: 16px;
+.book[aria-pressed="true"] .spine::after {
+  opacity: 0.22;
 }
 
-.shelf {
-  display: flex;
-  gap: 2px;
-  margin: 0 -20px;
-  padding: 4px 12px;
-  overflow-x: auto;
-  list-style: none;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
+.book[aria-pressed="true"] .cover {
+  transform: rotateY(16deg);
 }
 
-.shelf::-webkit-scrollbar {
-  display: none;
-}
-
-.shelf li {
-  flex: none;
-  width: 158px;
-}
-
-.pick {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  width: 100%;
-  height: 100%;
-  padding: 10px 6px 12px 10px;
-  border: 0;
-  border-radius: 22px;
-  color: var(--ds-ink);
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.pick .book {
-  transform-origin: 30% 100%;
-  transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
-
-.pick:hover .book {
-  transform: translateY(-4px);
-}
-
-/* Cartea aleasă stă pe culoarea ei, aceeași ca a panoului mare. */
-.pick[aria-pressed="true"] {
-  background: var(--tone-soft);
-}
-
-.pick[aria-pressed="true"] .book {
-  transform: rotate(-2.5deg);
-}
-
-.pickText {
-  display: grid;
-  gap: 3px;
-  padding-right: 4px;
-}
-
-.pickTitle {
-  font-family: var(--ds-font-title);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.18;
-  /* Loc pentru două rânduri, ca rândul cu locul din Biblie să stea la aceeași înălțime. */
-  min-height: 2.36em;
-  text-wrap: balance;
-}
-
-.pickBible {
-  color: var(--ds-muted);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.pick[aria-pressed="true"] .pickBible {
-  color: var(--tone-dark);
-}
-
-.pick:focus-visible {
+.book:focus-visible {
   outline: 3px solid var(--ds-ink);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-/* ---------- Panoul mare: cartea aleasă ---------- */
-.stage {
+/* Polița pe care stau cărțile, pe culoarea poveștii alese. */
+.board {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--tone);
+  transition: background-color 0.3s ease;
+}
+
+/* ---------- Cartea aleasă: text și începutul poveștii ---------- */
+.detail {
   display: grid;
   gap: 24px;
-  padding: 24px;
-  border-radius: 28px;
-  background: var(--tone-soft);
-  transition: background-color 0.25s ease;
+  padding-inline: 10px;
 }
 
-.stageBook {
-  display: block;
-  width: min(250px, 72%);
-  transform: rotate(-3deg);
-  transform-origin: 20% 100%;
-  /* La fiecare carte aleasă, cartea mare se așază din nou pe panou. */
-  animation: bookDown 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
-
-@keyframes bookDown {
-  from {
-    transform: translateY(-14px) rotate(-9deg);
-  }
-}
-
-.stageBook .book {
-  --spine: 16px;
-  --pages: 6px;
-  --corner: 24px;
-}
-
-.stageCopy {
+.copy {
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 12px;
   justify-items: start;
 }
@@ -264,14 +245,14 @@
   font-weight: 800;
 }
 
-.stageCopy h2 {
-  font-size: clamp(32px, 3.6vw, 48px);
-  line-height: 1.05;
+.copy h2 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.04;
   text-wrap: balance;
 }
 
 .summary {
-  max-width: 40ch;
+  max-width: 42ch;
   margin-bottom: 8px;
   color: #3d3d47;
   font-size: 18px;
@@ -319,9 +300,9 @@
   background: rgba(255, 255, 255, 0.7);
 }
 
-/* ---------- Pagina deschisă: primele propoziții ale poveștii ---------- */
 .opening {
   display: grid;
+  align-content: start;
   gap: 8px;
   padding: 20px 22px 22px;
   border-radius: 20px;
@@ -348,12 +329,13 @@
   font-weight: 700;
 }
 
-/* ---------- Dai pagina la povestea următoare ---------- */
+/* ---------- Treci la povestea următoare ---------- */
 .turn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  padding-inline: 10px;
 }
 
 .turn p {
@@ -398,42 +380,31 @@
     padding: 48px 32px 128px;
   }
 
-  .layout {
-    gap: 20px;
-  }
-
-  .shelf {
-    margin: 0 -32px;
-    padding: 4px 22px;
-  }
-
-  .shelf li {
-    width: 172px;
-  }
-
   .stage {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 32px 40px;
-    padding: 40px;
+    --h: 280px;
+    --spine: 50px;
+
+    gap: 40px;
+    padding: 48px 40px 36px;
     border-radius: 36px;
   }
 
-  .stageBook {
-    width: 100%;
-    max-width: 420px;
-    justify-self: center;
+  .books {
+    gap: 5px;
   }
 
-  .stageBook .book {
-    --spine: 20px;
-    --pages: 7px;
-    --corner: 28px;
+  .spineTitle {
+    font-size: 15px;
   }
 
-  .opening,
-  .turn {
-    grid-column: 1 / -1;
+  .board {
+    height: 14px;
+    border-radius: 7px;
+  }
+
+  .detail {
+    gap: 28px;
+    padding-inline: 0;
   }
 
   .opening {
@@ -444,64 +415,44 @@
   .openingText {
     font-size: 18px;
   }
+
+  .turn {
+    padding-inline: 0;
+  }
 }
 
-/* Calculator: panoul mare în stânga, raftul în dreapta, câte două cărți pe rând. */
 @media (min-width: 1024px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) 380px;
-    align-items: stretch;
-    gap: 22px;
-  }
-
   .stage {
-    grid-column: 1;
-    grid-row: 1;
-    grid-template-columns: 300px minmax(0, 1fr);
-    align-content: space-between;
-    gap: 36px 48px;
-    padding: 48px;
+    --h: 340px;
+    --spine: 64px;
+
+    gap: 48px;
+    padding: 56px 56px 40px;
   }
 
-  .shelf {
-    grid-column: 2;
-    grid-row: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-content: start;
-    gap: 4px;
-    /* Marginea cărților stă pe linia panoului și a marginii paginii. */
-    margin: -10px -6px -12px -10px;
-    padding: 0;
-    overflow: visible;
+  .books {
+    gap: 6px;
   }
 
-  .shelf li {
-    width: auto;
-  }
-
-  .pick .book {
-    --corner: 18px;
-    --spine: 12px;
-  }
-
-  .pickTitle {
+  .spineTitle {
     font-size: 18px;
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shelf {
-    scroll-behavior: auto;
-  }
-
-  .pick,
-  .pick .book,
   .stage {
-    transition: none;
+    --turn: 0s;
   }
 
-  .stageBook {
-    animation: none;
+  .stage,
+  .board,
+  .book {
+    transition: none;
   }
 }
