@@ -5,6 +5,7 @@ import { BookOpen, CalendarDays, Heart, Music, Play, ShoppingBag, Users } from "
 import { HeroStories, type HeroStory } from "@/components/home/HeroStories";
 import { HomeVideos } from "@/components/home/HomeVideos";
 import { HomeSongs } from "@/components/home/HomeSongs";
+import { StoryCard } from "@/components/stories/StoryCard";
 import { musicTracks } from "@/data/music";
 import { animatedSongs, songs } from "@/data/songs";
 import { stories } from "@/data/stories";
@@ -126,28 +127,11 @@ export function Stories() {
     <section className={styles.section} aria-labelledby="povesti">
       <Head id="povesti" title="Povești" link="Toate poveștile" href="/povesti" />
       <ul className={`${styles.row} ${styles.stories}`}>
-        {list.map((story) => {
-          const href = `/povesti/${story.slug}`;
-          return (
-            <li key={story.slug}>
-              <article className={styles.storyCard} data-tone={story.tone}>
-                <Link href={href} tabIndex={-1} aria-hidden className={styles.storyArt}>
-                  <img src={story.image} alt="" loading="lazy" />
-                </Link>
-                <h3>{story.title}</h3>
-                <p>{story.summary}</p>
-                <div className={styles.actions}>
-                  <Link href={href} className={styles.buttonInk}>
-                    Citește
-                  </Link>
-                  <Link href={`${href}?mod=asculta`} className={styles.buttonClear}>
-                    Ascultă, {listenMinutes(story)}
-                  </Link>
-                </div>
-              </article>
-            </li>
-          );
-        })}
+        {list.map((story) => (
+          <li key={story.slug}>
+            <StoryCard story={story} />
+          </li>
+        ))}
       </ul>
     </section>
   );

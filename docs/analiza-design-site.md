@@ -69,7 +69,7 @@ Aplicația folosește acuarelele reale (povești), coperțile YouTube (video) ș
 1. **Fundația** – un fișier nou `site/src/styles/tokens.css` cu exact valorile aplicației (culori, raze, spațieri, tipografie). Componentele de bază: Buton, Chip, Card, Copertă cu ton.
 2. **Playerul** – mini playerul ca în aplicație (ink, 60 px) și rândul de cântec de 68 px, pe Acasă și Muzică.
 3. **Acasă** (făcut, pe ramura `feat/site-acasa`) – ordinea din aplicație: Povestea zilei, Continuă să asculți, Explorează 2×2, Cântece noi, Video, Următorul eveniment, Shop, Părinți. Fără etichete plutitoare și fără kickere.
-4. **Povești** – cardurile ca în aplicație; pagina poveștii cu modul „carte” și ecranul de după citire.
+4. **Povești** – lista de povești e făcută (ramura `feat/site-povesti`): titlu, povestea zilei pe culoarea ei, toate poveștile cu filtru după vârstă, același card ca pe Acasă. Scoase: benzile „01/02/03”, colecțiile inventate, căutarea (sunt 6 povești), inima „Salvează”. Rămâne pagina unei povești: modul „carte” și ecranul de după citire.
 5. **Evenimente** – carduri plate; în loc de cartonașele SVG, poze reale (le cer de la voi) sau o copertă simplă cu ton și dată.
 6. **Părinți, Despre, Contact** – texte rescrise simplu, fără insigne și fără fraze de broșură.
 7. **Emisiuni** – ascundem pagina până există conținut real (sau o lăsăm cu „În curând”).
