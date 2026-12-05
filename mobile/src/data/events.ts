@@ -1,4 +1,4 @@
-// Evenimentele: aceleași ca pe site (src/data/events.ts din rădăcina repo-ului), generate din fișierul site-ului.
+// Evenimentele: aceleași ca pe site (site/src/data/events.ts), generate din fișierul site-ului.
 // `start` e prima zi în format ISO, ca să alegem automat evenimentele viitoare.
 // Mai târziu, evenimentele vor veni dintr-un CMS.
 export type EventType = "copii" | "tabere" | "muzica" | "evanghelizare";
@@ -59,7 +59,7 @@ export const events: AppEvent[] = [
     statusLabel: "Înscrieri deschise",
     capacityLabel: "40 locuri",
     availabilityLabel: "14 locuri disponibile",
-    image: require("../../../public/eldad-kids/events/v1/atelier-creativ.svg"),
+    image: require("../../../site/public/eldad-kids/events/v1/atelier-creativ.svg"),
     highlights: ["Decor de Crăciun lucrat de mână", "Povestea nașterii lui Isus", "Un colind nou, învățat împreună"],
     schedule: [{"time": "10:30", "title": "Bun venit", "detail": "Primirea copiilor, ceai cald și cunoaștere."}, {"time": "11:00", "title": "Povestea din iesle", "detail": "Nașterea lui Isus, spusă pe înțelesul copiilor."}, {"time": "11:30", "title": "Atelier de Crăciun", "detail": "Fiecare copil își lucrează decorul și îl ia acasă."}],
     parentNote: "Copilul vine însoțit de un părinte sau tutore. Materialele pentru atelier sunt asigurate de echipa Eldad Kids.",
@@ -84,7 +84,7 @@ export const events: AppEvent[] = [
     statusLabel: "Locuri disponibile",
     capacityLabel: "200 locuri",
     availabilityLabel: "Locuri disponibile",
-    image: require("../../../public/eldad-kids/events/v1/cantam-impreuna.svg"),
+    image: require("../../../site/public/eldad-kids/events/v1/cantam-impreuna.svg"),
     highlights: ["Colinde și cântece Eldad Kids, live", "Momente în care cântă toată sala", "Potrivită pentru toată familia"],
     schedule: [{"time": "17:30", "title": "Primirea familiilor", "detail": "Acces în sală și acomodare."}, {"time": "18:00", "title": "Colindăm împreună", "detail": "Colinde, cântece și vestea Nașterii."}, {"time": "19:15", "title": "Final", "detail": "Binecuvântare și ieșirea organizată."}],
     parentNote: "Copiii participă însoțiți de părinți. Locurile se ocupă în ordinea sosirii, iar intrarea este liberă.",
@@ -109,7 +109,7 @@ export const events: AppEvent[] = [
     statusLabel: "Înscrieri în curând",
     capacityLabel: "60 locuri",
     availabilityLabel: "Anunțăm curând",
-    image: require("../../../public/eldad-kids/events/v1/tabara-curaj.svg"),
+    image: require("../../../site/public/eldad-kids/events/v1/tabara-curaj.svg"),
     highlights: ["Tabără de zi, aproape de Timișoara", "Jocuri de echipă și ateliere", "Povești despre Isus, Lumina lumii"],
     schedule: [{"time": "ZIUA 1", "title": "Lumina vine", "detail": "Cunoaștere, echipe și primele jocuri."}, {"time": "ZIUA 2", "title": "Lumina în noi", "detail": "Ateliere, joc mare și seară de cântece."}, {"time": "ZIUA 3", "title": "Lumina pentru alții", "detail": "Proiect de echipă și încheiere cu părinții."}],
     parentNote: "Programul este zilnic, între 9:00 și 17:00, cu masa de prânz inclusă. Detaliile complete vor fi publicate la deschiderea înscrierilor.",
@@ -134,7 +134,7 @@ export const events: AppEvent[] = [
     statusLabel: "Înscrieri deschise",
     capacityLabel: "120 locuri",
     availabilityLabel: "Înscrieri disponibile",
-    image: require("../../../public/eldad-kids/events/v1/o-zi-cu-sens.svg"),
+    image: require("../../../site/public/eldad-kids/events/v1/o-zi-cu-sens.svg"),
     highlights: ["Pilda fiului risipitor, cu teatru de păpuși", "Cântece Eldad Kids", "Activități pe grupe de vârstă"],
     schedule: [{"time": "10:30", "title": "Bun venit", "detail": "Primirea copiilor și jocuri de început."}, {"time": "11:00", "title": "Acasă la Tatăl", "detail": "Teatru de păpuși, poveste și cântece."}, {"time": "12:00", "title": "Pe grupe", "detail": "Discuții și activități potrivite vârstei."}],
     parentNote: "Înainte de participare, părintele primește programul complet, adresa exactă și persoana de contact.",
@@ -159,7 +159,7 @@ export const events: AppEvent[] = [
     statusLabel: "Detalii în curând",
     capacityLabel: "24 locuri",
     availabilityLabel: "Înscrieri în curând",
-    image: require("../../../public/eldad-kids/events/v1/zi-de-bucurie.svg"),
+    image: require("../../../site/public/eldad-kids/events/v1/zi-de-bucurie.svg"),
     highlights: ["Arca construită de fiecare copil", "Povestea lui Noe și a curcubeului", "Grupe mici, ritm potrivit vârstei"],
     schedule: [{"time": "11:00", "title": "Introducere", "detail": "Cunoaștere și povestea lui Noe."}, {"time": "11:20", "title": "Construim arca", "detail": "Lucru ghidat, pas cu pas."}, {"time": "12:20", "title": "Curcubeul promisiunii", "detail": "Prezentarea lucrărilor și încheiere."}],
     parentNote: "Numărul de locuri este limitat ca fiecare copil să fie ajutat atent. Materialele sunt incluse.",
@@ -184,7 +184,7 @@ export const events: AppEvent[] = [
     statusLabel: "Calendar în pregătire",
     capacityLabel: "Capacitate în pregătire",
     availabilityLabel: "Detalii în curând",
-    image: require("../../../public/eldad-kids/events/v1/weekend-eldad-kids.svg"),
+    image: require("../../../site/public/eldad-kids/events/v1/weekend-eldad-kids.svg"),
     highlights: ["Jocuri și drumeție în pădure", "Seri de laudă și povești", "Prima tabără, într-un format scurt"],
     schedule: [{"time": "VINERI", "title": "Sosire", "detail": "Cazare, cunoaștere și seară de laudă."}, {"time": "SÂMBĂTĂ", "title": "Ziua prieteniei", "detail": "Drumeție, jocuri de echipă și foc de tabără."}, {"time": "DUMINICĂ", "title": "Încheiere", "detail": "Program scurt cu părinții și plecarea."}],
     parentNote: "Detaliile despre cazare, masă și lista de bagaje vor fi publicate înainte de deschiderea înscrierilor.",

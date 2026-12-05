@@ -1,5 +1,5 @@
-// Cântecele din aplicație: aceleași ca pe site (src/data/music.ts din rădăcina repo-ului).
-// Fișierele audio și coperțile vin din public/eldad-kids, folosite și de site.
+// Cântecele din aplicație: aceleași ca pe site (site/src/data/music.ts).
+// Fișierele audio și coperțile vin din site/public/eldad-kids, folosite și de site.
 // Mai târziu, lista va veni dintr-un CMS, iar `audio` și `cover` vor fi adrese de internet.
 import type { Tone } from "@/theme";
 
@@ -24,8 +24,8 @@ export const tracks: Track[] = [
     duration: "2:52",
     durationSeconds: 172,
     tone: "pink",
-    audio: require("../../../public/eldad-kids/audio/alo-alo.mp3"),
-    cover: require("../../../public/eldad-kids/music/n0HTj8DL9X8.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/alo-alo.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/n0HTj8DL9X8.jpg"),
   },
   {
     id: 2,
@@ -34,8 +34,8 @@ export const tracks: Track[] = [
     duration: "3:00",
     durationSeconds: 180,
     tone: "yellow",
-    audio: require("../../../public/eldad-kids/audio/lauda.mp3"),
-    cover: require("../../../public/eldad-kids/music/z3_IzGRJJ6s.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/lauda.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/z3_IzGRJJ6s.jpg"),
   },
   {
     id: 3,
@@ -44,8 +44,8 @@ export const tracks: Track[] = [
     duration: "3:46",
     durationSeconds: 226,
     tone: "violet",
-    audio: require("../../../public/eldad-kids/audio/mare-si-sfant.mp3"),
-    cover: require("../../../public/eldad-kids/music/7Uk7-xA9DGY.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/mare-si-sfant.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/7Uk7-xA9DGY.jpg"),
   },
   {
     id: 4,
@@ -54,8 +54,8 @@ export const tracks: Track[] = [
     duration: "4:46",
     durationSeconds: 286,
     tone: "cyan",
-    audio: require("../../../public/eldad-kids/audio/in-fiecare-zi.mp3"),
-    cover: require("../../../public/eldad-kids/music/-NrmmM4Kiks.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/in-fiecare-zi.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/-NrmmM4Kiks.jpg"),
   },
   {
     id: 5,
@@ -64,8 +64,8 @@ export const tracks: Track[] = [
     duration: "3:50",
     durationSeconds: 230,
     tone: "pink",
-    audio: require("../../../public/eldad-kids/audio/dorinta-mea.mp3"),
-    cover: require("../../../public/eldad-kids/music/A2ZqU9XHbfU.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/dorinta-mea.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/A2ZqU9XHbfU.jpg"),
   },
   {
     id: 6,
@@ -74,8 +74,8 @@ export const tracks: Track[] = [
     duration: "4:14",
     durationSeconds: 254,
     tone: "yellow",
-    audio: require("../../../public/eldad-kids/audio/lupta-de-la-gabaon.mp3"),
-    cover: require("../../../public/eldad-kids/music/qdHkF3lS2FY.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/lupta-de-la-gabaon.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/qdHkF3lS2FY.jpg"),
   },
   {
     id: 7,
@@ -84,8 +84,8 @@ export const tracks: Track[] = [
     duration: "3:53",
     durationSeconds: 233,
     tone: "cyan",
-    audio: require("../../../public/eldad-kids/audio/invata-de-la-iov.mp3"),
-    cover: require("../../../public/eldad-kids/music/MWnVOY6CNCk.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/invata-de-la-iov.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/MWnVOY6CNCk.jpg"),
   },
   {
     id: 8,
@@ -94,8 +94,8 @@ export const tracks: Track[] = [
     duration: "3:15",
     durationSeconds: 195,
     tone: "violet",
-    audio: require("../../../public/eldad-kids/audio/veniti-copii-de-pretutindeni.mp3"),
-    cover: require("../../../public/eldad-kids/music/7zzRrV9M4-U.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/veniti-copii-de-pretutindeni.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/7zzRrV9M4-U.jpg"),
   },
   {
     id: 9,
@@ -104,8 +104,8 @@ export const tracks: Track[] = [
     duration: "3:52",
     durationSeconds: 232,
     tone: "pink",
-    audio: require("../../../public/eldad-kids/audio/a-frant-temeliile-mortii.mp3"),
-    cover: require("../../../public/eldad-kids/music/AGBoKjRfoIQ.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/a-frant-temeliile-mortii.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/AGBoKjRfoIQ.jpg"),
   },
   {
     id: 10,
@@ -114,8 +114,8 @@ export const tracks: Track[] = [
     duration: "4:30",
     durationSeconds: 270,
     tone: "cyan",
-    audio: require("../../../public/eldad-kids/audio/ce-minunat-e-dumnezeu.mp3"),
-    cover: require("../../../public/eldad-kids/music/hYv4p4mSueU.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/ce-minunat-e-dumnezeu.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/hYv4p4mSueU.jpg"),
   },
   {
     id: 11,
@@ -124,8 +124,8 @@ export const tracks: Track[] = [
     duration: "3:52",
     durationSeconds: 232,
     tone: "yellow",
-    audio: require("../../../public/eldad-kids/audio/azi-ma-inchin.mp3"),
-    cover: require("../../../public/eldad-kids/music/fOm5SpZdsE4.jpg"),
+    audio: require("../../../site/public/eldad-kids/audio/azi-ma-inchin.mp3"),
+    cover: require("../../../site/public/eldad-kids/music/fOm5SpZdsE4.jpg"),
   },
 ];
 

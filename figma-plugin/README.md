@@ -18,7 +18,7 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 ## Structură
 - `src/main.js`: codul pluginului. **Aici se fac modificările.**
 - `code.js`: fișier **generat**, care conține imaginile și `src/main.js`. Figma rulează acest fișier.
-- `tools/build.py`: regenerează `code.js`. Ia imaginile din `public/eldad-kids` (coperțile cântecelor, ilustrațiile poveștilor, seriilor și evenimentelor) și copertele cărților din API-ul eldadshop.ro.
+- `tools/build.py`: regenerează `code.js`. Ia imaginile din `site/public/eldad-kids` (coperțile cântecelor, ilustrațiile poveștilor, seriilor și evenimentelor) și copertele cărților din API-ul eldadshop.ro.
   ```bash
   python3 -m venv .venv && .venv/bin/pip install pillow resvg-py
   .venv/bin/python figma-plugin/tools/build.py
@@ -27,7 +27,7 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
 
 ## Moduri (`const MODE` în `src/main.js`)
 - `'build'`: prima rulare, construiește totul. A rulat deja pe 10.11.2026, cu toți pașii OK.
-- `'games'` (**setarea actuală**): **Jocuri biblice**, în secțiunea „7 · JOCURI BIBLICE”, în stil de carte ilustrată: piesele jocului sunt **ilustrațiile reale ale poveștilor** (acuarelele din `public/eldad-kids/povesti/ilustratii`, incluse de `tools/build.py` ca `ill/…`). Fără gradienți, cercuri decorative sau iconițe folosite ca ilustrații; un singur accent (roz) pentru acțiunea principală; stickere decupate din acuarele, ca stickerele adevărate.
+- `'games'` (**setarea actuală**): **Jocuri biblice**, în secțiunea „7 · JOCURI BIBLICE”, în stil de carte ilustrată: piesele jocului sunt **ilustrațiile reale ale poveștilor** (acuarelele din `site/public/eldad-kids/povesti/ilustratii`, incluse de `tools/build.py` ca `ill/…`). Fără gradienți, cercuri decorative sau iconițe folosite ca ilustrații; un singur accent (roz) pentru acțiunea principală; stickere decupate din acuarele, ca stickerele adevărate.
   - **Jocuri** (ilustrația jocului principal, lista celorlalte jocuri, rândul cu stickere), **Știi povestea?** (grilă cu ilustrațiile), **Quiz** (ilustrația pe toată lățimea, întrebare, 3 răspunsuri; stările Indiciu și Corect), **Final** (stickerul mare și versetul), **Ce poveste e asta?** (un detaliu din ilustrație), **Memorie biblică** (cărți cu detalii din ilustrații), **Versetul săptămânii** (tipografic), **Colecția ta** (12 stickere);
   - **v3**: pagina Jocuri are câte un card pentru fiecare joc, cu o mică imagine a felului în care se joacă (quiz-ul înalt, lupa peste un detaliu, evantaiul de cărți, rândul versetului cu loc gol). Versetul săptămânii are datele săptămânii și 3 pași (Citește, Completează, Spune-l din memorie). Ecran nou **Citește din Biblie · Psalmul 23**: pasajul întreg (Cornilescu), versetul săptămânii evidențiat, întrebări de discutat în familie;
   - intrări: cardul „Jocuri biblice” pe Acasă (cu două stickere) și „Joacă jocul poveștii” la finalul cărții.
@@ -150,7 +150,7 @@ La final apare un mesaj, iar în stânga sus pe canvas e cardul **„Plugin repo
   Se poate rula din nou fără să dubleze ecranele.
 - `'kid'`: rulat pe 10.11.2026, cu toate legăturile verificate în video: **Modul copil**, o secțiune nouă cu 4 ecrane: setarea pentru părinte, ecranul copilului, poarta „Doar pentru părinți” și pauza de la final. Adaugă rândul „Modul copil” în Cont și legăturile de prototip. Se poate rula din nou fără să dubleze ecranele.
 - `'polish'` (inclus acum și în `'kid2'`): finisări mici, care se pot rula din nou: butonul de jos din Player arată pauză, iar nota de pe ecranul Video nu mai folosește emoji ↗.
-- `'video'`: rulat pe 10.11.2026, 6 pași OK. tabul „Desene” devine **„Video”**, cu conținutul real de pe site (`src/data/songs.ts`):
+- `'video'`: rulat pe 10.11.2026, 6 pași OK. tabul „Desene” devine **„Video”**, cu conținutul real de pe site (`site/src/data/songs.ts`):
   - 2 cântece animate: Samuel și Daniel în Babilon;
   - 2 videoclipuri cu echipa: Cu toată inima și Sunt doar un copil;
   - ecranul nou **Player video**;

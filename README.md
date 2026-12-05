@@ -1,46 +1,30 @@
-# Eldad Kids — V1.2 Premium Homepage
+# Eldad Kids
 
-Checkpoint de design pentru noul site Eldad Kids.
+Un singur proiect cu două părți: **site-ul** și **aplicația**.
 
-## Ce s-a schimbat în V1.2
-- logo-ul oficial Eldad Kids PNG transparent în navbar, hero și footer
-- hero refăcut complet ca „univers Eldad Kids”
-- navbar premium + mega-menu nou
-- bandă de valori pentru părinți și copii
-- bento „Descoperă” rafinat
-- featured content redesenat
-- secțiune Muzică refăcută în stil platformă media
-- secțiune Povești refăcută
-- Evenimente, Tabere, Shop și Pentru părinți redesenate
-- responsive îmbunătățit pentru tabletă și telefon
-- elementele emoji din secțiunile principale au fost înlocuite în mare parte cu iconografie și ilustrații CSS
+| Folder | Ce e | Cu ce e făcut | Unde ajunge |
+|---|---|---|---|
+| [`site/`](site/) | Site-ul Eldad Kids | Next.js | Vercel (proiectul `eldad-ki-ds`, Root Directory = `site`) |
+| [`mobile/`](mobile/) | Aplicația de telefon | Expo (React Native) | Expo Go / EAS (Android) |
+| [`figma-plugin/`](figma-plugin/) | Pluginul care desenează aplicația în Figma | JavaScript + Python | Figma |
+| [`docs/`](docs/) | Specificații, texte pentru magazin, istoricul versiunilor site-ului | Markdown | – |
 
-## Aplicare peste proiectul existent din Codespaces
-Acest ZIP este gândit să fie extras direct în rădăcina repository-ului.
+## Pornire rapidă (din rădăcina proiectului)
 
 ```bash
-unzip -o eldad-kids-v1.2-premium-update.zip -d .
-rm eldad-kids-v1.2-premium-update.zip
+npm run site        # pornește site-ul pe http://localhost:3000
+npm run app         # pornește aplicația (scanezi codul QR cu Expo Go)
+npm run site:build  # verifică dacă site-ul se construiește fără erori
 ```
 
-Nu este nevoie de `npm install` dacă V1/V1.1 funcționează deja.
+Prima dată, pe un calculator nou: `npm run install:all`.
 
-Dacă serverul nu rulează:
+## Ce au în comun
 
-```bash
-npm run dev
-```
+- **Pozele, ilustrațiile, vocile și coperțile** stau o singură dată, în `site/public/eldad-kids/`. Aplicația le ia de acolo (vezi `mobile/metro.config.js`).
+- **Conținutul** (povești, cântece, evenimente) e în `site/src/data/` pentru site și în `mobile/src/data/` pentru aplicație.
 
-## Logo
-Logo-ul corect este:
+## Unde se publică
 
-`public/eldad-kids-logo.png`
-
-Fișierul este PNG transparent, exact asset-ul trimis pentru V1.2.
-
-## Următorul checkpoint
-După validarea homepage-ului V1.2:
-1. polish pe feedback real desktop/tablet/mobile;
-2. pagina `/muzica`;
-3. player audio funcțional și persistent;
-4. apoi Desene / Povești / Emisiuni.
+- Munca se urcă în repo-ul echipei: `Misiunea-Eldad/EldadKidsApp`.
+- Site-ul live se actualizează când `main` este copiat în `DanielUIUX/Eldad-KIds` (de acolo îl ia Vercel).

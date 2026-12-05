@@ -1,6 +1,6 @@
-// Poveștile biblice: aceleași ca pe site (src/data/stories.ts din rădăcina repo-ului),
-// generate din fișierul site-ului. Ilustrațiile sunt în public/eldad-kids/povesti/ilustratii (pictate, pătrate, 1024 px);
-// poveștile care nu au încă una folosesc coperta desenată din public/eldad-kids/povesti/coperti.
+// Poveștile biblice: aceleași ca pe site (site/src/data/stories.ts),
+// generate din fișierul site-ului. Ilustrațiile sunt în site/public/eldad-kids/povesti/ilustratii (pictate, pătrate, 1024 px);
+// poveștile care nu au încă una folosesc coperta desenată din site/public/eldad-kids/povesti/coperti.
 // Mai târziu, poveștile vor veni dintr-un CMS.
 import type { Tone } from "@/theme";
 
@@ -52,14 +52,14 @@ export const stories: Story[] = [
     duration: "7–8 min",
     age: "6–10 ani",
     tone: "violet",
-    image: require("../../../public/eldad-kids/povesti/ilustratii/david-si-goliat.jpg"),
+    image: require("../../../site/public/eldad-kids/povesti/ilustratii/david-si-goliat.jpg"),
     // Voci AI (Higgsfield, motorul ElevenLabs): Celine și Leo. `sentenceStarts` = secunda la care începe
     // fiecare propoziție, găsită din pauzele vocii (tools/align-voice.py), ca textul evidențiat să meargă odată cu ea.
     voices: [
       {
         id: "celine",
         name: "Celine",
-        src: require("../../../public/eldad-kids/povesti/audio/david-si-goliat.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/david-si-goliat.m4a"),
         voice: "ai",
         seconds: 129,
         sentenceStarts: [
@@ -70,7 +70,7 @@ export const stories: Story[] = [
       {
         id: "leo",
         name: "Leo",
-        src: require("../../../public/eldad-kids/povesti/audio/david-si-goliat-leo.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/david-si-goliat-leo.m4a"),
         voice: "ai",
         seconds: 96,
         sentenceStarts: [
@@ -106,14 +106,14 @@ export const stories: Story[] = [
     duration: "7 min",
     age: "6–10 ani",
     tone: "yellow",
-    image: require("../../../public/eldad-kids/povesti/ilustratii/daniel-in-groapa-cu-lei.jpg"),
+    image: require("../../../site/public/eldad-kids/povesti/ilustratii/daniel-in-groapa-cu-lei.jpg"),
     // Leii sunt în partea de jos a imaginii: pe prima pagină păstrăm mijlocul, nu partea de sus.
     imageFocus: "center",
     voices: [
       {
         id: "celine",
         name: "Celine",
-        src: require("../../../public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei.m4a"),
         voice: "ai",
         seconds: 98,
         sentenceStarts: [
@@ -124,7 +124,7 @@ export const stories: Story[] = [
       {
         id: "leo",
         name: "Leo",
-        src: require("../../../public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei-leo.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/daniel-in-groapa-cu-lei-leo.m4a"),
         voice: "ai",
         seconds: 72,
         sentenceStarts: [
@@ -158,12 +158,12 @@ export const stories: Story[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "cyan",
-    image: require("../../../public/eldad-kids/povesti/ilustratii/isus-potoleste-furtuna.jpg"),
+    image: require("../../../site/public/eldad-kids/povesti/ilustratii/isus-potoleste-furtuna.jpg"),
     voices: [
       {
         id: "celine",
         name: "Celine",
-        src: require("../../../public/eldad-kids/povesti/audio/isus-potoleste-furtuna.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/isus-potoleste-furtuna.m4a"),
         voice: "ai",
         seconds: 88,
         sentenceStarts: [
@@ -173,7 +173,7 @@ export const stories: Story[] = [
       {
         id: "leo",
         name: "Leo",
-        src: require("../../../public/eldad-kids/povesti/audio/isus-potoleste-furtuna-leo.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/isus-potoleste-furtuna-leo.m4a"),
         voice: "ai",
         seconds: 62,
         sentenceStarts: [
@@ -206,14 +206,14 @@ export const stories: Story[] = [
     duration: "5–6 min",
     age: "4–8 ani",
     tone: "pink",
-    image: require("../../../public/eldad-kids/povesti/ilustratii/samuel-aude-glasul-lui-dumnezeu.jpg"),
+    image: require("../../../site/public/eldad-kids/povesti/ilustratii/samuel-aude-glasul-lui-dumnezeu.jpg"),
     // Pe prima pagină păstrăm mijlocul imaginii: Samuel întreg, cu lampa lângă el.
     imageFocus: "center",
     voices: [
       {
         id: "celine",
         name: "Celine",
-        src: require("../../../public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu.m4a"),
         voice: "ai",
         seconds: 84,
         sentenceStarts: [
@@ -224,7 +224,7 @@ export const stories: Story[] = [
       {
         id: "leo",
         name: "Leo",
-        src: require("../../../public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu-leo.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/samuel-aude-glasul-lui-dumnezeu-leo.m4a"),
         voice: "ai",
         seconds: 65,
         sentenceStarts: [
@@ -258,12 +258,12 @@ export const stories: Story[] = [
     duration: "6–7 min",
     age: "5–9 ani",
     tone: "yellow",
-    image: require("../../../public/eldad-kids/povesti/ilustratii/isus-hraneste-cinci-mii-de-oameni.jpg"),
+    image: require("../../../site/public/eldad-kids/povesti/ilustratii/isus-hraneste-cinci-mii-de-oameni.jpg"),
     voices: [
       {
         id: "celine",
         name: "Celine",
-        src: require("../../../public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni.m4a"),
         voice: "ai",
         seconds: 82,
         sentenceStarts: [0.1, 9.17, 13.69, 22.91, 26.53, 34.51, 40.73, 44.83, 53.17, 55.83, 65.83, 75.19],
@@ -271,7 +271,7 @@ export const stories: Story[] = [
       {
         id: "leo",
         name: "Leo",
-        src: require("../../../public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni-leo.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/isus-hraneste-cinci-mii-de-oameni-leo.m4a"),
         voice: "ai",
         seconds: 59,
         sentenceStarts: [
@@ -304,12 +304,12 @@ export const stories: Story[] = [
     duration: "6 min",
     age: "5–9 ani",
     tone: "violet",
-    image: require("../../../public/eldad-kids/povesti/ilustratii/zacheu-se-schimba.jpg"),
+    image: require("../../../site/public/eldad-kids/povesti/ilustratii/zacheu-se-schimba.jpg"),
     voices: [
       {
         id: "celine",
         name: "Celine",
-        src: require("../../../public/eldad-kids/povesti/audio/zacheu-se-schimba.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/zacheu-se-schimba.m4a"),
         voice: "ai",
         seconds: 92,
         sentenceStarts: [0.04, 5.35, 16.97, 20.69, 28.85, 32.91, 43.89, 48.31, 53.19, 61.97, 67.51, 79.63, 85.51, 89.09],
@@ -317,7 +317,7 @@ export const stories: Story[] = [
       {
         id: "leo",
         name: "Leo",
-        src: require("../../../public/eldad-kids/povesti/audio/zacheu-se-schimba-leo.m4a"),
+        src: require("../../../site/public/eldad-kids/povesti/audio/zacheu-se-schimba-leo.m4a"),
         voice: "ai",
         seconds: 70,
         sentenceStarts: [

@@ -15,7 +15,7 @@ export type Video = {
   /** „animat” = cântec animat; „echipa” = videoclip oficial cu echipa; „colind” = colinde. */
   group: "animat" | "echipa" | "colind";
   description: string;
-  /** Povestea biblică cu același subiect, dacă există (slug din src/data/stories.ts). */
+  /** Povestea biblică cu același subiect, dacă există (slug din site/src/data/stories.ts). */
   storySlug?: string;
   /** Data publicării, ex. „22 octombrie 2026”. */
   published: string;
@@ -37,7 +37,7 @@ const BUILT_IN: Video[] = [
     kind: "Cântec animat",
     published: "22 octombrie 2026",
     date: "2026-10-22",
-    thumbnail: require("../../../public/eldad-kids/music/0OsPfCCujFs.jpg"),
+    thumbnail: require("../../../site/public/eldad-kids/music/0OsPfCCujFs.jpg"),
   },
   {
     youtubeId: "Rbr-fvpQUis",
@@ -48,7 +48,7 @@ const BUILT_IN: Video[] = [
     kind: "Cântec animat",
     published: "9 octombrie 2026",
     date: "2026-10-09",
-    thumbnail: require("../../../public/eldad-kids/music/Rbr-fvpQUis.jpg"),
+    thumbnail: require("../../../site/public/eldad-kids/music/Rbr-fvpQUis.jpg"),
   },
   {
     youtubeId: "O2WlUjPBMPc",
@@ -58,7 +58,7 @@ const BUILT_IN: Video[] = [
     kind: "Videoclip oficial",
     published: "13 august 2026",
     date: "2026-08-13",
-    thumbnail: require("../../../public/eldad-kids/music/O2WlUjPBMPc.jpg"),
+    thumbnail: require("../../../site/public/eldad-kids/music/O2WlUjPBMPc.jpg"),
   },
   {
     youtubeId: "0YbhOZSBHYU",
@@ -68,7 +68,7 @@ const BUILT_IN: Video[] = [
     kind: "Videoclip oficial",
     published: "17 iulie 2026",
     date: "2026-07-17",
-    thumbnail: require("../../../public/eldad-kids/music/0YbhOZSBHYU.jpg"),
+    thumbnail: require("../../../site/public/eldad-kids/music/0YbhOZSBHYU.jpg"),
   },
 ];
 

@@ -1,28 +1,11 @@
 {
-  "name": "eldad-kids-site",
-  "version": "0.1.0",
+  "name": "eldad-kids",
   "private": true,
+  "description": "Eldad Kids: site-ul (site/) și aplicația (mobile/). Comenzile de aici pornesc fiecare parte din folderul ei.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "lucide-react": "^0.468.0",
-    "next": "16.3.2",
-    "react": "19.2.0",
-    "react-dom": "19.2.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.0.3",
-    "@types/react-dom": "^19.0.2",
-    "eslint": "^9.17.0",
-    "eslint-config-next": "16.3.2",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^4.1.7",
-    "typescript": "^5.7.2",
-    "@tailwindcss/postcss": "^4.1.7"
+    "site": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build",
+    "app": "cd mobile && npx expo start",
+    "install:all": "npm --prefix site install && npm --prefix mobile install"
   }
 }

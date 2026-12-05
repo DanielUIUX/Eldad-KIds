@@ -954,7 +954,7 @@ async function repairHomeOpacity() {
   report.push('   ' + (found.length ? found.slice(0, 6).join('; ').slice(0, 160) : 'nicio opacitate găsită pe Home'));
 }
 
-// ---------- Video (v5): conținutul real de pe site (src/data/songs.ts) ----------
+// ---------- Video (v5): conținutul real de pe site (site/src/data/songs.ts) ----------
 const YT_CHANNEL = 'https://www.youtube.com/@EldadKids';
 const VIDEOS = [
   ['Samuel', 'Cântec animat', '22 octombrie 2026', 'animat'],
@@ -1441,7 +1441,7 @@ const icP = {
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   shuffle: '<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
 };
-// Cântecele reale, grupate pe momente (durate din src/data/music.ts)
+// Cântecele reale, grupate pe momente (durate din site/src/data/music.ts)
 const PLAYLISTS = [
   { name: 'Dimineața', sub: 'Cântece vesele pentru o zi bună', icon: 'sun', tone: 'yellow', songs: [['Alo, Alo', 'Eldad Kids · 2:52', 'pink'], ['Laudă', 'Laudă · 3:00', 'yellow'], ['În fiecare zi', 'Eldad Kids · 4:46', 'cyan'], ['Veniți copii de pretutindeni', 'Eldad Kids · 3:15', 'violet']], total: '14 min' },
   { name: 'În mașină', sub: 'Povești cântate pentru drum', icon: 'car', tone: 'cyan', songs: [['Lupta de la Gabaon', 'Povești biblice · 4:14', 'yellow'], ['Învață de la Iov', 'Povești biblice · 3:53', 'cyan'], ['A frânt temeliile morții', 'Eldad & Eldad Kids · 3:52', 'pink'], ['Ce minunat e Dumnezeu', 'Live · 4:30', 'cyan'], ['Alo, Alo', 'Eldad Kids · 2:52', 'pink'], ['Laudă', 'Laudă · 3:00', 'yellow']], total: '22 min' },
