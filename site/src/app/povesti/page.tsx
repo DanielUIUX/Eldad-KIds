@@ -14,10 +14,15 @@ export const metadata: Metadata = {
 // Povestea zilei se schimbă la miezul nopții; pagina se reface o dată pe oră.
 export const revalidate = 3600;
 
+/** Cuvintele cu cratimă („S-au”, „le-a”) nu se rup la capăt de rând. */
+function keepHyphens(text: string) {
+  return text.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2");
+}
+
 /** Primele două propoziții ale poveștii, întregi (fără text tăiat la mijloc). */
 function opening(paragraph: string) {
   const sentences = paragraph.match(/[^.!?]+[.!?]+/g) ?? [paragraph];
-  return sentences.slice(0, 2).join("").trim();
+  return keepHyphens(sentences.slice(0, 2).join("").trim());
 }
 
 export default function StoriesPage() {
@@ -25,7 +30,7 @@ export default function StoriesPage() {
   const list: ShelfStory[] = stories.map((story) => ({
     slug: story.slug,
     title: story.title,
-    summary: story.summary,
+    summary: keepHyphens(story.summary),
     opening: opening(story.paragraphs[0]),
     tone: story.tone,
     image: story.image,
